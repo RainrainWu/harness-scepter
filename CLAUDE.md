@@ -4,7 +4,7 @@ This file is loaded when Claude Code runs from `~/Repositories/9fin/claude-works
 
 ## When you're in this directory
 
-You have access to every sibling repo under `~/Repositories/9fin/` via `additionalDirectories` in `.claude/settings.json`. Use this for cross-cutting work — e.g., a change that spans `llm/`, `chat-retrieval/`, and `search-infra-connector/`. For work that stays inside one repo, prefer launching Claude from that repo instead, so its own `CLAUDE.md` and permission scope apply.
+You have access to every sibling repo under `~/Repositories/9fin/` via `additionalDirectories` in `.claude/settings.json`. Use this for cross-cutting work — e.g., a change that spans `chat-retrieval/` and `search-infra-connector/`. For work that stays inside one repo, prefer launching Claude from that repo instead, so its own `CLAUDE.md` and permission scope apply.
 
 ## Editing this repo itself
 
