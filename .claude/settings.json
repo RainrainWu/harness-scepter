@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "additionalDirectories": [
+    "../9admin",
+    "../9app",
+    "../9fin-db-migrations",
+    "../9fin-webapp",
+    "../9mail",
+    "../9sync",
+    "../9transcripts",
+    "../aws-codebuild-github-runners",
+    "../aws-ssm-parameters",
+    "../chat-retrieval",
+    "../docker",
+    "../docker-elk",
+    "../document-extraction",
+    "../document-layout-segmentation",
+    "../document-search-ingestion",
+    "../document-text-maintainer",
+    "../ftp-price-pusher",
+    "../lambda-nlp-api-orchestrator",
+    "../llm",
+    "../repos",
+    "../reverse_etl",
+    "../search-infra-connector",
+    "../search-playground-webapp",
+    "../sec",
+    "../tech_debt",
+    "../transcript-worker",
+    "../transcripts_manager",
+    "../transcripts_publisher"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(make:*)",
+      "Bash(uv run:*)",
+      "Bash(uv sync:*)",
+      "Bash(poetry run:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(ls:*)",
+      "Bash(rg:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(jq:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform validate:*)",
+      "Bash(terraform plan:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(make docker-push:*)",
+      "Bash(make docker-release:*)",
+      "Bash(sls deploy:*)",
+      "Bash(sam deploy:*)"
+    ],
+    "deny": [
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)"
+    ]
+  }
+}

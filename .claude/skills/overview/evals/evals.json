@@ -1,0 +1,29 @@
+{
+  "skill_name": "overview",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/overview",
+      "expected_output": "An overview.md file containing a Mermaid dependency diagram and concise module summaries for the top two levels of the source code.",
+      "assertions": [
+        "overview.md is created or overwritten",
+        "overview.md contains a Mermaid diagram block (```mermaid ... ```)",
+        "The Mermaid diagram includes nodes for top-level source modules",
+        "The Mermaid diagram includes directed edges representing import dependencies",
+        "overview.md contains a written summary for each primary module",
+        "Test files and test directories are excluded from the analysis"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Please run /overview for this project",
+      "expected_output": "An overview.md file with a Mermaid graph and module descriptions, triggered by the user explicitly requesting the overview skill.",
+      "assertions": [
+        "overview.md is created or overwritten",
+        "overview.md contains a Mermaid diagram",
+        "The diagram reflects the actual directory structure of the source code",
+        "Each top-level module has a short description explaining its role"
+      ]
+    }
+  ]
+}
