@@ -1,19 +1,20 @@
 ---
 name: check-ingestion
-description: Check whether the `es-ingestion-consumer` ECS service in `search-infra-connector` is healthy by inspecting recent CloudWatch logs and ECS task metrics in both staging and prod. Triggers when the user runs `/check-ingestion`, or asks something like "is ingestion still working", "is the consumer healthy", "are SQS messages being processed".
+description: Check whether the `es-ingestion-consumer` ECS service in `search-infra-connector` is healthy by inspecting recent CloudWatch logs and ECS task metrics in both staging and prod. Delegates the queries to a background subagent and relays the health report when it completes. Triggers when the user runs `/check-ingestion`, or asks something like "is ingestion still working", "is the consumer healthy", "are SQS messages being processed".
 allowed-tools:
+  - Agent
   - Bash(date:*)
-  - mcp__cloudwatch-workloads-staging__describe_log_groups
-  - mcp__cloudwatch-workloads-staging__execute_log_insights_query
-  - mcp__cloudwatch-workloads-staging__get_logs_insight_query_results
-  - mcp__cloudwatch-workloads-staging__get_metric_data
   - mcp__cloudwatch-workloads-prod__describe_log_groups
   - mcp__cloudwatch-workloads-prod__execute_log_insights_query
   - mcp__cloudwatch-workloads-prod__get_logs_insight_query_results
   - mcp__cloudwatch-workloads-prod__get_metric_data
+  - mcp__cloudwatch-workloads-staging__describe_log_groups
+  - mcp__cloudwatch-workloads-staging__execute_log_insights_query
+  - mcp__cloudwatch-workloads-staging__get_logs_insight_query_results
+  - mcp__cloudwatch-workloads-staging__get_metric_data
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 1.0.0
+  version: 3.0.0
   category: ops
   tags: [observability, cloudwatch, ecs, search-infra-connector]
 ---
@@ -22,115 +23,47 @@ metadata:
 
 ## Purpose
 
-Quickly answer "is the `es-ingestion-consumer` ECS service still ingesting fine?" by looking at the last 15 minutes of CloudWatch logs and ECS task metrics in **both staging and prod**, then producing a single short health report. The skill is read-only — no writes, no AWS-state changes, no files created.
+Answer "is `es-ingestion-consumer` still ingesting fine?" by inspecting the last 15 minutes of CloudWatch logs and ECS task metrics in **both staging and prod**, then producing one short health report. Read-only — no writes, no AWS state changes, no files created.
 
-The target service is the ECS consumer defined in `~/Repositories/9fin/search-infra-connector/terraform/document_ingestion_infra/aws_ecs.tf` (Terraform local: `es-ingestion-consumer`; runtime `SERVICE_NAME=es_ingestion_consumer`; entrypoint `src/entrypoint.py consume_messages`). Its CloudWatch logs are written by the ECS task via `awslogs`, and ECS task metrics live in the `ECS/ContainerInsights` namespace.
+Target service: ECS consumer defined in `~/Repositories/9fin/search-infra-connector/terraform/document_ingestion_infra/aws_ecs.tf` (Terraform local: `es-ingestion-consumer`; runtime `SERVICE_NAME=es_ingestion_consumer`; entrypoint `src/entrypoint.py consume_messages`). Logs via `awslogs`; ECS task metrics in `ECS/ContainerInsights`.
 
-## Defaults and overrides
+## Critical rules
 
-- **Environment(s):** both `staging` and `prod` (parallel). If the user passes a single env in `$ARGUMENTS` (e.g. `/check-ingestion prod`), use only that one.
-- **Time window:** last **15 minutes**. If the user passes a duration in `$ARGUMENTS` (e.g. `/check-ingestion 1h`, `/check-ingestion prod 30m`), parse and use it. Accept `Nm` / `Nh`.
-- Do **not** ask `AskUserQuestion` — defaults are sensible and the user invoked the skill to get a fast answer.
-
-## Behavior
-
-Single foreground run. Output one terse health report to the chat (no files written). Run staging and prod queries in parallel where possible.
+1. **Delegate the queries to the `ingestion-inspector` agent.** Main thread parses args, spawns `ingestion-inspector` (ingestion-consumer mode) with `run_in_background: true`, then ends its turn. The agent runs the 5 CloudWatch queries per env; the main thread relays the report when the agent completes.
+2. **Default to both envs, in parallel.** Restrict to one only if `$ARGUMENTS` says so.
+3. **Default window = 15 minutes.** Accept `Nm` / `Nh` in `$ARGUMENTS`.
+4. **Do not call `AskUserQuestion`** — defaults are sensible; the user invoked the skill for a fast answer.
+5. **Silent log group = RED, not GREEN.** Empty result is not the same as "no errors".
 
 ## Instructions
 
-Copy this checklist and check off items as you complete them:
+### Step 1 (main thread): Parse args
 
-```markdown
-Task Progress:
-- [ ] Step 1: Resolve env(s) and time window from $ARGUMENTS
-- [ ] Step 2: Discover the log group name in each env
-- [ ] Step 3: Run logs + ECS metric queries in parallel
-- [ ] Step 4: Collect query results and assemble the verdict
-- [ ] Step 5: Report
-```
+Parse `$ARGUMENTS`:
 
-### Step 1: Resolve env(s) and time window
+- `staging` / `prod` → restrict to that env (both if neither is given)
+- `Nm` / `Nh` (e.g. `30m`, `1h`) → window (default `15m`)
 
-Parse `$ARGUMENTS`. Tokens:
-- `staging` or `prod` → restrict to that env. Both if neither given.
-- Duration `Nm` or `Nh` → that window. `15m` if not given.
+### Step 2 (main thread): Spawn the background subagent
 
-Compute the time window as Unix epoch seconds. Use `date -u +%s` for `now`, subtract the window in seconds. Most CloudWatch MCP tools accept either ISO timestamps or epoch — prefer epoch to avoid timezone ambiguity.
+Call the `Agent` tool with:
 
-### Step 2: Discover the log group name
+- `subagent_type: ingestion-inspector`
+- `run_in_background: true`
+- `description`: `Check ingestion health ({envs}, last {window})`
+- `prompt`: `Run check-ingestion mode for envs=[{envs}], window={window}.`
 
-The `tfm-aws-ecs-app` Terraform module names the log group; we don't hardcode the path here. For each env, call the matching `describe_log_groups` (prefix `es-ingestion-consumer` or `/aws/ecs/es-ingestion-consumer` or `/ecs/`). Pick the log group whose name contains `es-ingestion-consumer`. If multiple match (e.g. a `firelens` sidecar), prefer the one whose name does **not** contain `firelens` / `otel` / `init`.
+The `ingestion-inspector` agent's system prompt already covers the file reads, the 5-query plan, and the verdict rules — you don't need to repeat them. The agent will return the formatted per-env report plus one overall verdict sentence.
 
-If no log group is found, say so and stop for that env — do **not** fabricate a name.
+After spawning, send one short message: `Kicked off background ingestion check ({envs}, last {window}) — I'll relay the report when it lands.` Then end the turn.
 
-### Step 3: Run queries in parallel
+### Step 3 (main thread, on subagent completion): Relay the report
 
-For each env, fire the following calls in parallel (single message, multiple tool uses):
+When the harness notifies you the background subagent has finished, relay its return message **verbatim**. Don't reformat or summarize. If the user then asks a follow-up ("why is prod RED?"), you can dig deeper in the main thread or spawn a second subagent.
 
-**(a) Errors and exceptions** — `execute_log_insights_query` against the log group:
-```
-fields @timestamp, level, event, exception, @message
-| filter level = "error" or @message like /Traceback/ or @message like /Exception/
-| sort @timestamp desc
-| limit 50
-```
+## Troubleshooting
 
-**(b) Success markers** — second `execute_log_insights_query` against the same log group. The consumer uses structlog JSON; the meaningful "still working" log lines are emitted from `src/entrypoint.py` and `src/use_cases/ingestion.py`:
-```
-fields @timestamp, event, count, source
-| filter event in ["consumed events from queue", "finished processing batch"]
-   or event like /indexed .* vectors/
-| stats count() as n by event
-```
-If the structured `event` field isn't indexed (older deploys may log to `@message`), fall back to a `@message like /…/` filter using the same literals.
-
-**(c) Restart / startup markers** — third query: any line containing "consume_messages starting" / "consumer started" / "OOMKilled" / "exit code" indicates a recent task restart.
-```
-fields @timestamp, @message
-| filter @message like /consume_messages/ or @message like /OOMKilled/ or @message like /exit code/
-| sort @timestamp desc
-| limit 20
-```
-
-**(d) ECS task metrics** — `get_metric_data` from `ECS/ContainerInsights`:
-- `RunningTaskCount` with dimensions `ServiceName=es-ingestion-consumer`, `ClusterName=<env-cluster>` — average over window.
-- `DesiredTaskCount` — same dimensions.
-- (Optional) `CpuUtilized` / `MemoryUtilized` — only mention if anomalous (>90%).
-
-The cluster name typically follows the env (`platform-v2-staging` / `platform-v2-prod` or similar). If you don't know it, request the metric without `ClusterName` — CloudWatch will return per-cluster series, and you can pick the one whose tasks are non-zero.
-
-`execute_log_insights_query` is async — capture each `queryId` and call `get_logs_insight_query_results` to fetch results. Poll with a short backoff (the MCP usually returns fast for 15-minute windows).
-
-### Step 4: Verdict assembly
-
-For each env, decide health using these rules:
-- **GREEN** — `RunningTaskCount == DesiredTaskCount` AND zero `error`-level lines AND at least one success-marker event observed in the window.
-- **YELLOW** — tasks healthy but **no** success markers in the window (could be a quiet period — say so explicitly, don't claim broken), OR a handful (<5) of recoverable errors with success markers still present.
-- **RED** — `RunningTaskCount < DesiredTaskCount`, OR `Traceback`/`error` lines dominate, OR no log lines at all in the window (silent failure).
-
-### Step 5: Report
-
-Output a compact report. Keep it under ~20 lines total. Use this shape:
-
-```
-### es-ingestion-consumer — last <window>
-
-**staging:** GREEN/YELLOW/RED
-- tasks: running N / desired N
-- success markers: <e.g. "consumed events from queue ×42, indexed N vectors ×17">
-- errors: <count, or "none">; if any, include 1 representative line
-- restarts: <yes/no, with timestamp if yes>
-
-**prod:** GREEN/YELLOW/RED
-- … same shape …
-```
-
-Close with **one sentence** of verdict ("ingestion looks healthy in both envs", or "prod is degraded — N tasks down, see Traceback at <ts>"). Nothing else — no diagram dumps, no full log lines unless they're the representative error line.
-
-If the user asked a follow-up question (e.g. "why?"), you may dig deeper with further queries — but the default flow stops at the report.
-
-## Failure modes to handle
-
-- **MCP not connected for an env:** report `<env>: unreachable (cloudwatch-workloads-<env> MCP not connected)` and continue with the other env.
-- **No log group found:** see Step 2 — say so, do not guess.
-- **Empty time window:** if zero log lines at all, that's a RED signal (consumer is silent). Don't report GREEN just because there were "no errors".
+- **MCP not connected for an env:** the subagent should report `{env}: unreachable (cloudwatch-workloads-{env} MCP not connected)` and continue with the other env.
+- **No log group found:** see Step 2 in the subagent prompt — don't guess.
+- **Empty time window:** zero log lines = RED (consumer is silent). Don't report GREEN just because there were "no errors".
+- **Subagent returns an error:** relay it verbatim; don't retry from the main thread.
