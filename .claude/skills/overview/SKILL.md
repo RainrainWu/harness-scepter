@@ -3,10 +3,10 @@ name: overview
 description: Analyze a selected sub-repo of the 9fin polyrepo workspace — lay out the source-code structure (excluding tests), resolve import dependencies between the top two levels of modules, group them by architectural layer, and write the result (architectural-style note + Mermaid `graph TD` + per-module summaries) to `claude-workspace/overview.md`. Triggers only when the user explicitly runs the `/overview` command.
 allowed-tools:
   - AskUserQuestion
-  - Task
   - Bash(ls:*)
   - Bash(tree:*)
   - Read
+  - Task
 metadata:
  author: Rain Wu (rain@9fin.com)
  version: 3.0.0
