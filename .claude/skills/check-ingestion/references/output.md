@@ -1,10 +1,10 @@
 # Verdict + report reference — check-ingestion
 
-How to interpret the five queries from `queries.md` and shape the output.
+How to interpret the five queries from `queries.md` and shape the output. One env per invocation — the skill asks the user first.
 
 ## Verdict rules
 
-Per env, decide one of:
+Decide one of:
 
 - **GREEN** — `RunningTaskCount == DesiredTaskCount` AND zero `error`-level lines AND at least one success-marker event observed in the window.
 - **YELLOW** — tasks healthy but **no** success markers in the window (could be a quiet period — say so explicitly, don't claim broken), OR a handful (<5) of recoverable errors with success markers still present.
@@ -22,22 +22,22 @@ Mention this only when the ratio is notable; otherwise just include the bare cou
 
 ## Report shape
 
-Keep the whole report under ~20 lines:
+Keep the whole report under ~15 lines. State the resolved window (anchored at the most recent log entry — see SKILL.md critical rule 5) on the line below the header:
 
-```
-### es-ingestion-consumer — last {window}
+```text
+### es-ingestion-consumer — {env}
+Window: {start_iso} → {end_iso} ({window} ending at last log entry)
 
-**staging:** GREEN | YELLOW | RED
+**Verdict:** GREEN | YELLOW | RED
 - tasks: running N / desired N
 - success markers: <e.g. "consumed events from queue ×42, indexed N vectors ×17">
 - embeddings: reuse ×R / re-infer ×M (R/(R+M) = X%)   # omit line if both are 0
 - errors: <count or "none">; if any, include 1 representative line
 - restarts: <yes/no, with timestamp if yes>
-
-**prod:** GREEN | YELLOW | RED
-- … same shape …
 ```
 
-Close with **one** verdict sentence (e.g. "ingestion looks healthy in both envs" or "prod is degraded — N tasks down, see Traceback at {ts}"). No diagram dumps, no full log lines except the one representative error line.
+If no logs existed in the last 24h, swap the Window line for `Window: {start_iso} → {end_iso} ({window} ending at now — no logs in last 24h)` and the verdict is RED by definition.
 
-If the user asks a follow-up ("why?"), dig deeper with further queries — but the default flow stops at the report.
+Close with **one** verdict sentence (e.g. "ingestion looks healthy" or "{env} is degraded — N tasks down, see Traceback at {ts}"). No diagram dumps, no full log lines except the one representative error line.
+
+If the user asks a follow-up ("why?" or "now check the other env"), dig deeper with further queries or spawn another invocation — but the default flow stops at the report.

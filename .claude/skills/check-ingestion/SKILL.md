@@ -1,20 +1,21 @@
 ---
 name: check-ingestion
-description: Check whether the `es-ingestion-consumer` ECS service in `search-infra-connector` is healthy by inspecting recent CloudWatch logs and ECS task metrics in both staging and prod. Delegates the queries to a background subagent and relays the health report when it completes. Triggers when the user runs `/check-ingestion`, or asks something like "is ingestion still working", "is the consumer healthy", "are SQS messages being processed".
+description: Check whether the `es-ingestion-consumer` ECS service in `search-infra-connector` is healthy by inspecting recent CloudWatch logs and ECS task metrics in one chosen environment (staging or production — asks first). Delegates the queries to a background subagent and relays the health report when it completes. Triggers when the user runs `/check-ingestion`, or asks something like "is ingestion still working", "is the consumer healthy", "are SQS messages being processed".
 allowed-tools:
   - Agent
+  - AskUserQuestion
   - Bash(date:*)
-  - mcp__cloudwatch-workloads-prod__describe_log_groups
-  - mcp__cloudwatch-workloads-prod__execute_log_insights_query
-  - mcp__cloudwatch-workloads-prod__get_logs_insight_query_results
-  - mcp__cloudwatch-workloads-prod__get_metric_data
-  - mcp__cloudwatch-workloads-staging__describe_log_groups
-  - mcp__cloudwatch-workloads-staging__execute_log_insights_query
-  - mcp__cloudwatch-workloads-staging__get_logs_insight_query_results
-  - mcp__cloudwatch-workloads-staging__get_metric_data
+  - mcp__cloudwatch-production__describe_log_groups
+  - mcp__cloudwatch-production__execute_log_insights_query
+  - mcp__cloudwatch-production__get_logs_insight_query_results
+  - mcp__cloudwatch-production__get_metric_data
+  - mcp__cloudwatch-staging__describe_log_groups
+  - mcp__cloudwatch-staging__execute_log_insights_query
+  - mcp__cloudwatch-staging__get_logs_insight_query_results
+  - mcp__cloudwatch-staging__get_metric_data
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 3.0.0
+  version: 4.0.0
   category: ops
   tags: [observability, cloudwatch, ecs, search-infra-connector]
 ---
@@ -23,26 +24,32 @@ metadata:
 
 ## Purpose
 
-Answer "is `es-ingestion-consumer` still ingesting fine?" by inspecting the last 15 minutes of CloudWatch logs and ECS task metrics in **both staging and prod**, then producing one short health report. Read-only — no writes, no AWS state changes, no files created.
+Answer "is `es-ingestion-consumer` still ingesting fine?" for **one** environment by inspecting the final 1-hour slice of CloudWatch logs (anchored at the most recent log entry, not at `now`) plus ECS task metrics, then producing one short health report. Read-only — no writes, no AWS state changes, no files created.
+
+Why anchor at the last log: a consumer that went quiet 30 minutes ago has zero activity in `now - 1h → now`, which would falsely flag RED. Walking back from the last log gives a meaningful window even for idle / paused services.
 
 Target service: ECS consumer defined in `~/Repositories/9fin/search-infra-connector/terraform/document_ingestion_infra/aws_ecs.tf` (Terraform local: `es-ingestion-consumer`; runtime `SERVICE_NAME=es_ingestion_consumer`; entrypoint `src/entrypoint.py consume_messages`). Logs via `awslogs`; ECS task metrics in `ECS/ContainerInsights`.
 
 ## Critical rules
 
-1. **Delegate the queries to the `ingestion-inspector` agent.** Main thread parses args, spawns `ingestion-inspector` (ingestion-consumer mode) with `run_in_background: true`, then ends its turn. The agent runs the 5 CloudWatch queries per env; the main thread relays the report when the agent completes.
-2. **Default to both envs, in parallel.** Restrict to one only if `$ARGUMENTS` says so.
-3. **Default window = 15 minutes.** Accept `Nm` / `Nh` in `$ARGUMENTS`.
-4. **Do not call `AskUserQuestion`** — defaults are sensible; the user invoked the skill for a fast answer.
-5. **Silent log group = RED, not GREEN.** Empty result is not the same as "no errors".
+1. **Delegate the queries to the `ingestion-inspector` agent.** Main thread resolves the env, spawns `ingestion-inspector` (ingestion-consumer mode) with `run_in_background: true`, then ends its turn. The agent runs the 5 CloudWatch queries; the main thread relays the report when the agent completes.
+2. **Ask for env first.** Run against **one** env per invocation — never both. If `$ARGUMENTS` doesn't name an env, call `AskUserQuestion` once. There is no sensible default.
+3. **Use the env-matched CloudWatch MCP.** `staging` → `mcp__cloudwatch-staging__*`; `production` → `mcp__cloudwatch-production__*`. The agent picks; the skill just passes the env through.
+4. **Default window = 1 hour.** Accept `Nm` / `Nh` in `$ARGUMENTS`.
+5. **Window ends at the last log entry, not at `now`.** Compute `end = latest_log_ts`, `start = end - window`. State the resolved range in the report header. If no log entries exist in the last 24h, the agent falls back to `now - window → now` and says so.
+6. **Silent log group = RED, not GREEN.** Empty result is not the same as "no errors".
 
 ## Instructions
 
-### Step 1 (main thread): Parse args
+### Step 1 (main thread): Resolve env + window
 
-Parse `$ARGUMENTS`:
+Parse `$ARGUMENTS` (lowercased):
 
-- `staging` / `prod` → restrict to that env (both if neither is given)
-- `Nm` / `Nh` (e.g. `30m`, `1h`) → window (default `15m`)
+- `staging` → env = `staging`
+- `prod` / `production` → env = `production`
+- `Nm` / `Nh` (e.g. `30m`, `2h`) → window (default `1h`)
+
+If neither env token is present, call `AskUserQuestion` once with options `[staging, production]`. There is no sensible default.
 
 ### Step 2 (main thread): Spawn the background subagent
 
@@ -50,20 +57,20 @@ Call the `Agent` tool with:
 
 - `subagent_type: ingestion-inspector`
 - `run_in_background: true`
-- `description`: `Check ingestion health ({envs}, last {window})`
-- `prompt`: `Run check-ingestion mode for envs=[{envs}], window={window}.`
+- `description`: `Check ingestion health ({env}, last {window})`
+- `prompt`: `Run check-ingestion mode for env={env}, window={window}.`
 
-The `ingestion-inspector` agent's system prompt already covers the file reads, the 5-query plan, and the verdict rules — you don't need to repeat them. The agent will return the formatted per-env report plus one overall verdict sentence.
+The `ingestion-inspector` agent's system prompt already covers the file reads, the 5-query plan, the MCP picker, and the verdict rules — you don't need to repeat them. The agent will return the formatted report plus one verdict sentence.
 
-After spawning, send one short message: `Kicked off background ingestion check ({envs}, last {window}) — I'll relay the report when it lands.` Then end the turn.
+After spawning, send one short message: `Kicked off background ingestion check ({env}, last {window}) — I'll relay the report when it lands.` Then end the turn.
 
 ### Step 3 (main thread, on subagent completion): Relay the report
 
-When the harness notifies you the background subagent has finished, relay its return message **verbatim**. Don't reformat or summarize. If the user then asks a follow-up ("why is prod RED?"), you can dig deeper in the main thread or spawn a second subagent.
+When the harness notifies you the background subagent has finished, relay its return message **verbatim**. Don't reformat or summarize. If the user then asks a follow-up ("why is it RED?" or "now check the other env"), you can dig deeper or spawn a second subagent for the other env.
 
 ## Troubleshooting
 
-- **MCP not connected for an env:** the subagent should report `{env}: unreachable (cloudwatch-workloads-{env} MCP not connected)` and continue with the other env.
+- **MCP not connected for the chosen env:** the subagent should report `{env}: unreachable (cloudwatch-{env} MCP not connected)` and stop. Surface it verbatim.
 - **No log group found:** see Step 2 in the subagent prompt — don't guess.
 - **Empty time window:** zero log lines = RED (consumer is silent). Don't report GREEN just because there were "no errors".
 - **Subagent returns an error:** relay it verbatim; don't retry from the main thread.
