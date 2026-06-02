@@ -4,6 +4,7 @@ description: "Use when architectural guidance is needed before implementing a fe
 model: sonnet
 color: purple
 memory: project
+permissionMode: acceptEdits
 skills:
     - overview
 ---
