@@ -34,6 +34,8 @@
       "Bash(gh run view:*)",
       "Bash(gh api:*)",
       "Bash(nine aws exec:*)",
+      "WebSearch",
+      "WebFetch",
       "mcp__cloudwatch-staging__analyze_log_group",
       "mcp__cloudwatch-staging__execute_log_insights_query",
       "mcp__cloudwatch-staging__get_logs_insight_query_results",
@@ -54,7 +56,13 @@
       "Edit(/Users/rainwu/Repositories/9fin/claude-workspace/.claude/**)",
       "Write(/Users/rainwu/Repositories/9fin/claude-workspace/.claude/**)",
       "Edit(/Users/rainwu/Repositories/9fin/**/*.md)",
-      "Write(/Users/rainwu/Repositories/9fin/**/*.md)"
+      "Write(/Users/rainwu/Repositories/9fin/**/*.md)",
+      "Read(/Users/rainwu/Repositories/9fin/**/.claude/**)",
+      "Edit(/Users/rainwu/Repositories/9fin/**/.claude/**)",
+      "Write(/Users/rainwu/Repositories/9fin/**/.claude/**)",
+      "Read(/Users/rainwu/.claude/**)",
+      "Edit(/Users/rainwu/.claude/**)",
+      "Write(/Users/rainwu/.claude/**)"
     ],
     "ask": [
       "Bash(git push:*)",
