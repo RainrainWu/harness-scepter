@@ -4,6 +4,8 @@ Exact shell invocations for each step in `SKILL.md`. The skill's logic lives in 
 
 Repo: `9fin/document-extraction`. Workflow file: `.github/workflows/run_backfill.yml`. Region: `eu-west-1`.
 
+**`nine` role by env** — substitute `<role>` in every command below: `power-access` for **staging**, `ddep-team-chat-retrieval` for **production** (`power-access` is invalid in the prod account).
+
 ## Step 2 — List recent runs
 
 ```bash
@@ -60,7 +62,7 @@ If `grep` returns nothing the run likely never reached `run_task` — check the 
 ## Step 5 — Describe the ECS task
 
 ```bash
-nine aws exec -a <staging|production> --role power-access -- \
+nine aws exec -a <staging|production> --role <role> -- \
   aws ecs describe-tasks \
     --cluster <cluster> \
     --tasks <task-id> \
@@ -73,21 +75,36 @@ Expected `lastStatus` values: `PROVISIONING`, `PENDING`, `RUNNING`, `DEACTIVATIN
 
 For `STOPPED`: `exitCode == 0` is clean; non-zero means the container failed (`stoppedReason` usually explains).
 
-### Extracting the target object type
+### Extracting the target object type (from the workflow run log)
 
-The `command` array in the response is the actual CLI invocation `run_backfill.py` was launched with — e.g. `["python", "run_backfill.py", "--target-objects", "Article", "--mode", "REINDEX", ...]`. Parse it to surface what the task is/was actually backfilling:
+Source the target object from `gh run view --log` — the **same** log you pulled the ARN from, one fetch — **not** from `describe-tasks`. The `Run backfill task` step prints both the parsed args dict and the resolved CLI command, and the run log survives long after the ECS task ages out of `describe-tasks` (the `MISSING` case), so the `target:` line stays populated even for old runs.
 
-- `--target-objects` → `Article` | `SEC filing` | `Transcript` | `Financial` (the value reported as `target`)
-- `--mode` (reindex task only) → `REINDEX` | `SYNC` | `DELETE_ONLY` | `UPDATE_ONLY`
+```bash
+# Preferred — the args dict carries target + limit + flags in one line:
+gh run view <run_id> --repo 9fin/document-extraction --log 2>/dev/null \
+  | grep -oE "\{'target_objects': '[^}]+\}" | head -1
+# e.g. {'target_objects': 'PDF', 'environment': 'staging', 'limit': '1000', 'include_private': False, 'all': False, 'only_missing': False}
 
-If the flag isn't in `command`, check `environment` for a matching key (e.g. `TARGET_OBJECTS`, `DOCUMENT_TYPE`). If still nothing, report `target: unknown` — don't guess.
+# Fallback — the resolved command run_backfill.py launched the task with:
+gh run view <run_id> --repo 9fin/document-extraction --log 2>/dev/null \
+  | grep -oE "Running task with command: \[[^]]+\]" | head -1
+# e.g. Running task with command: ['python', '-u', 'task_backfill.py', '--target-objects', 'PDF', '--limit', '1000']
+```
+
+Pull from the match:
+
+- `target_objects` → the value reported as `target` (e.g. `PDF`, `Article`, `SEC filing`, `Transcript`, `Financial`).
+- `limit` → show as `· limit: <n>` on the target line.
+- `--mode` (reindex task only) → `REINDEX` | `SYNC` | `DELETE_ONLY` | `UPDATE_ONLY`, shown as `· mode: <…>`.
+
+`describe-tasks`' `overrides.containerOverrides[0].command` is only a secondary confirmation when the task is still alive — the run log is authoritative and always available. If neither the dict nor the command line is in the log, report `target: unknown` — don't guess.
 
 > ECS retains stopped task descriptions for ~1 hour. Older tasks return an empty `tasks` array and a `failures` entry with `reason: MISSING` — see `troubleshooting.md`.
 
 ## Step 5 — Resolve the log group + stream from the task definition
 
 ```bash
-nine aws exec -a <staging|production> --role power-access -- \
+nine aws exec -a <staging|production> --role <role> -- \
   aws ecs describe-task-definition \
     --task-definition backfill-task \
     --region eu-west-1 \
@@ -119,32 +136,43 @@ After printing the ECS block, emit **one** verdict sentence combining the workfl
 
 ## Report templates
 
+Render both blocks as **Markdown tables** — they read more cleanly than bullet lists. Omit rows marked "omit if …" entirely rather than printing `n/a`, except where a row is explicitly `n/a`-valued.
+
 ### Workflow status block
 
-```text
-### Run Backfill Task — <env> — latest run
+```markdown
+## Run Backfill Task — <env>
 
-- status: <completed | in_progress | queued>
-- conclusion: <success | failure | cancelled | n/a (still running)>
-- triggered by: <actor> on branch `<headBranch>`
-- started: <run_started_at, ISO>  (~<duration> ago)
-- duration: <updatedAt - run_started_at, in s/m>   # omit if still running
-- url: <html_url>
+| Field | Value |
+|---|---|
+| Status | <completed \| in_progress \| queued> |
+| Conclusion | <✅ success \| ❌ failure \| cancelled \| n/a (still running)> |
+| Triggered by | <actor> (`<headBranch>`) |
+| Started | <run_started_at, ISO> (~<duration> ago) |
+| Duration | <updatedAt - run_started_at, in s/m> |
+| Run | [<run_id>](<html_url>) |
 ```
+
+Omit the `Duration` row while the run is still in progress. Prefix the conclusion with ✅ for success, ❌ for failure.
 
 ### ECS task block
 
-```text
-### ECS task
+```markdown
+## ECS task
 
-- task: `arn:aws:ecs:eu-west-1:<account>:task/<cluster>/<task-id>`
-- target: <Article | SEC filing | Transcript | Financial | …>[ · mode: <REINDEX | SYNC | DELETE_ONLY | UPDATE_ONLY>]
-- lastStatus: <RUNNING | STOPPED | …> (desired: <RUNNING | STOPPED>)
-- exitCode: <int | n/a>                  # if STOPPED
-- stoppedReason: <reason>                # omit if not STOPPED
-- startedAt: <ISO> · stoppedAt: <ISO | "—">
-- log group: `<awslogs-group>`
-- log stream: `<awslogs-stream-prefix>/backfill-task/<task-id>`
+| Field | Value |
+|---|---|
+| Task ARN | `arn:aws:ecs:eu-west-1:<account>:task/<cluster>/<task-id>` |
+| Target | <PDF \| Article \| SEC filing \| Transcript \| Financial \| …>[ · limit: <n>][ · mode: <REINDEX \| SYNC \| DELETE_ONLY \| UPDATE_ONLY>] |
+| lastStatus | <RUNNING \| STOPPED \| …> (desired: <RUNNING \| STOPPED>) |
+| exitCode | <int \| n/a> |
+| stoppedReason | <reason> |
+| startedAt | <ISO> |
+| stoppedAt | <ISO \| "—"> |
+| Log group | `<awslogs-group>` |
+| Log stream | `<awslogs-stream-prefix>/backfill-task/<task-id>` |
 ```
 
-The `target` line surfaces what the task is actually backfilling (parsed from `overrides.containerOverrides[0].command` — see the "Extracting the target object type" section above). Include the `· mode: ...` suffix only when the command indicates a reindex task. If the target can't be determined (task aged out, command empty), print `target: unknown`.
+Include the `exitCode` and `stoppedReason` rows only when the task is `STOPPED`; drop them otherwise. The `Target` row surfaces what the task is actually backfilling (parsed from the **workflow run log** — see the "Extracting the target object type" section above). Include `· limit: <n>` when present, and the `· mode: ...` suffix only when the command indicates a reindex task. Because it's sourced from the run log (not `describe-tasks`), the target stays available even when the ECS task has aged out (`MISSING`); print `Target: unknown` only if the run log has neither the args dict nor the command line.
+
+After the table, emit the **one** verdict sentence (see "Verdict sentences" above) as a normal line, not a table row.

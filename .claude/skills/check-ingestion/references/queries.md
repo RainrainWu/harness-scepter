@@ -1,8 +1,34 @@
 # CloudWatch query reference — check-ingestion
 
-The four Logs Insights queries and the ECS metric spec, by purpose. Fire all five per env in parallel (single message, multiple tool calls).
+The four Logs Insights queries plus two CloudWatch metric specs (ECS tasks + SQS queues), by purpose. Fire all six per env in parallel (single message, multiple tool calls).
 
 `execute_log_insights_query` is async — capture each `queryId` and call `get_logs_insight_query_results` to fetch. Poll with a short backoff; 15-minute windows usually return fast.
+
+## Cross-account fallback — when the MCP is pointed at the wrong account
+
+The `es-ingestion-consumer` log group lives in the search-infra account, which the env-matched CloudWatch MCP often **cannot** reach. Symptom: `describe_log_groups` returns only unrelated groups (landing pages, Sagemaker, …) with no `es-ingestion-consumer` match, or the query throws `ResourceNotFoundException` / `UnrecognizedClientException`.
+
+When that happens, **don't call RED and stop** — a group the MCP can't see is not the same as an idle consumer. Re-run the same reads via the AWS CLI through `nine`. Substitute `<role>` by env: `power-access` for **staging**, `ddep-team-chat-retrieval` for **production** (`power-access` is invalid in the prod account):
+
+```bash
+# discover the group
+nine aws exec -a <staging|production> --role <role> -- \
+  aws logs describe-log-groups --log-group-name-prefix <prefix> --region eu-west-1 --output json
+
+# run each Insights query (times are epoch SECONDS for start-query)
+nine aws exec -a <env> --role <role> -- \
+  aws logs start-query --log-group-name <group> \
+    --start-time <start_epoch_s> --end-time <end_epoch_s> \
+    --query-string '<one of the queries below>' --region eu-west-1
+nine aws exec -a <env> --role <role> -- \
+  aws logs get-query-results --query-id <id> --region eu-west-1
+
+# ECS metrics
+nine aws exec -a <env> --role <role> -- \
+  aws cloudwatch get-metric-data --metric-data-queries file://… --start-time <iso> --end-time <iso> --region eu-west-1
+```
+
+The query strings and verdict rules are unchanged — only the transport. State which transport you used in the report header. Report unreachable only if **both** the MCP and the `nine` CLI fail.
 
 ## (a) Errors and exceptions
 
@@ -62,3 +88,29 @@ Health framing → see `output.md` ("Embedding reuse health framing"). If `event
 - (Optional) `CpuUtilized` / `MemoryUtilized` — only mention if >90%
 
 Cluster names typically follow the env (`platform-v2-staging` / `platform-v2-prod` or similar). If unsure, request the metric **without** `ClusterName` — CloudWatch returns per-cluster series, and you can pick the one whose tasks are non-zero.
+
+## (f) SQS queue depth, age, and dead-letters
+
+`get_metric_data` from `AWS/SQS`, dimension `QueueName=<name>`, over the **same `[start, end]` window** as the log queries. The three names are exact CloudWatch dimensions (`search-infra-connector/terraform/aws_sqs.tf`; note `_dlq` has no `-queue` suffix):
+
+| queue | role | healthy state |
+| --- | --- | --- |
+| `elasticsearch_ingestion_prioritized-queue` | drained first (zero-wait poll) | near-empty |
+| `elasticsearch_ingestion-queue` | standard, polled once prioritized is empty | low / draining |
+| `elasticsearch_ingestion_dlq` | dead-letter for both, after `maxReceiveCount=3` | **empty** — any depth = messages failed 3× |
+
+Pull the **series** (not a single point), Stat `Maximum`, period 300:
+
+- `ApproximateNumberOfMessagesVisible` — backlog waiting; is it climbing or draining?
+- `ApproximateAgeOfOldestMessage` (s) — staleness, the sharpest "consumer is behind" signal. Up to ~10 min is normal (601s visibility timeout); sustained past ~15 min is a flag.
+- DLQ only: `NumberOfMessagesSent` (Stat `Sum`) — **> 0 = active dead-lettering in the window**, worse than static residue.
+
+SQS publishes at ≤5-min granularity, so short windows (`<15m`) can look sparse — that's **not** "empty". Confirm current depth with a live snapshot (also the cross-account fallback when the MCP can't reach `AWS/SQS` — same `nine` wrapper + roles as above):
+
+```bash
+nine aws exec -a <env> --role <role> -- aws sqs get-queue-url --queue-name <name> --region eu-west-1
+nine aws exec -a <env> --role <role> -- aws sqs get-queue-attributes --queue-url <url> --region eu-west-1 \
+  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible
+```
+
+`get-queue-attributes` is a live count (no lag) — authoritative for "is the DLQ empty right now?". Note the transport in the header, same as the log queries.
