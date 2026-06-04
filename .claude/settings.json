@@ -34,6 +34,7 @@
       "Bash(gh run view:*)",
       "Bash(gh api:*)",
       "Bash(nine aws exec:*)",
+      "Bash(aws logs:*)",
       "WebSearch",
       "WebFetch",
       "mcp__cloudwatch-staging__analyze_log_group",

@@ -43,6 +43,12 @@ What to do:
 2. Rely on `describe-task-definition` for the log group — the log stream name is still constructable from `<awslogs-stream-prefix>/backfill-task/<task-id>`.
 3. The verdict sentence is "Latest {env} backfill task is no longer in the ECS history (stopped >1h ago) — say 'why' to pull the CloudWatch log stream directly."
 
+## CloudWatch MCP can't reach the log group's account (log-summary mode)
+
+The most common log-summary failure: the env-matched CloudWatch MCP throws `ResourceNotFoundException: Log group does not exist for account ID <id>` or `UnrecognizedClientException: No account found for the given parameters`. The backfill log group lives in the document-pipeline account, which the MCP isn't scoped to.
+
+This is **not** a dead end. The subagent falls back to the AWS CLI via `nine aws exec -a <env> --role <role> -- aws logs filter-log-events …` (same auth path that already works for `describe-tasks`), where `<role>` is `power-access` for staging or `ddep-team-chat-retrieval` for production. See `log-summary.md` → "Cross-account fallback". Only treat the summary as failed if **both** the MCP and the `nine` CLI fail.
+
 ## CloudWatch MCP returns nothing for the default 1h window
 
-Task stopped more than an hour ago and the user opted into a summary anyway. Mention that the default window is empty and offer to widen to the task's lifetime (`startedAt - 5m` → `stoppedAt + 5m`). Don't widen automatically.
+Task stopped more than an hour ago and the user opted into a summary anyway. Mention that the default window is empty and offer to widen to the task's lifetime (`startedAt - 5m` → `stoppedAt + 5m`). Don't widen automatically. (If the window looks empty *and* you only tried the MCP, rule out the wrong-account case above first — an MCP-invisible group reads as "empty" too.)
