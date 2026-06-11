@@ -7,6 +7,7 @@ Contents:
 - [Type 1 — General code change](#type-1--general-code-change)
 - [Type 2 — Dependency bump](#type-2--dependency-bump-renovate--dependabot)
 - [Type 3 — Infra change](#type-3--infra-change-terraform--github-actions)
+- [Suggested changes — postable inline edits](#suggested-changes--postable-inline-edits) (all types)
 - [Severity tags & shared output rules](#severity-tags--shared-output-rules)
 
 ---
@@ -26,7 +27,7 @@ If a file `references/<repo>.md` exists in this skill (where `<repo>` is the cho
 
 Currently bundled: **`search-infra-connector.md`** and **`chat-retrieval.md`** (both mirror that repo's `.github/workflows/claude.yml` auto-review prompt — same ✅/❌ checklist, 🔴/🟠/🟡/🟢 severity scale, and `APPROVE / REQUEST_CHANGES / NEEDS_DISCUSSION` verdict). Both reference the OpenAI Agents SDK; if `/tmp/openai-agents-sdk` isn't present, consult the SDK docs via `WebFetch`/`WebSearch` or note you couldn't. The other workspace repos have no bundled file — fall back to tree-discovery below.
 
-**Delivery override.** A bundled rule file may instruct posting to GitHub (`gh pr comment`, inline comments, "don't submit review text as messages"). Those instructions are for a different, write-capable reviewer. **This skill is read-only (SKILL.md Critical rule #1)** — ignore the post-to-GitHub delivery instructions and render the same review content **in chat** instead, keeping the file's checklist/verdict format.
+**Delivery override.** A bundled rule file may instruct posting to GitHub itself (`gh pr comment`, "post inline comments", "don't submit review text as messages"). Those instructions are for a different, write-capable reviewer — **you (the subagent) write nothing.** Render the review content **in chat**, keeping the file's checklist/verdict format, and emit the `SUGGESTIONS` block. The *main flow* (SKILL.md Step 5) is the only thing that may post to GitHub, and only after the user consents.
 
 ### Repo files to read
 
@@ -102,7 +103,14 @@ Lockfile churn is mechanical; a line-by-line read is near useless. What matters 
 3. Security advisories — a bump that *fixes* a CVE is a reason to merge; one that *introduces* a vuln is blocking.
 4. Cross-reference: only issues touching the APIs Step B found we use actually matter. State "no notable issues surfaced for `<to>`" explicitly if clean — don't imply you skipped the search.
 
-**Output shape:**
+**Presentation — single vs. multiple packages.** Count the distinct packages bumped (a package pinned in several files is still **one** package — fold its pins into one entry, note "pinned in N files").
+
+- **One package** → the flat shape below (single Bumps / Usage impact / Known issues block).
+- **More than one package** → render the **Bumps** block as a **table** (one row per package), then give **each package its own `### <pkg> — usage & known issues` subsection** with that package's blast radius and known-issues findings under it. Don't co-mingle two packages' findings in one bullet list — a human should be able to read one dependency's risk in isolation. End with a single combined **Verdict** covering the whole PR. **Apply this same multi-package layout (table + per-package subsections) to the GitHub conclusion comment in SKILL.md Step 5**, not just the chat report.
+
+A table is "reasonable" whenever the rows are uniform enough to line up (the Bumps summary almost always is). Don't force a table for a single bump or for prose findings.
+
+**Output shape — single package:**
 
 ```markdown
 ## Dependency review — 9fin/<repo> #<num>
@@ -125,6 +133,36 @@ Renovate · <base> ← <head> · CI: <pass/fail/pending>
 
 **If not good to go — suggested resolution:**
 - <pin to `<to-1>` until issue #123 is fixed; add a guard at `file:line`; bump our code to the new API; wait for `<to+patch>`.>
+```
+
+**Output shape — multiple packages (table + per-package subsections):**
+
+```markdown
+## Dependency review — 9fin/<repo> #<num>
+
+Renovate · <base> ← <head> · CI: <pass/fail/pending> · <N> packages bumped
+
+### Bumps
+
+| Package | Type | Jump | Change | Pinned in |
+|---|---|---|---|---|
+| `<pkg-a>` | provider/module/lib | patch | `<from>` → `<to>` | 2 files |
+| `<pkg-b>` | module | minor | `<from>` → `<to>` | 1 file |
+
+### `<pkg-a>` — usage & known issues
+- **Usage:** used in <N> files; we call `<api>`. <blast-radius read> (or _No direct usage — transitive via `<parent>`._)
+- 🔴/🟡/🔵 <finding> — <source link>. Affects us? <yes/no — why>
+- _No notable issues surfaced for `<to>`._  ← if clean
+
+### `<pkg-b>` — usage & known issues
+- **Usage:** <…>
+- <findings, or _No notable issues surfaced for `<to>`._>
+
+### Verdict — <🟢 good to go / 🟡 merge with care / 🔴 hold>
+<2–4 sentences: overall risk across all bumps and merge safety. Call out which package (if any) drives the verdict.>
+
+**If not good to go — suggested resolution:**
+- <per-package action: pin `<pkg-b>` to `<to-1>` until issue #123 is fixed; the `<pkg-a>` bump is safe to keep.>
 ```
 
 ---
@@ -181,6 +219,58 @@ For **public** modules/actions, just sanity-check the version pin exists/isn't y
 
 ---
 
+## Suggested changes — postable inline edits
+
+Applies to all three types. When a finding has a **concrete fix that's a small edit to lines already in the diff**, draft it as a GitHub **`​```suggestion`** so the PR author can click *Apply* (the main flow posts these as inline comments in Step 5 — you never post). This turns "Suggest: …" / "suggested resolution" prose into something one-click-applicable.
+
+**Draft a suggestion when** the fix is line-local: a wrong conditional, a missing guard/`None`-check, an off-by-one, a renamed Terraform variable or GHA input, a wrong version pin, a small refactor of a few adjacent lines.
+
+**Do NOT draft a suggestion when** the fix isn't line-local — a new file, a multi-file refactor, an added test, a design change, or anything touching lines the diff doesn't show. Keep those as prose in the review and write *"no inline suggestion — change isn't line-local."* A suggestion that can't anchor to a diff line will be rejected at post time.
+
+**Anchoring rules (hard):**
+- Anchor to the **RIGHT** side of the diff (the new file state) — added or context lines. Take line numbers from the `get_diff` hunk headers; never guess them.
+- The suggestion body is the **full replacement for the anchored line range** (`start_line`–`line`, or just `line` for one line), verbatim, **preserving exact indentation**. GitHub swaps those lines for your block — partial fragments corrupt the file.
+- One suggestion per contiguous range. Split unrelated fixes into separate records.
+
+**In the chat review**, add a short section so Rain sees the proposed edits:
+
+````markdown
+### Suggested changes
+- 🔴 `retrieval/chunker.py:120` — guard empty `chunks`:
+  ```suggestion
+      if not chunks:
+          return []
+      return chunks[0]
+  ```
+````
+
+**Then append the machine-readable trailer** as the very last thing in your message (the main flow parses it and keeps it out of chat). Omit the whole trailer if there are no line-local suggestions:
+
+```text
+SUGGESTIONS
+---
+path: retrieval/chunker.py
+start_line: 118
+line: 120
+side: RIGHT
+rationale: Guard against empty `chunks` before indexing.
+suggestion:
+    if not chunks:
+        return []
+    return chunks[0]
+---
+path: ...
+```
+
+- `path` — repo-relative path exactly as it appears in the diff.
+- `start_line` — omit for a single-line suggestion; include for a multi-line range (must be ≤ `line`).
+- `line` — the last line of the range (the line the comment anchors to).
+- `side` — always `RIGHT` (suggestions edit the new file state).
+- `rationale` — one line; becomes the text above the suggestion block in the posted comment.
+- `suggestion:` — everything after it up to the next `---` is the literal replacement text, **no ` ```suggestion ` fences** (the main flow adds them).
+
+---
+
 ## Severity tags & shared output rules
 
 Severity tags — default scale (use the repo file's scale and verdict vocabulary instead whenever it defines one; see Step 0):
@@ -192,7 +282,7 @@ Shared rules:
 - Cite `file:line` (or `file`) so points are actionable/clickable; lines come from the diff hunks.
 - Omit any severity section with no findings. Zero findings at all → say so: "No blocking or should-fix issues — looks mergeable." plus any nits.
 - **Lead with CI if it's failing** — a failing check usually outranks code nits.
-- Verdict (`🟢 good to go` / `🟡 merge with care` / `🔴 hold`): always pair a 🔴 with a concrete suggested resolution. State it plainly so Rain can act.
+- Verdict (`🟢 good to go` / `🟡 merge with care` / `🔴 hold`): always pair a 🔴 with a concrete suggested resolution — and draft it as an inline `​```suggestion` when the fix is line-local (see [Suggested changes](#suggested-changes--postable-inline-edits)). State it plainly so Rain can act.
 - Keep it under ~50–55 lines. For a huge PR, review the highest-risk files and say which you covered vs. skipped.
 - Don't invent breaking changes / bugs you have no source for — absence of evidence is a finding, state it as such.
 - Chat output, not a checked-in file — severity emojis are fine.
