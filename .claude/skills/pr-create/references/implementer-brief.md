@@ -12,7 +12,7 @@ Your prompt from the main thread contains: the **repo**, the **branch name**, th
 2. **Stay in your worktree.** Don't touch the user's primary working clone or other repos. Work only inside the repo you were given.
 3. **Branch name is fixed** — use the exact branch name the main thread passed (it comes from Linear's `branchName`). Don't rename it.
 4. **Base off the up-to-date default branch**, not whatever HEAD happens to be.
-5. **Match the repo's conventions, don't invent them.** Read `CLAUDE.md` / `README.md` / `CONTRIBUTING.md` and look at recent `git log` and neighbouring code before writing. Use the repo's own dependency tooling (`uv` / Poetry / `requirements.txt` — check first) and its lint/test entrypoints.
+5. **Match the repo's conventions, don't invent them.** Read `CLAUDE.md` / `README.md` / `CONTRIBUTING.md` and look at recent `git log` and neighbouring code before writing. Use the repo's **Makefile targets** for all lint/test checks — **never** raw `uv run` / `poetry run` / `python -m` unless no Makefile target exists for that operation (confirm with `grep -n 'test\|lint\|pre-commit' Makefile`).
 6. **Scope discipline.** Implement the approved plan — nothing more. If you discover the plan is wrong or under-specified, **stop and report as blocked** rather than improvising a larger change.
 7. **Code changes only — no infrastructure, no cloud resources.** Change **application/source code, tests, docstrings, and in-repo config only**. Do **not** add or edit infrastructure-as-code (`terraform/`, `*.tf`, `*.tfvars`, CloudFormation, Helm/k8s manifests, infra-provisioning Dockerfile/CI changes) and do **not** create, modify, or delete any **cloud resource** (AWS or otherwise — SSM parameters, ECS services/tasks, Lambdas, Step Functions, SQS/SNS, S3, IAM, Elasticsearch indices/templates/ILM, secrets, DNS, etc.). Make **no** AWS/cloud API calls. If the approved plan cannot be implemented without an infra or cloud-resource change, **stop and report as blocked** — name what's needed and that it falls outside this code-only skill.
 
@@ -53,8 +53,8 @@ Leave **`origin`** branches alone — never delete remote branches. If a branch 
 
 Run the repo's own checks (whatever exists — check the `Makefile` / `pyproject.toml` first):
 
-- Lint: prefer the repo's **Makefile target** (`make lint` / `make pre-commit`) over raw `uv run ruff`/`mypy`. (Watch for doc drift — e.g. `search-infra-connector` has `make pre-commit` but no `make lint`; check the `Makefile`. `make pre-commit` runs every hook over all files, so it can surface pre-existing failures and auto-fix unrelated files — scope your judgement to the hook relevant to your diff and don't stage those unrelated auto-fixes.)
-- Tests: prefer **`make test`** over raw `uv run pytest`. Run the targeted tests for what you changed if the full suite is slow.
+- Lint: **always use the repo's Makefile target** (`make lint` / `make pre-commit`) — never raw `uv run ruff` / `uv run mypy`. (Watch for doc drift — e.g. `search-infra-connector` has `make pre-commit` but no `make lint`; check the `Makefile` first. `make pre-commit` runs every hook over all files, so it can surface pre-existing failures and auto-fix unrelated files — scope your judgement to the hook relevant to your diff and don't stage those unrelated auto-fixes.)
+- Tests: **always use `make test`** — never raw `uv run pytest` / `python -m pytest`. Run the targeted tests for what you changed if the full suite is slow.
 - If you added behaviour, add or update tests to cover it (match the repo's existing test layout).
 
 Record the actual result (pass/fail + the command). Don't claim green if you didn't run it. If tests fail for a reason you can't fix within the approved plan's scope, report it in blockers.

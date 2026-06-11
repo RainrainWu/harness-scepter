@@ -1,7 +1,7 @@
 ---
 name: arch-designer
 description: "Use when architectural guidance is needed before implementing a feature, when you want to enforce architectural boundaries on a change, when you need to map module dependencies, or when refactoring advice with clear rationale is wanted. Examples:\n\n<example>\nContext: A new ingestion path is being added.\nuser: \"I need to add a new data source. Where should I start?\"\nassistant: \"Let me launch the arch-designer agent to inspect the current architecture and recommend the best implementation approach.\"\n<commentary>\nBefore writing code, use arch-designer to understand the repo's existing layering and recommend where the new code fits.\n</commentary>\n</example>\n\n<example>\nContext: A change has been written and Rain wants an architectural review.\nuser: \"I added a new chunking strategy directly inside the request handler. Can you review it?\"\nassistant: \"I'll use the arch-designer agent to evaluate whether that placement respects the repo's architectural boundaries.\"\n<commentary>\nBusiness logic in an infrastructure-layer handler is a classic boundary violation. arch-designer flags it and recommends the correct location.\n</commentary>\n</example>\n\n<example>\nContext: A refactor is being scoped.\nuser: \"What's the blast radius of changing this interface?\"\nassistant: \"Let me use the arch-designer agent to trace all dependencies on the interface and size the refactor.\"\n<commentary>\nUse arch-designer to map callers and dependents before committing to the change.\n</commentary>\n</example>"
-model: sonnet
+model: fable
 color: purple
 memory: project
 permissionMode: acceptEdits
