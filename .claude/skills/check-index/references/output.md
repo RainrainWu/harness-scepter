@@ -43,6 +43,14 @@ One index, one env. Lead with the header, then the four sections in order (templ
 | total docs | {total_docs} |
 | shards | {primary_shards} primary / {total_shards} total (incl. replicas) |
 | proxy/base | {name (docs=0) or "—"} |
+
+**Data volume by year**
+
+| Year | Partitions | Docs | Size | % Vol |
+|---|---|---|---|---|
+| 2020 | {n} | {docs} | {gb} GB | {pct}% |
+| 2021 | {n} | {docs} | {gb} GB | {pct}% |
+| … | … | … | … | … |
 ```
 
 Every section is a table — render it as a table **even when there's only one row** (e.g. partitioning `none`, or a single ILM phase). Don't collapse a one-row section back into prose.
