@@ -173,6 +173,36 @@ Infer the strategy from the concrete index names behind the pattern:
 
 Cross-check with `parse_origination_date` from step 1 (`true` ⇒ date-based). Report the inferred strategy, the **count** of partition indices, the date span (earliest→latest suffix, ignoring the proxy), and total docs. A base/proxy index with `docs.count: 0` alongside dated children is the ingest proxy — note it, don't mistake it for "not partitioned".
 
+## 5. Data volume by year
+
+Aggregate the partition indices by calendar year — same pattern as step 4, just grouped differently. Reuses the `_cat/indices` call (re-fetch or write to a temp file in step 4 and reference it here):
+
+```bash
+PAT="${IDX}-*"
+D=$(mktemp -d)
+esget "_cat/indices/${PAT}?h=index,docs.count,store.size&bytes=b&format=json&s=index" > "$D/cat_yr.json"
+jq -r '
+  . as $ix
+  | (map(."store.size" | tonumber) | add) as $total
+  | map(. + {
+      year: ((.index | match("(20\\d{2}|19\\d{2})") | .captures[0].string) // "unknown")
+    })
+  | group_by(.year)
+  | map({
+      year: .[0].year,
+      partitions: length,
+      docs: (map(."docs.count" | tonumber) | add),
+      gb: ((map(."store.size" | tonumber) | add) / 1073741824 * 100 | round / 100),
+      pct: ((map(."store.size" | tonumber) | add) / $total * 1000 | round / 10)
+    })
+  | sort_by(.year)
+  | .[] | "\(.year)\t\(.partitions)\t\(.docs)\t\(.gb) GB\t\(.pct)%"
+' "$D/cat_yr.json"
+rm -rf "$D"
+```
+
+The year is extracted by matching the first 4-digit group starting with `20` or `19` in the index name — works for all known partition formats (`YYYY.MM.01`, `YYYY-MM`, `YYYY`). Each row: year · count of partitions that year · total docs · total size (GB, incl. replicas) · share of total volume. Sort ascending by year so the table reads chronologically. If `match` finds no year (e.g. the base/proxy index matched by the pattern), those rows fall into `"unknown"` — omit them from the year table and note "proxy/base excluded" in the summary.
+
 ## Notes
 
 - **Comma-separated names are unreliable here.** `_component_template/<a,b,c>` 404s (cluster quirk — treats the comma string as one name), so prefer one wildcard call + `jq` filter (step 2). For `_ilm/policy` you usually have exactly one policy name, so no list is needed.
