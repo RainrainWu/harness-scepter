@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Reviews a GitHub pull request in a 9fin repo via the GitHub MCP server. Asks which repo first (5 workspace repos as quick picks), lists its open PRs — prioritising ones assigned to you or where your review is requested — lets the user pick one via an arrow-key picker (top 4 as quick picks, "Other" to type any number), then renders a read-only review in chat. When a blocking issue has a concrete localized fix, it drafts GitHub suggestion (```suggestion) edits in the report. After the review it offers — only with explicit consent — to post a single COMMENT review back to the PR carrying the conclusion plus those inline suggestion comments; it never approves, requests changes, merges, or commits directly. Triggers when the user runs `/pr-review`, or asks things like "review a PR", "review my PRs", "what PRs are waiting on my review", "what PRs need reviewing", "look at open PRs", "check the open PRs in a repo".
+description: Reviews one or more GitHub pull requests in a 9fin repo via the GitHub MCP server. Asks which repo first (5 workspace repos as quick picks), lists its open PRs — prioritising ones assigned to you or where your review is requested — lets the user pick one or more via a multi-select picker (top 4 as quick picks, "Other" to type any number), then launches parallel sub-agents to review each PR simultaneously. When a blocking issue has a concrete localized fix, it drafts GitHub suggestion (```suggestion) edits in the report. After all reviews land it offers — only with explicit consent — to post COMMENT reviews back to the selected PRs carrying the conclusion plus inline suggestion comments; it never approves, requests changes, merges, or commits directly. Triggers when the user runs `/pr-review`, or asks things like "review a PR", "review my PRs", "review these PRs", "what PRs are waiting on my review", "what PRs need reviewing", "look at open PRs", "check the open PRs in a repo".
 allowed-tools:
   - AskUserQuestion
   - Read
@@ -24,7 +24,7 @@ allowed-tools:
   - mcp__github__add_comment_to_pending_review
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 1.7.0
+  version: 1.8.0
   category: code-review
   tags: [github, pull-request, code-review]
   mcp-server: github
@@ -53,11 +53,11 @@ If the triggering message named a repo, use it. Otherwise `AskUserQuestion` with
 Resolve login via `mcp__github__get_me` (fallback: `@me`). Run two parallel `search_pull_requests` queries (`perPage: 10`): `assignee:<login>` and `review-requested:<login>`. Merge + de-dupe; tag `[assigned]`, `[review]`, or `[assigned+review]`. Top up with `list_pull_requests` (`perPage: 5`, Tier 2) — drop any already in Tier 1. Render up to 6 rows: `#<num> <title> @<author> +<add> −<del> <relative> [tag] [draft]`. Overflow → `jq` (`.items[]` for search, `.[]` for list). Zero PRs → say so, offer another repo.
 
 ### 3 — Choose
-`AskUserQuestion` (`header: "PR"`, top 4 in priority order, auto-added "Other"). Fewer than 2 PRs → skip picker. Exactly 1 → confirm directly.
+`AskUserQuestion` with `multiSelect: true` (`header: "PRs"`, top 4 in priority order, auto-added "Other"). Fewer than 2 PRs → skip picker. Exactly 1 → confirm directly. Multiple selections allowed — each selected PR will be reviewed in parallel.
 
-### 4 — Delegate fetch + review
-Spawn `quality-inspector` with:
-- **Coordinates:** `owner: "9fin"`, `repo`, `pullNumber`.
+### 4 — Delegate fetch + review (parallel per PR)
+For **each** selected PR, spawn a `quality-inspector` sub-agent **in parallel** (all Agent calls in one message). Each agent receives:
+- **Coordinates:** `owner: "9fin"`, `repo`, `pullNumber` for its PR.
 - **Read-only:** no GitHub writes, no working-tree changes. Return review text + `SUGGESTIONS` trailer only.
 - **Fetch in parallel:** `pull_request_read` with `method: "get"`, `"get_diff"`, `"get_files"` (`perPage: 100`), `"get_check_runs"`. If diff too large, degrade to per-file and note it.
 - **Review the net diff only** (`base...head` three-dot diff). Do not walk individual commits.
@@ -69,10 +69,14 @@ Spawn `quality-inspector` with:
 - **WebSearch/WebFetch** pre-approved for version research and known-issues lookups.
 - **`SUGGESTIONS` trailer:** machine-readable block at the end of the message (see `suggestions.md`); omit if no line-local suggestions.
 
-Relay returned review **verbatim**. If a `SUGGESTIONS` block is present, render the human-readable suggested-changes section in chat and note how many inline suggestions are ready; keep the raw `SUGGESTIONS` block out of chat output.
+As each agent completes, relay its review **verbatim** under a `### PR #<num> — <title>` heading. If a `SUGGESTIONS` block is present, render the human-readable suggested-changes section and note how many inline suggestions are ready; keep the raw `SUGGESTIONS` block out of chat output. After all agents finish, move to Step 5.
 
 ### 5 — Offer to post
 **Conclusion body** heading: `## Review by Rain's Claude Agent`. No duplication between body and inline comments — if a finding has a suggestion (posted inline in 5b), the body only points to it in one line; full explanation lives on the inline comment. Close body with `Left N inline \`\`\`suggestion\` edits on the blocking items.`
+
+**Single PR reviewed:** behave exactly as below (5a/5b).
+
+**Multiple PRs reviewed:** `AskUserQuestion` with `multiSelect: true` (`header: "Post"`) listing each PR as an option (`Post review for #<num> <title>`), plus a *Don't post any* option. For each selected PR, execute the 5a or 5b path (depending on whether it has suggestions). Post sequentially — confirm each URL as it completes.
 
 **5a — No `SUGGESTIONS` block:** `AskUserQuestion` (`header: "Post"`): *Post conclusion comment* or *Don't post*. If post: `add_issue_comment` (`owner: "9fin"`, `repo`, `issue_number`, `body`). Confirm URL.
 

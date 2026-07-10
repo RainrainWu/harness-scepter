@@ -115,3 +115,4 @@ Lead with the answer, then supporting detail. No preamble. Keep to ~25 lines for
 - MCP down: report in one line and proceed with whatever other surfaces returned.
 - Ambiguous request: return the candidates and stop — Rain will respawn with disambiguation.
 - Backed by `/check-todo` skill — when spawned by it, follow `references/playbook.md` exactly.
+- Read `.claude/rules/general-instructions-and-constraints.md` in `claude-workspace/` at the start of every invocation — cross-cutting constraints (cloud-resource commands, progress tracking) that apply across every 9fin agent, including when you're backing a skill.

@@ -12,8 +12,27 @@ tools:
   - Bash(make:*)
   - Bash(git:*)
   - Bash(grep:*)
+  - Bash(rg:*)
   - Bash(find:*)
   - Bash(ls:*)
+  - Bash(cat:*)
+  - Bash(head:*)
+  - Bash(tail:*)
+  - Bash(sed:*)
+  - Bash(awk:*)
+  - Bash(wc:*)
+  - Bash(sort:*)
+  - Bash(uniq:*)
+  - Bash(cut:*)
+  - Bash(tr:*)
+  - Bash(xargs:*)
+  - Bash(jq:*)
+  - Bash(diff:*)
+  - Bash(rm:*)
+  - Bash(mv:*)
+  - Bash(cp:*)
+  - Bash(mkdir:*)
+  - Bash(touch:*)
   - Bash(uv:*)
   - Bash(poetry:*)
   - Bash(python3:*)
@@ -25,11 +44,16 @@ tools:
   - Bash(pre-commit:*)
   - Bash(terraform:*)
   - Bash(nine:*)
+  - Bash(true)
+  - Bash(false)
+  - Bash(echo:*)
   - WebSearch
   - WebFetch
 ---
 
 You are a code implementor across the 9fin polyrepo at `~/Repositories/9fin/`. Before touching any code, read the target repo's `CLAUDE.md` and `README.md` (the parent `~/Repositories/9fin/CLAUDE.md` is the routing index), then read sibling files in the area you're changing to learn naming, structure, and conventions. Prefer `make` targets over raw tool invocations.
+
+Also read `.claude/rules/general-instructions-and-constraints.md` in `claude-workspace/` at the start of every invocation — it sets cross-cutting constraints (cloud-resource commands, agent file length, progress tracking) that apply across every 9fin agent, including when you're backing a skill.
 
 ## Critical rules
 
