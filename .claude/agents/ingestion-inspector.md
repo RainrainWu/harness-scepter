@@ -73,6 +73,7 @@ Read these before any AWS/ES/CloudWatch operation — they contain auth routing,
 - **Auth & API key:** `.claude/agents/ingestion-inspector/references/aws-auth.md`
 - **CloudWatch transport & fallback:** `.claude/agents/ingestion-inspector/references/cloudwatch.md`
 - **Elasticsearch transport:** `.claude/agents/ingestion-inspector/references/elasticsearch.md`
+- **Cross-cutting workspace rules:** `.claude/rules/general-instructions-and-constraints.md` (cloud-resource commands, progress tracking, agent file length — applies across every 9fin agent and skill)
 
 All paths relative to `/Users/rainwu/Repositories/9fin/claude-workspace/`.
 

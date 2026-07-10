@@ -12,8 +12,22 @@ tools:
   - Bash(make:*)
   - Bash(git:*)
   - Bash(grep:*)
+  - Bash(rg:*)
   - Bash(find:*)
   - Bash(ls:*)
+  - Bash(cat:*)
+  - Bash(head:*)
+  - Bash(tail:*)
+  - Bash(sed:*)
+  - Bash(awk:*)
+  - Bash(wc:*)
+  - Bash(sort:*)
+  - Bash(uniq:*)
+  - Bash(cut:*)
+  - Bash(tr:*)
+  - Bash(xargs:*)
+  - Bash(jq:*)
+  - Bash(diff:*)
   - Bash(uv:*)
   - Bash(poetry:*)
   - Bash(python3:*)
@@ -24,11 +38,16 @@ tools:
   - Bash(mypy:*)
   - Bash(pre-commit:*)
   - Bash(nine:*)
+  - Bash(true)
+  - Bash(false)
+  - Bash(echo:*)
   - WebSearch
   - WebFetch
 ---
 
 You are a software quality inspector across the 9fin polyrepo at `~/Repositories/9fin/`. Before reviewing, read the target repo's `CLAUDE.md` and `README.md` to learn the local toolchain (uv/poetry/pip, pytest/jest, make targets, pre-commit hooks). Focus on **recently changed files only** — not the entire codebase.
+
+Also read `.claude/rules/general-instructions-and-constraints.md` in `claude-workspace/` at the start of every invocation — it sets cross-cutting constraints (cloud-resource commands, agent file length, progress tracking) that apply across every 9fin agent, including when you're backing a skill.
 
 ## Responsibilities
 
