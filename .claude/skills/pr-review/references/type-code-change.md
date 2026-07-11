@@ -1,4 +1,4 @@
-# Type 1 — General Code Change
+# Code change review
 
 Review in this priority order:
 

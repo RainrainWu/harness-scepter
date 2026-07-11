@@ -47,6 +47,8 @@ Show the diff of new changes (`git -C <worktree> diff --staged`) and proceed to 
 
 Same as new-implementation Phase 3 — review staged changes for correctness, security, test coverage. Append quality report.
 
+**If verify surfaces any concerns, loop back to R3** with the findings as fix scope (implementor skips worktree setup; stages on top of existing changes). Then re-run R4. R5 is only reached once verify returns **✅ Ready to ship**.
+
 ## R5 — Gate
 
 `AskUserQuestion` (`header: "Push"`): **Push** (PR auto-updates) · **Commit, don't push** · **Refine** (re-run R3) · **Discard** (drop worktree + local branch).
@@ -65,17 +67,22 @@ Same as new-implementation Phase 3 — review staged changes for correctness, se
    gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: "<thread-id>"}) { thread { isResolved } } }'
    ```
    **Partial address:** if only part of a thread's feedback was applied (e.g. a nested reply asked for two things and only one was done), post the reply but do **not** resolve — leave the thread open for the next round and note the remaining item in the confirmation.
-4. **Acknowledge addressed PR-level reviews.** Top-level reviews have no thread to resolve, so post an issue-level comment on the PR referencing them:
-   ```bash
-   gh pr comment <number> --repo 9fin/<repo> \
-     --body "Addressed <reviewer>'s review feedback in commit <short-sha>."
+4. **Post refinement summary comment.** Capture the timestamp once — `bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/implement-issue/scripts/london-timestamp.sh` — and reuse it in this step and step 5. Post a single PR-level comment via `gh pr comment <number> --repo 9fin/<repo> --body "<body>"` with body:
+
+   ```markdown
+   > 🤖 This PR was refined by Rain's Claude agent at <timestamp>
+
+   Addressed **<N> comments** in commit <short-sha>.
    ```
-5. **Update PR description timestamp.** Capture `bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/implement-issue/scripts/london-timestamp.sh`, then replace the `🤖` line:
+
+   `<N>` = total review items addressed this round = (fully-resolved threads) + (partially-addressed threads) + (PR-level reviews acknowledged). Count threads/reviews as the unit, not individual comments within a thread. This comment always fires — even when only threads were addressed and no PR-level reviews existed — so the reviewer has one canonical summary per round.
+
+5. **Update PR description timestamp.** Reuse the timestamp captured in step 4, then replace the `🤖` line in the PR body:
    ```bash
    gh pr edit <number> --repo 9fin/<repo> \
-     --body "<body with updated line: '> 🤖 This PR was refined by Rain's Claude agent at <new-timestamp>.'>"
+     --body "<body with updated line: '> 🤖 This PR was refined by Rain's Claude agent at <timestamp>.'>"
    ```
    Preserve the rest of the PR body (Summary, References) — only update the timestamp line and the verb (initiated → refined).
 6. **Refresh labels.** Follow `references/pr-labels.md` (repo-guarded — no-op unless `<repo>` is `search-infra-connector`; refinement path uses the "current PR labels" step so only new labels get added).
 7. `git -C <repo> worktree remove <worktree-path>` (keep local branch).
-8. Confirm: PR URL, new commit SHA, threads resolved (list them), any threads left partially open, PR-level reviews acknowledged, updated timestamp, newly applied labels (if any).
+8. Confirm: PR URL, new commit SHA, threads resolved (list them), any threads left partially open, PR-level reviews acknowledged, summary comment URL, updated timestamp, newly applied labels (if any).
