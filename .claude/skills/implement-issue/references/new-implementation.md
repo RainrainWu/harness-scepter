@@ -28,7 +28,9 @@ On return: render the **changed-files table** (File · Status · +Added · -Remo
 
 Spawn **`quality-inspector`** with: worktree path, repo, branch name, the diff from Phase 2. Ask it to review the staged changes for correctness, security, test coverage, and repo-fit — and return a concise quality report (findings by severity, overall verdict). It does **not** commit or push anything.
 
-Append the quality report below the diff. Then present the gate.
+Append the quality report below the diff.
+
+**If verify surfaces any concerns, loop back to Phase 2** with the findings as fix scope (instruct the implementor to skip its worktree-setup step; stage on top of existing changes). Then return here and re-run verify. The gate is only reached once verify returns **✅ Ready to ship**.
 
 ## Gate: diff + quality report → commit
 
@@ -40,7 +42,7 @@ Append the quality report below the diff. Then present the gate.
 2. If "don't push" → stop, report branch name.
 3. Default branch: `gh repo view 9fin/<repo> --json defaultBranchRef -q .defaultBranchRef.name`
 4. `git push -u origin <branch>`
-5. Capture timestamp: `bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/implement-issue/scripts/london-timestamp.sh`. `gh pr create --repo 9fin/<repo> --draft --base <default> --head <branch> --assignee rainwu --title "<title>" --body "<body>"`. Body opens with `> 🤖 This PR was initiated by Rain's Claude agent at <timestamp>.` + **Summary** (2–4 intent bullets) + **References** (Linear + Sentry links). Honour `.github/PULL_REQUEST_TEMPLATE.md` if present. The timestamp marks the cursor — review comments after it are new.
+5. Capture timestamp: `bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/implement-issue/scripts/london-timestamp.sh`. `gh pr create --repo 9fin/<repo> --draft --base <default> --head <branch> --assignee rain-9fin --title "<title>" --body "<body>"`. Body opens with `> 🤖 This PR was initiated by Rain's Claude agent at <timestamp>.` + **Summary** (2–4 intent bullets) + **References** (Linear + Sentry links). Honour `.github/PULL_REQUEST_TEMPLATE.md` if present. The timestamp marks the cursor — review comments after it are new. **Summary bullets describe the idea and intention only** — do not name specific classes, functions, methods, or variables from the diff. Reviewers read the code for the "what"; the description carries the "why".
 6. **Apply labels.** Follow `references/pr-labels.md` (repo-guarded — no-op unless `<repo>` is `search-infra-connector`).
 7. `git -C <repo> worktree remove <worktree-path>` (keep local branch).
 8. Confirm: PR URL, draft status, local branch name, applied labels (if any).

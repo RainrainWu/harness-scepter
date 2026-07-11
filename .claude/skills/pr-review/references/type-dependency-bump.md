@@ -1,4 +1,4 @@
-# Type 2 — Dependency Bump (Renovate / Dependabot)
+# Dependency bump review (Renovate / Dependabot)
 
 Lockfile churn is mechanical; what matters is **blast radius in our code** and **known problems with the new version**.
 

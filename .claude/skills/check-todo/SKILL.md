@@ -5,7 +5,7 @@ allowed-tools:
   - Agent
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 3.1.0
+  version: 3.2.0
   category: productivity
   tags: [linear, sentry, project-management, standup, todo]
   mcp-server: linear, sentry
@@ -17,17 +17,22 @@ metadata:
 
 Produce Rain's "what should I be working on" snapshot. Read-only.
 
-Scope is fixed: **Retrieval** (team id `f3969775-557c-48c3-8b08-dea0bb298b7f`, key `DOCS`) and **Chat** (team id `1010d2c0-7bdc-4109-8658-316388192edb`, key `CHAT`). Plus unresolved Sentry issues in the `elasticsearch-ingestion` project.
+## Fixed scope
+
+- **User:** Rain Wu (`rain@9fin.com`) · Linear id `6c7ac1b0-c291-41c9-a479-5c554aca3a9e`
+- **Retrieval team:** id `f3969775-557c-48c3-8b08-dea0bb298b7f`, key `DOCS`
+- **Chat team:** id `1010d2c0-7bdc-4109-8658-316388192edb`, key `CHAT`
+- **Sentry:** org `9fin` · regionUrl `https://us.sentry.io` · project `elasticsearch-ingestion`
 
 ## Critical rules
 
-1. **Delegate everything to the `secretary` subagent.** The main thread spawns one `secretary` agent with `run_in_background: true`, sends a short ack, and ends its turn. The agent already has Rain's Linear teams, user id, and the Sentry org/project pinned in its system prompt; it does all the Linear + Sentry MCP calls and returns the rendered report as its final message.
-2. **Hardcoded team scope.** Only Retrieval and Chat. Never ask which team to summarise — the secretary's pinned context covers this.
+1. **Delegate everything to the `secretary` subagent.** The main thread spawns one `secretary` agent with `run_in_background: true`, sends a short ack, and ends its turn.
+2. **Hardcoded scope.** Retrieval + Chat + Sentry `elasticsearch-ingestion` only. Never ask which team to summarise.
 3. **Relay the subagent's output verbatim.** The agent's return message *is* the report. Don't reformat, prefix, or annotate.
 
-## Instructions
+## Main thread
 
-### Step 1 (main thread): Spawn the background subagent
+### Step 1 — Spawn the background subagent
 
 Call the `Agent` tool with:
 
@@ -36,17 +41,33 @@ Call the `Agent` tool with:
 - `description`: `Check Rain's Linear + Sentry todo`
 - `prompt`:
   ```
-  Execute the check-todo playbook at /Users/rainwu/Repositories/9fin/.claude/skills/check-todo/references/playbook.md exactly. Your pinned context (user id, Retrieval + Chat team ids, Sentry org `9fin`, project `elasticsearch-ingestion`) already matches the playbook's fixed scope — use it.
+  Execute the "Secretary playbook" section of /Users/rainwu/Repositories/9fin/.claude/skills/check-todo/SKILL.md exactly. Your pinned context (Rain's user id, Retrieval + Chat team ids, Sentry org `9fin`, project `elasticsearch-ingestion`) already matches the Fixed scope block — use it.
 
   Return the fully rendered markdown report as your final message. No preamble, no "I ran tools and found...", no closing summary. The main thread relays your final message verbatim.
   ```
 
 After spawning, send one short message to the user: `Kicked off background todo check — I'll relay the report when it lands.` Then end the turn.
 
-### Step 2 (main thread, on subagent completion): Relay the report
+### Step 2 — Relay the report
 
 When the harness notifies you the background subagent has finished, relay its return message **verbatim**. Don't reformat, summarise, or annotate.
 
+## Secretary playbook
+
+Your final message must be the rendered markdown report only — no preamble, no commentary. The main thread relays it verbatim.
+
+### Execution
+
+Fan Linear + Sentry out in parallel, then hydrate relations, then render.
+
+1. **Linear** — cycles, current-cycle issues, previous-cycle carry-overs, relation hydration for parents/blockers/sub-issues. Full call sequence in [references/linear-queries.md](references/linear-queries.md).
+2. **Sentry — `elasticsearch-ingestion`** (parallel with Linear): `search_issues` with `query: "is:unresolved age:-7d"`, `sort: "freq"`, `limit: 10`. If zero results, retry with `query: "is:unresolved"`, `sort: "date"`, `limit: 5` and label "no new issues — top 5 outstanding". If project not found, run `find_projects` with `query: "elasticsearch"` and note the actual slug.
+3. **Render** the final markdown report — table-per-project with parent → child → blocker tree indent. Full shape + rendering rules in [references/render-format.md](references/render-format.md).
+
 ## Failure modes
 
-If the subagent returns an error (Linear MCP down, Sentry auth failure mid-flow, etc.), relay it verbatim and offer to retry. Don't fabricate a partial summary from main-thread context.
+- No active cycle for a team → note it, continue with the other team.
+- Linear MCP error mid-flow → surface the failing call, mark report partial, don't fabricate.
+- Sentry down → single-line fallback in the Sentry section, continue with Linear.
+- Fatal (Linear fully unavailable) → one-paragraph error, no preamble.
+- Main-thread relay error (subagent returns an error message) → relay verbatim, offer to retry.

@@ -61,7 +61,20 @@ Repos: `chat-retrieval` · `search-infra-connector` · `document-extraction` · 
 ## Steps
 
 ### 1 — Pick the ticket
-If message named a ticket, use it. Otherwise spawn **`secretary`** (foreground) to list open Retrieval current-cycle issues assigned to Rain via `mcp__linear__list_issues`. Before presenting the picker, batch-check open PRs across `chat-retrieval`, `search-infra-connector`, `document-extraction` using `gh pr list --state open` filtered by each identifier prefix. Annotate: `<ID> — <title> (PR #<n>)` or plain. `AskUserQuestion` (`header: "Ticket"`, up to 4 picks). If chosen ticket has a PR → store PR metadata (number, repo, branch, URL).
+If message named a ticket, use it. Otherwise spawn **`secretary`** (foreground) to list open Retrieval current-cycle issues assigned to Rain via `mcp__linear__list_issues`. Before presenting the picker, batch-check open PRs across `chat-retrieval`, `search-infra-connector`, `document-extraction` using `gh pr list --state open` filtered by each identifier prefix.
+
+Render the candidates as a **markdown table** first (so Rain can scan them at a glance), then present the picker:
+
+| ID | Title | State | Priority | PR |
+|---|---|---|---|---|
+| `<ID>` | `<title>` | `<state>` | `<priority>` | `#<n> [draft]` or `—` |
+
+- Truncate titles at ~60 chars.
+- `State` = Linear workflow state (Backlog / Todo / In Progress / In Review …).
+- `Priority` = Urgent / High / Medium / Low / — (blank if unset).
+- `PR` column shows the PR number + `[draft]` marker if applicable; `—` if none. Link is unnecessary — the picker follows.
+
+Then `AskUserQuestion` (`header: "Ticket"`, up to 4 picks with concise labels `<ID> <short-title>`; overflow to `Other`). If chosen ticket has a PR → store PR metadata (number, repo, branch, URL).
 
 ### 2 — Read ticket + extract repo + Sentry context
 `mcp__linear__get_issue` (includeRelations) + `list_comments`. Extract repo from the `#### Repository` section of the ticket description — it is always there. Confirm local clone exists. Render: identifier, title, description, acceptance criteria, blockers. Derive branch name if not already known from a PR. Scan for linked `sentry.io` URL → `get_sentry_resource` + optionally `analyze_issue_with_seer`.

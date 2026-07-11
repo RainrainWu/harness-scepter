@@ -1,4 +1,4 @@
-# Type 3 — Infra Change (Terraform / GitHub Actions)
+# Infra change review (Terraform / GitHub Actions)
 
 The real risk is **whether module sources and action references are correct, pinned to a ref that exists, and called with inputs the source actually accepts**. Resolve each reference against its real source in the `9fin` org.
 
