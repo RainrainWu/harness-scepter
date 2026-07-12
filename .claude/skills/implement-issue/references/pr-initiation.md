@@ -1,4 +1,4 @@
-# New implementation path
+# PR initiation path
 
 Entered when no open PR exists for the ticket. The main thread has already completed: ticket selection, repo selection, and ticket + Sentry context read.
 
@@ -46,3 +46,5 @@ Append the quality report below the diff.
 6. **Apply labels.** Follow `references/pr-labels.md` (repo-guarded — no-op unless `<repo>` is `search-infra-connector`).
 7. `git -C <repo> worktree remove <worktree-path>` (keep local branch).
 8. Confirm: PR URL, draft status, local branch name, applied labels (if any).
+
+Return to SKILL.md § Step 5 — verify runs automatically (no user prompt) as part of this same turn. Capture and hand back to the main thread: PR number, PR URL, `<repo>`, branch name, head commit SHA, and the `<timestamp>` used in Step 5 — the verifier needs those literals ([verify.md § Boolean benchmarks](verify.md#boolean-benchmarks)).
