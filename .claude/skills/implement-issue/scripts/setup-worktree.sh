@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up a fresh worktree for the new-implementation phase.
+# Set up a fresh worktree for the pr-initiation phase.
 # Args: <repo-name> <branch-name> <ticket-prefix>
 #   <repo-name>       e.g. chat-retrieval
 #   <branch-name>     e.g. DOCS-960-fix-off-by-one

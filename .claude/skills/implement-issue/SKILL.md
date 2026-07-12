@@ -1,6 +1,6 @@
 ---
 name: implement-issue
-description: Resolve a Linear ticket by implementing the change and opening a DRAFT GitHub PR in a 9fin repo — or, if a PR already exists for the ticket, fetch its review comments and refine the branch to address them. If no ticket is named, lists your current-cycle Retrieval issues to pick from. Reads the ticket as the spec, checks for an existing PR (deriving the repo from it if found), then delegates to the appropriate path. Uses isolated git worktrees on `IDENTIFIER-brief-name` branches with Conventional Commits. If the ticket links a Sentry issue, pulls its error + root-cause context. Org is always 9fin. Triggers when the user runs `/implement-issue`, or asks things like "resolve DOCS-904", "implement this ticket", "fix the Sentry issue on that ticket", "work on this Linear ticket", "open a PR for DOCS-904", "turn this Linear ticket into a pull request", "address the PR review comments", "fix the review feedback", or "refine the PR for DOCS-904".
+description: Resolve a Linear ticket by implementing the change and opening a DRAFT GitHub PR in a 9fin repo (the **pr-initiation** path) — or, if a PR already exists for the ticket, fetch its review comments and refine the branch to address them (the **pr-refinement** path). If no ticket is named, lists your current-cycle Retrieval issues to pick from. Reads the ticket as the spec, checks for an existing PR (deriving the repo from it if found), then delegates to the appropriate path. Whenever the PR was mutated, always runs a boolean-only verify pass (timestamp, draft state, threads resolved, summary comment, labels) — no user prompt. Uses isolated git worktrees on `IDENTIFIER-brief-name` branches with Conventional Commits. If the ticket links a Sentry issue, pulls its error + root-cause context. Org is always 9fin. Triggers when the user runs `/implement-issue`, or asks things like "resolve DOCS-904", "implement this ticket", "fix the Sentry issue on that ticket", "work on this Linear ticket", "open a PR for DOCS-904", "turn this Linear ticket into a pull request", "address the PR review comments", "fix the review feedback", "refine the PR for DOCS-904", or "verify the PR I just opened".
 allowed-tools:
   - AskUserQuestion
   - Agent
@@ -33,7 +33,7 @@ allowed-tools:
   - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/implement-issue/scripts/london-timestamp.sh:*)
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 4.3.0
+  version: 4.4.0
   category: developer-workflow
   tags: [linear, github, sentry, pull-request, draft-pr, worktree, conventional-commits]
   mcp-server: linear
@@ -41,7 +41,7 @@ metadata:
 
 # Resolve Issue
 
-Orchestrator: pick ticket → check for existing PR → read context → delegate to **new-implementation** or **refinement** path. Main thread never edits files directly. Org always `9fin`.
+Orchestrator: pick ticket → check for existing PR → read context → delegate to **pr-initiation** or **pr-refinement** path → always verify (whenever the delegate mutated the PR). Main thread never edits files directly. Org always `9fin`.
 
 ## Rules
 
@@ -83,8 +83,13 @@ Then `AskUserQuestion` (`header: "Ticket"`, up to 4 picks with concise labels `<
 Skip if already known from the picker (Step 1). Otherwise `gh pr list --repo 9fin/<repo> --state open` filtered by `headRefName` starting with `<TICKET-ID>`. PR found → store metadata.
 
 ### 4 — Delegate
-- **Existing PR** → Read and follow `references/refinement.md`.
-- **No PR** → Read and follow `references/new-implementation.md`.
+- **Existing PR** → Read and follow `references/pr-refinement.md`.
+- **No PR** → Read and follow `references/pr-initiation.md`.
+
+The delegated path returns literals the verifier needs (PR number/URL, `<repo>`, branch, head SHA, `<timestamp>`, resolved-thread IDs + summary-comment URL for refinement). Step 5 runs unconditionally once those literals exist.
+
+### 5 — Verify (always, whenever a PR was changed)
+Runs unconditionally whenever Step 4 mutated the PR — i.e. initiation Step 8 opened a draft, or refinement R6 Step 8 pushed a new commit / edited the PR / resolved threads. No gate, no user prompt. Execute [`references/verify.md`](references/verify.md) using the literals from Step 4, print its boolean-only report block, then end turn. Read-only — never re-push, never resolve threads, never edit the PR. Skip Step 5 only if the delegated path aborted before any PR write happened (blocked, discarded, or "commit don't push" chosen at the gate).
 
 ## Failure modes
 
@@ -96,7 +101,7 @@ Skip if already known from the picker (Step 1). Otherwise `gh pr list --repo 9fi
 | Commit hook fails | Report; fix message; retry |
 | Push fails before PR | Report git error |
 | `gh pr create` fails after push | Report; give retry command |
-| PR exists, no review comments | Offer new-implementation or stop |
+| PR exists, no review comments | Offer pr-initiation or stop |
 | PR exists, branch deleted | Offer re-create or start fresh |
 | Agent unavailable | Stop; no inline fallback |
 | Edits blocked | `permissionMode: acceptEdits` in frontmatter; restart |

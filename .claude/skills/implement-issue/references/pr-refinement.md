@@ -1,4 +1,4 @@
-# Refinement path (existing PR)
+# PR refinement path (existing PR)
 
 Entered when an open PR already exists for the ticket. The main thread has already completed: ticket selection, PR discovery (with PR number, URL, repo, branch name), and ticket + Sentry context read.
 
@@ -25,7 +25,7 @@ query {
 
 Filter to `isResolved == false`. Every unresolved thread is a task that must be addressed this round. Also fetch PR-level review bodies (`gh api repos/9fin/<repo>/pulls/<number>/reviews`) — top-level reviews have no thread state, so treat any reviewer body that hasn't been explicitly acknowledged in a prior round as outstanding.
 
-Surface outstanding feedback grouped by file/thread — thread `id` (needed for `resolveReviewThread` in R6), first-comment `databaseId` (needed for `/replies` in R6), path/line, and each comment body. If every thread is resolved and no PR-level reviews are outstanding, tell the user and offer to run the new-implementation flow or stop.
+Surface outstanding feedback grouped by file/thread — thread `id` (needed for `resolveReviewThread` in R6), first-comment `databaseId` (needed for `/replies` in R6), path/line, and each comment body. If every thread is resolved and no PR-level reviews are outstanding, tell the user and offer to run the pr-initiation flow or stop.
 
 ## R2 — Set up worktree from existing branch
 
@@ -45,7 +45,7 @@ Show the diff of new changes (`git -C <worktree> diff --staged`) and proceed to 
 
 ## R4 — Verify (quality-inspector, foreground)
 
-Same as new-implementation Phase 3 — review staged changes for correctness, security, test coverage. Append quality report.
+Same as pr-initiation Phase 3 — review staged changes for correctness, security, test coverage. Append quality report.
 
 **If verify surfaces any concerns, loop back to R3** with the findings as fix scope (implementor skips worktree setup; stages on top of existing changes). Then re-run R4. R5 is only reached once verify returns **✅ Ready to ship**.
 
@@ -86,3 +86,5 @@ Same as new-implementation Phase 3 — review staged changes for correctness, se
 6. **Refresh labels.** Follow `references/pr-labels.md` (repo-guarded — no-op unless `<repo>` is `search-infra-connector`; refinement path uses the "current PR labels" step so only new labels get added).
 7. `git -C <repo> worktree remove <worktree-path>` (keep local branch).
 8. Confirm: PR URL, new commit SHA, threads resolved (list them), any threads left partially open, PR-level reviews acknowledged, summary comment URL, updated timestamp, newly applied labels (if any).
+
+Return to SKILL.md § Step 5 — verify runs automatically (no user prompt) as part of this same turn. Capture and hand back to the main thread: PR number, PR URL, `<repo>`, new commit SHA, the `<timestamp>` used in R6 Step 4, the list of thread IDs FULLY resolved this round (partials are excluded), and the summary-comment URL — the verifier needs those literals ([verify.md § Boolean benchmarks](verify.md#boolean-benchmarks)).
