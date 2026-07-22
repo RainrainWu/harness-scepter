@@ -1,0 +1,3 @@
+- [Scheme registration checklist](reference_scheme-registration-checklist.md) — the cross-file set of places to touch when adding a type-agnostic IngestionScheme in search-infra-connector
+- [ES user/role registration checklist](reference_es-user-role-registration-checklist.md) — cross-file places to touch when adding an ES role + bot user in search-infra-connector's top-level terraform/ root
+- [telkit tracing SpanKind limitation](reference_telkit-tracing-spankind.md) — nf-telkit span helpers are INTERNAL-only; use raw OTel for CONSUMER/CLIENT spans (SigNoz service-map work)

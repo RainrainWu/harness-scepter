@@ -6,18 +6,12 @@ Step 5 of `/implement-issue`. **Runs unconditionally whenever Step 4 mutated the
 
 ## When it fires
 
-- Any PR write happened this turn: `gh pr create`, `git push` to an existing PR branch, `gh pr edit`, comment reply, `resolveReviewThread` mutation, or label change. Once any of those succeed → verify runs.
+- Any PR write happened this turn: `gh:create-draft-pr`, `git push` to an existing PR branch, `gh:pr-edit-body`, `gh:reply-to-thread`, `gh:resolve-thread`, `gh:pr-comment`, or a label change. Once any of those succeed → verify runs.
 - Skipped ONLY when the delegated path aborted before any PR write (blocked, discarded, or the user picked "commit don't push" at the gate). In that case the delegated path itself is responsible for saying nothing was pushed — Step 5 stays silent.
 
 ## Read calls
 
-Both paths hit `gh pr view`:
-
-```bash
-gh pr view <number> --repo 9fin/<repo> --json url,state,isDraft,body,headRefName,commits,labels
-```
-
-Refinement additionally reads review-thread state via the same GraphQL query used in [pr-refinement.md § R1](pr-refinement.md#r1--fetch-outstanding-review-threads); filter to the thread IDs listed as FULLY resolved this round.
+Both paths hit [`gh:pr-view`](gh-cli-usages.md#gh-pr-view). Refinement additionally reads thread state via [`gh:review-threads`](gh-cli-usages.md#gh-review-threads), filtered to the thread IDs listed as FULLY resolved this round.
 
 ## Boolean benchmarks
 
@@ -34,7 +28,7 @@ Refinement additionally reads review-thread state via the same GraphQL query use
 1. **New commit landed** — the SHA captured from R6 Step 1 appears in `commits[].oid`.
 2. **Refinement timestamp** — PR body contains `> 🤖 This PR was refined by Rain's Claude agent at <captured-timestamp>` (verb=refined; the initiation line was replaced, not appended).
 3. **Threads resolved** — every thread ID passed in (fully-resolved-this-round) has `isResolved == true` in the current GraphQL read. Partially-addressed threads are exempt (they were expected to stay open).
-4. **Summary comment posted** — the summary-comment URL captured from R6 Step 4 resolves to a real comment (200 from `gh api repos/9fin/<repo>/issues/comments/<id>`).
+4. **Summary comment posted** — the summary-comment URL captured from R6 Step 4 resolves to a real comment (200 from [`gh:comment-exists`](gh-cli-usages.md#gh-comment-exists)).
 5. **Labels refreshed** — `search-infra-connector` only: labels applied in R6 Step 6 now appear in `.labels[].name`. Non-search-infra-connector repos → mark this check `⤼ n/a` and don't count it in the totals.
 
 ## Report block
@@ -60,7 +54,7 @@ Trailing summary line:
 | Situation | Action |
 |---|---|
 | Delegated path returned no PR URL (blocked / discarded / "commit don't push") | Skip Step 5 entirely — nothing was mutated; the delegated path already reported that state |
-| `gh pr view` errors | Mark the affected check `❌ read failed: <error>`; run the checks that don't depend on that read |
+| `gh:pr-view` errors | Mark the affected check `❌ read failed: <error>`; run the checks that don't depend on that read |
 | GraphQL thread read errors (refinement) | Mark `Threads resolved` `❌ read failed`; run the other checks |
 | A check needs a context value the delegate didn't capture (e.g. missing summary-comment URL) | Mark the check `❌ context missing`; report — do NOT auto-recover |
 | Verification finds mismatches | Report only; do NOT re-run pushes, re-resolve threads, or edit the PR body — the reporting is the whole point |

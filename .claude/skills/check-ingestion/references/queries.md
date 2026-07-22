@@ -1,187 +1,233 @@
-# CloudWatch query reference — check-ingestion
+# SigNoz query reference — check-ingestion
 
-The five Logs Insights queries plus two CloudWatch metric specs (ECS tasks + SQS queues), by purpose. Fire all seven per env in parallel (single message, multiple tool calls). SQS covers four queues: prioritized, standard, backfill, and DLQ.
+The five log queries plus the ECS + SQS metric queries, all via **SigNoz MCP**. Fire the six log calls + two metric batches per env in parallel (single message, multiple tool calls). One optional live SQS depth snapshot via `nine aws exec` covers the ≤5-min SigNoz metric lag.
 
-`execute_log_insights_query` is async — capture each `queryId` and call `get_logs_insight_query_results` to fetch. Poll with a short backoff; 15-minute windows usually return fast.
+## Env → SigNoz filters
 
-## Cross-account fallback — when the MCP is pointed at the wrong account
+SigNoz is single-tenant — one MCP, all envs. Filter by resource:
 
-The `es-ingestion-consumer` log group lives in the search-infra account, which the env-matched CloudWatch MCP often **cannot** reach. Symptom: `describe_log_groups` returns only unrelated groups (landing pages, Sagemaker, …) with no `es-ingestion-consumer` match, or the query throws `ResourceNotFoundException` / `UnrecognizedClientException`.
+| env | filter fragment |
+|---|---|
+| staging | `service.name = 'es_ingestion_consumer' AND deployment.environment = 'staging'` |
+| production | `service.name = 'es_ingestion_consumer' AND deployment.environment = 'production'` |
 
-When that happens, **don't call RED and stop** — a group the MCP can't see is not the same as an idle consumer. Re-run the same reads via the AWS CLI through `nine`. Substitute `<role>` by env: `power-access` for **staging**, `ddep-team-chat-retrieval` for **production** (`power-access` is invalid in the prod account):
+Note: `service.name` uses **underscores** (`es_ingestion_consumer`), not the ECS service label (`es-ingestion-consumer`). Confirmed via `signoz_get_field_values`.
 
-```bash
-# discover the group
-nine aws exec -a <staging|production> --role <role> -- \
-  aws logs describe-log-groups --log-group-name-prefix <prefix> --region eu-west-1 --output json
+## Window anchoring — probe for latest log ts
 
-# run each Insights query (times are epoch SECONDS for start-query)
-nine aws exec -a <env> --role <role> -- \
-  aws logs start-query --log-group-name <group> \
-    --start-time <start_epoch_s> --end-time <end_epoch_s> \
-    --query-string '<one of the queries below>' --region eu-west-1
-nine aws exec -a <env> --role <role> -- \
-  aws logs get-query-results --query-id <id> --region eu-west-1
+Anchor the analysis window at the **most recent log entry**, not at `now`. A consumer that went quiet 30 minutes ago has zero activity in `[now-1h, now]` and would falsely flag RED.
 
-# ECS metrics
-nine aws exec -a <env> --role <role> -- \
-  aws cloudwatch get-metric-data --metric-data-queries file://… --start-time <iso> --end-time <iso> --region eu-west-1
+```
+signoz_search_logs
+  service = "es_ingestion_consumer"
+  filter  = "deployment.environment = '<env>'"
+  timeRange = "24h"
+  limit = 1
 ```
 
-The query strings and verdict rules are unchanged — only the transport. State which transport you used in the report header. Report unreachable only if **both** the MCP and the `nine` CLI fail.
+Take `rows[0].timestamp` (nanoseconds → convert to `end`). Then `start = end - window`. State the resolved range in the report header. If the probe returns zero rows in 24h, fall back to `[now - window, now]` and say so — verdict is RED by definition.
 
 ## (a) Errors and exceptions
 
 ```
-fields @timestamp, level, event, exception, @message
-| filter level = "error" or @message like /Traceback/ or @message like /Exception/
-| sort @timestamp desc
-| limit 50
+signoz_search_logs
+  service  = "es_ingestion_consumer"
+  filter   = "deployment.environment = '<env>' AND (severity_text = 'ERROR' OR body CONTAINS 'Traceback' OR body CONTAINS 'Exception')"
+  start    = <start_epoch_ms>
+  end      = <end_epoch_ms>
+  limit    = 50
 ```
 
-## (b) Success markers
+Sort desc by timestamp; pull the top row for the "representative error line" in the report.
 
-The consumer uses structlog JSON; the meaningful "still working" lines are emitted from `src/entrypoint.py` and `src/use_cases/ingestion.py`:
+## (b) Success markers — count by event
 
 ```
-fields @timestamp, event, count, source
-| filter event in ["consumed events from queue", "finished processing batch"]
-   or event like /indexed .* vectors/
-| stats count() as n by event
+signoz_aggregate_logs
+  aggregation = "count"
+  service     = "es_ingestion_consumer"
+  filter      = "deployment.environment = '<env>' AND attribute.event IN ('consumed events from queue', 'finished processing batch')"
+  groupBy     = "attribute.event"
+  start       = <start_epoch_ms>
+  end         = <end_epoch_ms>
 ```
 
-If the structured `event` field isn't indexed (older deploys), fall back to `@message like /…/` using the same literals.
+`attribute.event` is a first-class parsed field — no `@message like /.../` regex fallback needed. If you also want the "indexed ... vectors" pattern, add a second call: `filter: "... AND body CONTAINS 'indexed'"` and count.
 
 ## (c) Restart / startup markers
 
-Any line containing `consume_messages starting`, `consumer started`, `OOMKilled`, or `exit code` indicates a recent task restart:
-
 ```
-fields @timestamp, @message
-| filter @message like /consume_messages/ or @message like /OOMKilled/ or @message like /exit code/
-| sort @timestamp desc
-| limit 20
-```
-
-## (d) Embedding inference events — model usage and reuse ratio
-
-The consumer (`src/externals/elasticsearch.py`, `infer_type_agnostic_documents`) takes two paths:
-
-**Normal production path** (`__infer_with_chunk_reuse`) — fires for every non-test/non-experiment document. Looks up existing chunk embeddings by `text_hash`, infers only the unmatched chunks, and always emits:
-
-```python
-logger.info(
-    "reused embeddings at chunk level",
-    document_uuid=..., model=inference_model.value,
-    reused=<chunks reused from index>,
-    total=<total chunks in document>,
-)
-# reused == total  → all chunks cached, no inference needed
-# reused == 0      → new document, full inference
-# 0 < reused < total → partial reuse (some chunks changed)
+signoz_search_logs
+  service  = "es_ingestion_consumer"
+  filter   = "deployment.environment = '<env>' AND (body CONTAINS 'OOMKilled' OR body CONTAINS 'exit code' OR body CONTAINS 'consume_messages starting' OR body CONTAINS 'consumer started')"
+  start    = <start_epoch_ms>
+  end      = <end_epoch_ms>
+  limit    = 20
 ```
 
-**Test/experiment path** — fires only when `scheme.is_test or scheme.is_experiment`. Always re-infers every chunk and emits:
+Any non-zero row count in the window ⇒ a recent restart. Take the earliest timestamp for the report.
 
-```python
-logger.info("inferring embeddings", document_uuid=..., model=inference_model.value, reason="test" | "experiment")
-```
+## (d) Embedding inference — reuse ratio
 
-**Primary queries — reuse ratio (from `reused` / `total` fields):**
+`__infer_with_chunk_reuse` in `src/externals/elasticsearch.py` always emits `"reused embeddings at chunk level"` with numeric attributes `reused` and `total` per event. Two aggregate calls, one per numeric field:
 
 ```
-fields @timestamp, event, model, reused, total
-| filter event = "reused embeddings at chunk level"
-| stats sum(reused) as chunks_reused, sum(total) as chunks_total by model
-| sort chunks_total desc
+signoz_aggregate_logs
+  aggregation = "sum"
+  aggregateOn = "attribute.reused"
+  service     = "es_ingestion_consumer"
+  filter      = "deployment.environment = '<env>' AND attribute.event = 'reused embeddings at chunk level'"
+  groupBy     = "attribute.model"
+  start       = <start_epoch_ms>
+  end         = <end_epoch_ms>
+
+signoz_aggregate_logs
+  aggregation = "sum"
+  aggregateOn = "attribute.total"
+  service     = "es_ingestion_consumer"
+  filter      = "deployment.environment = '<env>' AND attribute.event = 'reused embeddings at chunk level'"
+  groupBy     = "attribute.model"
+  start       = <start_epoch_ms>
+  end         = <end_epoch_ms>
 ```
 
-**Test/experiment re-inference events (should be rare on prod):**
+Reuse ratio per model: `sum(reused) / sum(total) × 100`. Report as `{model}: reuse X% (×R/T chunks reused)`.
+
+Test/experiment re-inference events (should be rare on prod) — one call:
 
 ```
-fields @timestamp, event, model, reason
-| filter event = "inferring embeddings"
-| stats count() as n by model, reason
-| sort n desc
+signoz_aggregate_logs
+  aggregation = "count"
+  service     = "es_ingestion_consumer"
+  filter      = "deployment.environment = '<env>' AND attribute.event = 'inferring embeddings'"
+  groupBy     = "attribute.model, attribute.reason"
+  start       = <start_epoch_ms>
+  end         = <end_epoch_ms>
 ```
 
-**`@message` fallback** (when the `event` field is not indexed in older deploys):
+Health framing → see `output.md` ("Embedding reuse health framing").
+
+## (e) ECS task metrics — RunningTaskCount / DesiredTaskCount
+
+CloudWatch → SigNoz stream. The metric already has `ServiceName` and `ClusterName` as attributes:
+
+| env | `ClusterName` |
+|---|---|
+| staging | `staging-fargate-eu-west-1` |
+| production | `prod-fargate-eu-west-1` |
 
 ```
-fields @timestamp, @message
-| filter @message like /reused embeddings at chunk level/
-| parse @message /"reused": (?<reused>\d+)/
-| parse @message /"total": (?<total>\d+)/
-| parse @message /"model": "(?<model>[^"]+)"/
-| stats sum(reused) as chunks_reused, sum(total) as chunks_total by model
-| sort chunks_total desc
+signoz_query_metrics
+  metricName        = "aws_ECS_ContainerInsights_RunningTaskCount_max"
+  filter            = "ServiceName = 'es-ingestion-consumer' AND ClusterName = '<env-cluster>'"
+  requestType       = "scalar"
+  reduceTo          = "last"
+  spaceAggregation  = "max"
+  start             = <start_epoch_ms>
+  end               = <end_epoch_ms>
 ```
 
-Reuse ratio: `chunks_reused / chunks_total × 100`. A ratio near 100% is healthy steady-state. Health framing → see `output.md` ("Embedding reuse health framing").
+Repeat for `aws_ECS_ContainerInsights_DesiredTaskCount_max`. `running < desired` ⇒ RED.
 
-## (e) ECS task metrics
-
-`get_metric_data` from `ECS/ContainerInsights`:
-
-- `RunningTaskCount` — dimensions `ServiceName=es-ingestion-consumer`, `ClusterName={env-cluster}` — average over window
-- `DesiredTaskCount` — same dimensions
-- (Optional) `CpuUtilized` / `MemoryUtilized` — only mention if >90%
-
-Cluster names typically follow the env (`platform-v2-staging` / `platform-v2-prod` or similar). If unsure, request the metric **without** `ClusterName` — CloudWatch returns per-cluster series, and you can pick the one whose tasks are non-zero.
+Note the metric attribute is `ServiceName` (**hyphenated**, `es-ingestion-consumer`), not the log's `service.name` (**underscored**). Two different conventions on the same service. Confirmed live.
 
 ## (f) SQS queue depth, age, and dead-letters
 
-`get_metric_data` from `AWS/SQS`, dimension `QueueName=<name>`, over the **same `[start, end]` window** as the log queries. The four names are exact CloudWatch dimensions (`search-infra-connector/terraform/aws_sqs.tf`; note `_dlq` has no `-queue` suffix):
+`aws_SQS_*` metrics stream to SigNoz via the CloudWatch Metric Stream. Dimension is `QueueName` (attribute).
 
-| queue | role | healthy state |
-| --- | --- | --- |
-| `elasticsearch_ingestion_prioritized-queue` | drained first (zero-wait poll) | near-empty |
-| `elasticsearch_ingestion-queue` | standard, polled once prioritized is empty | low / draining |
-| `elasticsearch_ingestion_backfill-queue` | backfill jobs, lowest priority; same DLQ as the others | near-empty outside backfill runs; depth expected during active backfills |
-| `elasticsearch_ingestion_dlq` | dead-letter for all three, after `maxReceiveCount=3` | **empty** — any depth = messages failed 3× |
+**Backlog + oldest-age — batched over the four queues:**
 
-Pull the **series** (not a single point), Stat `Maximum`, period 300:
-
-- `ApproximateNumberOfMessagesVisible` — backlog waiting; is it climbing or draining?
-- `ApproximateAgeOfOldestMessage` (s) — staleness, the sharpest "consumer is behind" signal. Up to ~10 min is normal (601s visibility timeout); sustained past ~2 hours is a flag.
-- DLQ only: `NumberOfMessagesSent` (Stat `Sum`) — **> 0 = active dead-lettering in the window**, worse than static residue.
-
-SQS publishes at ≤5-min granularity, so short windows (`<15m`) can look sparse — that's **not** "empty". Confirm current depth with a live snapshot (also the cross-account fallback when the MCP can't reach `AWS/SQS` — same `nine` wrapper + roles as above):
-
-```bash
-nine aws exec -a <env> --role <role> -- aws sqs get-queue-url --queue-name <name> --region eu-west-1
-nine aws exec -a <env> --role <role> -- aws sqs get-queue-attributes --queue-url <url> --region eu-west-1 \
-  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible
+```
+signoz_query_metrics
+  metricName        = "aws_SQS_ApproximateNumberOfMessagesVisible_max"
+  filter            = "QueueName IN (
+                        'elasticsearch_ingestion-queue',
+                        'elasticsearch_ingestion_prioritized-queue',
+                        'elasticsearch_ingestion_backfill-queue',
+                        'elasticsearch_ingestion_dlq'
+                      ) AND cloud.account.id = '<422697756335 | 120164740782>'"
+  groupBy           = ["QueueName"]
+  requestType       = "scalar"
+  reduceTo          = "last"
+  spaceAggregation  = "max"
+  start             = <start_epoch_ms>
+  end               = <end_epoch_ms>
 ```
 
-`get-queue-attributes` is a live count (no lag) — authoritative for "is the DLQ empty right now?". Note the transport in the header, same as the log queries.
+Repeat with `metricName = "aws_SQS_ApproximateAgeOfOldestMessage_max"` for staleness (seconds). Oldest-age past ~2 hours = flag; up to ~10 min is normal (601s visibility timeout).
+
+Env → account ID:
+- staging → `422697756335`
+- production → `120164740782`
+
+**DLQ active dead-lettering (sum in window):**
+
+```
+signoz_query_metrics
+  metricName        = "aws_SQS_NumberOfMessagesSent_sum"
+  filter            = "QueueName = 'elasticsearch_ingestion_dlq' AND cloud.account.id = '<acct>'"
+  requestType       = "scalar"
+  reduceTo          = "sum"
+  timeAggregation   = "sum"
+  spaceAggregation  = "sum"
+  start             = <start_epoch_ms>
+  end               = <end_epoch_ms>
+```
+
+`> 0` = growing DLQ in the window ⇒ RED. `= 0` with `Visible > 0` ⇒ static residue ⇒ YELLOW.
+
+**SigNoz metric lag.** CloudWatch → SigNoz metrics land at ≤5-min granularity. For an accurate "empty right now?" snapshot use the optional live check below; otherwise `reduceTo = last` is authoritative within ±5 min.
+
+**Optional live SQS depth snapshot** (only when the SigNoz metric shows zero and you want to confirm not "just lagged" or the DLQ shows residue and you want to know if a new message just landed):
+
+```
+nine aws exec -a <staging|production> --role <role> -- \
+  aws sqs get-queue-attributes \
+    --queue-url https://sqs.eu-west-1.amazonaws.com/<acct>/<queue-name> \
+    --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible \
+    --region eu-west-1
+```
+
+- staging role: `power-access`; account `422697756335`
+- production role: `ddep-team-chat-retrieval`; account `120164740782`
+
+The four queue URLs are stable (region + account + name); invoke with **literal** args — no `${VAR}` interpolation.
 
 ## (g) Repeated document UUID detection (infinite-loop check)
 
-A healthy consumer processes each document UUID at most once or twice per window (once for inference + write-back, once for indexing). A UUID appearing ≥ 5 times in the **inference path** within the window is a strong signal of the infinite-loop bug (`__reuse_embeddings_from_index` writes back null embeddings, triggering a new S3 event on every pass).
+A UUID appearing ≥ 5 times in the inference-writeback path within the window is a strong signal of the bug where `__reuse_embeddings_from_index` writes back null embeddings, triggering a new S3 event on every pass.
 
 ```
-fields @timestamp, document_uuid
-| filter event = "document missing embeddings; inferring then writing back"
-| stats count() as times by document_uuid
-| sort times desc
-| limit 10
+signoz_aggregate_logs
+  aggregation = "count"
+  service     = "es_ingestion_consumer"
+  filter      = "deployment.environment = '<env>' AND attribute.event = 'document missing embeddings; inferring then writing back'"
+  groupBy     = "attribute.document_uuid"
+  orderBy     = "count() desc"
+  limit       = 10
+  start       = <start_epoch_ms>
+  end         = <end_epoch_ms>
 ```
 
 Thresholds:
-- `times ≥ 5` in the window → **RED** (confirmed loop — report the UUID and its count)
-- `times = 3–4` → **YELLOW** (suspicious — report with note "monitor")
-- `times ≤ 2` → clean (omit from report)
-
-If the `event` field isn't indexed (older deploy), fall back to:
-
-```
-fields @timestamp, @message
-| filter @message like /document missing embeddings; inferring then writing back/
-| parse @message /\"document_uuid\": \"(?<document_uuid>[0-9a-f-]{36})\"/
-| stats count() as times by document_uuid
-| sort times desc
-| limit 10
-```
+- `count ≥ 5` in the window → **RED** (confirmed loop — report the UUID + count)
+- `count = 3–4` → **YELLOW** (suspicious — note "monitor")
+- `count ≤ 2` → clean (omit from report)
 
 Report the top offending UUID + count in the `Loop suspects` row. If no UUID exceeds the threshold, write `none`.
+
+## Field naming — quick reference
+
+| Attribute | Signal | Notes |
+|---|---|---|
+| `service.name` | logs (resource) | Underscored: `es_ingestion_consumer` |
+| `deployment.environment` | logs (resource) | `staging` / `production` |
+| `severity_text` | logs (intrinsic) | `INFO` / `ERROR` / … |
+| `attribute.event` | logs | Structlog event key |
+| `attribute.reused` / `attribute.total` / `attribute.model` | logs | Embedding-reuse fields (numeric except model) |
+| `attribute.document_uuid` | logs | UUID of the doc being processed |
+| `code.function.name` / `code.file.path` | logs (attribute) | Structlog code-location fields |
+| `ServiceName` | metrics (attribute) | Hyphenated: `es-ingestion-consumer` |
+| `ClusterName` | metrics (attribute) | `staging-fargate-eu-west-1` / `prod-fargate-eu-west-1` |
+| `QueueName` | metrics (attribute) | Raw queue name |
+| `cloud.account.id` | metrics (resource) | Env split for SQS/ECS metrics |
