@@ -6,9 +6,10 @@ This file specifies HOW to fetch and check. The format being checked lives in [p
 
 ## Read call (per posted project)
 
-`mcp__linear__get_status_updates`:
+`mcp__linear__get_status_updates` (schema drift — use `type` + `project`, NOT `projectId`; see [read-linear.md § Step 4](read-linear.md#step-4--verify-main-thread) for the same note on the write path):
 
-- `projectId`: uuid captured from the Step 3c write.
+- `type`: `"project"`.
+- `project`: uuid captured from the Step 3c write.
 - `limit`: 3 (most recent is enough; buffer in case someone else posted concurrently).
 
 Match the returned update by the `id` captured in Step 3c. Fall back to most-recent-by-`createdAt` if that `id` isn't in the returned list. Extract `body`, `health`, `createdAt`.
@@ -18,8 +19,8 @@ Match the returned update by the `id` captured in Step 3c. Fall back to most-rec
 Run in order per project; each records ✅ or ❌ with a specific reason. A ❌ in an earlier check does NOT skip later checks — report everything wrong in one pass.
 
 1. **Existence** — fetched update MUST exist AND `createdAt` MUST be within the last 5 minutes. Else `❌ not found`.
-2. **Byte-identity** — fetched `body` MUST equal the `draftBody` sent in (raw string equality; no whitespace normalisation). Else `❌ body drifted` + unified-diff of the first differing line ±1 context.
-3. **Structural** — parse against [pulse-format.md § Structural rules](pulse-format.md#structural-rules), which are numbered 1–7. Any deviation → `❌ format:<rule#> — <specific violation>`, e.g. `❌ format:3 — Next week has 4 bullets`.
+2. **Byte-identity** — fetched `body` MUST equal the **finalized body** sent in (raw string equality; no whitespace normalisation). The finalized body is the secretary's `draftBody` with `{{ISO timestamp}}` already substituted per [read-linear.md § Step 3](read-linear.md#step-3--write-main-thread) — compare against that, NOT the raw placeholder form. Else `❌ body drifted` + unified-diff of the first differing line ±1 context.
+3. **Structural** — parse against [pulse-format.md § Structural rules](pulse-format.md#structural-rules), which are numbered 1–8. Any deviation → `❌ format:<rule#> — <specific violation>`, e.g. `❌ format:4 — Next week has 4 bullets`. Rule 1 (heading line) catches unsubstituted placeholders — if `{{ISO timestamp}}` reaches Linear, that's `❌ format:1 — placeholder not substituted`.
 4. **Health** — fetched `health` MUST equal the value picked in Step 3b. Mismatch → `❌ health drifted (posted=<x> · picked=<y>)`.
 
 ## Report block

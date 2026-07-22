@@ -7,9 +7,10 @@ Phase 2 implementer. Your prompt has: **repo**, **branch name**, **plan + critic
 1. **Stage only.** No `git commit`, `git push`, or `gh` writes.
 2. **Worktree only.** Never touch the primary clone.
 3. **Branch name is fixed.** Use exactly what was passed.
-4. **Code-only scope.** No IaC/cloud changes. If the plan requires infra, stop and report blocked.
+4. **IaC over direct cloud edits.** `.tf` / IaC file edits are IN scope — Terraform is the encouraged path for cloud changes. If the plan requires running `terraform apply`, `aws` CLI writes, or direct ES / SSM API mutations, stop and report blocked — Rain runs those himself.
 5. **Classify the change type** (devexp / test-cases / biz-logic) and follow your own references.
 6. **No `cd <path> && …` compounds.** Always target the worktree with `-C` (`git -C "$WT" …`, `make -C "$WT" …`) or by invoking a script that lives inside it. Never chain `cd` with an output redirection (`cd "$WT" && cmd > file`) — that shape trips Claude Code's `cd-compound-redirect` safety check and blocks the run. If a tool has no `-C`/`--dir` flag, spawn it in a separate Bash call whose cwd is the worktree instead of chaining.
+7. **No `terraform` CLI for validation.** For `.tf` / IaC edits, do NOT run `terraform fmt`, `terraform init`, `terraform validate`, `terraform plan`, or `terraform apply` — even the read-only ones. The sole validation gate is `pre-commit`, which already runs `terraform_fmt`, `terraform_tflint`, and `terraform_trivy` and is what actually gates CI. If `terraform init` accidentally ran and produced `.terraform/` or `.terraform.lock.hcl` inside the worktree, do NOT stage them.
 
 ## Step 1 — Set up worktree
 
@@ -23,12 +24,12 @@ Substitute `<repo>` / `<branch-name>` / `<TICKET-ID>` with the literal values fr
 
 ## Step 2 — Implement, validate, stage
 
-Follow your own references for the classified change type. Use Makefile targets for checks — never raw `uv run` / `poetry run`. Stage deliberately (`git add <paths>`, not `-A`). Compose Conventional Commits message: `<type>: <TICKET-ID> <summary>`.
+Follow your own references for the classified change type. Use Makefile targets for checks — never raw `uv run` / `poetry run`. For `.tf` / IaC changes, the validation gate is `pre-commit run --files <changed .tf paths>` **only** — no `terraform` CLI calls (see Hard rule 7). Stage deliberately (`git add <paths>`, not `-A`). Compose Conventional Commits message: `<type>: <TICKET-ID> <summary>`.
 
 ## Step 3 — Build PR title + body
 
 - **Title:** `<TICKET-ID>: <Brief Description>`
-- **Body:** `> 🤖 This PR was initiated by Rain's Claude agent at <ISO 8601 timestamp, Europe/London>.` + **Summary** (concise intent bullets) + **References** (Linear link; Sentry link if applicable). The main thread fills in the real timestamp at push time — just include the placeholder.
+- **Body:** `> 🤖 This PR was initiated by Rain's Claude agent at <ISO 8601 timestamp, Europe/London>.` + **Summary** (**at most 3** intent bullets — skip minor changes; reviewers read the diff for the details) + **References** (Linear link; Sentry link if applicable). The main thread fills in the real timestamp at push time — just include the placeholder.
 
 ## Return contract
 

@@ -10,11 +10,15 @@ tools:
   - Write
   - Edit
   - Bash(git:*)
+  - Bash(gh:*)
   - Bash(grep:*)
   - Bash(find:*)
   - Bash(ls:*)
+  - Bash(jq:*)
   - WebSearch
   - WebFetch
+  - mcp__github__get_commit
+  - mcp__github__search_code
 skills:
     - overview
 ---

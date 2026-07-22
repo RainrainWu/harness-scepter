@@ -1,12 +1,14 @@
 ---
 name: check-cycle
-description: Rain's Friday ritual. Snapshot the current Retrieval cycle (issues by project with milestone headers, tree indent, blocker counts, previous-cycle carry-overs), then optionally draft + post Linear status updates for whichever projects Rain picks. ONE background secretary fetches everything (cycles, issues, milestones, hydration) and pre-computes activity buckets — capped at 3 bullets per section (Blockers / This week / Next week), higher-priority first, related issues folded together. Gates: draft picker → confirm-post → (only if posting) health form → write → (opt-in) verify posted updates against the canonical Linear-updates format. Retrieval team only. Triggers when the user runs `/check-cycle`, or asks things like "what's on my plate", "check my cycle", "summarize my week", "what did I do this week", "any updates to post", "post my weekly updates", or "verify my posted updates".
+description: Rain's Friday ritual. Snapshot the current Retrieval cycle (issues by project with milestone headers, tree indent, blocker counts, previous-cycle carry-overs), then optionally draft + post Linear status updates for whichever projects Rain picks. ONE background secretary fetches everything (cycles, issues, milestones, hydration) and pre-computes activity buckets — capped at 3 bullets per section (Blockers / This week / Next week), higher-priority first, related issues folded together. Each posted update opens with a `> This update was summarized by Rain's Claude Agent at <ISO timestamp>` heading. Gates: draft picker → confirm-post → (only if posting) health form → write. Verify runs unconditionally after any successful post — no user prompt. Retrieval team only. Triggers when the user runs `/check-cycle`, or asks things like "what's on my plate", "check my cycle", "summarize my week", "what did I do this week", "any updates to post", "post my weekly updates", or "verify my posted updates".
 allowed-tools:
   - AskUserQuestion
   - Agent
   - Read
   - mcp__linear__save_status_update
   - mcp__linear__get_status_updates
+  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/quarter-window.sh:*)
+  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/london-timestamp.sh:*)
 metadata:
   author: Rain Wu (rain@9fin.com)
   version: 3.1.0
@@ -27,7 +29,7 @@ Snapshot the current Retrieval cycle, then optionally draft + post Linear status
 ## Critical rules
 
 1. **All snapshot reads via one background secretary.** Main thread only writes (Step 3c) + verifies read-only (Step 4).
-2. **Every gate needs consent.** draft picker → confirm-post → health → write → verify. No implicit progression.
+2. **Every write gate needs consent.** draft picker → confirm-post → health → write. Verify runs unconditionally after any successful post — no gate.
 3. **Never edit or delete existing updates.** `save_status_update` is the only write.
 4. **Buckets share the snapshot issue set** — trade-offs in [pulse-format.md § Buckets + aggregation](references/pulse-format.md#buckets--aggregation).
 
@@ -64,11 +66,11 @@ One `AskUserQuestion` call, one question per to-post project, `header: "Health"`
 
 ### Step 3c — Write + tally
 
-For each approved project call `mcp__linear__save_status_update` with `draftBody` verbatim (spec: [read-linear.md § Step 3](references/read-linear.md#step-3--write-main-thread)); capture each returned `id` + `createdAt` for Step 4. Individual write error → surface, skip project, continue. Always emit the tally per [render-format.md § Tally line](references/render-format.md#tally-line-step-3c).
+Capture ONE fresh London timestamp for this batch, substitute the `{{ISO timestamp}}` placeholder in each approved project's `draftBody` (spec: [read-linear.md § Step 3](references/read-linear.md#step-3--write-main-thread)), then call `mcp__linear__save_status_update` with the finalized body. Reuse the same timestamp across every write this turn. Capture each returned `id` + `createdAt` for Step 4. Individual write error → surface, skip project, continue. Always emit the tally per [render-format.md § Tally line](references/render-format.md#tally-line-step-3c).
 
-### Step 4 — Verify posted updates (opt-in)
+### Step 4 — Verify posted updates (always)
 
-Only when Step 3c posted at least one update. Gate: `AskUserQuestion { header: "Verify?", multiSelect: false, options: [Yes, No] }`. No → end turn. Yes → run [verify.md](references/verify.md) against each posted project, print its report block, end turn. Read-only — never re-post or auto-fix.
+Runs unconditionally whenever Step 3c posted at least one update — **no gate, no user prompt**. Execute [verify.md](references/verify.md) against each posted project, print its report block, end turn. Read-only — never re-post or auto-fix. Skip Step 4 only when Step 3c posted zero updates (every write errored, or the user picked "Don't post" at Step 3a).
 
 ## Failure modes
 

@@ -13,6 +13,13 @@ tools:
   - Bash(aws logs:*)
   - Bash(aws s3api:*)
   - Bash(curl:*)
+  - Bash(bash .claude/skills/check-index/scripts/check-index.sh:*)
+  - mcp__signoz__signoz_search_logs
+  - mcp__signoz__signoz_aggregate_logs
+  - mcp__signoz__signoz_query_metrics
+  - mcp__signoz__signoz_get_field_keys
+  - mcp__signoz__signoz_get_field_values
+  - mcp__signoz__signoz_list_metrics
   - Bash(date:*)
   - Bash(grep:*)
   - Bash(head:*)
@@ -83,10 +90,19 @@ All paths relative to `/Users/rainwu/Repositories/9fin/claude-workspace/`.
 |---|---|
 | "check-backfill", "Run Backfill Task", `env=` only | `check-backfill/SKILL.md`, `references/commands.md`, `references/troubleshooting.md` |
 | "log-summary", `log_group=`, `log_stream=` | `check-backfill/references/log-summary.md` |
-| "check-ingestion", "es-ingestion-consumer", `window=` | `check-ingestion/SKILL.md`, `references/queries.md`, `references/output.md` |
+| "check-ingestion", "es-ingestion-consumer", `window=` | `check-ingestion/SKILL.md`, `references/queries.md` (SigNoz recipes), `references/output.md` |
+| "check-index", `index=` | `check-index/SKILL.md`, `references/output.md` |
 | "check-artifacts", "type_agnostic/primary", `env=` only | `check-artifacts/SKILL.md`, `references/commands.md` |
 
 Skill reference files are at `/Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/<skill>/`. Ambiguous prompt → return `ingestion-inspector: ambiguous mode — got: {first 100 chars}` and stop.
+
+## Mode transports
+
+- **check-ingestion:** All log + metric reads via **SigNoz MCP** — `signoz_search_logs` + `signoz_aggregate_logs` for the 5 log queries, `signoz_query_metrics` for `aws_ECS_ContainerInsights_*` and `aws_SQS_*`. Recipes in `check-ingestion/references/queries.md`. One optional `nine aws exec -- aws sqs get-queue-attributes` call with **literal** args (no `${VAR}` / `$(…)`) is allowed for the live queue-depth snapshot when the ≤5-min SigNoz metric lag matters. No CloudWatch MCP, no wrapper script.
+- **check-index:** `bash .claude/skills/check-index/scripts/check-index.sh --env <env> --idx <name>` — six sections; format per `check-index/references/output.md`. Invoke with literal args (never `${VAR}` in the outer command).
+- **check-backfill / log-summary / check-artifacts:** unchanged — see `references/cloudwatch.md` and each skill's own recipes.
+
+If any call fails, relay the error one-liner verbatim; do not fall back to raw shell.
 
 ## GitHub — MCP vs `gh` CLI
 

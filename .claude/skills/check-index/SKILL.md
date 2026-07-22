@@ -1,23 +1,15 @@
 ---
 name: check-index
-description: Report the live Elasticsearch index definition for one index in one environment (staging or production) by reading the deployed index template, the component templates it composes, the attached ILM lifecycle policy, and the partitioning strategy (monthly / yearly / none) inferred from the live indices. Resolves the environment and index first (asks if not supplied), then delegates the live reads to the read-only `ingestion-inspector` subagent in the background and relays its report when it lands. Quick-picks `public_pdfs-body_search` and `type_agnostic-primary`, but any index/template name can be supplied. Triggers when the user runs `/check-index`, or asks things like "check the index definition", "what component templates does type_agnostic-primary use", "what's the ILM policy on public_pdfs-body_search", "how is this index partitioned", "is this index monthly or yearly", "show me the index template".
+description: Report the live Elasticsearch index definition for one index in one environment (staging or production) by reading the deployed index template, the component templates it composes, the attached ILM lifecycle policy, and the partitioning strategy (monthly / yearly / none) inferred from the live indices. Resolves the environment and index first (asks if not supplied), then delegates the live reads to the read-only `ingestion-inspector` subagent in the background — the agent invokes the bundled `scripts/check-index.sh` wrapper and formats the result. Quick-picks `public_pdfs-body_search` and `type_agnostic-primary`, but any index/template name can be supplied. Triggers when the user runs `/check-index`, or asks things like "check the index definition", "what component templates does type_agnostic-primary use", "what's the ILM policy on public_pdfs-body_search", "how is this index partitioned", "is this index monthly or yearly", "show me the index template".
 allowed-tools:
-  - AskUserQuestion
   - Agent
-  - Read
-  - Bash(nine aws exec:*)
-  - Bash(curl:*)
-  - Bash(jq:*)
-  - Bash(python3:*)
-  - Bash(sed:*)
-  - Bash(mktemp:*)
-  - Bash(rm:*)
-  - Bash(head:*)
+  - AskUserQuestion
+  - Bash(bash .claude/skills/check-index/scripts/check-index.sh:*)
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 3.2.0
+  version: 6.0.0
   category: ops
-  tags: [elasticsearch, index-template, component-template, ilm, partitioning]
+  tags: [observability, elasticsearch, index-template, ilm]
 ---
 
 # Check Index Definition
@@ -32,18 +24,19 @@ Answer "how is this ES index set up **right now**, in this env?" for **one** ind
 4. **Partitioning** — `monthly` / `yearly` / `none`, inferred from the live dated indices + `parse_origination_date`.
 5. **Data volume by year** — docs · size · % per calendar year across all partitions.
 
-Read-only, env-matched. The reads hit the ES **data** endpoint with `curl` (the Agent Builder MCP can't read templates/ILM; the Kibana proxy 404s) and are **delegated to the read-only `ingestion-inspector` subagent in the background**. This skill just resolves env + index, spawns the agent, ends its turn, and relays the report. Source of truth = the running cluster.
+Read-only, env-matched. The live reads are done by the bundled wrapper script `scripts/check-index.sh` (SSM key load + ES data-endpoint GETs). The script owns all shell interpolation internally so the hardcoded shell-safety checks don't fire in the outer Bash call. Execution is delegated to the read-only `ingestion-inspector` subagent (background) so the main session doesn't block — the agent runs the script once and returns the formatted report.
 
-Quick-pick indices (**Other** accepts any name) — don't assume one shape; report what comes back:
+Quick-pick indices (**Other** accepts any name) — don't assume one shape; report what the script returns:
 
 - **`type_agnostic-primary`** — `composed_of` ~15 component templates, ILM `type_agnostic-primary-lifecycle`, monthly `…-YYYY.MM.01`, `dynamic: strict`.
 - **`public_pdfs-body_search`** — large **inline** mappings (incl. `body_embedding` dense_vector) + a couple component templates; monthly `…-YYYY-MM`; **no ILM** (unmanaged, on `data_content`).
 
 ## Critical rules
 
-1. **Delegate to `ingestion-inspector`, in the background.** Resolve env + index, spawn with `run_in_background: true`, ack in one line, **end the turn**. Relay the report when the harness says the agent finished. Don't run the reads inline except via the fallback below.
-2. **Ask env first, then index** — one env + one index per run, never both envs. No default; if `$ARGUMENTS` omits either, `AskUserQuestion` once (both questions in one call).
-3. **Read-only.** Relay only; never propose mutating a template, policy, or index. The agent owns endpoint/key/auth — see `ingestion-inspector` and `references/commands.md`.
+1. **Delegate to `ingestion-inspector`, in the background.** Resolve env + index, spawn the agent with `run_in_background: true`, send a one-line ack, **end the turn**. The agent invokes `scripts/check-index.sh` with literal args and returns the report. Relay it verbatim when the harness signals completion.
+2. **Ask env + index first — one env, one index per run, never both envs.** No default; if `$ARGUMENTS` omits either, call `AskUserQuestion` once with both questions in one call.
+3. **Read-only.** The script only runs `GET` requests. Relay the report; never propose mutating a template, policy, or index.
+4. **A failure is never "the index doesn't exist" without evidence.** The script's Section 1 emits `EMPTY` followed by a `1b. Resolve` block. Non-zero `indices`/`aliases` there ⇒ the index exists but isn't a template; zero ⇒ wrong env or genuinely absent. Do **not** silently retry the other environment.
 
 ## Instructions
 
@@ -53,41 +46,44 @@ Parse `$ARGUMENTS` (lowercased): `staging` → staging; `prod`/`production` → 
 
 ### Step 2 — Spawn the background subagent
 
-Call `Agent` with `subagent_type: ingestion-inspector`, `run_in_background: true`, `description: Check index {index} @ {env}`, and this prompt (the agent resolves endpoint/key from the env itself — don't pass them):
+Call the `Agent` tool with:
+
+- `subagent_type: ingestion-inspector`
+- `run_in_background: true`
+- `description`: `Check index {idx} @ {env}`
+- `prompt`: `Run check-index mode for env={env}, index={idx}. Invoke bash .claude/skills/check-index/scripts/check-index.sh --env {env} --idx {idx} with literal args, then format its output per check-index/references/output.md.`
+
+The `ingestion-inspector` agent's system prompt already covers the script's output sections and the report shape — you don't need to repeat them.
+
+After spawning, send one short message: `Kicked off background index check ({idx} @ {env}) — I'll relay the report when it lands.` Then **end the turn** — don't poll or block.
+
+**Fallback — agent not loaded.** If the `Agent` call errors because `ingestion-inspector` isn't available (just added, session not restarted, or the agent rejects the mode), run the script inline instead:
 
 ```
-check-index mode. env={staging|production}  index={index_or_template_name}
-
-Read the live deployed definition of this ONE index in this ONE env and return the report.
-Follow exactly:
-  - .claude/skills/check-index/references/commands.md   (the four GET reads + jq + partition heuristic)
-  - .claude/skills/check-index/references/output.md      (the report shape — four tables)
-
-Reads in order: (1) index template; (2) component templates (composed_of, or "inline — none");
-(3) ILM policy + phase/tier volume distribution (or "no ILM — bucket by tier"); (4) partitioning
-(monthly/yearly/none) from the live indices + parse_origination_date; (5) data volume by year
-(docs + size + % per calendar year, sorted ascending, proxy/base excluded).
-
-Return ONLY the formatted report (header + five tables + one summary sentence). If _index_template
-is empty, use _resolve/index/<idx>* on the SAME endpoint to tell "wrong name" from "wrong env" — do
-NOT retry the other environment.
+bash .claude/skills/check-index/scripts/check-index.sh --env {env} --idx {idx}
 ```
 
-After spawning, send one line: `Kicked off background index check ({index} @ {env}) — I'll relay the report when it lands.` Then **end the turn** — don't poll or block.
-
-**Fallback — agent not loaded.** If the `Agent` call errors because `ingestion-inspector` isn't available (just added, session not restarted), run inline instead: follow `references/commands.md` exactly (the `Bash(curl:*)`/`jq`/etc. tools stay allowed for this), render per `references/output.md`, and note you ran inline.
+Then render per `references/output.md`. Note in the report that you ran inline.
 
 ### Step 3 — Relay the report
 
-On completion, relay the agent's message **verbatim** — header + four tables + summary sentence; don't reformat or summarize. Offer raw JSON of a section, or a cross-env / cross-index comparison, as follow-ups (each is just another background `ingestion-inspector` spawn). If the agent returns an error, relay it verbatim, apply Troubleshooting, and don't retry from the main thread.
+On completion, relay the agent's message **verbatim** — header + tables + summary sentence; don't reformat or summarize. Offer follow-ups (each is another background spawn):
+
+- Raw JSON of a specific section (re-run a recipe fragment from `references/commands.md`).
+- Same index in the other env for a drift check.
+- The other quick-pick index for a comparison.
+
+If the agent returns an error, relay it verbatim, apply Troubleshooting, and don't retry from the main thread.
 
 ## Troubleshooting
 
-`ingestion-inspector` surfaces failures as one-liners — relay them and apply the fix. **A failure is never "the index doesn't exist."**
+The script exits non-zero with a one-line message on the failure paths — the agent surfaces them; relay them and apply the fix.
 
-- **`need env … and an index`** → Step 1 miss; resolve both (AskUserQuestion) and re-spawn.
-- **curl connection/timeout** → VPN (`*.es.vpce…` is VPC-only); confirm VPN, retry.
-- **HTTP 401** → stale/rotated key; re-read SSM `/chat-retrieval/elastic-mcp-api-key`.
-- **`nine aws exec` fails** → SSO/VPN; refresh `nine` auth — don't proceed keyless.
-- **HTTP 403** → key restricted; the agent falls back to the index-level APIs in `commands.md`.
-- **Empty `_index_template`** → agent uses `_resolve/index/<idx>*` (same env) to tell wrong-name from wrong-env.
+- **`invalid --env` / `missing --idx` (exit 2)** — Step 1 miss; re-ask.
+- **`NO KEY — refresh nine auth` (exit 3)** — SSO/VPN expired; run `nine login`, then re-run. Do not proceed keyless.
+- **`curl` connection/timeout, TLS error** — VPN (`*.es.vpce…` is VPC-only); confirm VPN, retry.
+- **HTTP 401 in the script output** — key stale/rotated in SSM; re-read `/chat-retrieval/elastic-mcp-api-key` and confirm it starts with a fresh id.
+- **HTTP 403 in the script output** — key restricted; the wildcard `_component_template/*` and `_ilm/policy/*` calls need `read_ilm` / `manage_index_templates`. Flag it; don't try to substitute recipes silently.
+- **`EMPTY` in Section 1 with zero indices/aliases in Section 1b** — index does not exist in this env or the name is wrong. Do NOT retry the other env silently.
+
+For the raw recipes the script implements (endpoints, jq shape, partition heuristic), see `references/commands.md`. For the report shape (tables + summary sentence), see `references/output.md`.

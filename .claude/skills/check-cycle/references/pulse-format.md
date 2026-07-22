@@ -19,6 +19,8 @@ Reuse the deduped current-cycle issue set from Step 1. Per project:
 Every `draftBody` sent to `mcp__linear__save_status_update` MUST conform. Single markdown string, no leading/trailing whitespace, no `## <Project> · 🎯 …` header line (Linear already knows the project):
 
 ```markdown
+> This update was summarized by Rain's Claude Agent at {{ISO timestamp}}   ← required first line; placeholder substituted at Step 3c write time
+
 🚧 **Blockers**          ← required IFF any blocker exists; first when present
 - <blocker bullet 1>
 - <blocker bullet 2>
@@ -35,19 +37,22 @@ Every `draftBody` sent to `mcp__linear__save_status_update` MUST conform. Single
 - <plan bullet 3>
 ```
 
+The secretary emits `draftBody` with the **literal placeholder** `{{ISO timestamp}}` in the heading — do NOT stamp a timestamp at render time. The main thread substitutes it with a fresh `Europe/London` ISO 8601 timestamp at Step 3c write time (see [read-linear.md § Step 3](read-linear.md#step-3--write-main-thread)).
+
 ## Structural rules
 
 Numbered so [verify.md](verify.md) can cite them (`❌ format:<n>`). All must hold for a posted body to pass verification:
 
-1. **Section count** — exactly 2 (`This week`, `Next week`) when no blockers, or exactly 3 (`Blockers`, `This week`, `Next week`) otherwise. No extra sections, no reordering.
-2. **Section headers** — literal strings `🚧 **Blockers**`, `**This week**`, `**Next week**`. Case-sensitive, emoji-sensitive.
-3. **Bullet count per section** — min 1, max 3. Higher-priority items first.
-4. **Blocker bullets** — MUST start with `- **<TICKET-ID>**`, include `<status-emoji> <label>` and `<priority-emoji> <label>`, end with `— <reason>`. Example: `- **DOCS-1010** Look After the DB Recreation … · 🚫 Blocked · 🟡 Medium — waiting on Platform team for KMS key permission`.
-5. **This week / Next week bullets** — prose intent lines. NO TICKET-IDs (`DOCS-\d+`), NO emojis, NO PR numbers (`#\d+`), NO `.py`/`.ts`/`.md` file paths, NO class/function names.
-6. **Empty-state single bullets** — allowed and count as 1 bullet:
+1. **Heading line** — first line MUST match `> This update was summarized by Rain's Claude Agent at <ISO 8601 timestamp>`. The timestamp is a full `YYYY-MM-DDTHH:MM:SS[+-]HH:MM` (or `Z`) value — no `{{ISO timestamp}}` placeholder may reach Linear. Followed by exactly one blank line, then the first section.
+2. **Section count** — exactly 2 (`This week`, `Next week`) when no blockers, or exactly 3 (`Blockers`, `This week`, `Next week`) otherwise. No extra sections, no reordering.
+3. **Section headers** — literal strings `🚧 **Blockers**`, `**This week**`, `**Next week**`. Case-sensitive, emoji-sensitive.
+4. **Bullet count per section** — min 1, max 3. Higher-priority items first.
+5. **Blocker bullets** — MUST start with `- **<TICKET-ID>**`, include `<status-emoji> <label>` and `<priority-emoji> <label>`, end with `— <reason>`. Example: `- **DOCS-1010** Look After the DB Recreation … · 🚫 Blocked · 🟡 Medium — waiting on Platform team for KMS key permission`.
+6. **This week / Next week bullets** — prose intent lines. NO TICKET-IDs (`DOCS-\d+`), NO emojis, NO PR numbers (`#\d+`), NO `.py`/`.ts`/`.md` file paths, NO class/function names.
+7. **Empty-state single bullets** — allowed and count as 1 bullet:
    - `_No qualifying activity in the window._` under `**This week**` when `progress` is empty.
    - `_Nothing queued — pick up new work or close the project._` under `**Next week**` when `plan` is empty.
-7. **Separator** — a single blank line between sections; no extra blank lines within a section; no trailing newline beyond the last bullet.
+8. **Separator** — a single blank line between the heading and the first section; a single blank line between sections; no extra blank lines within a section; no trailing newline beyond the last bullet.
 
 ## Format-side failure modes
 
