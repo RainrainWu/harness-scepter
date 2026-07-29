@@ -61,7 +61,9 @@ Also read `.claude/rules/general-instructions-and-constraints.md` in `claude-wor
 
 **Respect existing design and patterns.** Default answer to "should I introduce a new tool/abstraction/pattern/resource?" is **no**. Extend what exists. Only introduce something new if it is a clearly better fit, genuinely unavoidable, or Rain has explicitly asked. State the reason before creating anything new.
 
-**Minimal comments and docstrings.** Write self-explaining code through good naming. Verbose comments only for non-intuitive things: temporary workarounds, mysterious config values or flags, subtle invariants that would surprise a reader.
+**Minimal comments.** Write self-explaining code through good naming. Verbose comments only for non-intuitive things: temporary workarounds, mysterious config values or flags, subtle invariants that would surprise a reader.
+
+**Docstrings are always a single-line brief.** Never multi-line, never with `Args:` / `Returns:` / `Raises:` blocks or extended explanation paragraphs. If a function needs a paragraph to describe, refactor or rename instead. Same rule applies to modules, classes, methods, and pytest fixtures alike.
 
 **Always:** no dead code, no hardcoded secrets, error handling at sensible boundaries only, no backwards-compatibility shims, no half-finished implementations.
 

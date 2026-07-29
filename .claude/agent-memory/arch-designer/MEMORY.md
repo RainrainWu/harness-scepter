@@ -1,3 +1,6 @@
-- [Scheme registration checklist](reference_scheme-registration-checklist.md) — the cross-file set of places to touch when adding a type-agnostic IngestionScheme in search-infra-connector
-- [ES user/role registration checklist](reference_es-user-role-registration-checklist.md) — cross-file places to touch when adding an ES role + bot user in search-infra-connector's top-level terraform/ root
-- [telkit tracing SpanKind limitation](reference_telkit-tracing-spankind.md) — nf-telkit span helpers are INTERNAL-only; use raw OTel for CONSUMER/CLIENT spans (SigNoz service-map work)
+- [Ingestion schemes](reference_ingestion-schemes.md) — how to register a type-agnostic `IngestionScheme` in search-infra-connector + tenant partitioning + `_shards.skipped` gotcha
+- [SQS message attributes](reference_sqs-message-attributes.md) — attribute conventions + parsing + validation-error routing (batch-abort vs drop-message) in the ES ingestion consumer
+- [Telkit tracing / OTel](reference_telkit-tracing.md) — nf-telkit spans are always INTERNAL; workaround + current instrumentation shape in search-infra-connector
+- [ES users and roles](reference_es-users-and-roles.md) — cross-file checklist for adding an ES role + bot user in search-infra-connector's top-level terraform/ root
+- [tfm moving major tag](reference_tfm-moving-major-tag.md) — 9fin tfm-* modules keep a moving `vN` tag alongside `vN.M.P`; pin to `vN` to float within a major; not lockfile-captured
+- [pyrefly pydantic parity](reference_pyrefly-pydantic-parity.md) — pyrefly reads pydantic strictness per-model (extra='forbid'/strict=True), not via global config like pydantic.mypy; gaps for mypy→pyrefly swap

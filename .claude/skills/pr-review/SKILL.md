@@ -7,6 +7,7 @@ allowed-tools:
   - Agent
   - Bash(jq:*)
   - mcp__github__get_me
+  - mcp__github__list_commits
   - mcp__github__list_pull_requests
   - mcp__github__search_pull_requests
   - mcp__github__pull_request_read
