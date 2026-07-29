@@ -64,9 +64,9 @@ Used by: `verify.md` refinement benchmark 4.
 ## Writes
 
 ### gh:create-draft-pr
-Open the initial draft PR. Body must open with `> 🤖 This PR was initiated by Rain's Claude agent at <timestamp>.` + **Summary** (≤3 intent bullets) + **References**. Honour `.github/PULL_REQUEST_TEMPLATE.md` if present.
+Open the initial draft PR. **Title: `<TICKET-ID> <Capitalised summary>` — no Conventional Commits `<type>:` prefix, first word of the summary capitalised** (that prefix + lowercase live on the commit message, not the PR title). Body must open with `> 🤖 This PR was initiated by Rain's Claude agent at <timestamp>.` + **Summary** (≤3 intent bullets) + **References**. Honour `.github/PULL_REQUEST_TEMPLATE.md` if present.
 ```bash
-gh pr create --repo 9fin/<repo> --draft --base <default> --head <branch> --assignee rain-9fin --title "<title>" --body "<body>"
+gh pr create --repo 9fin/<repo> --draft --base <default> --head <branch> --assignee rain-9fin --title "<TICKET-ID> <Capitalised summary>" --body "<body>"
 ```
 Used by: `pr-initiation.md` § Commit step 5.
 

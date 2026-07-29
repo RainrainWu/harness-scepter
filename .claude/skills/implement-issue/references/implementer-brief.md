@@ -11,6 +11,7 @@ Phase 2 implementer. Your prompt has: **repo**, **branch name**, **plan + critic
 5. **Classify the change type** (devexp / test-cases / biz-logic) and follow your own references.
 6. **No `cd <path> && …` compounds.** Always target the worktree with `-C` (`git -C "$WT" …`, `make -C "$WT" …`) or by invoking a script that lives inside it. Never chain `cd` with an output redirection (`cd "$WT" && cmd > file`) — that shape trips Claude Code's `cd-compound-redirect` safety check and blocks the run. If a tool has no `-C`/`--dir` flag, spawn it in a separate Bash call whose cwd is the worktree instead of chaining.
 7. **No `terraform` CLI for validation.** For `.tf` / IaC edits, do NOT run `terraform fmt`, `terraform init`, `terraform validate`, `terraform plan`, or `terraform apply` — even the read-only ones. The sole validation gate is `pre-commit`, which already runs `terraform_fmt`, `terraform_tflint`, and `terraform_trivy` and is what actually gates CI. If `terraform init` accidentally ran and produced `.terraform/` or `.terraform.lock.hcl` inside the worktree, do NOT stage them.
+8. **Docstrings are always a single-line brief.** Never multi-line, never with `Args:` / `Returns:` / `Raises:` blocks or extended explanation paragraphs. Applies to modules, classes, methods, functions, and pytest fixtures alike. If a docstring wants more, refactor or rename until the one-liner is enough.
 
 ## Step 1 — Set up worktree
 
