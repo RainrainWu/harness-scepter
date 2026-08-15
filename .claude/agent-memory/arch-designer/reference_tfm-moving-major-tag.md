@@ -8,7 +8,9 @@ metadata:
 
 9fin's reusable Terraform modules (e.g. `github.com/9fin/tfm-aws-ecs-app`) maintain a **moving major-version git tag** (`v3`) in addition to the exact `v3.M.P` release tags — the GitHub-Actions-style convention.
 
-- `refs/tags/v3` resolves; `refs/heads/v3` 404s → `v3` is a **tag**, not a branch.
-- The `v3` tag is re-pointed to the latest `v3.x.x` release on each release. Verified 2026-07-27: `?ref=v3` == `v3.14.4` == commit `cc7cf3d`.
+- `refs/tags/vN` resolves; `refs/heads/vN` 404s → `vN` is a **tag**, not a branch.
+- The `vN` tag is re-pointed to the latest `vN.x.x` release on each release.
 
-**How to apply:** When a `git::...?ref=vX.Y.Z` module source is pinned to an exact patch, changing it to `?ref=vX` floats the caller to the latest release in that major line (auto-picks up patch/minor fixes, quiets Renovate per-patch PRs). Trade-off: git module refs are NOT captured by `.terraform.lock.hcl` (that only locks providers), so `?ref=vX` means `terraform init` resolves whatever the tag points at, at run time — less reproducible than an exact pin. To confirm what a `vN` ref points at without cloning, use `mcp__github__get_commit` with `sha: refs/tags/vN` and `sha: refs/heads/vN` to disambiguate tag vs branch. `mcp__github__list_tags`/`list_branches` are NOT available in this environment.
+**How to apply:** When a `git::...?ref=vX.Y.Z` module source is pinned to an exact patch, changing it to `?ref=vX` floats the caller to the latest release in that major line (auto-picks up patch/minor fixes, quiets Renovate per-patch PRs). Trade-off: git module refs are NOT captured by `.terraform.lock.hcl` (that only locks providers), so `?ref=vX` means `terraform init` resolves whatever the tag points at, at run time — less reproducible than an exact pin.
+
+To confirm what a `vN` ref currently points at without cloning: `mcp__github__list_tags`, or `mcp__github__get_commit` with `sha: refs/tags/vN` vs `sha: refs/heads/vN` to disambiguate tag from branch.

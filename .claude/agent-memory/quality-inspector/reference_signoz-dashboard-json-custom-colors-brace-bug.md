@@ -1,0 +1,19 @@
+---
+name: signoz-dashboard-json-custom-colors-brace-bug
+description: SigNoz composite-attribute legend-key format for custom_colors is `{attr="val"}<suffix>` (closing brace before any trailing text like " (failed)" or "_indexed"); a bracket-placement typo that moves the closing brace after the suffix (e.g. `{scheme="primary" (failed)}`) produces a syntactically valid but semantically dead JSON key that silently never matches SigNoz's rendered legend text, so the intended color override falls back to auto-assigned colors with no error anywhere in the toolchain (terraform validate/pre-commit/plan all stay clean).
+metadata:
+  type: reference
+  repo: search-infra-connector
+---
+
+# SigNoz dashboard JSON `custom_colors` brace-placement bug (DOCS-1135 R6)
+
+`terraform/signoz/static/dashboard__es_ingestion_infra.json`'s `ingestion-success-rate` panel has two families of legend keys per series: a plain form (`primary`, `primary (failed)`) and a composite-attribute form emitted when SigNoz renders a `group_by` result as `{attr="value"}` (`{scheme="primary"}`, `{scheme="primary"} (failed)` — brace closes immediately after the quoted value, any suffix like `(failed)`/`_indexed`/`_deleted` comes **after** the closing brace, confirmed correct in the sibling new `ingestion-index-delete-rate` panel's `{scheme="primary"}_indexed` keys).
+
+R6's fold-in of the local `search-infra-connector/signoz.json` (main clone, presumably hand-edited or re-exported from the live SigNoz UI) introduced a regression relative to the terraform file's prior (HEAD) state: the 5 composite-form "(failed)" keys changed from the correct `{scheme="X"} (failed)` to malformed `{scheme="X" (failed)}` — the closing brace moved to *after* "(failed)" instead of before it. Confirmed via `git diff HEAD -- <file>` that HEAD had the correct form and the staged version has the malformed form. Also confirmed the malformed form is **already present** in the local main-clone `signoz.json` source file (i.e. this is not a fold-in transcription slip — it was faithfully mirrored from an already-broken source of truth).
+
+**Effect:** those 5 "(failed)" composite-key color overrides become dead JSON entries — SigNoz will never look up a legend string that literally contains `(failed)}` — so the failed-series pie/chart segments silently fall back to auto-assigned colors instead of the intended red-pink `#EC4899`. No tool in the chain catches this: `terraform validate`/`make pre-commit`/`terraform plan` all stay green because the JSON is syntactically valid and the provider schema doesn't validate legend-key semantics against actual query legend template output.
+
+**How to apply:** whenever a diff touches a SigNoz dashboard JSON's `custom_colors`/`customColors` map, specifically check that every composite-attribute-form key (`{attr="value"}...`) has its closing brace positioned immediately after the last `"value"` and before any trailing suffix — grep for the pattern `\(failed\)}` or similar suffix-inside-braces to catch it. If the bug is confirmed present in the local `signoz.json` source (not just the terraform mirror), flag that the fix needs to land in the source file too, or the next fold-in will silently reintroduce it. Non-blocking (cosmetic dashboard-color effect only, not a deploy/security issue) but worth surfacing every time this file's `custom_colors` changes.
+
+**Resolved (R4 re-verify, 2026-08-04):** all 5 keys in the worktree's `dashboard__es_ingestion_infra.json` fixed to `{scheme="X"} (failed)`; grep confirmed 0 remaining `(failed)}` occurrences and exactly 5 correct `} (failed)"` composite keys (a 6th match is the unrelated `"legend": "{{scheme}} (failed)"` template string — not a custom_colors key, ignore it when grepping this pattern). Colors unchanged (`#EC4899`). Rain also patched the mirrored main-clone `search-infra-connector/signoz.json` by hand to prevent regression on the next fold-in.

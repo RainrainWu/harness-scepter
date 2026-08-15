@@ -6,6 +6,10 @@ allowed-tools:
   - Read
   - Agent
   - Bash(jq:*)
+  - Contains simple_expansion
+  - Contains command_substitution
+  - Contains subexpressions
+  - Contains unquoted_variable_expansion
   - mcp__github__get_me
   - mcp__github__list_commits
   - mcp__github__list_pull_requests
@@ -29,9 +33,10 @@ Pick an open GitHub PR in a 9fin repo, review it in chat, and optionally post ba
 
 ## Critical rules
 1. **Writes only on Step 5, per-PR consent.** Renovate PRs: user picks the review event (`APPROVE` / `REQUEST_CHANGES` / `COMMENT`); verdict emoji only pre-selects the recommended option. Non-renovate PRs: default posts as PENDING (Rain submits on GitHub); explicit opt-in submits as `COMMENT`. Skill never `APPROVE`s / `REQUEST_CHANGES` a non-renovate PR, and never merges, commits, or resolves threads.
-2. **Sub-agent is read-only.** `quality-inspector` fetches, analyses, returns text + optional `SUGGESTIONS` trailer. All writes on the main thread.
-3. **No `python3 -c`** — use `jq` for overflow.
-4. **Independent per PR.** Each PR runs its own review + post gate; never batch a coarse gate across PRs.
+2. **One thread per anchored finding.** Every Critical / Warning finding with a `path:line` anchor posts as its own inline comment via `add_comment_to_pending_review` — separate discussion threads, pinned to the code so author and reviewers can reply / resolve independently. Un-anchored findings (missing tests, general design notes, CI failures) and Approved / confirmations stay in the top-level review body. Applies to both renovate and non-renovate flows.
+3. **Sub-agent is read-only.** `quality-inspector` fetches, analyses, returns text + optional `SUGGESTIONS` trailer. All writes on the main thread.
+4. **No `python3 -c`** — use `jq` for overflow.
+5. **Independent per PR.** Each PR runs its own review + post gate; never batch a coarse gate across PRs.
 
 ## Steps
 

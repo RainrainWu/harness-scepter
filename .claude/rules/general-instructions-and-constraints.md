@@ -45,7 +45,21 @@ Claude Code has hard-coded shell-safety checks that fire even when the underlyin
 - **`cd <path> && …` with output redirection** trips `cd-compound-redirect`. Use `git -C <path> …`, `make -C <path> …`, or pass the absolute path to the tool directly (e.g. `grep -rn foo /abs/path`). If you truly need to capture output to a file, run the command without the redirect and rely on the tool-result or a follow-up `Read`.
 - **`cd <path> && git …`** trips the "changes directory before running git — can execute untrusted hooks" warning. Always use `git -C <path> …`. The `cd` form is never required.
 - **No inline `$VAR` / `$(…)`** in Bash calls. Substitute literal values before calling Bash — both trip separate expansion safety checks.
+- **No process substitution `<(…)` / `>(…)`** — trips `process_substitution`. Write intermediate output to a file in the scratchpad and read it back in a second Bash call, or move the whole pipeline into a script under `scripts/` invoked with literal args.
 
 When a tool has no `-C`/`--dir` flag, split into two Bash calls with literal paths instead of a `cd` chain. If the workflow really needs a `cd`, wrap it in a script under `claude-workspace/.claude/scripts/` (or a skill's own `scripts/`) and invoke the script with literal args — the safety checks inspect the outer command, not what the script runs internally.
 
-**Adding these commands to `permissions.allow` does NOT silence the prompts** — the hardcoded checks fire before the allowlist is consulted. The only reliable fix is to generate a different command shape.
+**These checks CAN be allowlisted — corrected 2026-08-14.** An earlier version of this rule claimed they couldn't be; that was wrong. The classifiers are matched by a bare `Contains <classifier>` string in `permissions.allow` (or in a skill's `allowed-tools`), which is what Claude Code writes when you pick "always allow" on the prompt. The following are allowed workspace-wide in `.claude/settings.json`:
+
+```
+Contains simple_expansion
+Contains command_substitution
+Contains subexpressions
+Contains unquoted_variable_expansion
+Contains expansion_obfuscation
+Contains brace with quote character (expansion obfuscation)
+```
+
+Note the *command-name* rules (`Bash(sort:*)` etc.) and these *classifier* rules are separate mechanisms — a missing `Bash(foo:*)` prompt is fixed by adding that command, a `Contains …` prompt by adding the classifier.
+
+**Prefer the clean command shape anyway.** These rules suppress the prompt, not the underlying hazard: `cd X && …` really can run untrusted hooks from the target directory, and unquoted expansion really can misfire on paths with spaces. `git -C` / `make -C` / literal args / a `scripts/` wrapper remain the better habit — the allowlist is there so a legitimate one-off doesn't block the run, not as licence to stop caring about shape.

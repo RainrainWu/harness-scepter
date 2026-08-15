@@ -7,6 +7,10 @@ allowed-tools:
   - Read
   - Grep
   - Glob
+  - Contains simple_expansion
+  - Contains command_substitution
+  - Contains subexpressions
+  - Contains unquoted_variable_expansion
   - mcp__linear__get_issue
   - mcp__linear__list_comments
   - mcp__linear__list_diffs
@@ -60,7 +64,7 @@ Orchestrator: pick one or more tickets → for each ticket in parallel {check fo
 7. **Commit after gate.** `git -c commit.gpgsign=false commit`. Conventional Commits: `<type>: <TICKET-ID> <summary>`.
 8. **Read `<repo>/CLAUDE.md`** before planning or implementing.
 9. **No `cd <path> && …` compounds.** Use `git -C` / `make -C` or a separate Bash call whose cwd is the worktree — chaining `cd` with an output redirect trips Claude Code's `cd-compound-redirect` safety and blocks the run.
-10. **No inline `$VAR` / `$(...)` in Bash calls.** Worktree setup is delegated to bundled scripts under `scripts/` (invoked with literal args). Ad-hoc Bash must pass literal paths — `$VAR` outside quotes trips `Command contains unquoted variable expansion` and `$(...)` trips `Command contains subexpressions`.
+10. **No inline `$VAR` / `$(...)` / `<(...)` in Bash calls.** Worktree setup is delegated to bundled scripts under `scripts/` (invoked with literal args). Ad-hoc Bash must pass literal paths — `$VAR` outside quotes trips `Command contains unquoted variable expansion`, `$(...)` trips `Command contains subexpressions`, and process substitution `<(...)` / `>(...)` trips `process_substitution`. Write intermediates to the scratchpad and read them back in a second call instead. These classifiers *are* allowlisted for this skill (`Contains simple_expansion` etc. in `allowed-tools`), so a legitimate one-off won't block the run — but prefer the clean shape regardless: the rule suppresses the prompt, not the hazard.
 
 Repos: `chat-retrieval` · `search-infra-connector` · `document-extraction` · `aws-ssm-parameters` · `repos` (out of scope). Clones at `/Users/rainwu/Repositories/9fin/<repo>`.
 

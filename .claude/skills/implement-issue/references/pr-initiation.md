@@ -6,19 +6,38 @@ All `gh` invocations referenced below are defined in [`gh-cli-usages.md`](gh-cli
 
 ## Phase 1 — Plan (arch-designer, **background**, read-only)
 
-Spawn **`arch-designer`** with `run_in_background: true` — the main session must not block on the planner either. Prompt includes: repo path, `CLAUDE.md`/`README.md` instruction, full ticket context, Sentry root-cause if any, no-direct-cloud-mutation constraint (Rule 6 — Terraform / IaC edits are fine; only bypassing IaC is forbidden). Request: step-by-step plan, critical files, Makefile targets, risks. **For `.tf` / IaC repos: state explicitly that the validation gate is `pre-commit` only — no `terraform fmt` / `init` / `validate` / `plan` / `apply` should appear in the plan.** Also instruct it to **flag open questions** — ambiguities in the ticket, trade-offs with no obvious winner, design choices that meaningfully affect scope or behaviour. Instruct it to **not write any files** — produce the plan only.
+Spawn **`arch-designer`** with `run_in_background: true` — the main session must not block on the planner either. Prompt includes: repo path, `CLAUDE.md`/`README.md` instruction, full ticket context, Sentry root-cause if any, no-direct-cloud-mutation constraint (Rule 6 — Terraform / IaC edits are fine; only bypassing IaC is forbidden). Request: step-by-step plan, critical files, Makefile targets, risks. **For `.tf` / IaC repos: state explicitly that the validation gate is `pre-commit` only — no `terraform fmt` / `init` / `validate` / `plan` / `apply` should appear in the plan.** Also instruct it to **flag open questions** — ambiguities in the ticket, trade-offs with no obvious winner, design choices that meaningfully affect scope or behaviour.
+
+**Additionally — and this is the highest-value instruction in the brief — require a `## Design decisions` section.** The planner must surface the **top 1–3 decisions it made**, each with the alternatives it rejected and why, **even where it has a clear preference**. A planner that has settled on an approach will not file that approach as an "open question", so relying on open-questions alone leaves the biggest choices invisible until review. Require this section whenever the ticket touches any of:
+
+- **control flow or termination semantics** — how a loop, round, or retry ends
+- **resource limits** — timeouts, caps, budgets, batch sizes, backoff
+- **error/retry handling** — what is retried, what raises, what is swallowed
+- **data-model shape** — new fields, properties, enums, or where derived values live
+- **test architecture** — fixture design, parametrization strategy, what gets mocked
+
+**And one trigger that overrides the list: no in-repo precedent to mirror.** Ask the planner to state plainly whether an existing sibling exists — another queue, another scheme, another gateway method, another test of the same shape — that this change can copy. **If nothing exists to copy, that alone requires surfacing the design**, whatever the topic.
+
+This is the strongest predictor of review cost, and it is not diff size. Measured across 31 agent-initiated PRs: DOCS-1185 touched **14 files** and drew **3** review comments, because it was a fourth SQS queue copying three existing ones. DOCS-1184 was 2 files and drew **zero** — a one-line flip mirroring the public scheme. By contrast the mypy→pyrefly migration was **5 files and +50 lines but drew 28 comments**, and DOCS-1156's novel inference design drew **76**. Small diffs with no precedent cost far more review than large diffs that copy a pattern. When the reuse check comes back empty, treat that as the signal to agree the shape before writing it.
+
+Evidence on the cost of not doing this: DOCS-1156 spent **five refinement rounds** relitigating one decision (how an inference round terminates: wall-clock deadline → chunk cap → per-model derivation → failure count → batch count). The planner chose a global deadline and never presented it as a choice. One question up front would have replaced five rounds.
+
+Instruct it to **not write any files** — produce the plan only.
 
 **Acknowledge and end turn.** Emit one line — e.g. `Kicked off planner in the background — I'll relay the plan (and any clarifying questions) when it lands.` — then end the turn. Do NOT poll; the task-notification will resume this flow.
 
 On the completion notification: relay the plan for visibility. **Stop if the plan requires direct cloud mutation** (`terraform apply`, `aws` CLI writes, ES / SSM API changes) — Rain runs those himself; the skill only writes IaC code. `.tf` edits themselves are fine.
 
-### Phase 1b — Clarify (only if the plan has open questions)
+### Phase 1b — Clarify (open questions **and** design decisions)
 
-If the arch-designer flagged uncertainties or trade-offs, present them via `AskUserQuestion` before proceeding. Rules:
+Two inputs feed this phase: the planner's `Open questions` and its `## Design decisions`. **Both are gateable** — a decision the planner made confidently is exactly the kind that gets reversed in review three rounds later.
 
-- **One question per decision.** Each question gets its own `AskUserQuestion` call (batch up to 4 questions in one call if independent).
-- **Provide just enough context.** For each question: state the trade-off in one sentence, list the options with a brief pro/con or consequence, and recommend one if the planner leaned a direction. Don't dump the full plan — the user already saw it.
-- **Skip when clear.** If the plan has no flagged questions, proceed directly to Phase 2. Don't invent questions or ask for blanket approval — this is not a plan gate.
+- **One question per decision.** Each gets its own `AskUserQuestion` entry (batch up to 4 in one call if independent).
+- **Ask about a design decision when reversing it later would mean reworking code**, not just renaming. A choice of termination condition, retry policy, cap, or fixture architecture qualifies. A choice of variable name does not.
+- **Always ask when the planner found no precedent to mirror.** A change with an existing sibling to copy is cheap to review and rarely contested; one that invents a shape is where the rounds go. If the plan's precedent check came back empty, surface the shape even if the planner sounds confident.
+- **Provide just enough context.** State the trade-off in one sentence, list the options with their consequence, and mark the planner's preference `(Recommended)`. Don't dump the full plan — the user already saw it.
+- **Resolve what you can yourself.** If existing repo precedent settles a question, settle it, say so in one line, and don't ask. Only surface what genuinely needs the user.
+- **Skip when genuinely clear.** No flagged questions and no load-bearing decisions → straight to Phase 2. Don't invent questions or ask for blanket plan approval — this is not a plan gate.
 
 Fold the user's answers into the plan context passed to Phase 2.
 

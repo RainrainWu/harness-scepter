@@ -1,0 +1,1 @@
+- [No clarifying questions in .claude/](feedback_no_clarifying_questions_in_claude_dir.md) — for config work under `.claude/`, don't use AskUserQuestion; use judgment and let Rain redirect if wrong
