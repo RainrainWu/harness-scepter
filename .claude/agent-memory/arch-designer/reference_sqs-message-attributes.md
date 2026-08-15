@@ -16,4 +16,10 @@ Durable conventions for SQS message attributes in the `es-ingestion-consumer` se
   - Choose the exception type deliberately based on desired blast radius. For optional attributes (typos should be recoverable), prefer `ValidationError`. For scheme-recognition (the batch can't be fixed without redeploy), `SourceRecognitionError`.
 - **Producer coupling**: real S3/EventBridge events **cannot carry SQS attributes**. Attribute-driven config only reaches the consumer via a producer that explicitly sets them — backfill / `populate_msgs` / an external service. `populate_msgs` does not set attributes by default; if a new attribute needs live traffic, its producer path must be updated too.
 
+## Corollary: any attribute-based override is dead on the live path
+
+Confirmed by DOCS-1171. An empty `message_attributes: {}` in a Sentry frame is the signature of a **genuine bucket event**, not a bug — EventBridge→SQS injects nothing, and there is no Lambda/Pipe transformer in between. So designing a fix as "set the `ingest_scheme` attribute" only ever works for the populate/backfill producer and silently fails for live traffic. Reach for the event body (bucket name, key) instead — `S3BucketDetail` in `domain/event_bridge.py` already models it.
+
+Weigh the blast radius before choosing `SourceRecognitionError` over a per-message drop for anything an upstream producer can trigger — it aborts the whole poll batch, not just the offending message. See [[private-bucket-scheme-resolution]].
+
 See also [[ingestion-schemes]] for how `IngestionScheme` is resolved from the S3 key.

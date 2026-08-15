@@ -1,6 +1,10 @@
-- [Ingestion schemes](reference_ingestion-schemes.md) — how to register a type-agnostic `IngestionScheme` in search-infra-connector + tenant partitioning + `_shards.skipped` gotcha
-- [SQS message attributes](reference_sqs-message-attributes.md) — attribute conventions + parsing + validation-error routing (batch-abort vs drop-message) in the ES ingestion consumer
-- [Telkit tracing / OTel](reference_telkit-tracing.md) — nf-telkit spans are always INTERNAL; workaround + current instrumentation shape in search-infra-connector
-- [ES users and roles](reference_es-users-and-roles.md) — cross-file checklist for adding an ES role + bot user in search-infra-connector's top-level terraform/ root
-- [tfm moving major tag](reference_tfm-moving-major-tag.md) — 9fin tfm-* modules keep a moving `vN` tag alongside `vN.M.P`; pin to `vN` to float within a major; not lockfile-captured
-- [pyrefly pydantic parity](reference_pyrefly-pydantic-parity.md) — pyrefly reads pydantic strictness per-model (extra='forbid'/strict=True), not via global config like pydantic.mypy; gaps for mypy→pyrefly swap
+- [Ingestion schemes](reference_ingestion-schemes.md) — registering a type-agnostic `IngestionScheme` (code + IaC), tenant partitioning, and why `IngestionScheme` vs `IngestionName` makes S3-key scheme resolution lossy
+- [Time-partition module](reference_time-partition-module.md) — yearly/monthly share `yyyy.MM.dd` naming (Jan-index collision), routing is ingest-pipeline-only (no Python coupling), so a partition flip needs no code/data migration
+- [SQS message attributes](reference_sqs-message-attributes.md) — attribute conventions + parsing; live bucket events carry NO attributes, so attribute-based overrides are dead on that path
+- [Private-bucket scheme resolution](reference_private-bucket-scheme-resolution.md) — both ingestion buckets share ONE standard queue and the consumer is bucket-unaware, so a mis-prefixed private object is a batch-abort poison pill (root cause of DOCS-1171)
+- [ES inference client](reference_es-inference-client.md) — `timeout=` vs `request_timeout`, `retry_on_status` sees only the outer status, `ApiError`/`TransportError` are siblings, and the exact retry-attempt arithmetic
+- [ES users and roles](reference_es-users-and-roles.md) — checklist for adding an ES role + bot user in the top-level `terraform/` root, the two-bot/two-client split, and the `PWD_*_TF` SSM fan-out into `template.yaml`
+- [ES integration-test bot privileges](reference_es-integration-bot-privileges.md) — which bot each gateway authenticates as; the `integration_test_tf` role gains index `manage` + cluster `manage_index_templates` on DOCS-1140/PR #327, not yet on main
+- [Telkit tracing / OTel](reference_telkit-tracing.md) — telkit spans are always INTERNAL; raw-OTel workaround for SigNoz service-map nodes + current instrumentation shape
+- [pyrefly pydantic parity](reference_pyrefly-pydantic-parity.md) — pyrefly reads pydantic strictness per-model, not globally like `pydantic.mypy`; the gaps that matter for a mypy→pyrefly swap
+- [tfm moving major tag](reference_tfm-moving-major-tag.md) — 9fin `tfm-*` modules keep a moving `vN` tag; pin to `vN` to float within a major, at the cost of reproducibility

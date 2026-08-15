@@ -24,4 +24,16 @@ Adding a new ES role + dedicated user in the **top-level** `terraform/` root (de
 
 **Two-bot / two-client split**: `DEFAULT_ELASTICSEARCH_CLIENT` (searchsync-ingestor-bot-tf / `content_ingestor_tf`) backs `ElasticsearchGateway` (V1 typed path, used only by legacy `externals/serverless.py`). `DEFAULT_ELASTICSEARCH_CLIENT_DOCUMENTS` (data-eng-ingestor-bot-tf / `data_eng_ingestor_tf`) backs `ElasticsearchGatewayV2` (V2 type-agnostic, the real ECS runtime). Integration tests use BOTH: raw `es_cli` (searchsync, does `indices.delete`/`exists`) + GatewayV2 (data_eng, doc CRUD). searchsync-bot SSM param is inconsistent: TF sets user pwd from `/searchsync/ingestion-function/elastic-pass` (secrets.tf) but app reads `/elasticsearch/PWD_SEARCHSYNC_INGESTOR_BOT_TF` (config.py) — don't repeat; new bots use one `/elasticsearch/PWD_<NAME>_TF` in both places.
 
-See also [[ingestion-schemes]] for scheme-side infra.
+## Password fan-out: config.py eager-loads EVERY bot password
+
+Two runtimes share `src/config.py`, and `DEFAULT_CONFIG = ConfigGateway()` is built at module import. Each `ES_PASSWORD_*_BOT` field uses a pydantic `default_factory` that eagerly calls `parameters.get_parameter(...)` — so **every** consumer that imports config loads **all** bot passwords at cold start, including ones it never uses.
+
+That means a new `/elasticsearch/PWD_*_TF` param needs SSM read access granted in BOTH places:
+1. The ECS consumer — `terraform/document_ingestion_infra/aws_iam.tf`.
+2. The legacy SAM Lambdas (`externals/serverless.py`, whose handlers import `config.DEFAULT_CONFIG`) — **per-parameter** `SSMParameterWithSlashPrefixReadPolicy` entries in the root `template.yaml`, repeated across all three functions (NinefinArticles, Transcript, SECFilings).
+
+Miss the `template.yaml` half and all three Lambdas throw `AccessDeniedException` on `ssm:GetParameter` at cold start. Exactly what happened: DOCS-1118 added `PWD_INTEGRATION_TEST_BOT_TF`, DOCS-1133 fixed the missing SAM grant.
+
+The SSM param resource itself is created out-of-band — not a `resource` in this workspace, only consumed as a `data` source in `terraform/secrets.tf`.
+
+See also [[ingestion-schemes]] for scheme-side infra and [[sqs-message-attributes]] for the consumer-side conventions.

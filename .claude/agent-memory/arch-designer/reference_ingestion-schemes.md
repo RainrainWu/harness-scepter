@@ -20,7 +20,14 @@ Adding a type-agnostic `IngestionScheme` is a dual code + IaC change; no single 
 - `terraform/document_ingestion_infra/ingestion_scheme.tf` — add `module "document_ingestion_scheme__<name>"` (partition + component_templates). Always in this child module invocation, never the top-level `terraform/` root.
 - Component templates under `document_ingestion_infra/static/component_templates/mappings/` — `"dynamic": "strict"`, so any new `_source` field must be added or ES rejects the doc.
 
-Scheme resolution from S3 is automatic: `externals/sqs.py.__parse_event_from_s3_key` does `IngestionScheme(path_parts[1])` for `type_agnostic/{scheme}/...` keys — no forward-map entry needed (`EVENT_INGESTION_SCHEME_FORWARD_CONFIG_MAP` is for typed v1 sources only). `create_aliases` iterates `INGESTION_CONFIG_MAP` (typed v1). `reapply_index_schema`/`reopen_indexes` operate by `es_indexes_pattern` and pick up new schemes automatically.
+Scheme resolution from S3 is automatic: `externals/sqs.py.__parse_event_from_entry` extracts the key's path parts and `__resolve_ingest_scheme` does `IngestionScheme(path_parts[1])` for `type_agnostic/{scheme}/...` keys — no forward-map entry needed (`EVENT_INGESTION_SCHEME_FORWARD_CONFIG_MAP` is for typed v1 sources only). `create_aliases` iterates `INGESTION_CONFIG_MAP` (typed v1). `reapply_index_schema`/`reopen_indexes` operate by `es_indexes_pattern` and pick up new schemes automatically.
+
+## `IngestionScheme` vs `IngestionName` — two namespaces, easily conflated
+
+- **`IngestionScheme`** (`domain/type_agnostic_doc.py`) is a **single token**: `primary`, `primary_test`, `primary_private`, `primary_tenant`, `primary_tenant_test`, `experiment_*`.
+- **`IngestionName`** (`domain/data_source_v2.py`) is a **compound** `<data_source>-<pipeline>`: `public_pdfs-body_search`, `private_pdfs-body_search`, `type_agnostic-primary`. Bridged to schemes only by `EVENT_INGESTION_SCHEME_FORWARD_CONFIG_MAP` in `sqs.py`.
+
+A pipeline token like `body_search` is therefore never a valid scheme, and one path segment cannot express public-vs-private. See [[private-bucket-scheme-resolution]] for the full hazard this creates.
 
 ## Tenant partitioning (`PRIMARY_TENANT`, `PRIMARY_TENANT_TEST`)
 
