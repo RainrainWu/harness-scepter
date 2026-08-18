@@ -1,6 +1,6 @@
 # Verification workflow
 
-Step 4 of `/check-cycle`. Opt-in — only runs when the user answers `Yes` at the `AskUserQuestion { header: "Verify?" }` gate in [SKILL.md § Step 4](../SKILL.md#step-4--verify-posted-updates-opt-in).
+Step 4 of `/wrap-up-cycle`. Opt-in — only runs when the user answers `Yes` at the `AskUserQuestion { header: "Verify?" }` gate in [SKILL.md § Step 4](../SKILL.md#step-4--verify-posted-updates-opt-in).
 
 This file specifies HOW to fetch and check. The format being checked lives in [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md). No writes ever — verify only reads and reports.
 

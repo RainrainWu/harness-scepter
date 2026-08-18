@@ -16,6 +16,6 @@ metadata:
 
 **They do NOT accept `projectId`** — a call with `projectId` returns MCP error `-32602 unrecognized_keys: ["projectId"]` and `invalid_value` on the missing `type` field.
 
-**How to apply:** any code / skill that talks to these tools must send `type: "project"` + `project: <uuid>` (never `projectId`). This came up in `/check-cycle` — the skill's reference (`references/read-linear.md`, `references/verify.md`) has been updated. If any other skill/agent that writes Linear status updates surfaces later, sanity-check its arg shape.
+**How to apply:** any code / skill that talks to these tools must send `type: "project"` + `project: <uuid>` (never `projectId`). This came up in `/wrap-up-cycle` — the skill's reference (`references/read-linear.md`, `references/verify.md`) has been updated. If any other skill/agent that writes Linear status updates surfaces later, sanity-check its arg shape.
 
 Note the Linear team key was renamed `DOCS` → `RTV` on 2026-08-14: **writes** by the old identifier fail with "Could not find issue", while reads still resolve it. Any tooling that writes to Linear by identifier must use the current key.

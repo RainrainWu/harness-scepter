@@ -1,6 +1,6 @@
 # Linear update format
 
-The canonical shape of every status update body posted by `/check-cycle`, plus the content-selection rules that populate it. This file specifies WHAT the update body looks like; the flow that produces + posts it lives in [SKILL.md](../SKILL.md); the workflow that verifies it against this spec lives in [verify.md](verify.md).
+The canonical shape of every status update body posted by `/wrap-up-cycle`, plus the content-selection rules that populate it. This file specifies WHAT the update body looks like; the flow that produces + posts it lives in [SKILL.md](../SKILL.md); the workflow that verifies it against this spec lives in [verify.md](verify.md).
 
 ## Buckets + aggregation
 
