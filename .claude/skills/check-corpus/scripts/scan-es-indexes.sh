@@ -1,22 +1,35 @@
 #!/usr/bin/env bash
-# check-index — read the live ES index definition for one index in one env.
-# Emits 5 sections as tab-separated rows for the model to render as tables.
+# scan-es-indexes — read the live ES index definition for one index in one env.
+# Emits 4 sections as tab-separated rows for the caller to turn into JSON section blocks.
+# Component templates are deliberately not fetched — the report carries a count only.
+# Returns every partition; period filtering is the caller's job (see references/scoping.md).
 #
-# Usage: check-index.sh --env <staging|production> --idx <index-or-template-name>
+# Usage: scan-es-indexes.sh --env <staging|production> --idx <index-or-template-name>
+#        [--progress-file <path>]   progress lines go to stderr, and to this file if given
 
 set -euo pipefail
 
 ENV=""
 IDX=""
+PROGRESS_FILE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --env) ENV="${2:-}"; shift 2 ;;
     --idx) IDX="${2:-}"; shift 2 ;;
+    --progress-file) PROGRESS_FILE="${2:-}"; shift 2 ;;
     -h|--help)
-      sed -n '2,6p' "$0"; exit 0 ;;
+      sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
   esac
 done
+
+# Progress is emitted every BATCH indexes so a long run is observable while it runs.
+BATCH=12
+note () {
+  printf 'progress\t%s\n' "$1" >&2
+  [[ -n "$PROGRESS_FILE" ]] && printf '%s\tes\t%s\n' "$(date -u +%H:%M:%S)" "$1" >> "$PROGRESS_FILE"
+  return 0
+}
 
 case "$ENV" in
   staging)
@@ -53,6 +66,8 @@ PAT="${IDX}-*"
 D="$(mktemp -d)"
 trap 'rm -rf "$D"' EXIT
 
+note "start ${IDX} @ ${ENV}"
+
 # ------------------------------------------------------------------
 # 1. Index template
 # ------------------------------------------------------------------
@@ -81,34 +96,16 @@ jq -r '.index_templates[0] as $t
     "lifecycle\t\(.template.settings.index.lifecycle.name // "none")",
     "parse_origination_date\t\(.template.settings.index.lifecycle.parse_origination_date // "false")",
     "alias\t\((.template.aliases // {}) | keys | if length > 0 then .[0] else "—" end)",
-    "composed_of\t\((.composed_of // []) | tojson)"
+    "composed_of_count\t\((.composed_of // []) | length)"
 ' "$D/tmpl.json"
 
-COMPOSED="$(jq -c '.index_templates[0].index_template.composed_of // []' "$D/tmpl.json")"
 LCY="$(jq -r '.index_templates[0].index_template.template.settings.index.lifecycle.name // ""' "$D/tmpl.json")"
 
 # ------------------------------------------------------------------
-# 2. Component templates (only if composed_of non-empty)
+# 2a. ILM policy phases
 # ------------------------------------------------------------------
 echo ""
-echo "=== 2. Components ==="
-if [[ "$COMPOSED" == "[]" ]]; then
-  echo "INLINE"
-else
-  esget "_component_template/*" | jq -r --argjson want "$COMPOSED" '
-    (.component_templates | map({(.name): .component_template}) | add) as $m
-    | $want | to_entries[]
-    | .value as $n
-    | ($m[$n]) as $c
-    | (($c.template.mappings.properties // {}) | length) as $fields
-    | "\((.key)+1)\t\($n)\tv\($c.version // "-")\t\($fields)\t\(($fields == 0) and (($c.template.settings // {}) | length) > 0)"'
-fi
-
-# ------------------------------------------------------------------
-# 3a. ILM policy phases
-# ------------------------------------------------------------------
-echo ""
-echo "=== 3a. ILM policy ==="
+echo "=== 2a. ILM policy ==="
 if [[ -z "$LCY" ]]; then
   echo "NONE"
 else
@@ -123,22 +120,37 @@ else
 fi
 
 # ------------------------------------------------------------------
-# 3b. Phase / tier distribution (fetch phases, tiers, and cat once)
+# 2b. Phase / tier distribution
+# _cat/indices first (one call, gives the index list), then _ilm/explain and
+# _settings in batches of $BATCH so a long run reports progress as it goes.
 # ------------------------------------------------------------------
-esget "${PAT}/_ilm/explain" \
-  | jq '[.indices | to_entries[] | {index:.key, managed:.value.managed, phase:(.value.phase // null)}]' \
-  > "$D/phases.json"
-esget "${PAT}/_settings/index.routing.allocation.include._tier_preference?flat_settings=true" \
-  | jq '[to_entries[] | {index:.key, tier:(.value.settings["index.routing.allocation.include._tier_preference"] // "unset")}]' \
-  > "$D/tiers.json"
 esget "_cat/indices/${PAT}?h=index,docs.count,store.size,pri,rep&bytes=b&format=json&s=index" \
   > "$D/cat.json"
+N_IDX="$(jq 'length' "$D/cat.json")"
+note "discovered ${N_IDX} indexes"
+
+: > "$D/phases.json"
+: > "$D/tiers.json"
+jq -r '.[].index' "$D/cat.json" > "$D/names"
+
+DONE=0
+while read -r NAMES; do
+  [[ -z "$NAMES" ]] && continue
+  esget "${NAMES}/_ilm/explain" \
+    | jq -c '.indices // {} | to_entries[] | {index:.key, managed:.value.managed, phase:(.value.phase // null)}' \
+    >> "$D/phases.json" || true
+  esget "${NAMES}/_settings/index.routing.allocation.include._tier_preference?flat_settings=true" \
+    | jq -c 'to_entries[] | {index:.key, tier:(.value.settings["index.routing.allocation.include._tier_preference"] // "unset")}' \
+    >> "$D/tiers.json" || true
+  DONE=$(( DONE + $(printf '%s' "$NAMES" | tr ',' '\n' | wc -l | tr -d ' ') ))
+  note "indexes ${DONE}/${N_IDX}"
+done < <(xargs -n "$BATCH" < "$D/names" | tr ' ' ',')
 
 echo ""
-echo "=== 3b. Phase/tier distribution ==="
+echo "=== 2b. Phase/tier distribution ==="
 jq -nr --slurpfile p "$D/phases.json" --slurpfile t "$D/tiers.json" --slurpfile v "$D/cat.json" '
-  ($p[0] | map({(.index): .}) | add) as $ph
-  | ($t[0] | map({(.index): .tier}) | add) as $tr
+  ($p | map({(.index): .}) | add // {}) as $ph
+  | ($t | map({(.index): .tier}) | add // {}) as $tr
   | ($v[0] | map({index:.index, docs:(."docs.count"|tonumber), bytes:(."store.size"|tonumber)})) as $rows
   | ($rows | map(.bytes) | add) as $total
   | ($total // 0) as $tot
@@ -154,10 +166,10 @@ jq -nr --slurpfile p "$D/phases.json" --slurpfile t "$D/tiers.json" --slurpfile 
   | .[] | "\(.bucket)\t\(.indices)\t\(.docs)\t\(.gb)\t\(.pct)"'
 
 # ------------------------------------------------------------------
-# 4. Partition summary
+# 3. Partition summary
 # ------------------------------------------------------------------
 echo ""
-echo "=== 4. Partition summary ==="
+echo "=== 3. Partition summary ==="
 jq -r '
   (sort_by(.index)) as $ix
   | "count\t\($ix|length)",
@@ -170,10 +182,10 @@ jq -r '
 ' "$D/cat.json"
 
 # ------------------------------------------------------------------
-# 5. Volume by year
+# 4. Volume by year
 # ------------------------------------------------------------------
 echo ""
-echo "=== 5. Volume by year ==="
+echo "=== 4. Volume by year ==="
 jq -r '
   . as $ix
   | (map(."store.size" | tonumber) | add) as $total
@@ -192,3 +204,5 @@ jq -r '
   | sort_by(.year)
   | .[] | "\(.year)\t\(.partitions)\t\(.docs)\t\(.gb)\t\(.pct)"
 ' "$D/cat.json"
+
+note "done ${N_IDX}/${N_IDX} indexes"
