@@ -1,13 +1,13 @@
 # Linear MCP call catalog
 
-Every Linear touch in `/check-cycle`. ONE background secretary spawn does all reads (Step 1); the main thread does the one write (Step 3). Aggregation lives in [pulse-format.md](pulse-format.md); rendering in [render-format.md](render-format.md).
+Every Linear touch in `/wrap-up-cycle`. ONE background secretary spawn does all reads (Step 1); the main thread does the one write (Step 3). Aggregation lives in [pulse-format.md](pulse-format.md); rendering in [render-format.md](render-format.md).
 
 ## Step 1 — Fetch (secretary)
 
 Scoped to the Retrieval team (id `f3969775-557c-48c3-8b08-dea0bb298b7f`). Compute the 7-day activity window first (avoids shell substitution safety checks):
 
 ```bash
-bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/quarter-window.sh
+bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/scripts/quarter-window.sh
 ```
 
 Parse literal `WINDOW_START` and `TODAY` from stdout. Then, in parallel where possible:
@@ -47,7 +47,7 @@ Per-project errors → still emit an entry with `activityBlock: "_<error>_"`, `d
 Capture ONE fresh `Europe/London` ISO 8601 timestamp for this write batch — reuse the same value across every project posted this turn:
 
 ```bash
-bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/london-timestamp.sh
+bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/scripts/london-timestamp.sh
 ```
 
 Read the timestamp literal (e.g. `2026-07-13T14:22:07+01:00`) from stdout. Then, for each approved project, substitute the `{{ISO timestamp}}` placeholder in the secretary's `draftBody` with that literal value — this gives you the **finalized body**. Keep the finalized body in memory for Step 4 byte-identity comparison.

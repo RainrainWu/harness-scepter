@@ -1,6 +1,6 @@
 # Display templates
 
-Every user-visible surface Rain sees during `/check-cycle`: snapshot tables + per-project activity blocks with milestone headers. The Linear-update body (`draftBody`) posted to Linear has its OWN canonical spec — see [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md).
+Every user-visible surface Rain sees during `/wrap-up-cycle`: snapshot tables + per-project activity blocks with milestone headers. The Linear-update body (`draftBody`) posted to Linear has its OWN canonical spec — see [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md).
 
 ## Emoji glyphs
 

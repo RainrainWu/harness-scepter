@@ -1,14 +1,14 @@
 ---
-name: check-cycle
-description: Rain's Friday ritual. Snapshot the current Retrieval cycle (issues by project with milestone headers, tree indent, blocker counts, previous-cycle carry-overs), then optionally draft + post Linear status updates for whichever projects Rain picks. ONE background secretary fetches everything (cycles, issues, milestones, hydration) and pre-computes activity buckets — capped at 3 bullets per section (Blockers / This week / Next week), higher-priority first, related issues folded together. Each posted update opens with a `> This update was summarized by Rain's Claude Agent at <ISO timestamp>` heading. Gates: draft picker → confirm-post → (only if posting) health form → write. Verify runs unconditionally after any successful post — no user prompt. Retrieval team only. Triggers when the user runs `/check-cycle`, or asks things like "what's on my plate", "check my cycle", "summarize my week", "what did I do this week", "any updates to post", "post my weekly updates", or "verify my posted updates".
+name: wrap-up-cycle
+description: Rain's Friday ritual. Snapshot the current Retrieval cycle (issues by project with milestone headers, tree indent, blocker counts, previous-cycle carry-overs), then optionally draft + post Linear status updates for whichever projects Rain picks. ONE background secretary fetches everything (cycles, issues, milestones, hydration) and pre-computes activity buckets — capped at 3 bullets per section (Blockers / This week / Next week), higher-priority first, related issues folded together. Each posted update opens with a `> This update was summarized by Rain's Claude Agent at <ISO timestamp>` heading. Gates: draft picker → confirm-post → (only if posting) health form → write. Verify runs unconditionally after any successful post — no user prompt. Retrieval team only. Triggers when the user runs `/wrap-up-cycle`, or asks things like "what's on my plate", "check my cycle", "summarize my week", "what did I do this week", "any updates to post", "post my weekly updates", or "verify my posted updates".
 allowed-tools:
   - AskUserQuestion
   - Agent
   - Read
   - mcp__linear__save_status_update
   - mcp__linear__get_status_updates
-  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/quarter-window.sh:*)
-  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/check-cycle/scripts/london-timestamp.sh:*)
+  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/scripts/quarter-window.sh:*)
+  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/scripts/london-timestamp.sh:*)
 metadata:
   author: Rain Wu (rain@9fin.com)
   version: 3.1.0
@@ -17,7 +17,7 @@ metadata:
   mcp-server: linear
 ---
 
-# Check Cycle
+# Wrap Up Cycle
 
 Snapshot the current Retrieval cycle, then optionally draft + post Linear status updates for whichever projects Rain picks, then optionally verify what was posted. Retrieval-only.
 
@@ -44,7 +44,7 @@ Snapshot the current Retrieval cycle, then optionally draft + post Linear status
 
 ### Step 1 — Spawn the secretary
 
-`Agent { subagent_type: secretary, run_in_background: true, description: "Check-cycle: fetch Retrieval snapshot + activity", prompt: "Execute Step 1 — Fetch of /Users/rainwu/Repositories/9fin/.claude/skills/check-cycle/references/read-linear.md, aggregate per pulse-format.md#buckets--aggregation, render each draftBody per pulse-format.md#canonical-body-shape and snapshot/activity blocks per render-format.md. Return the JSON blob defined in read-linear.md § Return contract — no fences, no preamble." }`.
+`Agent { subagent_type: secretary, run_in_background: true, description: "Wrap-up-cycle: fetch Retrieval snapshot + activity", prompt: "Execute Step 1 — Fetch of /Users/rainwu/Repositories/9fin/.claude/skills/wrap-up-cycle/references/read-linear.md, aggregate per pulse-format.md#buckets--aggregation, render each draftBody per pulse-format.md#canonical-body-shape and snapshot/activity blocks per render-format.md. Return the JSON blob defined in read-linear.md § Return contract — no fences, no preamble." }`.
 
 Ack: `Kicked off background cycle scan — I'll relay the snapshot when it lands.` End turn.
 
