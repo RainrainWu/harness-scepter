@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-14T21:07:58.885Z
 ---
 
-Reading the **live deployed** ES definition (index templates, component templates, ILM policies, indices) for staging/prod. Backs the check-index skill.
+Reading the **live deployed** ES definition (index templates, component templates, ILM policies, indices) for staging/prod. Backs the ES index mode of the check-corpus skill (renamed from check-index 2026-08-15, when the S3 check-artifacts skill was merged into it).
 
 **Endpoints** (VPCE — need 9fin VPN): staging `https://staging2.es.vpce.eu-west-1.aws.elastic-cloud.com:443`, prod `https://ninefin-prod.es.vpce.eu-west-1.aws.elastic-cloud.com:443`. Note these are the `.es.` hosts — the MCP config stores the `.kb.` (Kibana) hosts, so swap `.kb.`→`.es.` and drop the `/api/agent_builder/mcp` path.
 
