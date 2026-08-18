@@ -1,0 +1,1 @@
+- [ES proxy index sorts last](project_es-proxy-sorts-last.md) — scan-es-indexes.sh's "last" partition field is wrong on indexes with a `-proxy` base index; cross-check against volume-by-year

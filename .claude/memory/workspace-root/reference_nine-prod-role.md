@@ -15,4 +15,4 @@ For `nine aws exec`, the role flag value differs by environment:
 
 `read-only` also resolves in prod and is enough for read-only ops, but Rain asked to standardise on `ddep-team-chat-retrieval`. Tried-and-failed prod role names: `power`, `power-access`, `read-access`, `view`, `readonly`, `ViewOnlyAccess`, `AdministratorAccess`, `admin`, `power-user`, `developer`.
 
-This mapping is baked into the check-backfill / check-ingestion skill reference files and the `ingestion-inspector` agent body (the agent reads `--role <role>` and substitutes by env). If a new prod role is ever needed, probe with `nine aws exec -a production --role <name> -- aws sts get-caller-identity`.
+This mapping is baked into the check-ingestion / check-artifacts skill reference files and the `ingestion-inspector` agent body (the agent reads `--role <role>` and substitutes by env). If a new prod role is ever needed, probe with `nine aws exec -a production --role <name> -- aws sts get-caller-identity`.
