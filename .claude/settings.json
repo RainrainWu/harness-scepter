@@ -1,13 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "additionalDirectories": [
-    "../aws-ssm-parameters",
-    "../chat-retrieval",
-    "../document-extraction",
-    "../repos",
-    "../search-infra-connector"
-  ],
   "permissions": {
+    "additionalDirectories": [
+      "/Users/rainwu/Repositories/9fin/aws-ssm-parameters",
+      "/Users/rainwu/Repositories/9fin/chat-retrieval",
+      "/Users/rainwu/Repositories/9fin/document-extraction",
+      "/Users/rainwu/Repositories/9fin/repos",
+      "/Users/rainwu/Repositories/9fin/search-infra-connector",
+      "/Users/rainwu/Repositories/9fin/.implement-issue-worktrees"
+    ],
     "allow": [
       "Bash(make:*)",
       "Bash(uv:*)",
