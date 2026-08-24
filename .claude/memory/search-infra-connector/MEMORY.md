@@ -6,4 +6,7 @@
 - [ES search template `script_id` naming](feedback_es_search_template_naming.md) — snake_case with single underscores only; no `__v1` separators
 - [ES `term` query rejects empty strings](feedback_es_term_empty_string.md) — fails whole search with `query_shard_exception`; mustache templates must use sentinel-value fallback like the zero UUID for optional `term` filters
 - [Privileged ES API keys need basic-auth provider](feedback_es_api_key_requires_basic_auth.md) — `elasticstack_elasticsearch_security_api_key` fails under API-key auth ("derived api keys require empty role descriptor"); use username/password provider alias
+- [Fix the existing tests, don't add new ones](feedback_fix_existing_tests_not_new.md) — a shipped defect usually has a test asserting it; repair that test instead of appending cases
+- [Never assert on logs in tests](feedback_no_log_assertions_in_tests.md) — assert return values or raised-exception context, not `capture_logs` fields, even where existing tests do
+- [Keep edits minimal and in local style](feedback_minimal_diff_local_style.md) — no wrapper types, keyword-only markers, explanatory comments, or multi-line docstrings; match the surrounding code's shape
 - [Type-agnostic S3 objects tagged with primary metadata](project_type_agnostic_s3_tagging.md) — tagged in prod via `infer_typed_documents`; staging gets tags via S3 replication (role has `s3:ReplicateTags`)

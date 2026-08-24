@@ -1,1 +1,3 @@
 - [No clarifying questions in .claude/](feedback_no_clarifying_questions_in_claude_dir.md) — for config work under `.claude/`, don't use AskUserQuestion; use judgment and let Rain redirect if wrong
+- [PR comments stay one line](feedback_pr_comments_stay_one_line.md) — bot comments on PRs are attribution heading + one line; detail goes in chat, the commit, or an inline thread
+- [Reports terse, no repeated figures](feedback_reports_terse_no_repeats.md) — one sentence per takeaway, each number shown once, framed as "does it work"; prune non-actionable signals
