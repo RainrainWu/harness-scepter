@@ -1,13 +1,13 @@
 ---
 name: codeowners-team-only-convention
-description: Every 9fin repo's .github/CODEOWNERS uses @team-slug entries only, never individual GitHub logins; combined with the org-wide "Require PR review including codeowners" ruleset, an individual-login owner can self-lock their own PRs.
+description: Every 9fin repo's CODEOWNERS uses @team entries only; combined with the org-wide require_code_owner_review ruleset, an individual-login owner can self-lock their own PRs.
 metadata:
   type: reference
   repo: cross-repo
 ---
 
-Checked `.github/CODEOWNERS` in `chat-retrieval`, `document-extraction`, `aws-ssm-parameters`, and `repos` (2026-07-09) — all entries are `@9fin/<team-slug>` (teams), none use individual `@username` logins.
+Checked `.github/CODEOWNERS` in `chat-retrieval`, `document-extraction`, `aws-ssm-parameters` and `repos` (2026-07-09) — every entry is `@9fin/<team-slug>`, none an individual `@username`.
 
-**Why this matters:** the 9fin GitHub org has an org-level branch ruleset "Require PR review including codeowners" (`require_code_owner_review: true`, `required_approving_review_count: 1`) active on `main` in at least `search-infra-connector` (likely org-wide — check `gh api repos/9fin/<repo>/rulesets` for a ruleset with `source_type: Organization`). GitHub does not count a PR author's own approval toward satisfying required-reviewer/codeowner checks. If a path's *only* listed codeowner is a single individual, and that individual is also the PR author (common in single-maintainer repos/services), the PR becomes unmergeable through normal review — no one else is a qualified codeowner for that path. If the individual is not the author, they become a hard bottleneck/single-point-of-failure for that path since teammates' approvals don't satisfy the codeowner requirement.
+**Why it matters:** the org has a branch ruleset requiring code-owner review (`require_code_owner_review: true`, 1 approval) on `main`, and GitHub never counts a PR author's own approval toward it. So if a path's only codeowner is one individual and that individual is the author, the PR is unmergeable through normal review. If they're not the author, they're a hard bottleneck — teammates' approvals don't satisfy the requirement.
 
-**How to apply:** when reviewing any new/changed `CODEOWNERS` file in a 9fin repo, flag Critical if any path-specific rule names only an individual `@username` (not a team) for paths that are actively developed — check `gh api repos/9fin/<owner>/<repo>/rulesets` first to confirm whether `require_code_owner_review` is enforced on that repo's default branch before deciding severity. Prefer teams, or team+individual combos (as seen in `chat-retrieval`'s file), to avoid self-lock and bus-factor risk. Cross-check the new/changed username via `gh api user` or team membership (`gh api orgs/9fin/teams/<slug>/members`) for correctness, but username correctness alone doesn't make the ownership *design* sound.
+**How to apply:** flag Critical on any new or changed `CODEOWNERS` path rule naming only an individual for actively developed paths. Confirm the ruleset is actually enforced on that repo first (`gh api repos/9fin/<repo>/rulesets`, look for `source_type: Organization`) before settling severity. Prefer teams, or team+individual combos. Username correctness alone doesn't make the ownership design sound.
