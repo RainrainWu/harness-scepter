@@ -1,6 +1,6 @@
 # AWS CLI Fallback & Time Handling
 
-Log and metric reads go through the **SigNoz MCP** (see `check-ingestion/references/queries.md`). This file covers the AWS CLI fallback path and the time-unit traps that apply when you drop to the CLI.
+Log and metric reads go through the **SigNoz MCP** (see `ingestion-health/references/queries.md`). This file covers the AWS CLI fallback path and the time-unit traps that apply when you drop to the CLI.
 
 ## When to use the CLI
 
