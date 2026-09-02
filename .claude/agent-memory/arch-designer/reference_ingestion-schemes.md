@@ -1,6 +1,6 @@
 ---
 name: ingestion-schemes
-description: How to register a new type-agnostic IngestionScheme in search-infra-connector, why IngestionScheme and IngestionName are distinct namespaces, and the tenant-partitioning specifics.
+description: How to register a new type-agnostic IngestionScheme in search-infra-connector — code + IaC + workflow enumeration points, why the composed component-template list and class_model_flat are one contract, why last_inferred_at is a gate not a carrier, IngestionScheme vs IngestionName, and tenant partitioning.
 metadata:
   type: reference
   repo: search-infra-connector
@@ -20,7 +20,17 @@ A dual code + IaC change; no single CLAUDE.md captures the full set.
 - `terraform/document_ingestion_infra/ingestion_scheme.tf` — add `module "document_ingestion_scheme__<name>"`. Always this child module, never the top-level root.
 - Component templates under `document_ingestion_infra/static/component_templates/mappings/` are `"dynamic": "strict"`, so a new `_source` field must be added or ES rejects the doc.
 
-Scheme resolution from S3 is automatic: `sqs.py.__resolve_ingest_scheme` does `IngestionScheme(path_parts[1])` for `type_agnostic/{scheme}/…` keys, so no forward-map entry is needed. `reapply_index_schema`/`reopen_indexes` work by index pattern and pick up new schemes automatically.
+Scheme resolution from S3 is automatic: `sqs.py.__resolve_ingest_scheme` does `IngestionScheme(path_parts[1])` for `type_agnostic/{scheme}/…` keys, so no forward-map entry is needed.
+
+**But enumeration is NOT automatic** — `reapply-es-index-schema` / `reopen-es-indexes` are driven by hard-coded `for scheme in primary primary_private primary_test …` loops in `.github/workflows/document-ingestion-infra-deploy-{staging,prod}.yml` (3 occurrences per file). Miss them and the new collection silently never gets schema reapply or stale-index reopen. `terraform/es_roles.tf` (the **legacy top-level root**, separate deploy) also needs the `type_agnostic-<scheme>-*` pattern added to `semantic_searcher` and `pdf_documents_reader`, or nothing can read the collection.
+
+## Composed-template list ↔ flat model are one contract
+
+Every scheme to date passes `local.component_templates_primary` (or `_tenant` = primary + multi_tenant). The module's `component_templates` var accepts a subset, but **no scheme has ever used one**, and doing so is not free: the index template sets `mappings = {"dynamic": "strict"}` and every component-template JSON is `"dynamic": "strict"` too. Bulk `_source` is `model_dump(by_alias=True, exclude_none=True)`, so optional fields vanish — but **required** ones don't. `DocumentEmbeddingJinaV3.text` is required, so any scheme whose template list omits `document_embedding__jina_v3` must also ship its own `class_model_flat`; reusing `TypeAgnosticDocumentFlat` fails on the first bulk action. A trimmed template list therefore always implies new domain models **and** a flatten/aggregate branch, because `adaptors/to_type_agnostic_doc.py` hand-maps ~55 primary-shape fields.
+
+## `last_inferred_at` is a boolean gate, not a data carrier
+
+`group_events_by_path` only tests `LAST_INFERRED_AT_TAG in tags`; the value is `datetime.now(timezone.utc).isoformat()` stamped in `s3.py.__tag_type_agnostic_document` and never read as data. Embeddings live in the S3 object **body** (`chunk.text_embedding`). So "attach a precomputed embedding" = write it in the body + set the tag — no code change. S3 tags cap at 10 per object / 256 chars per value, so they can never carry a vector. Hazard: `PutObject` and `PutObjectTagging` each raise an EventBridge event; the untagged first event routes to the INFER path and can overwrite the supplied embedding. Producers must PUT with the `x-amz-tagging` header so only one, already-tagged event fires.
 
 ## `IngestionScheme` vs `IngestionName` — two namespaces, easily conflated
 

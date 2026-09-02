@@ -1,4 +1,4 @@
-- [Ingestion schemes](reference_ingestion-schemes.md) — registering a type-agnostic `IngestionScheme` (code + IaC), tenant partitioning, and why `IngestionScheme` vs `IngestionName` makes S3-key scheme resolution lossy
+- [Ingestion schemes](reference_ingestion-schemes.md) — registering an `IngestionScheme` (code + IaC + workflow loops); composed template list and `class_model_flat` are one contract; `last_inferred_at` is a gate, not a carrier
 - [Time-partition module](reference_time-partition-module.md) — yearly/monthly share `yyyy.MM.dd` naming (January collision), routing is ingest-pipeline-only, so a partition flip needs no code or data migration
 - [SQS message attributes](reference_sqs-message-attributes.md) — attribute conventions, parsing, error-routing blast radius; live bucket events carry NO attributes, so attribute-based overrides are dead on that path
 - [Private-bucket scheme resolution](reference_private-bucket-scheme-resolution.md) — both ingestion buckets share ONE standard queue and the consumer is bucket-unaware, so a mis-prefixed private object is a batch-abort poison pill
@@ -6,5 +6,9 @@
 - [ES users and roles](reference_es-users-and-roles.md) — checklist for adding an ES role + bot user in the top-level `terraform/` root, the two-bot/two-client split, and the SSM password fan-out that breaks the SAM Lambdas
 - [ES integration-test bot privileges](reference_es-integration-bot-privileges.md) — which bot each gateway authenticates as; `integration_test_tf` now has index `manage` plus cluster `manage_index_templates` and `monitor` on main
 - [Telkit tracing / OTel](reference_telkit-tracing.md) — telkit spans are always INTERNAL; the raw-OTel workaround for SigNoz service-map nodes plus the current instrumentation shape
+- [Chat-retrieval OTel collector topology](reference_chat-retrieval-otel-collector-topology.md) — one collector image, config baked into the image, ECS sidecar + AgentCore standalone share one per-env file so a config edit hits both paths
 - [pyrefly pydantic parity](reference_pyrefly-pydantic-parity.md) — pyrefly reads pydantic strictness per-model, not globally like `pydantic.mypy`; the gaps that matter for a mypy→pyrefly swap
 - [tfm moving major tag](reference_tfm-moving-major-tag.md) — 9fin `tfm-*` modules keep a moving `vN` tag; pin to `vN` to float within a major, at the cost of reproducibility
+- [tfm-aws-rds-postgres replica contract](reference_tfm-rds-postgres-replica-contract.md) — v1.9.5 removed the replica nulling, so a replica `allocated_storage` that used to be inert now really resizes the disk; both chat-retrieval pairs are exposed
+- [X-Ray OTLP endpoint IAM contract](reference_xray-otlp-endpoint-iam-contract.md) — /v1/traces needs PutTraceSegments+PutTelemetryRecords (NOT PutSpans) plus account-level Transaction Search enabled; common misconception to push back on
+- [Ingestion queue routing & ECS autoscaling](reference_ingestion-queue-routing-and-ecs-autoscaling.md) — queue choice is EventBridge-pattern-only (rules must be mutually exclusive); tfm-aws-ecs-app v3 passes autoscaling_policies through and sets desired_count=capacity_min, so min=0 = scale-to-zero
