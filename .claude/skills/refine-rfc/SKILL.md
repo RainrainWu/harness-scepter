@@ -1,85 +1,82 @@
 ---
 name: refine-rfc
-description: Reads a Linear document (or a freeform prompt), plus the doc's own Linear comments, and drafts a refined or new RFC. Renders the full draft markdown in chat for review; posts to Linear only after explicit consent via `AskUserQuestion`. Two modes, inferred from `$ARGUMENTS`: a Linear doc URL/ID/slug triggers **refine mode** (fetch doc body + all comments → draft revised content that addresses the discussion); a freeform prompt with no URL triggers **write mode** (draft new content, ask which project/initiative to save under). Linear reads + writes only; no Slack/Notion fan-out. Triggers when the user runs `/refine-rfc`, or asks things like "revise the RFC", "refine this Linear doc based on the comments", "draft a new RFC about X", "write me an RFC for Y".
+description: Write and revise 9fin technical design docs (RFCs) on Linear, routing on whether the doc exists yet. **No RFC doc** → **rfc-initiation**: draft from an AI Hub (AIH) issue filed with the "Agentic RFC Template" — its form answers are the spec — then create the document, parented to that issue. **RFC doc exists** → **rfc-refinement**: read every review comment for context but act on every unresolved thread Rain authored, redraft those points and reply once per thread. Both paths run the same two stages: the `arch-designer` subagent resolves every reference and verifies claims against the code, then the `rfc-editor` subagent drafts under the checked section headings and writes only past an explicit gate. Also accepts a doc URL, or a freeform prompt when there is no template issue. Triggers when the user runs `/refine-rfc`, or asks things like "write the RFC for AIH-123", "start an RFC from this ticket", "address the RFC comments", "revise the RFC", "draft a new RFC about X".
 allowed-tools:
   - AskUserQuestion
+  - Agent
+  - SendMessage
   - Read
   - Write
-  - mcp__linear__get_document
-  - mcp__linear__list_documents
-  - mcp__linear__list_comments
-  - mcp__linear__list_projects
-  - mcp__linear__list_initiatives
-  - mcp__linear__save_document
+  - Bash(bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/refine-rfc/scripts/london-timestamp.sh:*)
 metadata:
   author: Rain Wu (rain@9fin.com)
-  version: 1.0.0
+  version: 6.1.0
   category: docs
-  tags: [linear, rfc, documents]
+  tags: [linear, rfc, documents, aih, design-review]
   mcp-server: linear
+  template: Agentic RFC Template (AIH, id 4d744b76-cfff-4fd1-a370-c86fe65e2db1)
+  template-reconciled: 2026-09-09T15:54:09Z
 ---
 
-# Refine RFC
+# Initiate or Refine RFC
 
-Read a Linear doc + its comments (or a freeform prompt), draft revised or new RFC content, chat-preview for review, post only on explicit consent.
+Orchestrator: pick the input → `arch-designer` builds the context brief → route on whether the RFC document exists → delegate to **rfc-initiation** or **rfc-refinement** → that path drafts via `rfc-editor` and writes only past the gate.
 
-## Critical rules
-1. **Writes only after the Step 4 gate.** No auto-post. `mcp__linear__save_document` fires only on explicit `Post` selection.
-2. **Doc scope only.** Skill reads the doc body + its own comments via `list_comments`. It does NOT sweep Slack, Notion, related issues, or project status updates — those are `secretary`'s job.
-3. **Full body writes.** Linear's `save_document` takes the complete markdown body; skill assembles the full new content, not a patch.
-4. **One doc per invocation.** No bulk.
+**The loop:** a document is written, parented to the issue → Rain reviews it → he comments wherever he wants a change → he runs the skill again → refinement addresses **every unresolved thread he authored** and replies once each. He clears the threads; repeat until he has no unanswered comment.
+
+## Rules
+1. **Orchestrate only.** No `mcp__linear__*` tool here by design: reads belong to `arch-designer`, writes to `rfc-editor`. If an `Agent` call errors, say so and stop — no inline fallback.
+2. **The template issue is the spec.** Checked `Required Sections` are the section list, in template order; add none, drop none. Written as H1s they drop any trailing parenthetical (`Scope (Assumptions)` → `Scope`), per [`rfc-layout.md`](references/rfc-layout.md). `Prompts` is the ask, in Rain's words.
+3. **Writes only past the gate.** `rfc-editor` is always spawned draft-only; every write happens on a follow-up `SendMessage` to that same instance.
+4. **Context flows as a file path**, never a retelling — the editor must see what the architect saw.
+5. **Never `@`-mention or assign anyone.** Linear notifies on mention. RACI people cells ship empty for Rain — not `TBD`.
+6. **One doc per invocation.** No bulk.
+7. **Unsettled is a first-class answer.** Ask Rain where the context is genuinely unclear, always with a recommendation and its reason — never a bare "you decide". `Leave open` is always offered and is never a failure: it ships one `> ⚠️ **Open question** — …` line and never blocks the draft.
+8. Shape, headline and timestamp: [`rfc-layout.md`](references/rfc-layout.md); diagram palette: [`diagram-palette.md`](references/diagram-palette.md). Section content and length: [`rfc-sections.md`](references/rfc-sections.md). Scripts, keychain and GraphQL: [`linear-api.md`](references/linear-api.md) — never hand-roll a query or a `curl`.
 
 ## Steps
+### 1 — Pick the input
+Parse `$ARGUMENTS`; trailing prose is Rain's steering, carried verbatim into both stages.
 
-### 1 — Parse args → mode
-Parse `$ARGUMENTS`:
-- **URL / ID / slug** (matches `linear.app/…/document/<slug>` or a bare Linear document identifier) → **refine mode**. Any trailing prose after the URL is Rain's steering — hold it as extra guidance for Step 3.
-- **Freeform prompt** (no URL) → **write mode**.
-- **Empty** → `AskUserQuestion` (`header: "Mode"`) with `Refine an existing doc` / `Write a new doc` / `Cancel`. Refine → follow-up "Other"-only picker for the URL/ID.
+| input | path |
+|---|---|
+| `AIH-123` or an issue URL | initiation, pending the route signal |
+| a document URL / ID / slug | refinement |
+| freeform prompt | initiation, no template issue |
+| empty | `AskUserQuestion` (`header: "Input"`): `RFC ticket (AIH-…)` / `Refine an existing doc` / `Write from a prompt` / `Cancel`; the first two take an `Other`-only follow-up |
 
-### 2 — Fetch (refine mode) or Discover (write mode)
+### 2 — Context brief
+Read and follow [`architect-brief.md`](references/architect-brief.md). It returns a brief path, opens with the route signal, and carries the `## Clarifications` block Step 2.5 acts on.
 
-**Refine:** two parallel calls.
-- `mcp__linear__get_document` — doc body + metadata (title, project, initiative).
-- `mcp__linear__list_comments` (`documentId: <slug-or-id>`) — every comment. `quotedText` is present on inline (anchored) comments; nulls indicate top-level threads.
+### 2.5 — Clarify what's unclear
+The brief's `## Clarifications` block is the work list — at most 4, each carrying a recommendation and its reason. One `AskUserQuestion` for all of them at once, `multiSelect: false`, each question's `header` and wording verbatim from the brief. Options per question: the `recommended:` line **first**, marked `(Recommended)`; then each `alternative:`; then `Leave open`, which ships that entry's `if left open:` line. `Other` covers a steer none of them anticipated.
 
-Render a one-paragraph summary before drafting: title, N comments, distinct authors, threaded vs one-off. **Zero comments** → say so and gate: `Proceed with prompt guidance only` / `Cancel`.
+Then **append** the outcome to the brief file under `## Clarifications — answered` — one line per question naming the question, the option chosen, and `left open` where that was the pick — so the brief stays the only carrier of context (rule 4). An empty block, or `none` under the heading, skips the call; never invent a question to fill it.
 
-**Write:** ask save location.
-- `mcp__linear__list_projects` (top 5 by recent activity — sort by `updatedAt` desc, filter to Retrieval team when unset).
-- `AskUserQuestion` (`header: "Save to"`) with top 3 as quick picks + `Other` (accepts project name or initiative name; resolve via `list_projects` / `list_initiatives` if not an exact match).
+### 3 — Delegate
+- `existing doc: none` → [`rfc-initiation.md`](references/rfc-initiation.md)
+- `existing doc: <url>`, or a document URL was the input → [`rfc-refinement.md`](references/rfc-refinement.md)
 
-### 3 — Draft
-Compose the full new markdown body.
+The route signal overrides Step 1's provisional pick: a template issue that already has a document **refines it**, never creating a second. Both paths end by executing [`verify.md`](references/verify.md) — unconditional whenever anything was written to Linear, boolean-only, read-only but for the repairs it names.
 
-**Refine mode**: preserve the doc's existing structure and voice. Rewrite sections where comments concentrate; leave uncontentious sections alone. For each comment cluster:
-- Accepted suggestion → new text incorporating it.
-- Rejected / superseded suggestion → keep the original, add a brief inline `> Considered, not adopted — <reason>` only if the point is substantive.
-- Inline (anchored) comments carry `quotedText` — pinpoint the exact sentence they anchor; don't refactor beyond that scope.
-- Rain's `$ARGUMENTS` steering (any freeform text after the URL) takes priority over comment inference.
+## The gate
+Both paths end at the same `AskUserQuestion`, `multiSelect: false` (`header: "Draft"`), after rendering the draft in chat verbatim under `### Draft — <title>` at full length, since truncation defeats the review the gate exists for. State what `Post` will write before asking.
 
-**Write mode**: assemble from Rain's prompt. Default skeleton:
-```
-## Context
-## Problem
-## Proposal
-## Alternatives considered
-## Open questions
-```
-Skip sections that don't apply. Match the tone/depth of the sibling RFCs already in the target project (fetch 1-2 recent ones via `list_documents` scoped to the project if unsure of the house style).
-
-Render the full drafted markdown in chat under `### Draft — <title>`. Verbatim, so Rain reads it top to bottom.
-
-### 4 — Gate
-`AskUserQuestion` `multiSelect: false` (`header: "Draft"`) with four options:
-
-- **`Post to Linear (Recommended)`** — `save_document`. Refine: same `id` + new `body`. Write: new doc with `title`, `body`, and `projectId` / `initiativeId` from Step 2. Confirm the Linear URL as it lands.
-- **`Refine — give more guidance`** — end the turn with a one-line ack. Rain replies with extra guidance; the next turn re-runs Step 3 with the accumulated context (prompt + comments + prior draft + new guidance). No write.
-- **`Save to scratchpad only`** — `Write` the markdown to `<scratchpad>/refine-rfc-<title-slug>-<timestamp>.md`. Print the path. No Linear write.
-- **`Discard`** — no write, no scratchpad, end.
+| option | effect |
+|---|---|
+| `Post to Linear (Recommended)` | `SendMessage` the *same* `rfc-editor` instance to write, so it posts the draft Rain just read, not a redraft. Each path defines that write |
+| `Refine — give more guidance` | One-line ack, end the turn. Rain's next message returns to the same instance with brief + prior draft + new guidance. No write |
+| `Save to scratchpad only` | `Write` the markdown to `<scratchpad>/<path-name>-<identifier>-<timestamp>.md`, print the path. No Linear write |
+| `Discard` | Nothing written anywhere. End |
 
 ## Failure modes
-- Doc URL/ID doesn't resolve → report verbatim; offer a picker from `list_documents` scoped to Rain's teams (`Other`-only overflow).
-- `list_comments` empty in refine mode → surface, ask "proceed with prompt guidance only or cancel?" (per Step 2).
-- `save_document` fails → report verbatim; the drafted markdown stays in chat for manual paste on Linear.
-- Draft too large for chat comfortably → render it all anyway. Chat scrolls; truncation defeats the review-before-post purpose.
+| Situation | Action |
+|---|---|
+| `Agent` unavailable, or either subagent errors | Report verbatim and stop; never read Linear or draft here |
+| Identifier doesn't resolve | The architect reports it verbatim; offer a picker from its sweep (`Other`-only overflow) |
+| Brief arrives with no route signal | Ask the architect via `SendMessage`; assume `none` only for a document-URL input |
+| Both an issue and a document URL given | Refine the document; say the issue was read as context only |
+| Draft too large for chat | Render it all anyway |
+| `Leave open` picked on every clarification | Draft proceeds, each as one open-question line. Never block, never re-ask |
+| A clarification arrives with no recommendation | `SendMessage` the architect for one; "you decide" is not an option set |
+| More than 4 unclear areas | Ask the 4 with the largest effect; the rest ship as `Open questions` |

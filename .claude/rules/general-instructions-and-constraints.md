@@ -63,3 +63,12 @@ Contains brace with quote character (expansion obfuscation)
 Note the *command-name* rules (`Bash(sort:*)` etc.) and these *classifier* rules are separate mechanisms — a missing `Bash(foo:*)` prompt is fixed by adding that command, a `Contains …` prompt by adding the classifier.
 
 **Prefer the clean command shape anyway.** These rules suppress the prompt, not the underlying hazard: `cd X && …` really can run untrusted hooks from the target directory, and unquoted expansion really can misfire on paths with spaces. `git -C` / `make -C` / literal args / a `scripts/` wrapper remain the better habit — the allowlist is there so a legitimate one-off doesn't block the run, not as licence to stop caring about shape.
+
+**A `cd` also drifts the session's working directory, and that costs more than a prompt.** An agent whose
+frontmatter sets `memory: project` resolves "project" from the working directory, so spawning one while cwd
+sits inside a subdirectory creates an orphaned `.claude/agent-memory/<agent>/` tree *there* — nothing reads
+it, and it silently diverges from the versioned tree at `claude-workspace/.claude/agent-memory/`. Five such
+trees had accumulated under `.claude/skills/` (observed 2026-09-10 — under `skills/`, `refine-rfc/`,
+`inspect-doc/`, `ingestion-health/` and `pr-review/references/`; all empty, all removed). Each held exactly
+the agents that skill spawns, which is the fingerprint of cwd drift. Keep the working directory at the repo
+root and pass absolute paths.

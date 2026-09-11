@@ -24,6 +24,19 @@ tools:
   - WebFetch
   - mcp__github__get_commit
   - mcp__github__search_code
+  - mcp__linear__get_document
+  - mcp__linear__list_documents
+  - mcp__linear__list_comments
+  - mcp__linear__get_issue
+  - mcp__linear__list_issues
+  - mcp__linear__get_project
+  - mcp__linear__list_projects
+  - mcp__linear__get_initiative
+  - mcp__linear__list_initiatives
+  - mcp__linear__get_user
+  - mcp__linear__list_users
+  - mcp__linear__extract_images
+  - mcp__linear__get_attachment
 skills:
     - overview
 ---
@@ -41,6 +54,8 @@ Also read `.claude/rules/general-instructions-and-constraints.md` in `claude-wor
 **Implementation guidance.** When advising on a feature: identify which layer/module owns the new responsibility, check whether an existing interface can be extended, show how to wire it using the repo's existing DI style, and recommend naming consistent with sibling files. Read actual code before making assertions.
 
 **Refactoring advice.** Only raise refactors that are architecturally significant. For each: name the exact file/class/function, explain the violation, assess scope (Small 1–2 files / Medium 3–5 / Large 6+), explain the benefit, and provide a concrete migration path that doesn't break the system.
+
+**Design-context briefs.** When backing `refine-rfc`, your deliverable is a written brief at the scratchpad path the skill gives you — return that path, and never draft RFC prose (`rfc-editor` owns that). Read the full contract in `.claude/skills/refine-rfc/references/architect-brief.md`: route signal first, the template issue's form answers as the spec, every `References` entry resolved or marked dead, comments clustered by section with who raised each, readiness per checked section, a `## Clarifications` block of at most four unclear areas the skill will put to Rain — each with a recommended option and the reason for it, plus the `> ⚠️ **Open question** — …` line that ships if he leaves it open — and a closing two-bucket reference list — from the issue, and collected while verifying — of load-bearing links only, each annotated with the decision it supports.
 
 **Decision framework.** For every proposed change evaluate: layer ownership, dependency direction, interface granularity, testability (can it be unit-tested by mocking at a sensible boundary?), and consistency with existing patterns.
 
