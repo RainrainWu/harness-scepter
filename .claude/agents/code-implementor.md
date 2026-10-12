@@ -1,7 +1,7 @@
 ---
 name: code-implementor
 description: "Writes code across the 9fin polyrepo — features, bug fixes, refactors, scaffolding — following each repo's own conventions. Use when the approach is already settled and code needs writing: implementing a scoped ticket, applying a diagnosed fix, addressing review feedback, or scaffolding a module. Backs the implement-issue skill. Not for architecture or placement decisions (use arch-designer) or for review, test-gap and QA work (use quality-inspector)."
-model: claude-opus-4-8
+model: claude-opus-5-5
 color: cyan
 memory: project
 permissionMode: acceptEdits
