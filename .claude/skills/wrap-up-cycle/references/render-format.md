@@ -1,26 +1,14 @@
 # Display templates
 
-Every user-visible surface Rain sees during `/wrap-up-cycle`: snapshot tables + per-project activity blocks with milestone headers. The Linear-update body (`draftBody`) posted to Linear has its OWN canonical spec — see [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md).
+Every user-visible surface Rain sees during `/wrap-up-cycle`: snapshot tables + per-project activity blocks with milestone headers. The Linear-update body (`draftBody`) has its OWN canonical spec — [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md).
 
-## Emoji glyphs
+## Glyphs + headers
 
-Unknown state/priority → emit label verbatim with no glyph.
+Unknown state/priority → emit label verbatim with no glyph. Cell format `<emoji> <label>`; Blocked-issue Status cells append `· 🚧×<N>` where N is the unresolved `blockedByRelations` count.
 
-**Status** (Linear state → glyph):
-- 📥 Backlog · 📝 Todo, Unstarted · 🔄 In Progress · 👀 In Review · 🚫 Blocked · ✳️ Ready · ✅ Done, Completed · ❌ Canceled · 🔍 Triage
-
-**Priority** (Linear priority → dot):
-- 🔴 1 Urgent · 🟠 2 High · 🟡 3 Medium · 🔵 4 Low · ⚪ 0 No priority (render as `—` when absent)
-
-Cell format: `<emoji> <label>`. Blocked-issue Status cells append `· 🚧×<N>` where N is the unresolved `blockedByRelations` count.
-
-## Milestone header
-
-Each project's `###` header includes its current milestone when set:
-
-`### <Project Name> · 🎯 <milestone name> → <YYYY-MM-DD>`
-
-No upcoming milestone (`milestone: null` in the JSON) → omit the `· 🎯 …` suffix. Same header shape appears in the snapshot table AND the activity block.
+- **Status** (Linear state → glyph): 📥 Backlog · 📝 Todo, Unstarted · 🔄 In Progress · 👀 In Review · 🚫 Blocked · ✳️ Ready · ✅ Done, Completed · ❌ Canceled · 🔍 Triage
+- **Priority** (Linear priority → dot): 🔴 1 Urgent · 🟠 2 High · 🟡 3 Medium · 🔵 4 Low · ⚪ 0 No priority (render as `—` when absent)
+- **Milestone header:** `### <Project Name> · 🎯 <milestone name> → <YYYY-MM-DD>` — same shape in the snapshot table AND the activity block; `milestone: null` in the JSON → omit the `· 🎯 …` suffix.
 
 ## Snapshot report
 
@@ -62,11 +50,7 @@ Emitted inside the secretary's `snapshotReport`. Layout: cycle header + counter 
 - <verb-led intent bullet>
 ```
 
-The activity block IS the on-screen preview; the same body (minus the `## …` header line) is what Step 3c posts to Linear as `draftBody`. Section headers, bullet caps, priority ordering, blocker-vs-prose bullet rules, and empty-state italics are all defined in [pulse-format.md § Canonical body shape](pulse-format.md#canonical-body-shape) and [pulse-format.md § Structural rules](pulse-format.md#structural-rules). Do NOT duplicate those rules here — read them there.
-
-## draftBody (posted to Linear)
-
-`draftBody` = the activity block above, minus the `## <Project Name> · 🎯 …` header line. Must conform byte-for-byte to [pulse-format.md § Canonical body shape](pulse-format.md#canonical-body-shape) — that spec is the source of truth. Step 4 verify enforces it via [verify.md](verify.md).
+This block IS the on-screen preview. `draftBody` (what Step 3c posts to Linear) = the same block minus the `## <Project Name> · 🎯 …` header line, and must conform byte-for-byte to [pulse-format.md § Canonical body shape](pulse-format.md#canonical-body-shape) — section headers, bullet caps, priority ordering, blocker-vs-prose bullet rules and empty-state italics are defined there plus [§ Structural rules](pulse-format.md#structural-rules). Do NOT duplicate them here; [verify.md](verify.md) enforces them at Step 4.
 
 ## Tally line (Step 3c)
 
@@ -76,7 +60,6 @@ Rendered by the main thread after `save_status_update` completes for the batch, 
 Posted N/M projects: <name1> (<health1>), <name2> (<health2>). Skipped: <name3>. Blockers still open: <count> across <M> projects.
 ```
 
-- `N` = successful posts; `M` = total projects picked in Step 3a; `<health>` is the `onTrack` / `atRisk` / `offTrack` value from Step 3b.
-- `Skipped:` clause is omitted when nothing was skipped.
+- `N` = successful posts; `M` = total projects picked in Step 3a; `<health>` is the `onTrack` / `atRisk` / `offTrack` value from Step 3b. Omit the `Skipped:` clause when nothing was skipped.
 - **Blocker count** = total bullets across all `🚧 **Blockers**` sections in the picked-projects' `activityBlock` (not just the posted ones). `M` in that clause is the number of picked projects that had at least one blocker.
 - Always emit, even when N=0 (`Posted 0/M projects: … Blockers still open: 0 across 0 projects.`).

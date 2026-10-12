@@ -19,7 +19,7 @@ metadata:
 
 # Wrap Up Cycle
 
-Snapshot the current Retrieval cycle, then optionally draft + post Linear status updates for whichever projects Rain picks, then optionally verify what was posted. Retrieval-only.
+Snapshot the current Retrieval cycle, then optionally draft + post Linear status updates for whichever projects Rain picks; anything posted is then verified unconditionally. Retrieval-only.
 
 ## Fixed scope
 
@@ -38,13 +38,13 @@ Snapshot the current Retrieval cycle, then optionally draft + post Linear status
 - [read-linear.md](references/read-linear.md) — MCP call catalog + secretary return contract.
 - [pulse-format.md](references/pulse-format.md) — canonical Linear-update format (buckets, aggregation, structural rules).
 - [render-format.md](references/render-format.md) — snapshot + activity block templates, emoji glyphs, tally line.
-- [verify.md](references/verify.md) — Step 4 workflow, benchmarks, report format.
+- [verify.md](references/verify.md) — Step 4 read call, benchmarks, report format, failure modes.
 
 ## Main thread
 
 ### Step 1 — Spawn the secretary
 
-`Agent { subagent_type: secretary, run_in_background: true, description: "Wrap-up-cycle: fetch Retrieval snapshot + activity", prompt: "Execute Step 1 — Fetch of /Users/rainwu/Repositories/9fin/.claude/skills/wrap-up-cycle/references/read-linear.md, aggregate per pulse-format.md#buckets--aggregation, render each draftBody per pulse-format.md#canonical-body-shape and snapshot/activity blocks per render-format.md. Return the JSON blob defined in read-linear.md § Return contract — no fences, no preamble." }`.
+`Agent { subagent_type: secretary, run_in_background: true, description: "Wrap-up-cycle: fetch Retrieval snapshot + activity", prompt: "Execute Step 1 — Fetch of /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/references/read-linear.md, aggregate per pulse-format.md#buckets--aggregation, render each draftBody per pulse-format.md#canonical-body-shape and snapshot/activity blocks per render-format.md. Return the JSON blob defined in read-linear.md § Return contract — no fences, no preamble." }`.
 
 Ack: `Kicked off background cycle scan — I'll relay the snapshot when it lands.` End turn.
 
@@ -79,5 +79,5 @@ Format-side in [pulse-format.md](references/pulse-format.md#format-side-failure-
 | Situation | Action |
 |---|---|
 | Secretary JSON has `"error"` | Surface verbatim; stop; no picker |
-| `save_status_update` errors on one project | Surface; skip project; continue; still offer Step 4 for successful posts |
-| Zero posts landed in Step 3c | Emit tally; do NOT offer Step 4 |
+| `save_status_update` errors on one project | Surface; skip project; continue; still run Step 4 for successful posts |
+| Zero posts landed in Step 3c | Emit tally; do NOT run Step 4 |

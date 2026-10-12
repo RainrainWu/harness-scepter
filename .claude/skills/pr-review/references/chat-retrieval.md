@@ -4,7 +4,7 @@
 >
 > **Delivery:** the source prompt posts to GitHub (`gh pr comment`, inline comments). The `pr-review` skill is **read-only** — render this review **in chat**, keeping the checklist/verdict format below. Don't post anything.
 
-Review a `chat-retrieval` PR against these focus areas. This is the primary frame; layer the matching PR-type rubric (Type 1/2/3 in `review-rubrics.md`) on top for extra depth. Recall the repo's `chat` / `retrieval` / `common` split — respect that layering.
+Review a `chat-retrieval` PR against these focus areas. This is the primary frame; layer the matching `type-*.md` rubric on top for extra depth, under the shared frame in `review-rubrics.md`. Recall the repo's `chat` / `retrieval` / `common` split — respect that layering.
 
 ## Focus areas
 

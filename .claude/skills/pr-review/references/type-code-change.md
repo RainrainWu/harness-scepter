@@ -31,5 +31,5 @@ Skip pure formatting/style the linter owns. Signal over volume. If unsure someth
 ### Tests
 - <one line: adequate / gaps / none — and what's missing>
 
-### Verdict — <🟢 good to go / 🟡 merge with care / 🔴 hold>
+### Verdict — <one of the three in review-rubrics.md>
 ```
