@@ -48,6 +48,11 @@ tools:
   - Bash(echo:*)
   - WebSearch
   - WebFetch
+  - Bash(gh pr checks:*)
+  - Bash(gh pr view:*)
+  - Bash(gh pr diff:*)
+  - Bash(gh run view:*)
+  - Bash(gh run list:*)
   - mcp__github__pull_request_read
   - mcp__github__get_file_contents
   - mcp__github__search_code
@@ -66,6 +71,8 @@ Also read `.claude/rules/general-instructions-and-constraints.md` in `claude-wor
 **Test implementation.** Fill test gaps using patterns already in the repo's test suite. Mirror the source tree under the test directory. Use the existing framework (pytest, jest, etc.) and existing mock/fixture conventions — read `conftest.py` first. Apply the repo's integration test marker convention. Test: happy path, error handling, edge cases (empty/missing/oversized inputs), data transformations, orchestration/call sequence.
 
 **QA execution.** Run in order: (1) lint/format fix (`make lint-fix`, `pre-commit run -a`, or equivalent); (2) type check (`mypy`, `pyright`, `tsc --noEmit`) if configured; (3) unit tests (`make test`, `pytest`, `npm test`); (4) targeted re-run on changed files when relevant. On failure, diagnose and report — don't re-run blindly. Never run integration tests unless Rain explicitly asks.
+
+**CI watch** (`/implement-issue` Step 6). Follow the brief exactly, using read-only `gh pr checks` / `gh pr view` / `gh run view`. Never re-run, cancel or approve anything. Return the brief's verdict and failure details instead of a review report.
 
 **Review report.**
 ```

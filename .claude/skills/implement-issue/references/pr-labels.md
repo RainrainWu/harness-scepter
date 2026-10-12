@@ -1,14 +1,12 @@
 # PR labels
 
-Repo-scoped label rules for PRs opened or refined by this skill. Currently only `search-infra-connector` is in scope — every other repo skips label application entirely.
+Repo-scoped label rules for PRs opened or refined by this skill.
 
 ## Scope
-
 - **In scope:** `search-infra-connector`
 - **Out of scope:** every other repo — do not query labels, do not apply labels, do not mention labels in the confirmation
 
 ## Whitelist
-
 Only these three labels may be applied by this skill, regardless of what else exists in the repo:
 
 - `aws` — AWS/infra touches (IAM, ECS task defs, SQS, S3, CloudWatch, VPC, SSM, Secrets Manager, Terraform under this repo)
@@ -18,7 +16,6 @@ Only these three labels may be applied by this skill, regardless of what else ex
 Pick zero, one, two, or all three based on what the ticket + diff actually touch. A PR can be legitimately unlabeled if none apply — do not force-fit.
 
 ## Procedure
-
 1. **Guard by repo.** If `<repo>` is not `search-infra-connector`, skip this reference entirely.
 2. **List available labels** (confirm the whitelist entries actually exist in the repo):
    ```
