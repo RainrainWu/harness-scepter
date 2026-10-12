@@ -1,31 +1,27 @@
 ---
 name: sic-renovate-uv-version-blind-spot
-description: search-infra-connector Renovate uv Docker-tag bumps drift from the CI uv_version pins because Renovate only tracks the image-ref syntax, not the workflow input string
+description: search-infra-connector pins uv in two places and Renovate only sees one — the Dockerfile image tag climbs on its own (0.13.0 since #426) while seven workflows' uv_version action inputs stay frozen on 0.11.x, so CI and the Docker build parse uv.lock with different strictness.
 metadata:
   type: reference
   repo: search-infra-connector
 ---
 
-Renovate opens a PR per patch bump of `ghcr.io/astral-sh/uv:X.Y.Z` in `docker/Dockerfile.ingestion`'s
-`COPY --from=` line (that's the only Dockerfile pin — `docker/Dockerfile.otel` doesn't reference uv).
-As of PR #359 (2026-08-28) that tag was at 0.12.7, having climbed there one patch/minor PR at a
-time from 0.12.0 (#306) through 0.12.1/#314, 0.12.2/#322, 0.12.5/#334, 0.12.6/#353.
+`uv` is pinned in two places that drift apart by construction:
 
-Meanwhile `.github/workflows/on-pr.yml` (two jobs, lines ~16 and ~41), `deploy-staging.yml:33`,
-and `deploy-prod.yml:50` each hardcode `uv_version: 0.11.x` as a plain string input to the reusable
-`9fin/gha-python/setup-python-uv@v1` action. Renovate's regex/docker managers don't parse that
-string as a version reference the way they parse an image tag, so **it never opens a PR for it** —
-these pins have quietly drifted ~7 releases behind the Docker image and nobody noticed because CI
-stays green (the workflows don't cross-check against the Dockerfile).
+- `docker/Dockerfile.ingestion`'s `COPY --from=ghcr.io/astral-sh/uv:X.Y.Z` — the only Dockerfile
+  reference, bumped by Renovate every release (0.13.0 since #426, merged 2026-10-12).
+- `uv_version:` inputs to `9fin/gha-python/setup-python-uv@v1` — 13 pins across 7
+  `.github/workflows/*.yml` files, all 0.11.7 or 0.11.14 on 2026-10-12. A **plain string** that
+  Renovate's docker/regex managers do not parse, so it never opens a PR for it.
 
-**Why it matters:** uv 0.12.1 switched to a canonical/stricter TOML lockfile parser by default
-(per the 0.12.0 changelog). CI running 0.11.x and the Docker build running 0.12.x are therefore
-parsing `uv.lock` with different strictness — a lockfile edit that passes `uv sync` in CI (0.11.x)
-is not guaranteed to pass the Docker build's `uv sync --frozen` (0.12.x), or vice versa. No incident
-observed yet as of this writing; flagged as a should-fix, not a blocker, on individual patch-bump PRs.
+`pyproject.toml` has no `[tool.uv] required-version` and the Makefile invokes bare `uv` from
+`PATH`, so nothing else constrains or cross-checks the two.
 
-**How to apply:** on any future `ghcr.io/astral-sh/uv` Renovate PR here, check whether the CI
-`uv_version` pins have also moved recently. If the gap keeps widening, the real fix is a Renovate
-custom-manager regex for the `uv_version:` workflow env vars (or dropping the redundant pin and
-letting `setup-python-uv` read the Dockerfile's tag) — that's a repo-owner follow-up, not something
-a single dependency-bump PR should absorb. Cross-ref [[reference_search-infra-connector-inspection-guide]].
+**Why it matters:** uv 0.12.1 switched to a stricter canonical TOML lockfile parser by default, so
+CI (0.11.x) and the Docker build (0.12+) parse `uv.lock` with different strictness — a lockfile edit
+passing `uv sync` in CI is not guaranteed to pass the Docker build's `uv sync --frozen`, or vice versa.
+
+**How to apply:** on any `ghcr.io/astral-sh/uv` Renovate PR here, report whether the CI pins moved —
+as a pre-existing condition, not something a mechanical bump PR should absorb. The fix (a Renovate
+custom-manager regex for `uv_version:`, or dropping the redundant pin) is a repo-owner follow-up.
+Re-count pins with `git grep -n "uv_version: 0" origin/main -- .github`.

@@ -1,5 +1,9 @@
 - [No clarifying questions in .claude/](feedback_no_clarifying_questions_in_claude_dir.md) — for config work under `.claude/`, don't use AskUserQuestion; use judgment and let Rain redirect if wrong
-- [PR comments stay one line](feedback_pr_comments_stay_one_line.md) — bot comments on PRs are attribution heading + one line; detail goes in chat, the commit, or an inline thread
+- [PR comments stay one line](feedback_pr_comments_stay_one_line.md) — PR summary comments are strictly one line; detail belongs in the per-thread replies
+- [Commit messages one line](feedback_commit_messages_one_line.md) — strictly one line, no body; a single `-m`, never `-F`/heredoc/second `-m`
+- [PR body: Summary + References only](feedback_pr_body_two_sections_only.md) — 2 sections, 3 points each, no reviewer notes or post-merge sections; verified by the Body shape check
+- [Never tag people in writes](feedback_never_tag_people_in_writes.md) — no @-mentions/user-links in Linear or GitHub writes; leave owner cells (e.g. RACI) empty for Rain, not `TBD`
 - [Reports terse, no repeated figures](feedback_reports_terse_no_repeats.md) — one sentence per takeaway, each number shown once, framed as "does it work"; prune non-actionable signals
 - [Official docs over account probing](feedback_prefer_official_docs_over_account_probing.md) — for "is X available in region Y", read AWS docs; use live reads only for our own access/config
 - [RTV-1215 siglip2 scheme decisions](project_rtv_1215_siglip2_scheme_parked.md) — index-only scope, dims 1152, dot_product; plus the prod-mapping trap and the PutObject clobber hazard
+- [Langfuse staging on EKS](project_langfuse_staging_spinup_parked.md) — live at langfuse.staff.9sta.dev with JumpCloud SSO; open liveness-probe boot race + chart-value traps

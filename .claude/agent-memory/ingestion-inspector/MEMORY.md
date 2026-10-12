@@ -1,3 +1,3 @@
-- [ES proxy index sorts last](project_es-proxy-sorts-last.md) — scan-es-indexes.sh's "last" partition field is wrong on indexes with a `-proxy` base index; cross-check against volume-by-year
+- [ES proxy index sorts last](reference_es-proxy-sorts-last.md) — scan-es-indexes.sh's "last" partition field is wrong on indexes with a `-proxy` base index; cross-check against volume-by-year
 - [ES alias existence probe](reference_es-alias-existence-probe.md) — `_cat/aliases` returns 200+`[]` for a missing alias; use `_resolve/index` to test reachability
 - [S3 tag charset sanitisation](reference_s3-tag-charset-sanitisation.md) — S3 strips characters like parentheses from tag values, so tag-vs-ES string diffs can be false

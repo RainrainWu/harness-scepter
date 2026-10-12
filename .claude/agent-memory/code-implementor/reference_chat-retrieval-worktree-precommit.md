@@ -1,32 +1,28 @@
 ---
 name: chat-retrieval-worktree-precommit
-description: In a fresh chat-retrieval worktree `make pre-commit` fails on CodeArtifact auth; run pre-commit from the primary clone's .venv instead
+description: Run `make install` in a chat-retrieval worktree before `make pre-commit` — import-linter fails on a borrowed or half-built venv, and a CodeArtifact 401 is the one case that forces the fallback
 metadata:
   type: reference
   repo: chat-retrieval
 ---
 
-`make -C <worktree> pre-commit` runs `uv run --active pre-commit run --all-files`. In a
-fresh worktree there is no `.venv`, so uv tries to sync the workspace and dies on
-`nf-agent-skills` / `question-categorisation` (CodeArtifact 401) — an agent with no
-cloud-write permission cannot mint the token.
+`make -C <worktree> pre-commit` runs `uv run --active pre-commit run --all-files`, so run
+`make -C <worktree> install` first. Without a worktree-local `.venv`, `import-linter` is the
+hook that breaks: `Failed to spawn: lint-imports` when borrowing the primary clone's venv via
+`VIRTUAL_ENV`, and `Package 'chat' is a namespace package (see PEP 420)` when the worktree's own
+`.venv` is half-built — in that state `import chat` silently resolves to the **primary clone's**
+`chat/`. Check `site-packages` holds more than `common.pth` before believing a venv; read the
+namespace-package error as "venv incomplete", never as a repo problem.
 
-Workaround that keeps the same hook set: run the primary clone's already-synced
-pre-commit binary with cwd set to the worktree, via a scratchpad script (Bash calls
-must not `cd … &&`):
+**Never assert a hook count.** The set grows (16 on 2026-09-07, 17 on 2026-09-22). Read the
+trailing `Failed` lines and require every hook green; a total proves nothing.
 
-```
-cd <worktree>
-export VIRTUAL_ENV=/Users/rainwu/Repositories/9fin/chat-retrieval/.venv
-"$VIRTUAL_ENV/bin/pre-commit" run --files <changed paths>
-```
+The only failure that forces the fallback is a CodeArtifact 401 on `nf-agent-skills` /
+`question-categorisation` — an agent cannot mint that token. Then run the primary clone's
+pre-commit binary with cwd set to the worktree (one hook short, `import-linter`), via a
+scratchpad script exporting
+`VIRTUAL_ENV=/Users/rainwu/Repositories/9fin/chat-retrieval/.venv`, with the files staged.
+Delete the half-built `.venv` the failed `make` leaves behind. Terraform-only changes are
+unaffected either way.
 
-Stage the files first — pre-commit's `--files` is happier with tracked paths. Delete the
-half-built `.venv` the failed `make` leaves in the worktree.
-
-The `import-linter` hook then fails on its own (`Failed to spawn: lint-imports`) because it
-declares `language: system` and re-triggers a uv sync in the worktree — environmental, not a
-code finding, and it recreates `.venv`, so clean up again after the run. Terraform-only
-changes are unaffected: `terraform_fmt` / `terraform_tflint` / `terraform_trivy` all run fine.
-
-Related: [[sic-precommit-needs-uv-sync]], [[gh-active-account-lacks-9fin-access]].
+Related: [[bash-tool-environment-traps]], [[sic-precommit-needs-uv-sync]].
