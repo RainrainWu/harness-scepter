@@ -1,25 +1,25 @@
 ---
 name: chat-retrieval-rds-aws-managed-kms-exception
-description: All four chat-retrieval RDS instances are hardcoded into tfm-aws-rds-postgres's aws_managed_key_exception list, so they keep the AWS-managed KMS key and the module creates no CMK for them - a known debt tracked by PLA-48, not a misconfiguration to flag.
+description: The four prod chat-retrieval RDS instances are hardcoded into tfm-aws-rds-postgres's prod-only aws_managed_key_exception allowlist, so they stay on the AWS-managed KMS key — known debt tracked by PLA-48, not a finding. Staging is not allowlisted, and renaming a prod DB silently drops it off.
 metadata:
   type: reference
   repo: chat-retrieval
 ---
 
-`__locals.tf` in `9fin/tfm-aws-rds-postgres` carries `aws_managed_key_dbs_prod` /
-`aws_managed_key_dbs_staging` allowlists, identical in both envs, and **all four chat-retrieval
-databases are on them**: `chat-db`, `chat-replica-db`, `arize-phoenix-db`,
-`arize-phoenix-replica-db` (alongside `financials-service-db`, `questions-api-service-db`).
+`__locals.tf` in `9fin/tfm-aws-rds-postgres` (tag `v1`, checked 2026-10-12) lists
+`chat-db`, `chat-replica-db`, `arize-phoenix-db`, `arize-phoenix-replica-db` (plus
+`financials-service-db`, `questions-api-service-db`) in **`aws_managed_key_dbs_prod` only**;
+`aws_managed_key_dbs_staging` holds just the latter two. So chat-retrieval's **staging** DBs get a
+module CMK; only prod is the exception.
 
-For a listed identifier, `kms_key_id = var.kms_key_id != null || local.aws_managed_key_exception ?
-var.kms_key_id : aws_kms_key.rds[0].arn` — so with no explicit key the module resolves to `null` and
-creates **no** `aws_kms_key.rds`, leaving the instance on the AWS-managed key.
+`kms_key_id = var.kms_key_id != null || local.aws_managed_key_exception || var.replicate_source_db != null ? var.kms_key_id : aws_kms_key.rds[0].arn`
+— an allowlisted instance with no explicit key resolves to `null` and stays on the AWS-managed key.
+A **replica** also gets `null` regardless of the allowlist, inheriting its source's key as AWS
+requires.
 
-**How to apply:** don't raise "this DB isn't using a CMK" as a finding on these four — it is
-deliberate, documented debt from an import, tracked at
-https://linear.app/9fin/issue/PLA-48. The matching is on `local.identifier`
-(`"${service_name}-db"` unless `identifier_override`), so **renaming a service or changing its
-identifier silently drops it off the allowlist** and the next apply would create a CMK and attempt
-to re-encrypt. That is the change worth flagging. Verified at `v1` = `4d01876`, 2026-08-31.
+**How to apply:** don't raise "this prod DB isn't using a CMK" on these four — deliberate, documented
+debt from an import (https://linear.app/9fin/issue/PLA-48). Do flag a rename: matching is on
+`local.identifier` (`"${service_name}-db"` unless `identifier_override`), so renaming a prod primary
+silently drops it off the allowlist and the next apply creates a CMK and attempts to re-encrypt.
 
 Related: [[rds-storage-alarm-coupling]], [[tfm-aws-rds-postgres-parameter-group-facts]].

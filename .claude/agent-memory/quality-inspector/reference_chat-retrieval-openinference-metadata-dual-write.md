@@ -1,28 +1,25 @@
 ---
 name: chat-retrieval-openinference-metadata-dual-write
-description: chat-retrieval's chat_trace_context() writes trace attribution twice on purpose — as a single JSON `metadata` context-var for OpenInference child spans, and as separate dotted `metadata.<key>` attributes on the manually-created root span. Not a collision.
+description: chat-retrieval's chat_trace_context() must write each trace attribute twice — OpenInference using_attributes() reaches only instrumented child spans, never the raw root span — so a field added to only one channel silently vanishes from half the trace.
 metadata:
   type: reference
   repo: chat-retrieval
 ---
 
-In `chat/src/chat/core/telemetry.py`, `using_attributes(metadata={...})` (openinference
-`instrumentation/_attributes.py`) only sets a context var read by **instrumented** span-creation
-code (e.g. the OpenAI Agents instrumentor); it serialises the whole dict to one span attribute
-literally named `"metadata"` (`SpanAttributes.METADATA == "metadata"`, confirmed by reading
-`openinference/semconv/trace/__init__.py` in the synced venv). It is picked up by **child** spans
-created inside the `with using_attributes(...)` block.
+In `chat/src/chat/core/telemetry.py`, `using_attributes(...)` only sets a **context var** read by
+*instrumented* span-creation code (e.g. the OpenAI Agents instrumentor); its `metadata=` dict is
+serialised to one child-span attribute literally named `"metadata"`. The root span is a raw
+`tracer.start_as_current_span(...)`, so nothing from `using_attributes` attaches to it — the
+in-code comment says "both are required".
 
-The root span here is a raw `tracer.start_as_current_span(...)` call, not instrumented — context
-vars from `using_attributes` never attach to it. That's why the function *also* calls
-`span.set_attribute("metadata.<key>", ...)` directly for each field (tenant_id/agent_id/
-template_id/context) — dotted keys, one per field, flattened onto the root span only.
+Shape on `main` (2026-10-12): the root span gets explicit `session.id`, `user.id`, `input.value`,
+`metadata.context` (JSON string), `agent.id` plus the `execution_attributes` dict
+(`agent.execution_backend`, `agentcore.runtime.arn`, `service.version`, `run_mode`). Children get
+`session_id`/`user_id` and one `metadata` JSON blob holding execution attributes, `template_id`,
+`team`, `tenant_id` and structured `context`. A third channel, `_using_execution_context(...)`,
+carries Langfuse enrichment. So `tenant_id`/`template_id`/`team` are **child-only** today — deliberate
+or not, check before assuming the root carries them.
 
-So a root span carries `metadata.tenant_id`, `metadata.agent_id`, `metadata.template_id` (three
-separate string attributes); its children carry one `metadata` attribute holding the JSON-dumped
-dict of the same fields. No overwrite, no double-counting — verified against
-`chat/tests/unit/core/test_telemetry.py::test_agent_attribution_on_root_span_and_propagated_to_children`,
-which asserts both shapes in the same test. Any new field added to this function's attribution
-should follow the same dual-write shape unless there's a reason to diverge — check both the root
-span's dotted attributes and `get_attributes_from_context()`'s `metadata` key when reviewing an
-addition here.
+**How to apply:** when a diff adds or moves an attribution field, check every channel it should
+reach (root `set_attribute`, `using_attributes` metadata, enrichment dict). A field present in only
+one is the failure mode, and it is silent.
