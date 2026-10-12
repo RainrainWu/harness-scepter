@@ -31,6 +31,7 @@ Shared rules:
 - Cite `file:line` so points are actionable; line numbers from the diff hunks.
 - Omit severity sections with no findings. Zero findings → "No blocking or should-fix issues — looks mergeable." plus any nits.
 - Lead with CI if it's failing.
-- Verdict (`🟢 good to go` / `🟡 merge with care` / `🔴 hold`): always pair 🔴 with a concrete resolution; draft as inline suggestion when the fix is line-local (see `suggestions.md`).
+- **Output frame — every `type-*.md` rubric:** a `## <kind> review — 9fin/<repo> #<num>` title, a meta line `<author> · <base> ← <head> · CI: <pass/fail/pending>` (plus type-specific extras), then the type's sections, and `### Verdict` last.
+- Verdict vocabulary (`🟢 good to go` / `🟡 merge with care` / `🔴 hold`) is defined here and referenced from the type rubrics: always pair 🔴 with a concrete resolution; draft as inline suggestion when the fix is line-local (see `suggestions.md`).
 - Keep the review under ~50–55 lines. For large PRs, cover the highest-risk files and note what was skipped.
 - Don't invent bugs — "no evidence of issue X" is a valid finding; state it as such.

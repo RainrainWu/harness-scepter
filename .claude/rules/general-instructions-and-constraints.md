@@ -12,11 +12,25 @@ Always generate the command or script and present it to the user. The user decid
 
 ---
 
-## 2. Agent Markdown File Length
+## 2. Markdown File Length — Agents and Skills
 
-When creating or modifying agent `.md` files (under `.claude/agents/`), the body — everything after the YAML frontmatter (description + tools/permissions) — must not exceed 65 lines.
+The body — everything after the YAML frontmatter — must not exceed **65 lines** in:
 
-If a change would push the body past 65 lines, extract the excess into a separate file (e.g. `.claude/agents/references/<agent-name>-<topic>.md`) and link to it.
+- agent files under `.claude/agents/`
+- skill files under `.claude/skills/`, both `SKILL.md` and everything in `references/`
+
+Frontmatter does not count. A reference file with no frontmatter is measured whole.
+
+If a change would push a body past 65 lines, extract the excess into a separate file
+(`.claude/agents/references/<agent>-<topic>.md`, or a new `references/<topic>.md` in the skill)
+and link to it.
+
+**Compress, never amputate.** The limit is met by removing repetition across files,
+over-explanation, worked examples that a sentence covers, meta-narration ("note that", "this is
+important") and hedging — not by dropping a requirement, a literal path or command shape, a
+threshold, or a gotcha with a silent failure mode. Where two files need the same rule, state it
+once where it is enforced and cross-reference. If a file cannot reach 65 lines without losing a
+requirement, say so and leave it over rather than cutting the requirement.
 
 ---
 

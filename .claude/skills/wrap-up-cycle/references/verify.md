@@ -1,12 +1,12 @@
 # Verification workflow
 
-Step 4 of `/wrap-up-cycle`. Opt-in — only runs when the user answers `Yes` at the `AskUserQuestion { header: "Verify?" }` gate in [SKILL.md § Step 4](../SKILL.md#step-4--verify-posted-updates-opt-in).
+Step 4 of `/wrap-up-cycle`. Runs unconditionally whenever Step 3c posted at least one update — no gate, no user prompt ([SKILL.md § Step 4](../SKILL.md#step-4--verify-posted-updates-always)).
 
 This file specifies HOW to fetch and check. The format being checked lives in [pulse-format.md](pulse-format.md). Flow control lives in [SKILL.md](../SKILL.md). No writes ever — verify only reads and reports.
 
 ## Read call (per posted project)
 
-`mcp__linear__get_status_updates` (schema drift — use `type` + `project`, NOT `projectId`; see [read-linear.md § Step 4](read-linear.md#step-4--verify-main-thread) for the same note on the write path):
+`mcp__linear__get_status_updates` (schema drift — use `type` + `project`, NOT `projectId`; same note on the write path in [read-linear.md § Step 3](read-linear.md#step-3--write-main-thread)):
 
 - `type`: `"project"`.
 - `project`: uuid captured from the Step 3c write.
@@ -42,7 +42,7 @@ Trailing summary line:
 
 | Situation | Action |
 |---|---|
-| Step 4 offered, user picks `No` | End turn silently after tally; no verification block |
+| Step 3c posted zero updates | Step 4 does not run at all — tally only |
 | `get_status_updates` returns empty list | Mark project `❌ not found`; continue with the other projects |
 | `get_status_updates` errors on one project | Print `❌ read failed: <error>` for that project; continue with the rest |
 | Verification finds format violations | Report only; do NOT re-post; do NOT auto-fix — the reporting is the whole point of this step |

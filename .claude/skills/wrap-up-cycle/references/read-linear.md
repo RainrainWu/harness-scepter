@@ -1,6 +1,6 @@
 # Linear MCP call catalog
 
-Every Linear touch in `/wrap-up-cycle`. ONE background secretary spawn does all reads (Step 1); the main thread does the one write (Step 3). Aggregation lives in [pulse-format.md](pulse-format.md); rendering in [render-format.md](render-format.md).
+Every Linear touch in `/wrap-up-cycle`. ONE background secretary spawn does all reads (Step 1); the main thread does the one write (Step 3) and the Step 4 verify read — that read call is specified in [verify.md § Read call](verify.md#read-call-per-posted-project), not here. Aggregation lives in [pulse-format.md](pulse-format.md); rendering in [render-format.md](render-format.md).
 
 ## Step 1 — Fetch (secretary)
 
@@ -50,7 +50,7 @@ Capture ONE fresh `Europe/London` ISO 8601 timestamp for this write batch — re
 bash /Users/rainwu/Repositories/9fin/claude-workspace/.claude/skills/wrap-up-cycle/scripts/london-timestamp.sh
 ```
 
-Read the timestamp literal (e.g. `2026-07-13T14:22:07+01:00`) from stdout. Then, for each approved project, substitute the `{{ISO timestamp}}` placeholder in the secretary's `draftBody` with that literal value — this gives you the **finalized body**. Keep the finalized body in memory for Step 4 byte-identity comparison.
+Read the timestamp literal (e.g. `2026-07-13T14:22:07+01:00`) from stdout. For each approved project, substitute the `{{ISO timestamp}}` placeholder in the secretary's `draftBody` with that literal value — this gives the **finalized body**. Keep it in memory for Step 4 byte-identity comparison.
 
 `mcp__linear__save_status_update` — one call per approved project. Required arg shape (schema drift note: this MCP tool uses `type` + `project`, NOT `projectId`):
 
@@ -60,15 +60,3 @@ Read the timestamp literal (e.g. `2026-07-13T14:22:07+01:00`) from stdout. Then,
 - `body`: the **finalized body** (heading line with real timestamp + secretary bullets). Never re-render or edit the bullets — only substitute the timestamp placeholder.
 
 Capture the returned URL, `id`, and `createdAt` for the tally + Step 4 verification handoff. Never call `update_*` or `delete_*` variants — this skill only creates new updates.
-
-## Step 4 — Verify (main thread)
-
-Only runs when the user opts in at the Step 4 gate in [SKILL.md § Step 4](../SKILL.md#step-4--verify-posted-updates-opt-in). The full workflow — checks, benchmarks, report format, failure modes — lives in [verify.md](verify.md); this section only documents the read call.
-
-`mcp__linear__get_status_updates` (same schema drift as `save_status_update` — use `type` + `project`, NOT `projectId`):
-
-- `type`: `"project"`.
-- `project`: uuid from the Step 3 write.
-- `limit`: 3 (most recent is enough; buffer in case someone else posted concurrently).
-
-Match the update by `id` captured from Step 3; fall back to most-recent-by-`createdAt` if the returned list doesn't include that `id`. Extract `body`, `health`, `createdAt` and hand off to the checks in [verify.md § Benchmarks](verify.md#benchmarks). No writes — never call `update_*` / `delete_*` to "fix" a bad post.

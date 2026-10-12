@@ -1,6 +1,6 @@
 # Linear update format
 
-The canonical shape of every status update body posted by `/wrap-up-cycle`, plus the content-selection rules that populate it. This file specifies WHAT the update body looks like; the flow that produces + posts it lives in [SKILL.md](../SKILL.md); the workflow that verifies it against this spec lives in [verify.md](verify.md).
+WHAT every status update body posted by `/wrap-up-cycle` looks like, plus the content-selection rules that populate it. The flow that produces + posts it: [SKILL.md](../SKILL.md). The workflow that verifies it against this spec: [verify.md](verify.md).
 
 ## Buckets + aggregation
 
@@ -37,7 +37,7 @@ Every `draftBody` sent to `mcp__linear__save_status_update` MUST conform. Single
 - <plan bullet 3>
 ```
 
-The secretary emits `draftBody` with the **literal placeholder** `{{ISO timestamp}}` in the heading — do NOT stamp a timestamp at render time. The main thread substitutes it with a fresh `Europe/London` ISO 8601 timestamp at Step 3c write time (see [read-linear.md § Step 3](read-linear.md#step-3--write-main-thread)).
+The secretary emits the **literal placeholder** `{{ISO timestamp}}` — never a render-time stamp. The main thread substitutes a fresh `Europe/London` ISO 8601 timestamp at Step 3c write time ([read-linear.md § Step 3](read-linear.md#step-3--write-main-thread)).
 
 ## Structural rules
 

@@ -33,7 +33,7 @@ Renovate · <base> ← <head> · CI: <pass/fail/pending>
 - 🔴/🟡/🔵 <finding> — <source link>. Affects us? <yes/no — why>
 - _No notable issues surfaced for `<to>`._
 
-### Verdict — <🟢 good to go / 🟡 merge with care / 🔴 hold>
+### Verdict — <one of the three in review-rubrics.md>
 <2–4 sentences: overall risk and merge safety.>
 ```
 
@@ -53,6 +53,6 @@ Renovate · <base> ← <head> · CI: <pass/fail/pending> · <N> packages bumped
 - 🔴/🟡/🔵 <finding> — <source link>. Affects us? <yes/no>
 - _No notable issues surfaced for `<to>`._
 
-### Verdict — <🟢 good to go / 🟡 merge with care / 🔴 hold>
+### Verdict — <one of the three in review-rubrics.md>
 <2–4 sentences. Call out which package drives the verdict.>
 ```

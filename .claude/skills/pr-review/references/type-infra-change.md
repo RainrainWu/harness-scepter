@@ -39,6 +39,6 @@ For **public** modules/actions, sanity-check the version pin exists (`WebSearch`
 ### Other findings
 - <state drift, hardcoded secret, missing env/prod counterpart, etc.>
 
-### Verdict — <🟢 good to go / 🟡 merge with care / 🔴 hold>
+### Verdict — <one of the three in review-rubrics.md>
 <2–4 sentences on overall infra risk.>
 ```
