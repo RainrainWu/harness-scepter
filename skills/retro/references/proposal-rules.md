@@ -1,0 +1,19 @@
+# retro proposal rules
+
+Allowed targets, and what every proposal needs. Read this before writing any proposal.
+
+## Allowed targets
+
+- Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.
+- Joint mode: also the shared collaboration rules and the Peer sections of the participating bots.
+- For anything shared with another bot, name who else is affected.
+- Anything the boundaries forbid becomes feedback for the owner instead.
+
+## Every proposal
+
+- Changes one thing, and comes with a concrete diff.
+- Follows CLAUDE.md: portable content only, no company details, full names, and the line limits.
+- Rests on evidence from at least two incidents. A revert rests on the verification that failed,
+  and counts toward the limit of three proposals.
+- Flags explicitly any change that would make the bot ask the owner less or review less, even when
+  it is allowed.
