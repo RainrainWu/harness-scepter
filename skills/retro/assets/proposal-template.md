@@ -6,7 +6,7 @@ One improvement proposal. Fill every field.
 - Pattern: <what keeps happening>
 - Evidence: <links to at least two incidents>
 - Layer: <SOUL, skill, agent or memory>
-- File to change: <path in claude-workspace>
+- File to change: <path in harness-scepter>
 - Diff:
   ```diff
   <the concrete change>

@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Lets a bot review its own recent work, find recurring problems, and return at most three evidence-backed improvement proposals for claude-workspace, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
+description: Lets a bot review its own recent work, find recurring problems, and return at most three evidence-backed improvement proposals for harness-scepter, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
 disable-model-invocation: true
 argument-hint: "[weekly | joint] [window]"
 ---
@@ -13,7 +13,7 @@ argument-hint: "[weekly | joint] [window]"
   findings into feedback for the owner.
 - Never write rules into memory. If memory holds wrong facts, list the exact lines for the owner to
   remove.
-- Never edit claude-workspace or open pull requests. Return the proposal package to the caller.
+- Never edit harness-scepter or open pull requests. Return the proposal package to the caller.
 - Every proposal needs evidence from at least two incidents. At most three proposals and three
   feedback items per run.
 - Do not delegate; this is the bot's own review.
@@ -23,7 +23,7 @@ Provided by the caller:
 - The bot's name.
 - The mode. Default: weekly.
 - The window. Default: the last seven days.
-- The path to claude-workspace.
+- The path to harness-scepter.
 
 ## Process
 1. Collect the evidence listed in references/signals-and-evidence.md, including the owner's notes
