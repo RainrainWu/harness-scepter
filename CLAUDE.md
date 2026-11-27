@@ -1,32 +1,81 @@
-# CLAUDE.md (workspace)
+This repo is undergoing a large-scale refactor. The target architecture below
+is the single source of truth.
 
-This file is loaded when Claude Code runs from `~/Repositories/9fin/claude-workspace/`. The polyrepo routing index lives in `../CLAUDE.md` (auto-loaded as ancestor).
+## Refactor approach
+- Work directly on main.
+- Existing files are obsolete. Ignore them or delete them; do not migrate,
+  preserve, or reference them.
+- Create every file at its target location as described below.
 
-## When you're in this directory
+## Target structure
+```
+claude-workspace/
+├── CLAUDE.md                      # This file; applies only to sessions in this repo
+├── install.sh                     # Creates the ~/.claude-work symlinks
+├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
+├── skills/<skill-name>/
+│   ├── SKILL.md                   # Process, user gates, boundaries only
+│   ├── references/                # Criteria, procedures, documentation
+│   └── assets/                    # Templates and static resources
+├── agents/<agent-name>/
+│   ├── <agent-name>.md            # Responsibilities, boundaries, principles,
+│   │                              # memory, communication style
+│   └── references/                # Topic files; no `name` field
+└── bots/
+    ├── _shared/collaboration.md   # Shared bot rules, appended to every SOUL.md
+    └── <bot-name>/                # SOUL.md, retro-log.md
+```
 
-You have access to every sibling repo under `~/Repositories/9fin/` via `additionalDirectories` in `.claude/settings.json`. Use this for cross-cutting work — e.g., a change that spans `chat-retrieval/` and `search-infra-connector/`. For work that stays inside one repo, prefer launching Claude from that repo instead, so its own `CLAUDE.md` and permission scope apply.
+## Layer responsibilities
+- Bots own trigger conditions, event filtering, judgment, routing,
+  bot-to-bot collaboration, and when to escalate to me. Work context
+  (tech stack, project state) lives in bot memory. Each bot pulls its own
+  SOUL.md and _shared/collaboration.md from this repo; this repo ships no
+  sync scripts or git hooks.
+- Skills are task contracts: inputs, steps, output format. Every skill sets
+  `disable-model-invocation: true` and runs only when a bot sends a message
+  starting with `/<skill-name>`.
+- Sub-agents hold domain knowledge and operating principles only. They do not
+  know who calls them or where their results go. Never mention any bot, skill,
+  or other agent by name in sub-agent files.
 
-## Editing this repo itself
+## Rules
+- Always use full names; never abbreviate. Agent `name` uses lowercase letters
+  and hyphens only.
+- This repo holds portable behavior only. Work content (tech stack, systems,
+  project state, people) never goes into this repo; it lives in the work
+  profile's memory under /Users/rainwu/.claude-work/.
+- bots/<bot-name>/SOUL.md is the source of truth. Change a SOUL only in this
+  repo; never edit a bot's local copy.
+- Sub-agent memory, when used, is `memory: user` and lives under
+  ~/.claude-work/agent-memory/, never in this repo.
+- SOUL.md has five sections: Scope, Peer, Initiative, Delivery, Iteration.
+  Keep it under 100 lines.
+- An agent definition holds only responsibilities, boundaries, operating
+  principles, memory management, communication style, and a list of its
+  references, under 65 lines. Everything else goes in references/, linked
+  from the definition by expanded absolute paths.
+- Every agent sets `model: claude-opus-5-5` and `effort: max`.
+- SKILL.md holds only the process, user gates, and boundaries, under 65
+  lines. Documentation goes in references/ and templates in assets/. Link
+  every file from SKILL.md with a path relative to the skill root and a note
+  on when to read it, keeping links one level deep.
+- Outside skills, reference other files by expanded absolute paths.
+- Compress, never amputate: to meet a line limit, shorten the wording and move detail into
+  references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
+  a gotcha that fails silently; when that is still not enough, flag it.
 
-This is a meta-repo: skills, hooks, and shared settings only. Don't put product code here. When the user asks to "add a skill" or "wire up a hook" for the team, the change goes here.
+## Roster
+- Bots (created): Umbrella, Breeze, Shizuku
+- Skills (created): tool-watch, tech-discovery, peer-pulse, wrap-up-cycle, diagnose-anomaly,
+  pr-review, refine-rfc, plan-issue, implement-issue, codebase-health, decision-brief, retro
+- Sub-agents (created): secretary, code-maintainer, architect, anomaly-investigator, tech-scout
 
-## Memory lives here — via symlinks, deliberately
-
-All Claude memory for this workspace is stored in this repo so it is versioned and recoverable:
-
-- **`.claude/agent-memory/<agent>/`** — subagent memory. This is the **only** location; every agent definition writes here by absolute path, and repo scoping is done with `metadata.repo` in a memory's frontmatter, **not** by per-repo directories. Don't recreate `agent-memory/` inside a sibling repo — a tree there is orphaned (nothing reads it) and will silently drift.
-- **`.claude/memory/<slug>/`** — the main session's own memory, one subdirectory per project slug (`workspace-root`, `claude-workspace`, `search-infra-connector`).
-
-The harness reads session memory from `~/.claude/projects/<slug>/memory/`, so each of those paths is a **symlink** into `.claude/memory/<slug>/` here. **Do not replace a symlink with a real directory** — that forks memory into two copies, and the one the harness reads stops being the one under version control. Verify with `ls -ld ~/.claude/projects/*/memory`.
-
-Each memory is one fact: frontmatter (`name`, `description`, `metadata.type` = user/feedback/project/reference) plus a one-line pointer in that directory's `MEMORY.md`. Cross-reference with `[[name]]` using the target's `name:` slug — not its filename, which uses a different separator convention in places.
-
-## Authoring rules (read before writing skills)
-
-When creating a new skill in `.claude/skills/` — or making non-trivial changes to an existing one (new triggers, restructuring instructions, adding allowed-tools) — **first consult the official Anthropic skill-authoring guide** at:
-
-- [.claude/rules/the-complete-guide-to-building-skills-for-claude.md](.claude/rules/the-complete-guide-to-building-skills-for-claude.md)
-
-Read it via the `Read` tool (text extracted from Anthropic's official PDF). Match the frontmatter shape, trigger-description style, and instruction structure shown in the guide; deviate only with a stated reason. Small tweaks (typo fixes, lint cleanup, tightening one bullet) don't need a re-read.
-
-The `.claude/rules/` directory is the home for reference docs that govern *how* we author things in this repo. Add more reference PDFs / markdown here as the team adopts more guidance.
+## Settled decisions
+- Sub-agents keeps area knowledge in its own memory: one topic file per area,
+  with MEMORY.md as the index.
+- Bots pull their own SOUL.md; no sync scripts or git hooks in this repo.
+- secretary keeps a map of the issue tracker and current initiatives in its own memory, never
+  observations about individuals.
+- peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,
+  dated, never judgments about the person.
