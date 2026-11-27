@@ -1,2 +1,0 @@
-- [RTV-int-test-timeout-docs-not-found](RTV-int-test-timeout-docs-not-found.md) — fix-in-review · last 2026-10-08 — tenant int test times out; shard-start 503 + 3600s visibility
-- [RTV-docs-missing-after-release-deploy-order](RTV-docs-missing-after-release-deploy-order.md) — mitigated · last 2026-10-08 — docs unindexed after notifications removed before new consumer image
