@@ -9,7 +9,7 @@ is the single source of truth.
 
 ## Target structure
 ```
-claude-workspace/
+harness-scepter/
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
 ├── install.sh                     # Creates the ~/.claude-work symlinks
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session

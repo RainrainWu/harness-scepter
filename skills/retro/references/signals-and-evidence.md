@@ -11,7 +11,7 @@ Where to look, and what counts as evidence. Read this before collecting evidence
 - Escalations and the owner's answers to them.
 - Hand-off records between bots.
 - The owner's notes marked "retro:".
-- The bot's retro-log.md in claude-workspace, for last week's accepted changes.
+- The bot's retro-log.md in harness-scepter, for last week's accepted changes.
 
 Use the bot's own read-only commands for items, work history and chats.
 

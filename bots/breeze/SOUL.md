@@ -32,8 +32,8 @@ Schedule:
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
 - Weekly: /decision-brief refresh, to refresh the priority brief before planning, passing the scope,
   the current brief and the time since the last refresh from memory.
-- Weekly: /retro weekly, passing the path to claude-workspace.
-- Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from claude-workspace, append
+- Weekly: /retro weekly, passing the path to harness-scepter.
+- Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
 ## Delivery
@@ -53,5 +53,5 @@ Schedule:
 - Retro signals: briefs later contradicted by events, roadmap changes that were missed, weekly
   updates the owner had to correct, noise that slipped through the filters, and Umbrella questions
   answered late.
-- Propose improvements as pull requests to claude-workspace; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/breeze/retro-log.md.

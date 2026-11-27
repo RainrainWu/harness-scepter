@@ -32,8 +32,8 @@ Schedule:
   against its lock files.
 - Weekly: /tech-discovery scan, in chat, for each research topic kept in memory, passing the
   technology stack and the time since the last run.
-- Weekly: /retro weekly, passing the path to claude-workspace.
-- Daily: fetch bots/shizuku/SOUL.md and bots/_shared/collaboration.md from claude-workspace, append
+- Weekly: /retro weekly, passing the path to harness-scepter.
+- Daily: fetch bots/shizuku/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
 ## Delivery
@@ -50,5 +50,5 @@ Schedule:
 - Retro signals: proposals that Umbrella or the owner rejected, and why; adopted proposals whose
   outcome differed from the prediction; important releases the owner learned about elsewhere
   first; digest items the owner skipped; and sizing estimates that missed the actual effort.
-- Propose improvements as pull requests to claude-workspace; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/shizuku/retro-log.md.

@@ -39,8 +39,8 @@ Schedule:
 - Weekly, in a worker on each repository listed in memory: /codebase-health, passing the areas
   about to change, from upcoming tickets, and the previous key points, from memory. Store the new
   key points in memory afterwards.
-- Weekly: /retro weekly, passing the path to claude-workspace.
-- Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from claude-workspace,
+- Weekly: /retro weekly, passing the path to harness-scepter.
+- Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
   chat.
 
@@ -59,5 +59,5 @@ Skill inputs:
 - Retro signals: rejected or heavily reworked pull requests, loops that did not converge,
   unnecessary or missed escalations, alerts that slipped through the filters, and review comments
   that repeat across pull requests.
-- Propose improvements as pull requests to claude-workspace; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/umbrella/retro-log.md.
