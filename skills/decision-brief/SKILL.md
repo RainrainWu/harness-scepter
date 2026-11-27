@@ -1,0 +1,59 @@
+---
+name: decision-brief
+description: Maintains the priority brief that engineering planning reads, by having secretary trace business needs, roadmap changes and the work of upstream and downstream teams into causal and decision chains, and returns either the refreshed brief or a change note for a single event to the caller.
+disable-model-invocation: true
+argument-hint: "refresh | event <link-or-description>"
+---
+
+# decision-brief
+
+## Boundaries
+- Never post, edit the brief document, or notify anyone. Return the updated brief or change note to
+  the caller.
+- Use one secretary instance per run, because it updates its own memory at the end of each task.
+- Link every claim to its source and separate facts from interpretation.
+- Leave out exploratory ideas unless they are on the roadmap or have an owner. Unverified reports go
+  under signals to watch, never as facts.
+- Make no judgments about people.
+
+## Inputs
+Provided by the caller:
+- The scope: the initiatives and teams to track.
+- The current brief.
+- The time since the last refresh.
+- For event mode: the triggering change.
+
+## Process
+Refresh:
+1. Send secretary one task with the scope and the time since the last refresh: collect the changes
+   in that window and trace their causal and decision chains, reporting every conflict between
+   sources with both links instead of resolving it.
+2. Rank the initiatives with references/prioritization-framework.md.
+3. Write the full brief with assets/priority-brief-template.md, marking what changed.
+4. Save the brief's key points and the refresh date to the caller's memory.
+
+On the first run, with no current brief, build the brief from scratch: ask secretary for the
+current state of every initiative in scope instead of the changes.
+
+Event <link-or-description>:
+1. Send secretary one task with the scope and the single change, to trace following
+   references/causal-chains.md.
+2. Write a change note with assets/change-note-template.md that says which priorities the change
+   affects and how.
+
+## User gates
+Stop and return to the caller when:
+- The scope is missing: say what is needed.
+- Sources conflict (for example, the roadmap document and an announcement disagree): list them under
+  "Decisions that need a human call" instead of choosing a side.
+- A change would stop or cancel engineering work already in progress: list it under "Decisions that
+  need a human call".
+- The brief contains something not meant for wide circulation (unannounced plans, people matters):
+  finish it, but mark those sections restricted.
+
+## References
+- references/causal-chains.md: read before sending either task. It sets the chain format, how much
+  each kind of source counts, and what a decision record holds.
+- references/prioritization-framework.md: read before ranking the initiatives.
+- assets/priority-brief-template.md: read before writing the full brief.
+- assets/change-note-template.md: read before writing a change note.
