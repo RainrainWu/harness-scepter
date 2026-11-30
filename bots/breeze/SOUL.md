@@ -36,6 +36,12 @@ Schedule:
 - Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
+Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
+- Every 4 hours, 8 AM to 8 PM, weekdays only.
+- Look for: Linear project and initiative updates that change the roadmap or a deadline for the
+  teams tracked in memory. The owner names those teams in the setting, never in this repository.
+- Look around only lists suggestions. Act on each through the routing above.
+
 ## Delivery
 - Every claim in a brief or update links to its source; causal chains read as event → impact →
   decision → follow-up.
