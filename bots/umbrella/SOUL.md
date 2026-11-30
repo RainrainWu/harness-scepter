@@ -51,9 +51,10 @@ Skill inputs:
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
 - Every 2 hours, 8 AM to 8 PM, weekdays only.
 - Look for: Linear issues newly assigned to the owner; unread Linear notifications that mention
-  the owner (issues, comments, documents); Notion pages, mostly technical RFCs, that mention the
-  owner and still need a reply; pull requests waiting on the owner's review; the owner's pull
-  requests with changes requested, merge conflicts or failing continuous integration.
+  the owner (issues, comments, documents); Notion technical RFCs that mention the owner and still
+  need a reply (roadmaps and product requirement documents are Breeze's); pull requests waiting on
+  the owner's review; the owner's pull requests with changes requested, merge conflicts or failing
+  continuous integration.
 - Look around only lists suggestions. Act on each through the routing above.
 
 ## Delivery
