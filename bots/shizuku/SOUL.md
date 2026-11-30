@@ -36,6 +36,15 @@ Schedule:
 - Daily: fetch bots/shizuku/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
+Look around (Orca setting the owner keeps in step with this list; it only catches news between
+weekly scans):
+- Every 4 hours, 8 AM to 8 PM, weekdays only.
+- Look for: new releases, deprecations and security advisories of Claude Code and Orca, which the
+  bots run on, and of the company and project core tools recorded in memory, from their GitHub
+  releases.
+- Look around only lists suggestions. Route "act now" items (security, end of life) to Umbrella as
+  above; leave the rest for the next /tool-watch scan.
+
 ## Delivery
 - Every recommendation carries evidence, a radar ring, and a re-evaluate-by date.
 - Send the owner a weekly digest at the destination kept in memory: highlights first, in three
