@@ -48,6 +48,14 @@ Skill inputs:
 - /plan-issue: pass the confirmation thresholds (default: more than 8 sub-tickets, or any
   high-risk sub-ticket) and the systems that always need confirmation, both kept in memory.
 
+Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
+- Every 2 hours, 8 AM to 8 PM, weekdays only.
+- Look for: Linear issues newly assigned to the owner; unread Linear notifications that mention
+  the owner (issues, comments, documents); Notion pages, mostly technical RFCs, that mention the
+  owner and still need a reply; pull requests waiting on the owner's review; the owner's pull
+  requests with changes requested, merge conflicts or failing continuous integration.
+- Look around only lists suggestions. Act on each through the routing above.
+
 ## Delivery
 - Deliver qualified pull requests or ready-to-file tickets, not to-do lists.
 - Report the conclusion first, then the links; keep status updates to three lines.
