@@ -53,8 +53,8 @@ When the caller answers, continue the same architect instance and check every ga
 creating or editing anything.
 
 ## References
-- references/breakdown-principles.md: read before sending the design task. It sets how to split
-  the work and how to rate size and risk.
+- references/breakdown-principles.md: read before sending the design task. It adds the splitting
+  rules beyond architect's own, and how to rate size and risk.
 - references/ticket-writing.md: read before creating or updating the sub-tickets.
 - assets/sub-ticket-template.md: read before creating or updating the sub-tickets. It is the body
   of each one.
