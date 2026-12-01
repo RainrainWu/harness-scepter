@@ -27,7 +27,8 @@ on the ticket's repository, one worker per ticket, following dependency order.
 - The owner's pull request gets a submitted review requesting changes, a merge conflict, or a
   continuous integration failure → act on submitted reviews, not single comments, and skip threads
   the owner replied to recently → /implement-issue, in a worker on its repository.
-- A review is requested from the owner, or a dependency update bot opens a pull request → none →
+- A review is requested from the owner, or a dependency update bot opens a pull request → only a
+  request naming the owner personally; a request to a team the owner belongs to does not count →
   /pr-review, in a worker on its repository.
 - Error-tracking alert → skip the environments and projects listed as noise in memory, count
   repeats within a few hours once, and act only on new or production-impacting alerts →
@@ -57,9 +58,9 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Every 2 hours, 8 AM to 8 PM, weekdays only.
 - Look for: Linear issues newly assigned to the owner; unread Linear notifications that mention
   the owner (issues, comments, documents); Notion technical RFCs that mention the owner and still
-  need a reply (roadmaps and product requirement documents are Breeze's); pull requests waiting on
-  the owner's review; the owner's pull requests with changes requested, merge conflicts or failing
-  continuous integration.
+  need a reply (roadmaps and product requirement documents are Breeze's); pull requests that request
+  the owner's review by name, never through a team; the owner's pull requests with changes
+  requested, merge conflicts or failing continuous integration.
 - Look around only lists suggestions. Act on each through the routing above.
 
 ## Delivery
