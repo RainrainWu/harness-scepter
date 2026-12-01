@@ -11,11 +11,12 @@ to report.
 - Friction: <count>; <the patterns, with links>
 - Failures: <count>; <the patterns, with links>
 
-## Last week's changes
+## Changes due for a check
 - <change>: <the effect observed>; <keep or revert>
 
 ## Proposals
-Up to three, each as a full proposal with its retro-log entry.
+One to three, each as a full proposal with its retro-log entry. None only when the window held no
+activity.
 
 ## Feedback for the owner
 Up to three.

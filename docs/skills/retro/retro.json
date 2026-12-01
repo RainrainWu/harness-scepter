@@ -62,7 +62,7 @@
       "type": "external",
       "label": "/retro",
       "sublabel": "bot, mode, window",
-      "tag": "weekly \u00b7 joint"
+      "tag": "daily \u00b7 joint"
     },
     {
       "id": "ev",
@@ -71,15 +71,16 @@
       "type": "backend",
       "label": "Collect evidence",
       "sublabel": "signals-and-evidence.md",
-      "tag": "retro: notes"
+      "tag": "retro: notes, retro-log"
     },
     {
       "id": "cls",
       "lane": "skill",
       "col": 2,
       "type": "backend",
-      "label": "Classify patterns",
-      "sublabel": "seen at least twice"
+      "label": "Classify events",
+      "sublabel": "one incident is enough",
+      "tag": "repeats rank first"
     },
     {
       "id": "attr",
@@ -88,7 +89,7 @@
       "type": "backend",
       "label": "Attribute to a layer",
       "sublabel": "layer-attribution.md",
-      "tag": "check last week's effect"
+      "tag": "check changes a week old"
     },
     {
       "id": "prop",
@@ -97,7 +98,7 @@
       "type": "backend",
       "label": "Write proposals",
       "sublabel": "proposal-rules.md",
-      "tag": "at most three"
+      "tag": "one to three"
     },
     {
       "id": "out",
@@ -113,7 +114,7 @@
       "col": 1,
       "type": "database",
       "label": "retro-log.md",
-      "sublabel": "last accepted proposals"
+      "sublabel": "accepted changes, dates"
     },
     {
       "id": "entry",
@@ -136,7 +137,7 @@
       "lane": "gates",
       "col": 2,
       "type": "security",
-      "label": "Too little activity",
+      "label": "No activity at all",
       "sublabel": "no proposals"
     }
   ],

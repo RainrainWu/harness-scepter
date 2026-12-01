@@ -43,7 +43,7 @@ Schedule:
   against its lock files; core tools tied to no repository are scanned once, in chat.
 - Weekly: /tool-watch trends, in chat, passing the core tools, their confirmed alternatives and the
   time since the last run.
-- Weekly: /retro weekly, passing the path to harness-scepter.
+- Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/shizuku/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
