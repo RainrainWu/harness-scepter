@@ -23,12 +23,12 @@ Provided by the caller:
 
 ## Process
 1. Send secretary one task with the scope, the cycle or the days as the time window, and the
-   previous update's key points when there are any. Ask for its usual output plus the activity in
+   previous update's key points when there are any. Ask for its usual output, with each item's
+   status judged against the cycle commitment and the cause of each carryover, plus the activity in
    the window: tickets and their status changes, pull requests merged, incidents, decisions made or
    pending, carryover, and scope changes, each with links. With no previous update or key points,
    also ask for the state at the start of the window.
-2. Apply references/inclusion-criteria.md to decide what goes in and how to label each item's
-   status.
+2. Apply references/inclusion-criteria.md to decide what goes in, keeping secretary's status labels.
 3. Compare with the previous update, the key points the last run saved in the caller's memory, or
    else the state at the start of the window, and mark what changed.
 4. Write the draft with assets/weekly-update-template.md, adjusting tone and depth with
@@ -48,7 +48,7 @@ Stop and return to the caller when:
 
 ## References
 - references/inclusion-criteria.md: read before deciding what goes in. It covers what stays out,
-  how to label status, and how to present carryover and scope changes.
+  keeping secretary's status labels, and how to present carryover and scope changes.
 - references/audience-guide.md: read before writing the draft. It sets the tone and depth for each
   audience.
 - assets/weekly-update-template.md: read before writing the draft. It is the output format.

@@ -1,6 +1,6 @@
 # wrap-up-cycle inclusion criteria
 
-What belongs in the update, and how to judge each item's status. Read this before deciding what
+What belongs in the update, and how to treat status and carryover. Read this before deciding what
 goes in.
 
 ## What goes in
@@ -20,24 +20,10 @@ goes in.
 - Exploratory ideas and experiments that are not committed to the cycle.
 - Work that is not committed to the cycle, even when it moved.
 
-## Labeling status
+## Status and carryover
 
-- On track: the cycle commitment is likely to be met without intervention. Signals: recent movement
-  on the critical items, no unresolved blockers, stable scope and dates.
-- At risk: the commitment is in doubt but recoverable with action. Signals: no activity during the
-  cycle, scope added or re-estimated after the cycle started, an unresolved dependency, a review
-  waiting for days, work without an owner, a target date that moved.
-- Blocked: progress cannot continue until something outside the item changes. Name the blocker and
-  who or what it waits on.
-- Judge by evidence, not by the label in the tool: idle work under an "on track" label is at risk.
-- Say what would change the status, such as "at risk until the review lands".
-
-## Carryover and scope changes
-
-- Give completion with its denominator: committed, added, completed and carried over. Report
-  carryover only for a cycle that ended within the window.
-- Explain each carried-over item: hidden scope, a blocker, an interruption such as an incident or
-  reviews, or an item too large for one cycle. The same item carried over again and again points to
-  one of these; say which.
+- Keep the status secretary gives each item, judged against the cycle commitment; never relabel it.
+  When it conflicts with what you see, report the conflict instead.
+- Report carryover only for a cycle that ended within the window, with the cause secretary gives
+  for each carried-over item.
 - Give every scope change its reason: what was added or removed, and why.
-- One cycle is not a trend, and these numbers never rank teams or people.

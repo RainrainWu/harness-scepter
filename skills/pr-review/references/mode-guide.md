@@ -20,19 +20,15 @@ The caller's own pull request, before asking for reviewers.
 
 ## Peer
 
-Someone else's pull request.
-- Correctness: the change does what the description and ticket say, for every input.
-- Risks: security, data loss, backward compatibility, and performance on hot paths.
-- Edge cases: empty, missing, duplicate, very large and malformed inputs.
-- Maintainability: whether the next person can change it safely.
+Someone else's pull request. code-maintainer applies its own review checklist; the focus is:
+- Correctness against what the description and ticket say, and the risks that block a merge:
+  security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
   written it. Skip nits unless they matter.
 
 ## Dependency
 
-An automated version bump.
-- The changelog for every version between the current one and the target.
-- Breaking changes and deprecations, and security advisories fixed or introduced.
+An automated version bump. tech-scout analyzes the versions; the focus for code-maintainer is:
 - Where the code uses the interfaces that changed.
 - Continuous integration results, and whether the checks that ran exercise the changed code.
 
