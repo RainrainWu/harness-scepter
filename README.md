@@ -6,10 +6,7 @@ state, people) never lives here; it stays in the work profile's memory.
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-  <img src="docs/architecture-light.svg" alt="Bots pull SOUL.md from this repo and send /skill-name messages to skills; skills delegate to sub-agents, which keep memory outside the repo. install.sh creates ~/.claude-work symlinks to profile/CLAUDE.md, skills and agents." width="669">
-</picture>
+<img src="docs/architecture-dark.svg" alt="Bots pull SOUL.md from this repo and send /skill-name messages to skills; skills delegate to sub-agents, which keep memory outside the repo. install.sh creates ~/.claude-work symlinks to profile/CLAUDE.md, skills and agents." width="669">
 
 - **Bots** own trigger conditions, event filtering, judgment, routing and escalation to the owner.
   Each bot pulls its own `SOUL.md` and `bots/_shared/collaboration.md` from this repo.
