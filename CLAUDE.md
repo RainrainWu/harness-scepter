@@ -13,7 +13,7 @@ harness-scepter/
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
 ├── README.md                      # Overview, architecture diagram, skill flowcharts
 ├── docs/
-│   ├── architecture-*.svg         # Architecture diagram, light and dark
+│   ├── architecture-dark.svg      # Architecture diagram, dark theme
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── install.sh                     # Creates the ~/.claude-work symlinks
