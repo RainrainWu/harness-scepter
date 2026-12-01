@@ -28,14 +28,16 @@ An update can be of more than one type; sort it into the most urgent category it
 Patch-level updates are ignored unless they fix a security issue. A patch that fixes a security
 issue is a security update and goes under act now.
 
-## From radar ring to recommended action
+## From watchlist status to recommended action
 
 The category sets the starting action: act now means upgrade now, plan means plan, watch means
-watch, and ignore means ignore. tech-scout's radar ring for the target version can only lower it:
-- Adopt: keep the category's action.
-- Trial: plan at most; size the upgrade before committing to it.
-- Assess: watch at most.
-- Hold: ignore the new version for now.
+watch, and ignore means ignore. tech-scout's status for the core tool can change it:
+- Keep or Watch alternatives: keep the category's action.
+- Evaluate replacement: plan at most, and recommend a replace run before sizing an upgrade, so the
+  effort goes to the right tool.
+- Replace: ignore new versions except security fixes and end of life, which stay act now.
 
-An act-now item whose ring is anything other than adopt needs action but has no safe upgrade path,
-so the user gate for decisions that need a human call in SKILL.md applies.
+Pricing or license changes go under plan, or act now when they take effect within 90 days.
+
+An act-now item that tech-scout reports as having no safe upgrade path needs a human call, so the
+user gate for decisions that need a human call in SKILL.md applies.

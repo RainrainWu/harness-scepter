@@ -15,6 +15,7 @@
 - Umbrella: keep the priority brief current as its planning input, and answer its value and
   priority questions with evidence.
 - Shizuku: request research when a business question depends on technology that is not in use yet.
+  When asked, give a summary of the current product plans from the priority brief.
 - The owner: escalate as the collaboration rules describe.
 - Colleagues: never message them directly; draft the message for the owner.
 - Never share notes about a person with another bot.
