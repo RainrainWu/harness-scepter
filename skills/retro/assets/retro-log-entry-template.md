@@ -4,4 +4,4 @@ The entry added to the bot's retro-log.md for each accepted proposal. No company
 
 ## <YYYY-MM-DD>: <the change>
 - Expected effect: <what should change>
-- How to verify: <the signal to check next week>
+- How to verify: <the signal to check after a week>

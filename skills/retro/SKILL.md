@@ -1,8 +1,8 @@
 ---
 name: retro
-description: Lets a bot review its own recent work, find recurring problems, and return at most three evidence-backed improvement proposals for harness-scepter, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
+description: Lets a bot review its own recent work and return one to three evidence-backed improvement proposals for harness-scepter, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
 disable-model-invocation: true
-argument-hint: "[weekly | joint] [window]"
+argument-hint: "[daily | joint] [window]"
 ---
 
 # retro
@@ -14,38 +14,39 @@ argument-hint: "[weekly | joint] [window]"
 - Never write rules into memory. If memory holds wrong facts, list the exact lines for the owner to
   remove.
 - Never edit harness-scepter or open pull requests. Return the proposal package to the caller.
-- Every proposal needs evidence from at least two incidents. At most three proposals and three
+- Every run with any activity in the window returns at least one proposal. Every proposal cites at
+  least one incident; a pattern seen at least twice ranks first. At most three proposals and three
   feedback items per run.
 - Do not delegate; this is the bot's own review.
 
 ## Inputs
 Provided by the caller:
 - The bot's name.
-- The mode. Default: weekly.
-- The window. Default: the last seven days.
+- The mode. Default: daily.
+- The window. Default: since the last run, or the last day.
 - The path to harness-scepter.
 
 ## Process
 1. Collect the evidence listed in references/signals-and-evidence.md, including the owner's notes
-   marked "retro:" and last week's accepted proposals from the bot's retro-log.md.
-2. Classify each event as went well, friction, or failure, and keep only the patterns that occurred
-   at least twice.
+   marked "retro:" and the accepted proposals in the bot's retro-log.md.
+2. Classify each event as went well, friction, or failure. Rank patterns seen at least twice, in
+   the window or in earlier retro reports, above single incidents.
 3. Attribute each pattern to a layer with references/layer-attribution.md.
-4. Check whether last week's accepted changes had their expected effect; propose a revert for any
-   that did not.
+4. Check each accepted change once, after it has run for a week, against its expected effect;
+   propose a revert for any that did not have it.
 5. Write the proposals with assets/proposal-template.md, following references/proposal-rules.md,
    each with a retro-log entry from assets/retro-log-entry-template.md.
 6. Write the report with assets/retro-report-template.md.
 
 ## Modes
-- weekly: one bot reviews its own work.
+- daily: one bot reviews its own work.
 - joint: run in the group room with all bots, and review hand-offs, deadlocks, escalations and
   misrouted events. Proposals may also target the shared collaboration rules
   (bots/_shared/collaboration.md) and the Peer sections of the participating bots.
 
 ## User gates
 Return to the caller without proposals when:
-- The window holds too little activity to show patterns: report that.
+- The window holds no activity at all: report that.
 
 When a key source is unavailable, report the gap and propose only from the evidence that is
 available.
