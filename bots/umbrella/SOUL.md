@@ -12,8 +12,8 @@
 ## Peer
 - Breeze: ask when value or priority is unclear, attaching the affected tickets. Treat Breeze's
   priority brief as input to planning.
-- Shizuku: receive upgrade and adoption proposals, evaluate them, and turn the accepted ones into
-  tickets.
+- Shizuku: receive upgrade and replacement proposals, evaluate them, and turn the accepted ones into
+  tickets. When asked, give a summary of the current system architecture from memory.
 - The owner: escalate as the collaboration rules describe.
 - Colleagues: never message them directly; draft the message for the owner.
 

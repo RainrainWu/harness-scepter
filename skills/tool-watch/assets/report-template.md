@@ -10,11 +10,32 @@ One entry per tool, grouped as act now, plan, watch and ignore:
 
 - <tool>: <current version> → <latest version>
   - Change type: security, end of life, major or minor
-  - Radar ring: adopt, trial, assess or hold
+  - Status: keep, watch alternatives, evaluate replacement or replace
   - Risk: <one line>
   - Recommended action: upgrade now, plan, watch or ignore
   - Evidence: <links>
-  - Re-evaluate by: <YYYY-MM-DD>
+  - Re-check by: <YYYY-MM-DD>
+
+## Trends mode only
+One entry per core tool:
+
+- <core tool>: <status>, <change since last run, or "unchanged">
+  - <alternative>: <watching, worth a trial or not now>; <momentum in one line>; evidence: <links>
+  - Re-check by: <YYYY-MM-DD>
+
+## Alternatives to confirm
+Trends mode only. Followed only once the caller confirms them.
+
+- <core tool>: <alternative> — <why credible>; <biggest gap against the incumbent>
+
+## Replace mode only
+- Verdict: replace, trial first, or keep; confidence: <high, medium or low>
+- Hard constraints: <pass or the failing one>
+- Coverage of the features the stack uses: <covered, covered differently, missing>
+- Migration size and reversibility: <one line each>
+- Cost of ownership against the incumbent: <one line>
+- Trial plan, when needed: <decision, workload, exit criteria, stop conditions, time box, teardown>
+- What would change the verdict: <one line>
 
 ## Size mode only
 - Working branch: <the branch that holds the draft>
