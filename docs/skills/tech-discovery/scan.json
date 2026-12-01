@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "tech-discovery scan",
+    "output": ".archify/skills/tech-discovery-scan.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "find",
+    "rank",
+    "scout",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/tech-discovery scan",
+      "sublabel": "topic, window",
+      "tag": "last four weeks"
+    },
+    {
+      "id": "find",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Find items",
+      "sublabel": "source-types.md",
+      "tag": "papers \u00b7 articles \u00b7 tools"
+    },
+    {
+      "id": "rank",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Filter and rank",
+      "sublabel": "relevance-criteria.md",
+      "tag": "core tools set aside"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "entry per item",
+      "tag": "batches of 10"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write digest",
+      "sublabel": "report-template.md",
+      "tag": "data gaps listed"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Digest",
+      "sublabel": "core tools noted"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "list what is missing"
+    },
+    {
+      "id": "hands",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Hands-on only",
+      "sublabel": "human call"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "find"
+    },
+    {
+      "from": "find",
+      "to": "rank"
+    },
+    {
+      "from": "rank",
+      "to": "scout",
+      "variant": "emphasis",
+      "label": "ranked items"
+    },
+    {
+      "from": "scout",
+      "to": "write",
+      "label": "entries"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "scout",
+      "to": "hands",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

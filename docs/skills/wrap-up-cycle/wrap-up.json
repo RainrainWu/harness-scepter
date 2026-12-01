@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "wrap-up-cycle",
+    "output": ".archify/skills/wrap-up-cycle-wrap-up.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "sec",
+    "inc",
+    "cmp",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/wrap-up-cycle",
+      "sublabel": "scope, window, audience",
+      "tag": "default last 7 days"
+    },
+    {
+      "id": "sec",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "status vs commitment",
+      "tag": "carryover causes"
+    },
+    {
+      "id": "inc",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Decide what goes in",
+      "sublabel": "inclusion-criteria.md",
+      "tag": "keep secretary's labels"
+    },
+    {
+      "id": "cmp",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Mark what changed",
+      "sublabel": "vs previous key points"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write draft",
+      "sublabel": "weekly-update-template.md",
+      "tag": "audience-guide.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Update draft",
+      "sublabel": "returned to the caller"
+    },
+    {
+      "id": "prev",
+      "lane": "memory",
+      "col": 3,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "previous key points"
+    },
+    {
+      "id": "save",
+      "lane": "memory",
+      "col": 5,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "replace key points"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Scope or audience",
+      "sublabel": "list what is missing"
+    },
+    {
+      "id": "gap",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Source unreachable",
+      "sublabel": "no partial update"
+    },
+    {
+      "id": "sens",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "Sensitive content",
+      "sublabel": "needs review before posting"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "sec",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sec",
+      "to": "inc",
+      "label": "items + status"
+    },
+    {
+      "from": "inc",
+      "to": "cmp"
+    },
+    {
+      "from": "prev",
+      "to": "cmp",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "cmp",
+      "to": "write"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "save",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sec",
+      "to": "gap",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "write",
+      "to": "sens",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

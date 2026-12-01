@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "plan-issue",
+    "output": ".archify/skills/plan-issue-plan.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "recon",
+    "arch",
+    "create",
+    "attach",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/plan-issue",
+      "sublabel": "parent, thresholds",
+      "tag": "systems needing confirmation"
+    },
+    {
+      "id": "recon",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Reconcile",
+      "sublabel": "existing sub-tickets",
+      "tag": "reuse, never duplicate"
+    },
+    {
+      "id": "arch",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "design mode",
+      "tag": "spec, breakdown, size, risk"
+    },
+    {
+      "id": "create",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Create sub-tickets",
+      "sublabel": "sub-ticket-template.md",
+      "tag": "ticket-writing.md, links"
+    },
+    {
+      "id": "attach",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Attach spec, read back",
+      "sublabel": "pass or fail per write"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Plan report",
+      "sublabel": "plan-report-template.md"
+    },
+    {
+      "id": "gate",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Approval needed",
+      "sublabel": "thresholds \u00b7 blocking",
+      "tag": "human call \u00b7 wrong repo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "recon"
+    },
+    {
+      "from": "recon",
+      "to": "arch",
+      "variant": "emphasis",
+      "label": "breakdown-principles.md"
+    },
+    {
+      "from": "arch",
+      "to": "create",
+      "variant": "emphasis",
+      "label": "all gates pass"
+    },
+    {
+      "from": "create",
+      "to": "attach"
+    },
+    {
+      "from": "attach",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "arch",
+      "to": "gate",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "gate",
+      "to": "arch",
+      "variant": "dashed",
+      "role": "return",
+      "label": "caller answers"
+    }
+  ]
+}
