@@ -6,7 +6,7 @@ state, people) never lives here; it stays in the work profile's memory.
 
 ## Architecture
 
-<img src="docs/architecture-dark.svg" alt="Bots pull SOUL.md from this repo and send /skill-name messages to skills; skills delegate to sub-agents, which keep memory outside the repo. install.sh creates ~/.claude-work symlinks to profile/CLAUDE.md, skills and agents." width="669">
+<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, pull their SOUL.md from this repo daily, and send /skill-name messages to their engineering, business and research skills. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; install.sh creates the ~/.claude-work symlinks." width="100%">
 
 - **Bots** own trigger conditions, event filtering, judgment, routing and escalation to the owner.
   Each bot pulls its own `SOUL.md` and `bots/_shared/collaboration.md` from this repo.
@@ -17,7 +17,7 @@ state, people) never lives here; it stays in the work profile's memory.
   `agents`. Start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
-contents at commit `b98e2c2`.
+contents at commit `c219d86`.
 
 ## Skills
 
