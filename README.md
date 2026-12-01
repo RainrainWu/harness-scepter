@@ -150,7 +150,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 ### Every bot
 
 <details>
-<summary><b><code>/retro</code></b> — A bot's weekly or joint retrospective, with up to three proposals (<a href="skills/retro/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/retro</code></b> — A bot's daily or joint retrospective, with one to three proposals (<a href="skills/retro/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/retro/retro.svg" alt="retro retro flow" width="100%">
 

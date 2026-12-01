@@ -39,12 +39,12 @@ on the ticket's repository, one worker per ticket, following dependency order.
 - The owner asks for an RFC → none → /refine-rfc draft, passing the ticket and its linked documents.
 - The owner asks for a self review of their pull request → none → /pr-review self, in a worker on
   its repository.
+- The owner asks for a codebase health check → none → /codebase-health, in a worker on the
+  repository, passing the areas about to change, from upcoming tickets, and the previous key points,
+  from memory. Store the new key points in memory afterwards.
 
 Schedule:
-- Weekly, in a worker on each repository listed in memory: /codebase-health, passing the areas
-  about to change, from upcoming tickets, and the previous key points, from memory. Store the new
-  key points in memory afterwards.
-- Weekly: /retro weekly, passing the path to harness-scepter.
+- Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
   chat.
