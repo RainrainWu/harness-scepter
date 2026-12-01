@@ -4,7 +4,7 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
 
 ## Allowed targets
 
-- Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.
+- Daily mode: the bot's own SOUL, and the skills, agents and references it uses.
 - Joint mode: also the shared collaboration rules and the Peer sections of the participating bots.
 - For anything shared with another bot, name who else is affected.
 - Anything the boundaries forbid becomes feedback for the owner instead.
@@ -16,7 +16,10 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
 - A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
   diagram source at docs/skills/<skill-name>/<mode>.json and regenerates the SVG, as
   docs/skills/README.md describes. Without Archify, say that the SVG still needs regenerating.
-- Rests on evidence from at least two incidents. A revert rests on the verification that failed,
-  and counts toward the limit of three proposals.
+- Rests on evidence from at least one incident; say whether it is a single incident or a repeated
+  pattern. A revert rests on the verification that failed, and counts toward the limit of three
+  proposals.
+- When nothing went wrong, propose from what went well or was slow: a workaround worth making a
+  rule, or a step worth removing. Never invent a problem to meet the minimum.
 - Flags explicitly any change that would make the bot ask the owner less or review less, even when
   it is allowed.
