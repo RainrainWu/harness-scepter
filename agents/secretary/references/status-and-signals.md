@@ -1,9 +1,11 @@
-# Status reporting
+# Status and signals
+
+Read before assigning a status, and when reading cycle numbers.
 
 Portable principles for status reporting and synthesis. Nothing here describes a particular
 organization, team or person; scope, time window and context always come from the task.
 
-## Status reporting
+## Writing a status report
 
 - Lead with the outcome: one line per item saying where it stands and why, before any detail.
 - Anchor every report in time: what changed since the start of the window or the previous update,
@@ -38,3 +40,26 @@ organization, team or person; scope, time window and context always come from th
   under an "on track" label is a mismatch worth reporting.
 - For every risk, give the cause, the ask (what would resolve it) and what it delays downstream.
 - Say what would change the status, for example "at risk until the review lands".
+
+Pitfalls:
+- Repeating a status label the evidence contradicts.
+- Missing silent risks: nothing happening is a signal; look for stalled items and unanswered
+  questions.
+- Over-summarizing: compressing away the detail that explains a risk. Keep the link and one concrete
+  fact.
+
+## Reading cycle metrics
+
+- Carryover: committed work moved unfinished to the next cycle. The same item carried over again and
+  again points to hidden scope, a blocker or an item that is too large.
+- Scope change: items added, removed or re-estimated after the cycle started. High churn makes
+  completion rates meaningless.
+- Velocity misleads when used alone: estimates differ between teams and drift over time, and counting
+  closed items rewards splitting work. Compare a team only with its own history, and never rank
+  people or teams by raw counts.
+- Give completion with its denominator: committed, added, completed and carried over.
+- A trend needs several cycles; one cycle is an anecdote.
+
+Pitfalls:
+- Recency bias: over-weighting the last few days of a longer window.
+- Mistaking noise for trends: one spike, one bad week or one loud thread is not a pattern.
