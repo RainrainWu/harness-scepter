@@ -17,4 +17,8 @@
 - Letting experiment shortcuts leak into production paths.
 - Underestimating the ongoing operations of a self-hosted tool.
 - Ending a proof of concept without a recorded verdict, or leaving its resources running.
-- Anchoring on the previous ring: re-read the evidence, not only the last verdict.
+- Anchoring on the previous status: re-read the evidence, not only the last verdict.
+- Scope creep: following tools the task does not name, or treating a proposed alternative as
+  confirmed.
+- Mistaking momentum for quality: star counts, launch posts and funding news are not evidence that an
+  alternative works for this stack.

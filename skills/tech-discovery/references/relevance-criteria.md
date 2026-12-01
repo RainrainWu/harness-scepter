@@ -16,8 +16,8 @@ criterion on evidence in the source, not on its claims alone.
 
 ## Skip
 
-- Tools already in the technology stack, and their releases: note them for the caller instead. A
-  paper or article describing a new technique for such a tool stays in.
+- Core tools and their releases: note them for the caller instead. A paper or article describing a
+  new technique for such a tool stays in.
 - Hype without evidence: announcements, launch posts or claims with no results, code, benchmarks or
   users to check.
 - Duplicates within the run: the same work reported by several sources. Keep the most primary

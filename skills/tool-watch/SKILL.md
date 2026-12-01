@@ -1,38 +1,47 @@
 ---
 name: tool-watch
-description: Tracks releases, deprecations, security advisories and end-of-life dates for the core tools in a technology stack, has tech-scout evaluate them, and returns upgrade recommendations to the caller.
+description: Follows the caller's core tools by having tech-scout track their releases, deprecations, security advisories and end-of-life dates, the momentum of their alternatives, and replacement feasibility, and returns recommendations to the caller.
 disable-model-invocation: true
-argument-hint: "[scan | size <tool> <target-version>]"
+argument-hint: "[scan | trends | replace <tool> <alternative> | size <tool> <target-version>]"
 ---
 
 # tool-watch
 
 ## Boundaries
-- Never post to external systems, open pull requests, or upgrade anything. Return the report to the
-  caller.
+- Never post to external systems, open pull requests, upgrade or replace anything. Return the
+  report to the caller.
+- Cover only the core tools the caller passes; never add tools on your own.
 - Delegate evaluation to tech-scout in a single call per run, because it updates its own memory at
-  the end of each task. For lists of more than 10 tools, send sequential batches of 10, never
-  parallel calls.
+  the end of each task. Send more than 10 tools in sequential batches of 10, never in parallel.
 - In size mode, leave the draft on the working branch tech-scout reports. Whether to open a pull
   request is the caller's decision.
 
 ## Inputs
 Provided by the caller:
-- The core tools with their current versions.
+- The core tools with their current versions, and the confirmed alternatives for each, if any.
 - The time window since the last run.
 - An optional focus list.
 
 ## Process
 Scan (default):
-1. Send tech-scout one task with the tool list and current versions, the time window, and the focus
-   list if there is one. Ask it to evaluate the releases, deprecations, security advisories and
-   end-of-life dates in that window, and to return its usual entry for each tool plus three fields:
-   current version → latest version, change type, and the end-of-support date where one is
-   published.
+1. Send tech-scout one task with the tools and versions, the time window and any focus list. Ask for
+   releases, deprecations, security advisories, end-of-life dates, and pricing or license changes:
+   its usual entry per tool, plus current → latest version, change type, and end-of-support date.
 2. Sort the results and choose each recommended action with references/classification.md.
 3. When run inside the repository, check the caller's versions against its lock files and report
    any that differ, so the caller can update its records. Skip this check elsewhere.
 4. Write the report with assets/report-template.md.
+
+Trends:
+1. Send tech-scout one task with the core tools, confirmed alternatives and time window. Ask for
+   each alternative's momentum, core tool status changes, and proposals where none is confirmed.
+2. Write the report with assets/report-template.md, including its trends section.
+
+Replace <tool> <alternative>:
+1. Send tech-scout one task with the tool, its current version, the alternative and the focus
+   list, asking for a replacement assessment and, when the evidence is not first-hand, a bounded
+   trial plan. No draft change.
+2. Write the report with assets/report-template.md, including its replace-mode section.
 
 Size <tool> <target-version>:
 1. Run the steps in references/size-procedure.md through one tech-scout task.
@@ -41,14 +50,16 @@ Size <tool> <target-version>:
 ## User gates
 Stop and return to the caller when:
 - The tool list or versions are missing: list what is missing. Do not look them up or assume them.
-- Size mode is invoked outside a git repository: report that this mode must run inside the target
-  repository.
-- An item needs action but has no safe upgrade path, or any choice is irreversible or high-cost:
-  list it under "Decisions that need a human call" and take no further step on it.
+- Size mode is invoked outside a git repository: report that it must run in the target repository.
+- Trends returns proposed alternatives: list them under "Alternatives to confirm"; they are followed
+  only once the caller passes them back as confirmed.
+- An item needs action but has no safe upgrade path, a replacement needs a hands-on trial, or any
+  choice is irreversible or high-cost: list it under "Decisions that need a human call" and take no
+  further step on it.
 
 ## References
 - references/classification.md: read before sorting scan results. It defines the update types and
-  the categories, the patch rule, and how a radar ring maps to a recommended action.
+  the categories, the patch rule, and how a watchlist status maps to a recommended action.
 - references/size-procedure.md: read before starting size mode. It holds the sizing steps and how to
   estimate effort.
 - assets/report-template.md: read before writing any report. It is the output format.
