@@ -1,5 +1,7 @@
 # Review checklist
 
+Read before a review verdict.
+
 - Correctness: does the change do what the task asks, for every input? Read the plan, then the diff,
   then the code around it.
 - Edge cases: empty, missing, duplicate, very large and malformed inputs; deleted or inactive

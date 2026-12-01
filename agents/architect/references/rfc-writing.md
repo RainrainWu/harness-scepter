@@ -1,5 +1,7 @@
 # RFC writing
 
+Read before writing or revising an RFC.
+
 ## Sections
 A section layout or template the task sets replaces this order.
 1. Context: the problem, why now, and the current state.
@@ -20,7 +22,8 @@ A section layout or template the task sets replaces this order.
 - Describe every alternative fairly, with the reason it lost; never set up a straw man.
 - State assumptions explicitly, quantify limits where you can, and list open questions with who can
   answer them.
-- Keep the spec and the RFC consistent: change the spec first, then the RFC.
+- Keep the spec and the RFC consistent: change the spec first, then the RFC. Never let them drift
+  apart.
 - Every section traces back to the design spec, the source of truth. A statement with no basis in
   the spec goes into the spec first, or stays out of the RFC.
 
