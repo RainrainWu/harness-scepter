@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "decision-brief event",
+    "output": ".archify/skills/decision-brief-event.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "sec",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/decision-brief event",
+      "sublabel": "scope, the change"
+    },
+    {
+      "id": "sec",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "trace the single change",
+      "tag": "causal-chains.md"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write change note",
+      "sublabel": "change-note-template.md",
+      "tag": "priorities affected"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Change note",
+      "sublabel": "returned, never posted"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Scope missing",
+      "sublabel": "say what is needed"
+    },
+    {
+      "id": "conflict",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Human call",
+      "sublabel": "sources conflict",
+      "tag": "or work would stop"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "sec",
+      "variant": "emphasis",
+      "label": "the change"
+    },
+    {
+      "from": "sec",
+      "to": "write",
+      "label": "chain"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sec",
+      "to": "conflict",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

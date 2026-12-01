@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "peer-pulse",
+    "output": ".archify/skills/peer-pulse-pulse.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "sec",
+    "arch",
+    "fair",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/peer-pulse",
+      "sublabel": "person, window",
+      "tag": "caller's systems"
+    },
+    {
+      "id": "note",
+      "lane": "memory",
+      "col": 0,
+      "type": "database",
+      "label": "Person note",
+      "sublabel": "read unless expired"
+    },
+    {
+      "id": "sec",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "identity first, then work",
+      "tag": "public channels only"
+    },
+    {
+      "id": "arch",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "map mode",
+      "tag": "relationship-mapping.md"
+    },
+    {
+      "id": "fair",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Describe fairly",
+      "sublabel": "fair-description.md"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write report",
+      "sublabel": "report-template.md",
+      "tag": "changes since the note"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Report",
+      "sublabel": "invite follow-up"
+    },
+    {
+      "id": "save",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Person note",
+      "sublabel": "updated, dated",
+      "tag": "person-notes.md expiry"
+    },
+    {
+      "id": "rate",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Ratings asked",
+      "sublabel": "work facts instead"
+    },
+    {
+      "id": "cand",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Not one match",
+      "sublabel": "list candidates"
+    },
+    {
+      "id": "nosys",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "No own systems",
+      "sublabel": "skip the mapping"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "sec",
+      "variant": "emphasis"
+    },
+    {
+      "from": "note",
+      "to": "sec",
+      "variant": "dashed",
+      "role": "async",
+      "label": "accounts"
+    },
+    {
+      "from": "sec",
+      "to": "arch",
+      "label": "systems"
+    },
+    {
+      "from": "arch",
+      "to": "fair",
+      "label": "mapping"
+    },
+    {
+      "from": "fair",
+      "to": "write"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "save",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "rate",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sec",
+      "to": "cand",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sec",
+      "to": "nosys",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

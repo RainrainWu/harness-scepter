@@ -11,6 +11,11 @@ is the single source of truth.
 ```
 harness-scepter/
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
+├── README.md                      # Overview, architecture diagram, skill flowcharts
+├── docs/
+│   ├── architecture-dark.svg      # Architecture diagram, dark theme
+│   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
+│       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── install.sh                     # Creates the ~/.claude-work symlinks
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
@@ -63,6 +68,11 @@ harness-scepter/
   lines. Documentation goes in references/ and templates in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
+- Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
+- Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
+  README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated
+  agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
+  skill or mode adds one. Skills never link to their diagrams.
 - Outside skills, reference other files by expanded absolute paths.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or

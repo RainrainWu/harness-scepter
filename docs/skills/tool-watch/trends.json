@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "tool-watch trends",
+    "output": ".archify/skills/tool-watch-trends.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "scout",
+    "write",
+    "report"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/tool-watch trends",
+      "sublabel": "tools, confirmed alternatives"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "momentum of alternatives",
+      "tag": "proposes where none confirmed"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write trends section",
+      "sublabel": "report-template.md",
+      "tag": "status changes per tool"
+    },
+    {
+      "id": "report",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Report",
+      "sublabel": "Alternatives to confirm"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "list what is missing"
+    },
+    {
+      "id": "confirm",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Owner confirms",
+      "sublabel": "proposed alternatives",
+      "tag": "followed only once confirmed"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "scout",
+      "variant": "emphasis",
+      "label": "tools + alternatives"
+    },
+    {
+      "from": "scout",
+      "to": "write",
+      "label": "momentum"
+    },
+    {
+      "from": "scout",
+      "to": "confirm",
+      "variant": "security",
+      "role": "error",
+      "label": "proposals"
+    },
+    {
+      "from": "write",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

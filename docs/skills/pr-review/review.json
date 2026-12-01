@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "pr-review",
+    "output": ".archify/skills/pr-review-review.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "mode",
+    "collect",
+    "review",
+    "merge",
+    "draft"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/pr-review",
+      "sublabel": "link, mode, focus"
+    },
+    {
+      "id": "mode",
+      "lane": "skill",
+      "col": 0,
+      "type": "backend",
+      "label": "Pick the mode",
+      "sublabel": "self \u00b7 peer \u00b7 dependency",
+      "tag": "infer from author"
+    },
+    {
+      "id": "collect",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect context",
+      "sublabel": "diff, ticket, threads, CI",
+      "tag": "temporary worktree"
+    },
+    {
+      "id": "review",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "review mode",
+      "tag": "mode-guide.md focus"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "version analysis only",
+      "tag": "dependency mode"
+    },
+    {
+      "id": "usage",
+      "lane": "agents",
+      "col": 4,
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "same instance",
+      "tag": "uses of changed APIs"
+    },
+    {
+      "id": "merge",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Merge and label",
+      "sublabel": "drop existing threads",
+      "tag": "comment-style.md"
+    },
+    {
+      "id": "draft",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Review draft",
+      "sublabel": "review-template.md",
+      "tag": "verdict suggested"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Link missing",
+      "sublabel": "say what is needed"
+    },
+    {
+      "id": "secret",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Secret in diff",
+      "sublabel": "return now, urgent"
+    },
+    {
+      "id": "human",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "Human call",
+      "sublabel": "breaking, major, advisory",
+      "tag": "or design direction"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "mode"
+    },
+    {
+      "from": "mode",
+      "to": "collect"
+    },
+    {
+      "from": "collect",
+      "to": "review",
+      "variant": "emphasis",
+      "label": "focus"
+    },
+    {
+      "from": "review",
+      "to": "merge",
+      "label": "findings"
+    },
+    {
+      "from": "review",
+      "to": "scout",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "dependency"
+    },
+    {
+      "from": "scout",
+      "to": "usage",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "from": "usage",
+      "to": "merge",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "merge",
+      "to": "draft",
+      "variant": "emphasis"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "collect",
+      "to": "secret",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "merge",
+      "to": "human",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}
