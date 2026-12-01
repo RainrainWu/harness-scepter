@@ -52,8 +52,8 @@ Stop and return to the caller when:
   finish it, but mark those sections restricted.
 
 ## References
-- references/causal-chains.md: read before sending either task. It sets the chain format, how much
-  each kind of source counts, and what a decision record holds.
+- references/causal-chains.md: read before sending either task. It sets how much each kind of source
+  counts, and that disagreements are reported, never settled.
 - references/prioritization-framework.md: read before ranking the initiatives.
 - assets/priority-brief-template.md: read before writing the full brief.
 - assets/change-note-template.md: read before writing a change note.
