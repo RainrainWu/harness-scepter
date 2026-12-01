@@ -34,6 +34,11 @@ on the ticket's repository, one worker per ticket, following dependency order.
   /diagnose-anomaly, in a worker on the affected repository when it is known, otherwise in chat.
 - Review comments on an RFC the owner wrote → none → /refine-rfc revise, in a worker on the
   relevant repository when the RFC covers code, otherwise in chat.
+- A design document or RFC someone else wrote asks for the owner's review → none →
+  /refine-rfc review, in a worker on the relevant repository when it covers code, otherwise in chat.
+- The owner asks for an RFC → none → /refine-rfc draft, passing the ticket and its linked documents.
+- The owner asks for a self review of their pull request → none → /pr-review self, in a worker on
+  its repository.
 
 Schedule:
 - Weekly, in a worker on each repository listed in memory: /codebase-health, passing the areas
