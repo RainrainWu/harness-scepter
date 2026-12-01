@@ -1,4 +1,6 @@
-# Version upgrade analysis
+# Upgrades
+
+Read before analyzing or sizing a version change.
 
 1. Read the changelog and release notes for every version between the current one and the target,
    not only the latest.
@@ -23,3 +25,8 @@
      and paths without tests.
 6. Recommend a path: one step or stepwise through intermediate versions, the rollback plan, and what
    to watch after release.
+
+Pitfalls:
+- Treating a green build as a finished upgrade.
+- Partial upgrades: one pin moved while others stayed behind, or tests that resolve dependencies
+  outside the lock file.
