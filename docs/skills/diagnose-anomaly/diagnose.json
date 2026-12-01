@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "diagnose-anomaly",
+    "output": ".archify/skills/diagnose-anomaly-diagnose.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "cls",
+    "sev",
+    "rc",
+    "tkt",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/diagnose-anomaly",
+      "sublabel": "alert, environment",
+      "tag": "window, service"
+    },
+    {
+      "id": "cls",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "anomaly-investigator",
+      "sublabel": "classify + impact first",
+      "tag": "memory held to the end"
+    },
+    {
+      "id": "sev",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Judge severity",
+      "sublabel": "severity-guide.md"
+    },
+    {
+      "id": "rc",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "anomaly-investigator",
+      "sublabel": "same instance",
+      "tag": "root cause + fix plan"
+    },
+    {
+      "id": "tkt",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Ticket draft",
+      "sublabel": "handoff-guide.md",
+      "tag": "permanent fix"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Report",
+      "sublabel": "diagnosis-report-template.md"
+    },
+    {
+      "id": "mem",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Investigator memory",
+      "sublabel": "patterns",
+      "tag": "once at the end"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Alert or env missing",
+      "sublabel": "ask for it"
+    },
+    {
+      "id": "noise",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Noise",
+      "sublabel": "return early"
+    },
+    {
+      "id": "severe",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Ongoing, severe",
+      "sublabel": "return now, urgent"
+    },
+    {
+      "id": "risky",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Risky check",
+      "sublabel": "human call"
+    },
+    {
+      "id": "nocode",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "Code not here",
+      "sublabel": "note the gap"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "cls",
+      "variant": "emphasis",
+      "label": "one environment"
+    },
+    {
+      "from": "cls",
+      "to": "sev",
+      "label": "impact"
+    },
+    {
+      "from": "sev",
+      "to": "rc",
+      "variant": "emphasis",
+      "label": "continue"
+    },
+    {
+      "from": "rc",
+      "to": "tkt",
+      "label": "fix plan"
+    },
+    {
+      "from": "tkt",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "rc",
+      "to": "mem",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "cls",
+      "to": "noise",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sev",
+      "to": "severe",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rc",
+      "to": "risky",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rc",
+      "to": "nocode",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

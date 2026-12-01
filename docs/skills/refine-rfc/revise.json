@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "refine-rfc revise",
+    "output": ".archify/skills/refine-rfc-revise.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "collect",
+    "arch",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/refine-rfc revise",
+      "sublabel": "RFC, spec link"
+    },
+    {
+      "id": "collect",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect comments",
+      "sublabel": "every unresolved one",
+      "tag": "RFC and spec"
+    },
+    {
+      "id": "arch",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "revise mode",
+      "tag": "comment-resolution.md"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write revision",
+      "sublabel": "revision-template.md",
+      "tag": "reply draft per comment"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Revision",
+      "sublabel": "original untouched"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "say what is needed"
+    },
+    {
+      "id": "conflict",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Human call",
+      "sublabel": "conflicting comments",
+      "tag": "or product decisions"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "collect"
+    },
+    {
+      "from": "collect",
+      "to": "arch",
+      "variant": "emphasis",
+      "label": "comments"
+    },
+    {
+      "from": "arch",
+      "to": "write",
+      "label": "spec, then RFC"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "arch",
+      "to": "conflict",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

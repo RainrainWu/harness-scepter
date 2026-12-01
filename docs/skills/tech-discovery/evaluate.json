@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "tech-discovery evaluate",
+    "output": ".archify/skills/tech-discovery-evaluate.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "check",
+    "scout",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/tech-discovery evaluate",
+      "sublabel": "link or name"
+    },
+    {
+      "id": "check",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Core tool?",
+      "sublabel": "belongs to tool-watch"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "deep evaluation",
+      "tag": "reading notes for a chosen paper"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write digest",
+      "sublabel": "report-template.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Digest",
+      "sublabel": "entry or notes"
+    },
+    {
+      "id": "hands",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Hands-on only",
+      "sublabel": "human call"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "check"
+    },
+    {
+      "from": "check",
+      "to": "scout",
+      "variant": "emphasis",
+      "label": "not a core tool"
+    },
+    {
+      "from": "check",
+      "to": "write",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "core tool: noted"
+    },
+    {
+      "from": "scout",
+      "to": "write",
+      "label": "evaluation"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "scout",
+      "to": "hands",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

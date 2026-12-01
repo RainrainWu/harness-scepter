@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "decision-brief refresh",
+    "output": ".archify/skills/decision-brief-refresh.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "sec",
+    "rank",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/decision-brief refresh",
+      "sublabel": "scope, brief, time since"
+    },
+    {
+      "id": "sec",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "changes and their chains",
+      "tag": "first run: current state"
+    },
+    {
+      "id": "rank",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Rank initiatives",
+      "sublabel": "prioritization-framework.md"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Write the brief",
+      "sublabel": "priority-brief-template.md",
+      "tag": "changes marked"
+    },
+    {
+      "id": "mem",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "key points, refresh date"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Priority brief",
+      "sublabel": "returned, never posted"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Scope missing",
+      "sublabel": "say what is needed"
+    },
+    {
+      "id": "conflict",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Human call",
+      "sublabel": "sources conflict",
+      "tag": "or work would stop"
+    },
+    {
+      "id": "restricted",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Restricted sections",
+      "sublabel": "unannounced plans, people"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "sec",
+      "variant": "emphasis",
+      "label": "causal-chains.md"
+    },
+    {
+      "from": "sec",
+      "to": "rank",
+      "label": "chains"
+    },
+    {
+      "from": "rank",
+      "to": "write"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "mem",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "sec",
+      "to": "conflict",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "write",
+      "to": "restricted",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

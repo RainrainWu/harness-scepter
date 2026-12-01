@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "refine-rfc review",
+    "output": ".archify/skills/refine-rfc-review.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "arch",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/refine-rfc review",
+      "sublabel": "document, focus"
+    },
+    {
+      "id": "arch",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "review mode",
+      "tag": "no rewrite"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Write review",
+      "sublabel": "review-template.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Review",
+      "sublabel": "concerns ranked"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "say what is needed"
+    },
+    {
+      "id": "nocode",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Code not here",
+      "sublabel": "recommend rerunning there"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "arch",
+      "variant": "emphasis",
+      "label": "document"
+    },
+    {
+      "from": "arch",
+      "to": "write",
+      "label": "verdict"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "arch",
+      "to": "nocode",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

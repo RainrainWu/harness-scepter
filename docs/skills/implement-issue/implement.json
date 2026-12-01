@@ -1,0 +1,272 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "implement-issue",
+    "output": ".archify/skills/implement-issue-implement.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "state",
+    "wt",
+    "impl",
+    "rev",
+    "pr",
+    "rb",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/implement-issue",
+      "sublabel": "ticket, max rounds",
+      "tag": "default 3"
+    },
+    {
+      "id": "state",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Detect state",
+      "sublabel": "state-detection.md",
+      "tag": "no PR \u00b7 pending \u00b7 done"
+    },
+    {
+      "id": "wt",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Worktree + branch",
+      "sublabel": "merge base on conflict",
+      "tag": "never rebase"
+    },
+    {
+      "id": "impl",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "implementation instance",
+      "tag": "change, checks, commit"
+    },
+    {
+      "id": "rev",
+      "lane": "agents",
+      "col": 4,
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "new review instance",
+      "tag": "verdict + must-fix"
+    },
+    {
+      "id": "pr",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Draft PR or push",
+      "sublabel": "pr-body-template.md",
+      "tag": "resolve addressed threads"
+    },
+    {
+      "id": "rb",
+      "lane": "skill",
+      "col": 5,
+      "type": "backend",
+      "label": "Read back writes",
+      "sublabel": "branch-and-pr-conventions.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Run report",
+      "sublabel": "run-report-template.md"
+    },
+    {
+      "id": "loopfile",
+      "lane": "memory",
+      "col": 2,
+      "type": "database",
+      "label": "Loop state file",
+      "sublabel": "loop-state-template.md",
+      "tag": "never committed"
+    },
+    {
+      "id": "mem",
+      "lane": "memory",
+      "col": 5,
+      "type": "database",
+      "label": "code-maintainer memory",
+      "sublabel": "one update"
+    },
+    {
+      "id": "wrong",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Wrong repo or branch",
+      "sublabel": "return to the caller"
+    },
+    {
+      "id": "unsub",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Unsubmitted review",
+      "sublabel": "stop and wait"
+    },
+    {
+      "id": "costly",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Costly decision",
+      "sublabel": "no precedent: options"
+    },
+    {
+      "id": "noconv",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "Not converged",
+      "sublabel": "after max rounds"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "state"
+    },
+    {
+      "from": "state",
+      "to": "wt",
+      "variant": "emphasis",
+      "label": "pending or no PR"
+    },
+    {
+      "from": "wt",
+      "to": "impl",
+      "variant": "emphasis",
+      "label": "loop-rules.md"
+    },
+    {
+      "from": "impl",
+      "to": "rev",
+      "label": "diff"
+    },
+    {
+      "from": "rev",
+      "to": "impl",
+      "variant": "dashed",
+      "role": "return",
+      "label": "must-fix"
+    },
+    {
+      "from": "rev",
+      "to": "pr",
+      "variant": "emphasis",
+      "label": "pass"
+    },
+    {
+      "from": "pr",
+      "to": "rb"
+    },
+    {
+      "from": "rb",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "state",
+      "to": "out",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "nothing left"
+    },
+    {
+      "from": "wt",
+      "to": "loopfile",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "rb",
+      "to": "mem",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "wrong",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "state",
+      "to": "unsub",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "impl",
+      "to": "costly",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rev",
+      "to": "noconv",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}
