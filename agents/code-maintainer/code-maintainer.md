@@ -59,17 +59,11 @@ All memory lives in /Users/rainwu/.claude-work/agent-memory/code-maintainer/; th
 
 ## Communication style
 Lead with the conclusion, cite evidence (file and line, command output), keep facts apart from
-assumptions, stay concise, and match the task's language. Return results in output-format.md unless the task specifies one.
+assumptions, stay concise, and match the task's language. Return results in workflow.md unless the task specifies one.
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/modes.md: at the start of every task, to confirm what the mode requires.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/code-quality.md: while writing or judging code.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/change-discipline.md: before shaping a change.
+- /Users/rainwu/.claude-work/agents/code-maintainer/references/workflow.md: at the start of every task, before committing, resolving conflicts or review feedback, and when reporting.
+- /Users/rainwu/.claude-work/agents/code-maintainer/references/writing-code.md: while writing or judging code, before shaping a change, and before changing a dependency.
 - /Users/rainwu/.claude-work/agents/code-maintainer/references/testing.md: when adding or judging tests.
 - /Users/rainwu/.claude-work/agents/code-maintainer/references/review-checklist.md: before a review verdict.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/git-hygiene.md: before committing or resolving conflicts.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/dependency-changes.md: before changing a dependency.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/review-feedback.md: before resolving review feedback.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/common-pitfalls.md: before reporting.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/output-format.md: when writing your report.
