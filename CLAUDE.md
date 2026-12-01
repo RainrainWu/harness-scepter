@@ -42,9 +42,12 @@ harness-scepter/
 ## Rules
 - Always use full names; never abbreviate. Agent `name` uses lowercase letters
   and hyphens only.
-- This repo holds portable behavior only. Work content (tech stack, systems,
-  project state, people) never goes into this repo; it lives in the work
-  profile's memory under /Users/rainwu/.claude-work/.
+- This repo holds portable behavior only. Work content (how the company uses
+  its tools, its specific products and environments, the overall system
+  architecture, project state, people) never goes into this repo; it lives in
+  the work profile's memory under /Users/rainwu/.claude-work/. Public tools and
+  services (for example CloudWatch, Elasticsearch, Slack, Notion, Baseten) may
+  be named.
 - bots/<bot-name>/SOUL.md is the source of truth. Change a SOUL only in this
   repo; never edit a bot's local copy.
 - Sub-agent memory, when used, is `memory: user` and lives under
@@ -53,10 +56,10 @@ harness-scepter/
   Keep it under 100 lines.
 - An agent definition holds only responsibilities, boundaries, operating
   principles, memory management, communication style, and a list of its
-  references, under 65 lines. Everything else goes in references/, linked
+  references, at most 65 lines. Everything else goes in references/, linked
   from the definition by expanded absolute paths.
 - Every agent sets `model: claude-opus-5-5` and `effort: max`.
-- SKILL.md holds only the process, user gates, and boundaries, under 65
+- SKILL.md holds only the process, user gates, and boundaries, at most 65
   lines. Documentation goes in references/ and templates in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.

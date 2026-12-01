@@ -26,9 +26,9 @@ Provided by the caller:
 Draft <requirements-link>:
 1. Send architect one task in design mode with the requirements, constraints, audience, related
    documents and the organization's RFC template, if given. Ask it to analyze once and derive both
-   the design spec and the RFC.
-2. Write the RFC with the organization's RFC template when the caller passes one, otherwise with
-   assets/rfc-template.md, following references/rfc-writing.md, and return the design spec with it.
+   the design spec and the RFC, writing the RFC to the organization's template, or to
+   assets/rfc-template.md when none is given.
+2. Return the RFC with the design spec.
 
 Revise <rfc-link>:
 1. Collect every unresolved comment on the RFC and, if separate, on the design spec.
@@ -52,11 +52,9 @@ Stop and return to the caller when:
   and recommend rerunning there.
 
 ## References
-- references/rfc-writing.md: read before writing an RFC. It sets the section order, how to write
-  for the audience, and how every section traces back to the design spec.
 - references/comment-resolution.md: read before sending the revise task, and again before writing
   the reply drafts.
-- assets/rfc-template.md: read before writing an RFC without the organization's template. It is
-  the section skeleton.
+- assets/rfc-template.md: read before sending the draft task without the organization's template,
+  and pass it to architect. It is the section skeleton.
 - assets/revision-template.md: read before writing the output of revise mode.
 - assets/review-template.md: read before writing the output of review mode.
