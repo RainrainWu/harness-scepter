@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "tech-discovery papers",
+    "output": ".archify/skills/tech-discovery-papers.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "scout",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/tech-discovery papers",
+      "sublabel": "plans, architecture, focus",
+      "tag": "last three years"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "ranked shortlist of 3\u20135",
+      "tag": "each tied to a plan or system"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Write digest",
+      "sublabel": "report-template.md",
+      "tag": "papers section"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Digest",
+      "sublabel": "recommended pick"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "list what is missing"
+    },
+    {
+      "id": "choose",
+      "lane": "gates",
+      "col": 5,
+      "type": "security",
+      "label": "Owner chooses",
+      "sublabel": "never pick for them",
+      "tag": "then evaluate for notes"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "scout",
+      "variant": "emphasis",
+      "label": "plans + architecture"
+    },
+    {
+      "from": "scout",
+      "to": "write",
+      "label": "shortlist"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "out",
+      "to": "choose",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

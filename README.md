@@ -6,10 +6,7 @@ state, people) never lives here; it stays in the work profile's memory.
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-  <img src="docs/architecture-light.svg" alt="Bots pull SOUL.md from this repo and send /skill-name messages to skills; skills delegate to sub-agents, which keep memory outside the repo. install.sh creates ~/.claude-work symlinks to profile/CLAUDE.md, skills and agents." width="669">
-</picture>
+<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, pull their SOUL.md from this repo daily, and send /skill-name messages to their engineering, business and research skills. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; install.sh creates the ~/.claude-work symlinks." width="100%">
 
 - **Bots** own trigger conditions, event filtering, judgment, routing and escalation to the owner.
   Each bot pulls its own `SOUL.md` and `bots/_shared/collaboration.md` from this repo.
@@ -20,4 +17,141 @@ state, people) never lives here; it stays in the work profile's memory.
   `agents`. Start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
-contents at commit `b98e2c2`.
+contents at commit `c219d86`.
+
+## Skills
+
+Each skill's flow, one diagram per mode. Expand a skill to see it; how to read and regenerate the
+diagrams is in [docs/skills/README.md](docs/skills/README.md).
+
+### Umbrella
+
+<details>
+<summary><b><code>/plan-issue</code></b> — Design spec and dependency-linked sub-tickets for a parent ticket (<a href="skills/plan-issue/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/plan-issue/plan.svg" alt="plan-issue plan flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/implement-issue</code></b> — Implement-and-review loop that opens or updates a draft pull request (<a href="skills/implement-issue/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/implement-issue/implement.svg" alt="implement-issue implement flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/pr-review</code></b> — Review draft for a pull request in self, peer or dependency mode (<a href="skills/pr-review/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/pr-review/review.svg" alt="pr-review review flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/diagnose-anomaly</code></b> — Root cause and fix plan for an alert, without touching running systems (<a href="skills/diagnose-anomaly/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/diagnose-anomaly/diagnose.svg" alt="diagnose-anomaly diagnose flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/refine-rfc</code></b> — Drafts, revises or reviews an RFC or design document (<a href="skills/refine-rfc/SKILL.md">SKILL.md</a>)</summary>
+
+<b>draft</b>
+
+<img src="docs/skills/refine-rfc/draft.svg" alt="refine-rfc draft flow" width="100%">
+
+<b>revise</b>
+
+<img src="docs/skills/refine-rfc/revise.svg" alt="refine-rfc revise flow" width="100%">
+
+<b>review</b>
+
+<img src="docs/skills/refine-rfc/review.svg" alt="refine-rfc review flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/codebase-health</code></b> — Ranked health findings for a repository, with ticket drafts (<a href="skills/codebase-health/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/codebase-health/health.svg" alt="codebase-health health flow" width="100%">
+
+</details>
+
+### Breeze
+
+<details>
+<summary><b><code>/decision-brief</code></b> — Keeps the priority brief current from roadmap and business changes (<a href="skills/decision-brief/SKILL.md">SKILL.md</a>)</summary>
+
+<b>refresh</b>
+
+<img src="docs/skills/decision-brief/refresh.svg" alt="decision-brief refresh flow" width="100%">
+
+<b>event</b>
+
+<img src="docs/skills/decision-brief/event.svg" alt="decision-brief event flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/wrap-up-cycle</code></b> — Update draft for a cycle, marking what changed (<a href="skills/wrap-up-cycle/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/wrap-up-cycle/wrap-up.svg" alt="wrap-up-cycle wrap-up flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/peer-pulse</code></b> — A fair, dated picture of a person's recent work (<a href="skills/peer-pulse/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/peer-pulse/pulse.svg" alt="peer-pulse pulse flow" width="100%">
+
+</details>
+
+### Shizuku
+
+<details>
+<summary><b><code>/tool-watch</code></b> — News, alternative trends, replacement and upgrade sizing for core tools (<a href="skills/tool-watch/SKILL.md">SKILL.md</a>)</summary>
+
+<b>scan</b>
+
+<img src="docs/skills/tool-watch/scan.svg" alt="tool-watch scan flow" width="100%">
+
+<b>trends</b>
+
+<img src="docs/skills/tool-watch/trends.svg" alt="tool-watch trends flow" width="100%">
+
+<b>replace</b>
+
+<img src="docs/skills/tool-watch/replace.svg" alt="tool-watch replace flow" width="100%">
+
+<b>size</b>
+
+<img src="docs/skills/tool-watch/size.svg" alt="tool-watch size flow" width="100%">
+
+</details>
+
+<details>
+<summary><b><code>/tech-discovery</code></b> — Paper suggestions, topic scans and single-item evaluations (<a href="skills/tech-discovery/SKILL.md">SKILL.md</a>)</summary>
+
+<b>papers</b>
+
+<img src="docs/skills/tech-discovery/papers.svg" alt="tech-discovery papers flow" width="100%">
+
+<b>scan</b>
+
+<img src="docs/skills/tech-discovery/scan.svg" alt="tech-discovery scan flow" width="100%">
+
+<b>evaluate</b>
+
+<img src="docs/skills/tech-discovery/evaluate.svg" alt="tech-discovery evaluate flow" width="100%">
+
+</details>
+
+### Every bot
+
+<details>
+<summary><b><code>/retro</code></b> — A bot's weekly or joint retrospective, with up to three proposals (<a href="skills/retro/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/retro/retro.svg" alt="retro retro flow" width="100%">
+
+</details>

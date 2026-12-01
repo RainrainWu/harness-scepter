@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "tool-watch scan",
+    "output": ".archify/skills/tool-watch-scan.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "scout",
+    "sort",
+    "lock",
+    "report"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/tool-watch scan",
+      "sublabel": "tools, versions, window"
+    },
+    {
+      "id": "scout",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "news per tool",
+      "tag": "releases \u00b7 advisories \u00b7 EOL \u00b7 pricing"
+    },
+    {
+      "id": "sort",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Sort and classify",
+      "sublabel": "classification.md",
+      "tag": "status can change action"
+    },
+    {
+      "id": "lock",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Check lock files",
+      "sublabel": "inside the repository only"
+    },
+    {
+      "id": "report",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Report",
+      "sublabel": "report-template.md",
+      "tag": "act now \u00b7 plan \u00b7 watch \u00b7 ignore"
+    },
+    {
+      "id": "missing",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Inputs missing",
+      "sublabel": "list what is missing"
+    },
+    {
+      "id": "human",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Human call",
+      "sublabel": "no safe upgrade path",
+      "tag": "or irreversible, high-cost"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "scout",
+      "variant": "emphasis",
+      "label": "tools + window"
+    },
+    {
+      "from": "scout",
+      "to": "sort",
+      "label": "entries"
+    },
+    {
+      "from": "sort",
+      "to": "lock"
+    },
+    {
+      "from": "lock",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "from": "invoke",
+      "to": "missing",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sort",
+      "to": "human",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "codebase-health",
+    "output": ".archify/skills/codebase-health-health.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "cm",
+    "ar",
+    "rank",
+    "cmp",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/codebase-health",
+      "sublabel": "focus, areas to change",
+      "tag": "previous key points"
+    },
+    {
+      "id": "cm",
+      "lane": "agents",
+      "col": 1,
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "review mode, whole repo",
+      "tag": "health-signals.md"
+    },
+    {
+      "id": "ar",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "structural signals",
+      "tag": "already tracked?"
+    },
+    {
+      "id": "rank",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Rank findings",
+      "sublabel": "prioritization.md",
+      "tag": "at most five"
+    },
+    {
+      "id": "cmp",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Compare",
+      "sublabel": "new \u00b7 worse \u00b7 improved"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Report + tickets",
+      "sublabel": "health-report-template.md",
+      "tag": "ticket-draft-template.md"
+    },
+    {
+      "id": "mem",
+      "lane": "memory",
+      "col": 1,
+      "type": "database",
+      "label": "code-maintainer memory",
+      "sublabel": "durable repo knowledge",
+      "tag": "once at the end"
+    },
+    {
+      "id": "norepo",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Not a repository",
+      "sublabel": "must run inside it"
+    },
+    {
+      "id": "secret",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Secret exposed",
+      "sublabel": "return now, urgent"
+    },
+    {
+      "id": "big",
+      "lane": "gates",
+      "col": 3,
+      "type": "security",
+      "label": "Large refactor",
+      "sublabel": "design proposal",
+      "tag": "human call"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "cm",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cm",
+      "to": "ar",
+      "label": "code signals"
+    },
+    {
+      "from": "ar",
+      "to": "rank",
+      "label": "untracked findings"
+    },
+    {
+      "from": "rank",
+      "to": "cmp"
+    },
+    {
+      "from": "cmp",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cm",
+      "to": "mem",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "norepo",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "cm",
+      "to": "secret",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rank",
+      "to": "big",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}
