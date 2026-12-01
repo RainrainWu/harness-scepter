@@ -1,23 +1,9 @@
 # Skill flowcharts
 
-One page per skill, with an [Archify](https://github.com/tt-a1i/archify) workflow diagram for each
-mode. They are for people reading the repository: agents never read them, and skills never link to
-them. Each diagram is an SVG that follows the reader's light or dark theme.
-
-| Skill | Modes, one diagram each |
-|---|---|
-| [codebase-health](codebase-health.md) | — |
-| [decision-brief](decision-brief.md) | refresh, event |
-| [diagnose-anomaly](diagnose-anomaly.md) | — |
-| [implement-issue](implement-issue.md) | — |
-| [peer-pulse](peer-pulse.md) | — |
-| [plan-issue](plan-issue.md) | — |
-| [pr-review](pr-review.md) | — |
-| [refine-rfc](refine-rfc.md) | draft, revise, review |
-| [retro](retro.md) | — |
-| [tech-discovery](tech-discovery.md) | papers, scan, evaluate |
-| [tool-watch](tool-watch.md) | scan, trends, replace, size |
-| [wrap-up-cycle](wrap-up-cycle.md) | — |
+An [Archify](https://github.com/tt-a1i/archify) workflow diagram for each skill mode, shown in
+collapsible sections under "Skills" in the root [README](../../README.md). They are for people
+reading the repository: agents never read them, and skills never link to them. Every diagram is
+exported in the dark theme.
 
 ## Reading a diagram
 
@@ -43,14 +29,18 @@ Archify must be installed to maintain this repository:
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
 ```
 
-1. Edit `docs/skills/<skill-name>/<mode>.json`, the diagram source. A new mode gets a new file and a
-   section on the skill's page; a new skill gets a folder, a page and a row in the table above.
+1. Edit `docs/skills/<skill-name>/<mode>.json`, the diagram source. A new mode gets a new file and
+   an image in its skill's section of the root README; a new skill gets a folder and a collapsible
+   section under the bot that runs it.
 2. From the repository root, validate and render, then export the SVG:
 
    ```
    node ~/.claude/skills/archify/bin/archify.mjs finalize workflow docs/skills/<skill-name>/<mode>.json .archify/skills/<skill-name>-<mode>.html --quality showcase --json
-   node ~/.claude/skills/archify/bin/export-svg.mjs .archify/skills/<skill-name>-<mode>.html docs/skills/<skill-name>/<mode>.svg auto
+   rm -f docs/skills/<skill-name>/<mode>.svg
+   node ~/.claude/skills/archify/bin/export-svg.mjs .archify/skills/<skill-name>-<mode>.html docs/skills/<skill-name>/<mode>.svg dark
    ```
+
+   The exporter refuses to overwrite an existing file, so remove the old SVG first.
 
 3. Commit the JSON and the SVG together. `.archify/` holds the intermediate HTML and is ignored.
 
