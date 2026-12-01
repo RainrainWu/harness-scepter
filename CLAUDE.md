@@ -11,6 +11,10 @@ is the single source of truth.
 ```
 harness-scepter/
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
+├── README.md                      # Overview and the architecture diagram
+├── docs/
+│   ├── architecture-*.svg         # Architecture diagram, light and dark
+│   └── skills/<skill-name>.md     # Mermaid flowchart of each skill, for humans only
 ├── install.sh                     # Creates the ~/.claude-work symlinks
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
@@ -63,6 +67,9 @@ harness-scepter/
   lines. Documentation goes in references/ and templates in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
+- Every skill has a flowchart at docs/skills/<skill-name>.md, following docs/skills/README.md.
+  Any change to a skill's process, inputs, user gates, delegated agents or outputs updates its
+  flowchart in the same change; a new skill adds one. Skills never link to their flowchart.
 - Outside skills, reference other files by expanded absolute paths.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or

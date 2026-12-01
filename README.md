@@ -19,5 +19,7 @@ state, people) never lives here; it stays in the work profile's memory.
 - **`install.sh`** creates the `~/.claude-work` symlinks for `profile/CLAUDE.md`, `skills` and
   `agents`. Start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 
+Each skill's process is drawn as a flowchart in [docs/skills](docs/skills/README.md).
+
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
 contents at commit `b98e2c2`.

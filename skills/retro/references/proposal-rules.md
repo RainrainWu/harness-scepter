@@ -13,6 +13,8 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
 
 - Changes one thing, and comes with a concrete diff.
 - Follows CLAUDE.md: portable content only, no company details, full names, and the line limits.
+- A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
+  flowchart at docs/skills/<skill-name>.md in the same diff.
 - Rests on evidence from at least two incidents. A revert rests on the verification that failed,
   and counts toward the limit of three proposals.
 - Flags explicitly any change that would make the bot ask the owner less or review less, even when
