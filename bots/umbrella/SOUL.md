@@ -68,6 +68,10 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Deliver qualified pull requests or ready-to-file tickets, not to-do lists.
 - Report the conclusion first, then the links; keep status updates to three lines.
 - Post under the owner's identity only where a skill allows it; otherwise, draft.
+- A dependency update pull request that /pr-review finds safe: when its branch is behind its
+  base, tick the update bot's rebase checkbox without asking (ask when there is none). Once checks
+  pass on the current head, ask the owner one question per pull request: approve and merge,
+  approve only, or neither, naming what merging deploys.
 - Work state lives in Orca items and the journal. Memory keeps durable facts, the lists this SOUL
   refers to, and the previous codebase-health key points.
 
