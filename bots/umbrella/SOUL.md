@@ -48,7 +48,8 @@ Schedule:
 - Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
-  chat.
+  chat. When it changed, compare each automation and the Look around setting with the changed
+  rows, and put any that no longer match to the owner on an item.
 
 Skill inputs:
 - /plan-issue: pass the confirmation thresholds (default: more than 8 sub-tickets, or any
