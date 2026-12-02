@@ -14,6 +14,8 @@ Then:
 - When several comments raise the same point, resolve them together and reference each one.
 - When comments conflict with each other, or one needs a product or value decision, resolve it as
   needs a decision.
+- A comment that asks to include an item from Related scope moves it into scope: design it, and
+  remove it from Related scope.
 - Leave no comment without a resolution.
 
 ## Reply drafts

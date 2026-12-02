@@ -68,6 +68,9 @@ harness-scepter/
   lines. Documentation goes in references/ and templates in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
+- Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
+  `-template` suffix. Name an asset `<artifact>-template.md`; a skill's main report is
+  `assets/report-template.md`. Fold a short file read at the same moment as another into it.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
   README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated

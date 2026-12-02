@@ -17,8 +17,8 @@ argument-hint: "draft <requirements-link> | revise <rfc-link> | review <doc-link
 
 ## Inputs
 Provided by the caller:
-- draft: the requirements (ticket or parent ticket), constraints, audience, related documents, and
-  optionally the organization's RFC template.
+- draft: the requirements (ticket, parent ticket, or an RFC request in the team's RFC template),
+  constraints, audience, related documents, and optionally the organization's RFC template.
 - revise: the RFC link and, if separate, the design spec link.
 - review: the document link and an optional focus.
 
@@ -26,9 +26,11 @@ Provided by the caller:
 Draft <requirements-link>:
 1. Send architect one task in design mode with the requirements, constraints, audience, related
    documents and the organization's RFC template, if given. Ask it to analyze once and derive both
-   the design spec and the RFC, writing the RFC to the organization's template, or to
-   assets/rfc-template.md when none is given.
-2. Return the RFC with the design spec.
+   the design spec and the RFC, covering only the scope the request asks for and listing the rest
+   under Related scope (references/rfc-requests.md). For an RFC request, pass the checked sections
+   from assets/rfc-request-template.md. The organization's template wins over both; with neither,
+   use assets/rfc-template.md.
+2. Return the RFC with the design spec, and list the Related scope items for the caller to raise.
 
 Revise <rfc-link>:
 1. Collect every unresolved comment on the RFC and, if separate, on the design spec.
@@ -54,7 +56,11 @@ Stop and return to the caller when:
 ## References
 - references/comment-resolution.md: read before sending the revise task, and again before writing
   the reply drafts.
-- assets/rfc-template.md: read before sending the draft task without the organization's template,
-  and pass it to architect. It is the section skeleton.
+- references/rfc-requests.md: read before sending any draft task. It maps the RFC template's
+  fields, sets which template wins, and limits a draft to the requested scope.
+- assets/rfc-request-template.md: read before sending the draft task for an RFC request, and pass
+  the checked sections to architect.
+- assets/rfc-template.md: read before sending the draft task with neither the organization's
+  template nor an RFC request, and pass it to architect. It is the section skeleton.
 - assets/revision-template.md: read before writing the output of revise mode.
 - assets/review-template.md: read before writing the output of review mode.
