@@ -66,7 +66,7 @@
       "type": "external",
       "label": "/codebase-health",
       "sublabel": "focus, areas to change",
-      "tag": "previous key points"
+      "tag": "previous key points \u00b7 effort medium"
     },
     {
       "id": "cm",
@@ -74,7 +74,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "review mode, whole repo",
+      "sublabel": "review mode, whole repo \u00b7 high",
       "tag": "health-signals.md"
     },
     {
@@ -83,7 +83,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "structural signals",
+      "sublabel": "structural signals \u00b7 xhigh",
       "tag": "already tracked?"
     },
     {

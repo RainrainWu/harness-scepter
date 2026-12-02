@@ -60,7 +60,8 @@
       "col": 0,
       "type": "external",
       "label": "/tool-watch scan",
-      "sublabel": "tools, versions, window"
+      "sublabel": "tools, versions, window",
+      "tag": "effort medium"
     },
     {
       "id": "scout",
@@ -68,7 +69,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "news per tool",
+      "sublabel": "news per tool \u00b7 high",
       "tag": "releases \u00b7 advisories \u00b7 EOL \u00b7 pricing"
     },
     {

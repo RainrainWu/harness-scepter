@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, mcp__github__pull_request_read, mcp_
 mcpServers:
   - github
 model: claude-opus-5-5
-effort: max
+effort: high
 memory: user
 ---
 

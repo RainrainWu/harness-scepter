@@ -2,6 +2,7 @@
 name: diagnose-anomaly
 description: Diagnoses an anomaly from an alert or a description, has anomaly-investigator classify it, assess its impact and find the most likely root cause, and returns a fix plan and a ticket draft for the permanent fix to the caller without ever acting on a running system.
 disable-model-invocation: true
+effort: high
 argument-hint: "<alert-link-or-description> [environment] [time-window]"
 ---
 
@@ -25,11 +26,11 @@ Provided by the caller:
 - The affected service or repository, and recent changes, if known.
 
 ## Process
-1. Send anomaly-investigator one task with the alert or description, the environment, the time
-   window, and the affected service and recent changes when known. Ask it to classify the anomaly
-   and assess its impact first. Tell it that unless the anomaly is noise, the task continues, so it
-   holds its memory update until the end. If the run stops early, tell it then to update its memory
-   with what it found so far.
+1. Send anomaly-investigator one task at max effort with the alert or description, the environment,
+   the time window, and the affected service and recent changes when known. Ask it to classify the
+   anomaly and assess its impact first. Tell it that unless the anomaly is noise, the task
+   continues, so it holds its memory update until the end. If the run stops early, tell it then to
+   update its memory with what it found so far.
 2. Judge severity and urgency with references/severity.md.
 3. Continue the same instance: ask it to investigate the root cause and propose a fix plan, split
    into immediate mitigation and permanent fix, in its usual output format. Ask it to name any

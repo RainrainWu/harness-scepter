@@ -2,6 +2,7 @@
 name: codebase-health
 description: Reviews the health of a codebase on a regular schedule, has code-maintainer measure the code-level signals and architect the structural ones, and returns at most five prioritized findings with ticket drafts to the caller, without ever fixing anything or creating tickets.
 disable-model-invocation: true
+effort: medium
 argument-hint: "[focus-area]"
 ---
 
@@ -23,11 +24,11 @@ Provided by the caller:
 - The key points of the previous report.
 
 ## Process
-1. Send code-maintainer one task in review mode, with the repository rather than a diff as its
-   subject: measure the code-level and delivery signals in references/health-signals.md, within
-   the focus area if there is one, without editing anything. Ask it to update its memory once at
-   the end, only with durable repository knowledge.
-2. Send architect one task in review mode: assess the structural signals in
+1. Send code-maintainer one task at high effort in review mode, with the repository rather than a
+   diff as its subject: measure the code-level and delivery signals in references/health-signals.md,
+   within the focus area if there is one, without editing anything. Ask it to update its memory once
+   at the end, only with durable repository knowledge.
+2. Send architect one task at xhigh effort in review mode: assess the structural signals in
    references/health-signals.md, and check the issue tracker for any finding from either agent
    that is already tracked.
 3. Drop the tracked findings, then rank the rest with references/prioritization.md, favoring the

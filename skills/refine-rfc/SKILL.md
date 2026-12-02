@@ -2,6 +2,7 @@
 name: refine-rfc
 description: Drafts an RFC from requirements, revises one from review comments, or reviews someone else's design document, has architect do the analysis with the design spec as the source of truth, and returns drafts to the caller without ever changing the original document.
 disable-model-invocation: true
+effort: medium
 argument-hint: "draft <requirements-link> | revise <rfc-link> | review <doc-link>"
 ---
 
@@ -24,24 +25,25 @@ Provided by the caller:
 
 ## Process
 Draft <requirements-link>:
-1. Send architect one task in design mode with the requirements, constraints, audience, related
-   documents and the organization's RFC template, if given. Ask it to analyze once and derive both
-   the design spec and the RFC, covering only the scope the request asks for and listing the rest
-   under Related scope (references/rfc-requests.md). For an RFC request, pass the checked sections
-   from assets/rfc-request-template.md. The organization's template wins over both; with neither,
-   use assets/rfc-template.md.
+1. Send architect one task at max effort in design mode with the requirements, constraints,
+   audience, related documents and the organization's RFC template, if given. Ask it to analyze once
+   and derive both the design spec and the RFC, covering only the scope the request asks for and
+   listing the rest under Related scope (references/rfc-requests.md). For an RFC request, pass the
+   checked sections from assets/rfc-request-template.md. The organization's template wins over both;
+   with neither, use assets/rfc-template.md.
 2. Return the RFC with the design spec, and list the Related scope items for the caller to raise.
 
 Revise <rfc-link>:
 1. Collect every unresolved comment on the RFC and, if separate, on the design spec.
-2. Send architect one task in revise mode with the RFC, the design spec and the comments. Ask it to
-   resolve each comment following references/comment-resolution.md, and to update the spec first,
-   then the affected RFC sections. With no design spec at all, ask it to rebuild one from the RFC
-   first and to say what it had to infer.
+2. Send architect one task at xhigh effort in revise mode with the RFC, the design spec and the
+   comments. Ask it to resolve each comment following references/comment-resolution.md, and to
+   update the spec first, then the affected RFC sections. With no design spec at all, ask it to
+   rebuild one from the RFC first and to say what it had to infer.
 3. Write the output with assets/revision-template.md, including a reply draft for every comment.
 
 Review <doc-link>:
-1. Send architect one task in review mode with the document and the focus, if there is one.
+1. Send architect one task at xhigh effort in review mode with the document and the focus, if there
+   is one.
 2. Write the output with assets/review-template.md.
 
 ## User gates

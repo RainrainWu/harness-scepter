@@ -2,6 +2,7 @@
 name: peer-pulse
 description: Describes one person's current projects, recent deliveries, blockers and the systems they own, has secretary collect the work and architect map those systems to the caller's, returns the report only to the caller, and keeps a dated work-context note about the person in the caller's memory.
 disable-model-invocation: true
+effort: high
 argument-hint: "<person> [time-window] [focus]"
 ---
 
@@ -28,14 +29,13 @@ Provided by the caller:
 ## Process
 1. If the caller's memory holds a note about the person, read it and start from it. With no note
    yet, or after one expires, start fresh.
-2. Send secretary one task, limited to work artifacts and public channels, with the person, the
-   time window as start and end dates, the focus, and
-   the accounts and open questions from the note, when there are any. Ask it to resolve the
-   person's identity across tools first, confirming those accounts, and, when no one or more than
-   one person matches, to return only the candidates. Otherwise ask for the work in the window:
-   projects and status, recent deliveries, pull requests authored and reviewed, blockers and
-   dependencies, plus the account it matched in each tool and the repositories and systems the work
-   touches, each with links.
+2. Send secretary one task at high effort, limited to work artifacts and public channels, with the
+   person, the time window as start and end dates, the focus, and the accounts and open questions
+   from the note, when there are any. Ask it to resolve the person's identity across tools first,
+   confirming those accounts, and, when no one or more than one person matches, to return only the
+   candidates. Otherwise ask for the work in the window: projects and status, recent deliveries,
+   pull requests authored and reviewed, blockers and dependencies, plus the account it matched in
+   each tool and the repositories and systems the work touches, each with links.
 3. If the caller's own systems are provided, send architect one task with the systems from
    secretary's results and the caller's systems, in map mode, asking for the mapping that
    references/relationship-mapping.md describes.

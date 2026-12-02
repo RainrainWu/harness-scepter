@@ -63,7 +63,11 @@ harness-scepter/
   principles, memory management, communication style, and a list of its
   references, at most 65 lines. Everything else goes in references/, linked
   from the definition by expanded absolute paths.
-- Every agent sets `model: claude-opus-5-5` and `effort: max`.
+- Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
+  `effort` in its frontmatter for its own steps, and every step that delegates to a sub-agent names
+  its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of a
+  wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
+  routine reports, medium for lookups. Continuing an instance keeps the effort it started with.
 - SKILL.md holds only the process, user gates, and boundaries, at most 65
   lines. Documentation goes in references/ and templates in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note

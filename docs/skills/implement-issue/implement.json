@@ -69,7 +69,7 @@
       "type": "external",
       "label": "/implement-issue",
       "sublabel": "ticket, max rounds",
-      "tag": "default 3"
+      "tag": "default 3 \u00b7 effort high"
     },
     {
       "id": "state",
@@ -95,7 +95,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "implementation instance",
+      "sublabel": "implementation instance \u00b7 xhigh",
       "tag": "change, checks, commit"
     },
     {
@@ -104,7 +104,7 @@
       "col": 4,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "new review instance",
+      "sublabel": "new review instance \u00b7 xhigh",
       "tag": "verdict + must-fix"
     },
     {

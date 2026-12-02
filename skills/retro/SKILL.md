@@ -2,6 +2,7 @@
 name: retro
 description: Lets a bot review its own recent work and return one to three evidence-backed improvement proposals for harness-scepter, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
 disable-model-invocation: true
+effort: high
 argument-hint: "[daily | joint] [window]"
 ---
 

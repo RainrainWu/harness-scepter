@@ -2,6 +2,7 @@
 name: wrap-up-cycle
 description: Turns the progress of a cycle, or of a number of days (by default the last 7), into an update draft covering what shipped, what is in progress or at risk, the decisions made or pending and what comes next, has secretary collect the activity, marks what changed since the previous update, and returns the draft to the caller.
 disable-model-invocation: true
+effort: high
 argument-hint: "[cycle | days] [audience]"
 ---
 
@@ -22,12 +23,12 @@ Provided by the caller:
 - The previous update or its key points, if available.
 
 ## Process
-1. Send secretary one task with the scope, the cycle or the days as the time window, and the
-   previous update's key points when there are any. Ask for its usual output, with each item's
-   status judged against the cycle commitment and the cause of each carryover, plus the activity in
-   the window: tickets and their status changes, pull requests merged, incidents, decisions made or
-   pending, carryover, and scope changes, each with links. With no previous update or key points,
-   also ask for the state at the start of the window.
+1. Send secretary one task at high effort with the scope, the cycle or the days as the time window,
+   and the previous update's key points when there are any. Ask for its usual output, with each
+   item's status judged against the cycle commitment and the cause of each carryover, plus the
+   activity in the window: tickets and their status changes, pull requests merged, incidents,
+   decisions made or pending, carryover, and scope changes, each with links. With no previous update
+   or key points, also ask for the state at the start of the window.
 2. Apply references/inclusion-criteria.md to decide what goes in, keeping secretary's status labels.
 3. Compare with the previous update, the key points the last run saved in the caller's memory, or
    else the state at the start of the window, and mark what changed.

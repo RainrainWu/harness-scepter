@@ -2,6 +2,7 @@
 name: tech-discovery
 description: Discovers papers, technical articles and new tools on a topic, evaluates a single item, or suggests recent papers tied to the caller's product plans and system architecture for the owner to choose one to present, with tech-scout doing the evaluation, and returns a digest to the caller.
 disable-model-invocation: true
+effort: medium
 argument-hint: "[papers [focus] | scan <topic> | evaluate <url-or-name>]"
 ---
 
@@ -25,9 +26,9 @@ Provided by the caller:
 
 ## Process
 Papers [focus]:
-1. Send tech-scout one task with the product plans, the system architecture, the stack context, the
-   focus and the time window. Ask for a ranked shortlist of three to five papers, each tied to a
-   named plan or system, with a recommended pick.
+1. Send tech-scout one task at high effort with the product plans, the system architecture, the
+   stack context, the focus and the time window. Ask for a ranked shortlist of three to five papers,
+   each tied to a named plan or system, with a recommended pick.
 2. Write the digest with assets/report-template.md, including its papers section.
 
 Scan <topic>:
@@ -35,16 +36,16 @@ Scan <topic>:
    reading each source as references/source-types.md describes.
 2. Filter and rank them with references/relevance-criteria.md. Set aside core tools, to note for
    the caller.
-3. Send tech-scout one task with the stack context and the remaining items. Ask for its usual entry
-   for each, with the type as paper, article or tool, plus the link, the relevance to the stack, and
-   why it matters.
+3. Send tech-scout one task at high effort with the stack context and the remaining items. Ask for
+   its usual entry for each, with the type as paper, article or tool, plus the link, the relevance
+   to the stack, and why it matters.
 4. Write the digest with assets/report-template.md.
 
 Evaluate <url-or-name>:
 1. If the item is a core tool or a release of one, note it for the caller and evaluate nothing.
-2. Send tech-scout one task with the stack context and the single item, asking for a deep evaluation
-   with the same entry and fields as in scan; for a chosen paper, ask for reading notes and record
-   the choice.
+2. Send tech-scout one task at xhigh effort with the stack context and the single item, asking for a
+   deep evaluation with the same entry and fields as in scan; for a chosen paper, ask for reading
+   notes and record the choice.
 3. Write the digest with assets/report-template.md.
 
 ## User gates
