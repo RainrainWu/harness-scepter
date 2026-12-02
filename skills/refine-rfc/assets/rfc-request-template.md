@@ -1,7 +1,7 @@
 # refine-rfc Agentic RFC template
 
-The sections an RFC request can check, in this order. Write only the checked sections, replace each
-hint with the content, and keep every section tracing back to the design spec.
+The sections an RFC request can check, in this order. Write only the checked sections, plus Related
+scope, replace each hint with the content, and keep every section tracing back to the design spec.
 
 Title: <the RFC Title>
 Decision requested: <the decision, who makes it, and by when>
@@ -32,6 +32,10 @@ Design spec: <link>
 | Inform | |
 
 Leave the People column blank: never name, @-mention or assign anyone.
+
+## Related scope
+<Topics mentioned but not asked for, one line each: what, why it relates, what including it adds.
+Write "none" when there are none. Always present, even when the request checks other sections.>
 
 ## References
 - <links, pinned to a commit or a version where they point at code>

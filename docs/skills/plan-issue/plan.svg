@@ -1038,8 +1038,8 @@ opened. The complete license is preserved in
         <text x="114" y="142" class="t-external" font-size="7" text-anchor="middle">plan and issue template names</text>
         </g>
 
-        <g id="node-out" data-node-id="out" data-node-label="Plan report" tabindex="0" role="button" aria-label="Focus Plan report, plan-report-template.md, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="plan-report-template.md" data-node-context="Caller">
-          <title>Plan report · plan-report-template.md · Caller</title>
+        <g id="node-out" data-node-id="out" data-node-label="Plan report" tabindex="0" role="button" aria-label="Focus Plan report, report-template.md, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="report-template.md" data-node-context="Caller">
+          <title>Plan report · report-template.md · Caller</title>
           <rect x="712" y="94" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="712" y="94" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(718 100) scale(0.6875)">
@@ -1047,7 +1047,7 @@ opened. The complete license is preserved in
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
           <text data-node-label="" x="758" y="126.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Plan report</text>
-          <text x="758" y="138.7" class="t-muted" font-size="6" text-anchor="middle">plan-report-template.md</text>
+          <text x="758" y="140.8" class="t-muted" font-size="7.7" text-anchor="middle">report-template.md</text>
         </g>
 
         <g id="node-recon" data-node-id="recon" data-node-label="Reconcile" tabindex="0" role="button" aria-label="Focus Reconcile, existing sub-tickets, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="existing sub-tickets" data-node-tag="reuse, never duplicate" data-node-context="Skill">

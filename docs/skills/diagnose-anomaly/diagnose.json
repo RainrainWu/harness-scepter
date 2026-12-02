@@ -83,7 +83,7 @@
       "col": 2,
       "type": "backend",
       "label": "Judge severity",
-      "sublabel": "severity-guide.md"
+      "sublabel": "severity.md"
     },
     {
       "id": "rc",
@@ -100,7 +100,7 @@
       "col": 4,
       "type": "backend",
       "label": "Ticket draft",
-      "sublabel": "handoff-guide.md",
+      "sublabel": "handoff.md",
       "tag": "permanent fix"
     },
     {
@@ -109,7 +109,7 @@
       "col": 5,
       "type": "external",
       "label": "Report",
-      "sublabel": "diagnosis-report-template.md"
+      "sublabel": "report-template.md"
     },
     {
       "id": "mem",

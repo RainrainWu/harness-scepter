@@ -28,3 +28,7 @@ Design spec: <link>
 
 ## Open questions
 <Each question, who can answer it, and whether it blocks the decision.>
+
+## Related scope
+<Topics mentioned but not asked for, one line each: what, why it relates, what including it adds.
+Write "none" when there are none.>

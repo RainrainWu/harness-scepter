@@ -35,7 +35,7 @@ Provided by the caller:
 4. Compare with the previous report's key points, and mark what is new, what got worse, and what
    improved.
 5. Write a ticket draft for each finding with assets/ticket-draft-template.md, and the report with
-   assets/health-report-template.md.
+   assets/report-template.md.
 
 ## User gates
 Stop and return to the caller when:
@@ -49,4 +49,4 @@ Stop and return to the caller when:
   measure each one with the repository's own history and tools.
 - references/prioritization.md: read before ranking the findings.
 - assets/ticket-draft-template.md: read before writing the ticket drafts.
-- assets/health-report-template.md: read before writing the report. It is the output format.
+- assets/report-template.md: read before writing the report. It is the output format.

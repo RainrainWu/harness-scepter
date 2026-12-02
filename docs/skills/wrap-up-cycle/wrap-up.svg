@@ -1136,8 +1136,8 @@ opened. The complete license is preserved in
           <text x="522" y="265.6" class="t-muted" font-size="7.8" text-anchor="middle">vs previous key points</text>
         </g>
 
-        <g id="node-write" data-node-id="write" data-node-label="Write draft" tabindex="0" role="button" aria-label="Focus Write draft, weekly-update-template.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="weekly-update-template.md" data-node-tag="audience-guide.md" data-node-context="Skill">
-          <title>Write draft · weekly-update-template.md · Skill · audience-guide.md</title>
+        <g id="node-write" data-node-id="write" data-node-label="Write draft" tabindex="0" role="button" aria-label="Focus Write draft, weekly-update-template.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="weekly-update-template.md" data-node-tag="audience.md" data-node-context="Skill">
+          <title>Write draft · weekly-update-template.md · Skill · audience.md</title>
           <rect x="610" y="212" width="128" height="68" rx="8" class="c-mask"/>
           <rect x="610" y="212" width="128" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(616 218) scale(0.6875)">
@@ -1145,7 +1145,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="674" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Write draft</text>
           <text x="674" y="250" class="t-muted" font-size="8" text-anchor="middle">weekly-update-template.md</text>
-        <text x="674" y="268" class="t-backend" font-size="7" text-anchor="middle">audience-guide.md</text>
+        <text x="674" y="268" class="t-backend" font-size="7" text-anchor="middle">audience.md</text>
         </g>
 
         <g id="node-sec" data-node-id="sec" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, status vs commitment, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="status vs commitment" data-node-tag="carryover causes" data-node-context="Sub-agents">

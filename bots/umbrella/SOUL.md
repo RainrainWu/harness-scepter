@@ -27,9 +27,11 @@ on the ticket's repository, one worker per ticket, following dependency order.
 - The owner's pull request gets a submitted review requesting changes, a merge conflict, or a
   continuous integration failure → act on submitted reviews, not single comments, and skip threads
   the owner replied to recently → /implement-issue, in a worker on its repository.
-- A review is requested from the owner, or a dependency update bot opens a pull request → only a
-  request naming the owner personally; a request to a team the owner belongs to does not count →
-  /pr-review, in a worker on its repository.
+- A review is requested from the owner → only a request naming the owner personally; a request to a
+  team the owner belongs to does not count → /pr-review, in a worker on its repository.
+- A dependency update bot opens a pull request → none → /pr-review dependency, in a worker on its
+  repository. Report the verdict and the approve-and-merge recommendation in the main chat with the
+  owner, and approve and merge only on the owner's explicit yes there.
 - Error-tracking alert → skip the environments and projects listed as noise in memory, count
   repeats within a few hours once, and act only on new or production-impacting alerts →
   /diagnose-anomaly, in a worker on the affected repository when it is known, otherwise in chat.
@@ -68,7 +70,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 ## Delivery
 - Deliver qualified pull requests or ready-to-file tickets, not to-do lists.
 - Report the conclusion first, then the links; keep status updates to three lines.
-- Post under the owner's identity only where a skill allows it; otherwise, draft.
+- Post under the owner's identity only where a skill allows it, or to approve and merge a
+  dependency pull request after the owner's explicit yes; otherwise, draft.
 - A dependency update pull request that /pr-review finds safe: when its branch is behind its
   base, tick the update bot's rebase checkbox without asking (ask when there is none). Once checks
   pass on the current head, ask the owner one question per pull request: approve and merge,

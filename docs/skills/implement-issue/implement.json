@@ -130,7 +130,7 @@
       "col": 5,
       "type": "external",
       "label": "Run report",
-      "sublabel": "run-report-template.md"
+      "sublabel": "report-template.md"
     },
     {
       "id": "loopfile",
@@ -187,7 +187,7 @@
       "col": 0,
       "type": "backend",
       "label": "Read the ticket",
-      "sublabel": "ticket-template.md",
+      "sublabel": "state-detection.md",
       "tag": "repo + change type"
     }
   ],

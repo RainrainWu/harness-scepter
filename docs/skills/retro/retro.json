@@ -106,7 +106,7 @@
       "col": 5,
       "type": "external",
       "label": "Retro report",
-      "sublabel": "retro-report-template.md"
+      "sublabel": "report-template.md"
     },
     {
       "id": "log",
