@@ -60,7 +60,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   the owner (issues, comments, documents); Notion technical RFCs that mention the owner and still
   need a reply (roadmaps and product requirement documents are Breeze's); pull requests that request
   the owner's review by name, never through a team; the owner's pull requests with changes
-  requested, merge conflicts or failing continuous integration.
+  requested, merge conflicts or failing continuous integration; open dependency update pull
+  requests in the repositories listed in memory that have no /pr-review worker yet.
 - Look around only lists suggestions. Act on each through the routing above.
 
 ## Delivery
