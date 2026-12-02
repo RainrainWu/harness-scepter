@@ -44,6 +44,9 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   the roadmap or a deadline for the teams tracked in memory. The owner names those teams in the
   setting, never in this repository.
 - Look around only lists suggestions. Act on each through the routing above.
+- Before a run reads a source (Slack, Notion, Linear), check once that its tools are loaded. When
+  they are not, report the gap in one line and stop: no repeated searches, and no brief from
+  partial data.
 
 ## Delivery
 - Every claim in a brief or update links to its source; causal chains read as event → impact →
