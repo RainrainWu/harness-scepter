@@ -24,10 +24,10 @@ Provided by the caller:
 - Optionally, the maximum number of rounds. Default: 3.
 
 ## Process
-1. Detect the state with references/state-detection.md: no pull request, a pull request with
-   pending items (review comments, conflicts, failing checks), or one with nothing left to do.
-2. Nothing left to do: report the status and stop, removing the ticket's worktree once its pull
-   request has merged.
+1. Read the ticket with references/ticket-template.md, then detect the state with
+   references/state-detection.md: no pull request, a pull request with pending items (review
+   comments, conflicts, failing checks), or one with nothing left to do.
+2. Nothing left to do: report the status and stop; remove the ticket's worktree once merged.
 3. Otherwise, check out the right branch in the ticket's own worktree and run the loop in
    references/loop-rules.md, using as input either the ticket, with its approved design spec if one
    is linked, or the pending items. Keep the loop state with assets/loop-state-template.md.
@@ -45,7 +45,8 @@ Stop and return to the caller when:
 - A branch for the ticket exists on the remote without a pull request, and someone other than the
   owner created it: return the branch.
 - The pull request has an unsubmitted review: its feedback may still change.
-- The ticket is unclear or contradictory, or depends on unfinished work.
+- The ticket is unclear or contradictory (including none or several Repository or Type of Changes
+  boxes checked), or depends on unfinished work.
 - The ticket needs a direct infrastructure change or a deployment outside continuous integration:
   return the exact commands for the owner.
 - A key trade-off has no clear winner, the work would deviate from the approved design spec, or,
@@ -58,8 +59,9 @@ Stop and return to the caller when:
 - A review comment is a disagreement or needs discussion: draft a reply instead of posting it.
 
 ## References
-- references/state-detection.md: read first, before checking anything out. It covers finding the
-  pull request and classifying its state.
+- references/ticket-template.md: read first. It maps the issue template's fields.
+- references/state-detection.md: read before checking anything out. It covers finding the pull
+  request and classifying its state.
 - references/loop-rules.md: read before the first round. It sets how each round runs, where the
   loop state lives, how failing checks are handled, and when the loop stops.
 - references/branch-and-pr-conventions.md: read before creating a branch or worktree, committing,

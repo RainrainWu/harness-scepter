@@ -1013,8 +1013,8 @@ opened. The complete license is preserved in
         <path data-edge-from="ret" data-edge-to="out" data-edge-key="5" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="584,220;584,120;648,120" d="M 584 220 L 584 128 Q 584 120 592 120 L 648 120" class="a-emphasis" data-animate="edge" style="--step: 3;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc draft" tabindex="0" role="button" aria-label="Focus /refine-rfc draft, requirements, audience, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="requirements, audience" data-node-context="Caller">
-          <title>/refine-rfc draft · requirements, audience · Caller</title>
+        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc draft" tabindex="0" role="button" aria-label="Focus /refine-rfc draft, requirements or RFC request, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="requirements or RFC request" data-node-context="Caller">
+          <title>/refine-rfc draft · requirements or RFC request · Caller</title>
           <rect x="48" y="94" width="112" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="94" width="112" height="52" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 100) scale(0.6875)">
@@ -1022,7 +1022,7 @@ opened. The complete license is preserved in
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
           <text data-node-label="" x="104" y="125.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">/refine-rfc draft</text>
-          <text x="104" y="139.6" class="t-muted" font-size="7.8" text-anchor="middle">requirements, audience</text>
+          <text x="104" y="138" class="t-muted" font-size="6.4" text-anchor="middle">requirements or RFC request</text>
         </g>
 
         <g id="node-out" data-node-id="out" data-node-label="RFC + design spec" tabindex="0" role="button" aria-label="Focus RFC + design spec, spec is the source, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="spec is the source" data-node-context="Caller">
@@ -1037,16 +1037,16 @@ opened. The complete license is preserved in
           <text x="704" y="139.9" class="t-muted" font-size="8" text-anchor="middle">spec is the source</text>
         </g>
 
-        <g id="node-pick" data-node-id="pick" data-node-label="Pick the template" tabindex="0" role="button" aria-label="Focus Pick the template, org template, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="org template" data-node-tag="else rfc-template.md" data-node-context="Skill">
-          <title>Pick the template · org template · Skill · else rfc-template.md</title>
-          <rect x="168" y="212" width="112" height="68" rx="8" class="c-mask"/>
-          <rect x="168" y="212" width="112" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(174 218) scale(0.6875)">
+        <g id="node-pick" data-node-id="pick" data-node-label="Pick the template" tabindex="0" role="button" aria-label="Focus Pick the template, org · checked sections · default, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="org · checked sections · default" data-node-tag="rfc-request-template.md" data-node-context="Skill">
+          <title>Pick the template · org · checked sections · default · Skill · rfc-request-template.md</title>
+          <rect x="142" y="212" width="164" height="68" rx="8" class="c-mask"/>
+          <rect x="142" y="212" width="164" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(148 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="224" y="243.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Pick the template</text>
-          <text x="224" y="257.9" class="t-muted" font-size="8" text-anchor="middle">org template</text>
-        <text x="224" y="270.7" class="t-backend" font-size="7" text-anchor="middle">else rfc-template.md</text>
+          <text data-node-label="" x="224" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Pick the template</text>
+          <text x="224" y="250" class="t-muted" font-size="8" text-anchor="middle">org · checked sections · default</text>
+        <text x="224" y="268" class="t-backend" font-size="7" text-anchor="middle">rfc-request-template.md</text>
         </g>
 
         <g id="node-ret" data-node-id="ret" data-node-label="Return together" tabindex="0" role="button" aria-label="Focus Return together, RFC with its spec, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RFC with its spec" data-node-context="Skill">
