@@ -30,13 +30,13 @@ Provided by the caller:
    and assess its impact first. Tell it that unless the anomaly is noise, the task continues, so it
    holds its memory update until the end. If the run stops early, tell it then to update its memory
    with what it found so far.
-2. Judge severity and urgency with references/severity-guide.md.
+2. Judge severity and urgency with references/severity.md.
 3. Continue the same instance: ask it to investigate the root cause and propose a fix plan, split
    into immediate mitigation and permanent fix, in its usual output format. Ask it to name any
    confirming check that would touch a running system instead of running it, and to say whether it
    needed source code it could not read.
-4. Write a ticket draft for the permanent fix with references/handoff-guide.md.
-5. Write the report with assets/diagnosis-report-template.md.
+4. Write a ticket draft for the permanent fix with references/handoff.md.
+5. Write the report with assets/report-template.md.
 
 ## User gates
 Stop and return to the caller when:
@@ -51,9 +51,9 @@ Stop and return to the caller when:
   is available, note the gap, and recommend rerunning inside that repository.
 
 ## References
-- references/severity-guide.md: read before judging severity, and again before setting the urgency
+- references/severity.md: read before judging severity, and again before setting the urgency
   of the fix plan. It defines the levels, what counts as ongoing and severe, and how confidence
   changes urgency.
-- references/handoff-guide.md: read before writing the ticket draft. It lists what the draft
+- references/handoff.md: read before writing the ticket draft. It lists what the draft
   contains and what stays out of it.
-- assets/diagnosis-report-template.md: read before writing the report. It is the output format.
+- assets/report-template.md: read before writing the report. It is the output format.

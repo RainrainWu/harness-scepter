@@ -27,6 +27,8 @@ Dependency mode only.
 - Breaking changes: <list>
 - Security advisories: <list>
 - Affected usages: <file and line for each use of a changed interface>
+- Approve and merge: <recommended yes or no>, because <one line>. The owner decides; this skill
+  never approves or merges.
 
 ## Decisions that need a human call
 - <decision, why it needs a human call, and the options>

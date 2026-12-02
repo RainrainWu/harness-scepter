@@ -29,7 +29,7 @@ Provided by the caller:
    review threads, and the continuous integration status. Check out the pull request branch into
    a temporary worktree if possible, and remove it at the end; never change the caller's checkout.
 2. Send code-maintainer one task in review mode with the worktree path, the diff, the description
-   and linked ticket as the stated plan, the focus for this mode from references/mode-guide.md, and
+   and linked ticket as the stated plan, the focus for this mode from references/modes.md, and
    the caller's focus when there is one. Outside dependency mode, ask it to update its memory at the
    end.
 3. Dependency mode only: send tech-scout one task with the dependency, its current and target
@@ -53,7 +53,7 @@ Stop and return to the caller when:
 - The pull request branch cannot be checked out: review from the diff only and note the limitation.
 
 ## References
-- references/mode-guide.md: read before sending the review task. It sets the focus for each mode
+- references/modes.md: read before sending the review task. It sets the focus for each mode
   and for infrastructure changes, how to handle a large pull request, and how to choose the
   suggested verdict.
 - references/comment-style.md: read before labeling findings, and again before phrasing comments in

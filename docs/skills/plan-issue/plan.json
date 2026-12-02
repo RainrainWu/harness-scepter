@@ -62,7 +62,7 @@
       "type": "external",
       "label": "/plan-issue",
       "sublabel": "parent, thresholds",
-      "tag": "systems needing confirmation"
+      "tag": "plan and issue template names"
     },
     {
       "id": "recon",
@@ -80,7 +80,7 @@
       "type": "messagebus",
       "label": "architect",
       "sublabel": "design mode",
-      "tag": "spec, breakdown, size, risk"
+      "tag": "reads Prompt + References"
     },
     {
       "id": "create",
@@ -88,8 +88,8 @@
       "col": 3,
       "type": "backend",
       "label": "Create sub-tickets",
-      "sublabel": "sub-ticket-template.md",
-      "tag": "ticket-writing.md, links"
+      "sublabel": "issue template layout",
+      "tag": "one repo, one change type"
     },
     {
       "id": "attach",
@@ -105,7 +105,7 @@
       "col": 5,
       "type": "external",
       "label": "Plan report",
-      "sublabel": "plan-report-template.md"
+      "sublabel": "report-template.md"
     },
     {
       "id": "gate",
@@ -114,7 +114,7 @@
       "type": "security",
       "label": "Approval needed",
       "sublabel": "thresholds \u00b7 blocking",
-      "tag": "human call \u00b7 wrong repo"
+      "tag": "repo not in template \u00b7 wrong repo"
     }
   ],
   "edges": [

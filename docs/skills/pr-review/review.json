@@ -88,7 +88,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode",
-      "tag": "mode-guide.md focus"
+      "tag": "modes.md focus"
     },
     {
       "id": "scout",
@@ -124,7 +124,7 @@
       "type": "external",
       "label": "Review draft",
       "sublabel": "review-template.md",
-      "tag": "verdict suggested"
+      "tag": "dependency: approve + merge? for the owner"
     },
     {
       "id": "missing",

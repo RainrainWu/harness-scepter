@@ -14,13 +14,17 @@ request or replying to a comment, and again before reading back the writes.
 
 - Branch names include the ticket identifier, followed by a few words on the change.
 - Create a new branch from the latest default branch.
-- Commit messages are one line with no body: what changed and why, referencing the ticket.
+- Commit messages are one line with no body: the change type, then what changed and why,
+  referencing the ticket.
+- The change type comes from the ticket's Type of Changes: feature → `feat`, fix → `fix`, docs →
+  `docs`, style → `style`, refactor → `refactor`, test → `test`, build → `build`, others → `chore`.
 - Where the repository's own conventions are stricter, follow them.
 
 ## Pull requests
 
 - Open every pull request as a draft; the owner marks it ready for review.
-- The title follows the ticket title.
+- The title is the change type, a colon, then the ticket title, such as `feat: Add retries to the
+  export upload`.
 - The description follows the pull request body template, including the ticket link; that link is
   the only connection the ticket needs.
 

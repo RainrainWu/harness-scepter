@@ -53,3 +53,5 @@ files, or mixes several concerns.
 - Comment when there are suggestions or questions but no must-fix.
 - Approve when there is nothing, or only nits.
 - In self mode, approve means ready to ask for reviewers.
+- In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only
+  when the verdict is approve and no decision needs a human call.

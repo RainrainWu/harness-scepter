@@ -1,6 +1,6 @@
 # retro proposal template
 
-One improvement proposal. Fill every field.
+One improvement proposal and its retro-log entry. Fill every field.
 
 ## <title>
 - Pattern: <what keeps happening>
@@ -15,3 +15,10 @@ One improvement proposal. Fill every field.
 - How to verify after a week: <the signal to check, and where>
 - Who else is affected: <other bots that use this file, or "no one">
 - Asks or reviews less: <yes, flagged for the owner, or no>
+
+### retro-log entry
+Added to the bot's retro-log.md once the proposal is accepted. No company details.
+
+#### <YYYY-MM-DD>: <the change>
+- Expected effect: <what should change>
+- How to verify: <the signal to check after a week>

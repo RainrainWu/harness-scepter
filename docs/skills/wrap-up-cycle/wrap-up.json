@@ -101,7 +101,7 @@
       "type": "backend",
       "label": "Write draft",
       "sublabel": "weekly-update-template.md",
-      "tag": "audience-guide.md"
+      "tag": "audience.md"
     },
     {
       "id": "out",

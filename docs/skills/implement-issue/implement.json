@@ -52,6 +52,7 @@
   ],
   "mainPath": [
     "invoke",
+    "read",
     "state",
     "wt",
     "impl",
@@ -113,7 +114,7 @@
       "type": "backend",
       "label": "Draft PR or push",
       "sublabel": "pr-body-template.md",
-      "tag": "resolve addressed threads"
+      "tag": "type: title, resolve threads"
     },
     {
       "id": "rb",
@@ -129,7 +130,7 @@
       "col": 5,
       "type": "external",
       "label": "Run report",
-      "sublabel": "run-report-template.md"
+      "sublabel": "report-template.md"
     },
     {
       "id": "loopfile",
@@ -179,13 +180,18 @@
       "type": "security",
       "label": "Not converged",
       "sublabel": "after max rounds"
+    },
+    {
+      "id": "read",
+      "lane": "skill",
+      "col": 0,
+      "type": "backend",
+      "label": "Read the ticket",
+      "sublabel": "state-detection.md",
+      "tag": "repo + change type"
     }
   ],
   "edges": [
-    {
-      "from": "invoke",
-      "to": "state"
-    },
     {
       "from": "state",
       "to": "wt",
@@ -267,6 +273,14 @@
       "to": "noconv",
       "variant": "security",
       "role": "error"
+    },
+    {
+      "from": "invoke",
+      "to": "read"
+    },
+    {
+      "from": "read",
+      "to": "state"
     }
   ]
 }
