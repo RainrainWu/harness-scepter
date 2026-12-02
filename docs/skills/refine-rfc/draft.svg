@@ -1013,16 +1013,17 @@ opened. The complete license is preserved in
         <path data-edge-from="ret" data-edge-to="out" data-edge-key="5" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="584,212;584,120;648,120" d="M 584 212 L 584 128 Q 584 120 592 120 L 648 120" class="a-emphasis" data-animate="edge" style="--step: 3;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc draft" tabindex="0" role="button" aria-label="Focus /refine-rfc draft, requirements or RFC request, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="requirements or RFC request" data-node-context="Caller">
-          <title>/refine-rfc draft · requirements or RFC request · Caller</title>
-          <rect x="48" y="94" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="48" y="94" width="112" height="52" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 100) scale(0.6875)">
+        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc draft" tabindex="0" role="button" aria-label="Focus /refine-rfc draft, requirements or RFC request, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="requirements or RFC request" data-node-tag="effort medium" data-node-context="Caller">
+          <title>/refine-rfc draft · requirements or RFC request · Caller · effort medium</title>
+          <rect x="48" y="86" width="112" height="68" rx="8" class="c-mask"/>
+          <rect x="48" y="86" width="112" height="68" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 92) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="104" y="125.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">/refine-rfc draft</text>
-          <text x="104" y="138" class="t-muted" font-size="6.4" text-anchor="middle">requirements or RFC request</text>
+          <text data-node-label="" x="104" y="117.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">/refine-rfc draft</text>
+          <text x="104" y="130" class="t-muted" font-size="6.4" text-anchor="middle">requirements or RFC request</text>
+        <text x="104" y="142.4" class="t-external" font-size="7" text-anchor="middle">effort medium</text>
         </g>
 
         <g id="node-out" data-node-id="out" data-node-label="RFC + design spec" tabindex="0" role="button" aria-label="Focus RFC + design spec, spec is the source, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="spec is the source" data-node-context="Caller">
@@ -1061,8 +1062,8 @@ opened. The complete license is preserved in
         <text x="584" y="270.1" class="t-backend" font-size="7" text-anchor="middle">Related scope listed</text>
         </g>
 
-        <g id="node-arch" data-node-id="arch" data-node-label="architect" tabindex="0" role="button" aria-label="Focus architect, design mode, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="design mode" data-node-tag="requested scope only" data-node-context="Sub-agents">
-          <title>architect · design mode · Sub-agents · requested scope only</title>
+        <g id="node-arch" data-node-id="arch" data-node-label="architect" tabindex="0" role="button" aria-label="Focus architect, design mode · max, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="design mode · max" data-node-tag="requested scope only" data-node-context="Sub-agents">
+          <title>architect · design mode · max · Sub-agents · requested scope only</title>
           <rect x="298" y="338" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="298" y="338" width="92" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(304 344) scale(0.6875)">
@@ -1072,7 +1073,7 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="346.7" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">architect</text>
-          <text x="344" y="376" class="t-muted" font-size="8" text-anchor="middle">design mode</text>
+          <text x="344" y="376" class="t-muted" font-size="8" text-anchor="middle">design mode · max</text>
         <text x="344" y="394" class="t-messagebus" font-size="7" text-anchor="middle">requested scope only</text>
         </g>
 

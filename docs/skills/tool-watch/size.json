@@ -64,7 +64,8 @@
       "col": 0,
       "type": "external",
       "label": "/tool-watch size",
-      "sublabel": "tool, target version"
+      "sublabel": "tool, target version",
+      "tag": "effort medium"
     },
     {
       "id": "repo",
@@ -80,7 +81,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "draft upgrade",
+      "sublabel": "draft upgrade \u00b7 xhigh",
       "tag": "size-procedure.md"
     },
     {

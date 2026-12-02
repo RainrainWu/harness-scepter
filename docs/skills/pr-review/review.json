@@ -61,7 +61,8 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "link, mode, focus"
+      "sublabel": "link, mode, focus",
+      "tag": "effort medium"
     },
     {
       "id": "mode",
@@ -87,7 +88,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "review mode",
+      "sublabel": "review mode \u00b7 xhigh, high for deps",
       "tag": "modes.md focus"
     },
     {
@@ -96,7 +97,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "version analysis only",
+      "sublabel": "version analysis only \u00b7 high",
       "tag": "dependency mode"
     },
     {
@@ -105,7 +106,7 @@
       "col": 4,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "same instance",
+      "sublabel": "same instance \u00b7 high",
       "tag": "uses of changed APIs"
     },
     {

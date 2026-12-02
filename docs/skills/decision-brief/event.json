@@ -59,7 +59,8 @@
       "col": 0,
       "type": "external",
       "label": "/decision-brief event",
-      "sublabel": "scope, the change"
+      "sublabel": "scope, the change",
+      "tag": "effort high"
     },
     {
       "id": "sec",
@@ -67,7 +68,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "trace the single change",
+      "sublabel": "trace the single change \u00b7 medium",
       "tag": "causal-chains.md"
     },
     {

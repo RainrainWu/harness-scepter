@@ -1031,8 +1031,8 @@ opened. The complete license is preserved in
         <path data-edge-from="write" data-edge-to="out" data-edge-key="6" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="658,246;732,246;732,146" d="M 658 246 L 724 246 Q 732 246 732 238 L 732 146" class="a-emphasis" data-animate="edge" style="--step: 4;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-invoke" data-node-id="invoke" data-node-label="/tech-discovery scan" tabindex="0" role="button" aria-label="Focus /tech-discovery scan, topic, window, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="topic, window" data-node-tag="last four weeks" data-node-context="Caller">
-          <title>/tech-discovery scan · topic, window · Caller · last four weeks</title>
+        <g id="node-invoke" data-node-id="invoke" data-node-label="/tech-discovery scan" tabindex="0" role="button" aria-label="Focus /tech-discovery scan, topic, window, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="topic, window" data-node-tag="last four weeks · effort medium" data-node-context="Caller">
+          <title>/tech-discovery scan · topic, window · Caller · last four weeks · effort medium</title>
           <rect x="48" y="86" width="132" height="68" rx="8" class="c-mask"/>
           <rect x="48" y="86" width="132" height="68" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 92) scale(0.6875)">
@@ -1041,7 +1041,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="114" y="117.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">/tech-discovery scan</text>
           <text x="114" y="132.1" class="t-muted" font-size="8" text-anchor="middle">topic, window</text>
-        <text x="114" y="144.9" class="t-external" font-size="7" text-anchor="middle">last four weeks</text>
+        <text x="114" y="144.5" class="t-external" font-size="6.6" text-anchor="middle">last four weeks · effort medium</text>
         </g>
 
         <g id="node-out" data-node-id="out" data-node-label="Digest" tabindex="0" role="button" aria-label="Focus Digest, core tools noted, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="core tools noted" data-node-context="Caller">
@@ -1092,8 +1092,8 @@ opened. The complete license is preserved in
         <text x="612" y="271.6" class="t-backend" font-size="7" text-anchor="middle">data gaps listed</text>
         </g>
 
-        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, entry per item, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="entry per item" data-node-tag="batches of 10" data-node-context="Sub-agents">
-          <title>tech-scout · entry per item · Sub-agents · batches of 10</title>
+        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, entry per item · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="entry per item · high" data-node-tag="batches of 10" data-node-context="Sub-agents">
+          <title>tech-scout · entry per item · high · Sub-agents · batches of 10</title>
           <rect x="446" y="338" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="446" y="338" width="92" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(452 344) scale(0.6875)">
@@ -1103,7 +1103,7 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="498" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tech-scout</text>
-          <text x="492" y="376" class="t-muted" font-size="8" text-anchor="middle">entry per item</text>
+          <text x="492" y="376" class="t-muted" font-size="6.6" text-anchor="middle">entry per item · high</text>
         <text x="492" y="394" class="t-messagebus" font-size="7" text-anchor="middle">batches of 10</text>
         </g>
 

@@ -2,6 +2,7 @@
 name: pr-review
 description: Reviews a pull request in self, peer or dependency mode, has code-maintainer review the diff and, for a version bump, tech-scout analyze the version change, and returns a review draft to the caller without ever acting on the pull request.
 disable-model-invocation: true
+effort: medium
 argument-hint: "<pr-link> [self | peer | dependency]"
 ---
 
@@ -28,15 +29,15 @@ Provided by the caller:
 1. Collect the pull request context: the diff, the description, the linked ticket, the existing
    review threads, and the continuous integration status. Check out the pull request branch into
    a temporary worktree if possible, and remove it at the end; never change the caller's checkout.
-2. Send code-maintainer one task in review mode with the worktree path, the diff, the description
-   and linked ticket as the stated plan, the focus for this mode from references/modes.md, and
-   the caller's focus when there is one. Outside dependency mode, ask it to update its memory at the
-   end.
-3. Dependency mode only: send tech-scout one task with the dependency, its current and target
-   versions, and the repository's language and runtime, asking for analysis only, with no draft
-   change: its usual entry plus the changelog, the breaking changes, the security advisories, and
-   the interfaces that changed. Then continue the same code-maintainer instance to find where the
-   code uses those interfaces, and to update its memory at the end.
+2. Send code-maintainer one task in review mode, at xhigh effort (high in dependency mode), with the
+   worktree path, the diff, the description and linked ticket as the stated plan, the focus for this
+   mode from references/modes.md, and the caller's focus when there is one. Outside dependency mode,
+   ask it to update its memory at the end.
+3. Dependency mode only: send tech-scout one task at high effort with the dependency, its current
+   and target versions, and the repository's language and runtime, asking for analysis only, with no
+   draft change: its usual entry plus the changelog, the breaking changes, the security advisories,
+   and the interfaces that changed. Then continue the same code-maintainer instance to find where
+   the code uses those interfaces, and to update its memory at the end.
 4. Merge the findings, drop anything the existing threads already raise, and label each one
    must-fix, suggestion, question, or nit with references/comment-style.md.
 5. Peer mode: phrase each comment with references/comment-style.md.

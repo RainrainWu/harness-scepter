@@ -8,7 +8,7 @@ mcpServers:
   - sentry
   - notion
 model: claude-opus-5-5
-effort: max
+effort: high
 memory: user
 ---
 

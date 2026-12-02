@@ -62,7 +62,7 @@
       "type": "external",
       "label": "/tech-discovery scan",
       "sublabel": "topic, window",
-      "tag": "last four weeks"
+      "tag": "last four weeks \u00b7 effort medium"
     },
     {
       "id": "find",
@@ -88,7 +88,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "entry per item",
+      "sublabel": "entry per item \u00b7 high",
       "tag": "batches of 10"
     },
     {
