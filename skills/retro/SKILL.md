@@ -35,8 +35,8 @@ Provided by the caller:
 4. Check each accepted change once, after it has run for a week, against its expected effect;
    propose a revert for any that did not have it.
 5. Write the proposals with assets/proposal-template.md, following references/proposal-rules.md,
-   each with a retro-log entry from assets/retro-log-entry-template.md.
-6. Write the report with assets/retro-report-template.md.
+   each with its retro-log entry.
+6. Write the report with assets/report-template.md.
 
 ## Modes
 - daily: one bot reviews its own work.
@@ -58,5 +58,4 @@ available.
 - references/proposal-rules.md: read before writing any proposal. It sets the allowed targets and
   what every proposal needs.
 - assets/proposal-template.md: read before writing a proposal.
-- assets/retro-log-entry-template.md: read before writing a retro-log entry.
-- assets/retro-report-template.md: read before writing the report. It is the output format.
+- assets/report-template.md: read before writing the report. It is the output format.

@@ -69,7 +69,7 @@
       "type": "backend",
       "label": "Pick the template",
       "sublabel": "org \u00b7 checked sections \u00b7 default",
-      "tag": "rfc-request-template.md"
+      "tag": "rfc-requests.md"
     },
     {
       "id": "arch",
@@ -78,7 +78,7 @@
       "type": "messagebus",
       "label": "architect",
       "sublabel": "design mode",
-      "tag": "one analysis: spec + RFC"
+      "tag": "requested scope only"
     },
     {
       "id": "ret",
@@ -86,7 +86,8 @@
       "col": 4,
       "type": "backend",
       "label": "Return together",
-      "sublabel": "RFC with its spec"
+      "sublabel": "RFC with its spec",
+      "tag": "Related scope listed"
     },
     {
       "id": "out",

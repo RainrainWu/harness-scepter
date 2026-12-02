@@ -24,9 +24,8 @@ Provided by the caller:
 - Optionally, the maximum number of rounds. Default: 3.
 
 ## Process
-1. Read the ticket with references/ticket-template.md, then detect the state with
-   references/state-detection.md: no pull request, a pull request with pending items (review
-   comments, conflicts, failing checks), or one with nothing left to do.
+1. Read the ticket and detect the state with references/state-detection.md: no pull request, a
+   pull request with pending items (review comments, conflicts, failing checks), or none left.
 2. Nothing left to do: report the status and stop; remove the ticket's worktree once merged.
 3. Otherwise, check out the right branch in the ticket's own worktree and run the loop in
    references/loop-rules.md, using as input either the ticket, with its approved design spec if one
@@ -36,7 +35,7 @@ Provided by the caller:
    each review body it addressed, following references/branch-and-pr-conventions.md.
 5. Read back every write, as references/branch-and-pr-conventions.md describes.
 6. Ask the final implementation instance to update code-maintainer's memory once.
-7. Write the report with assets/run-report-template.md.
+7. Write the report with assets/report-template.md.
 
 ## User gates
 Stop and return to the caller when:
@@ -59,13 +58,12 @@ Stop and return to the caller when:
 - A review comment is a disagreement or needs discussion: draft a reply instead of posting it.
 
 ## References
-- references/ticket-template.md: read first. It maps the issue template's fields.
-- references/state-detection.md: read before checking anything out. It covers finding the pull
-  request and classifying its state.
+- references/state-detection.md: read first, before checking anything out. It covers reading the
+  ticket's template fields, finding the pull request and classifying its state.
 - references/loop-rules.md: read before the first round. It sets how each round runs, where the
   loop state lives, how failing checks are handled, and when the loop stops.
 - references/branch-and-pr-conventions.md: read before creating a branch or worktree, committing,
   opening a pull request or replying to a comment, and again before reading back the writes.
 - assets/pr-body-template.md: read before opening a pull request. It is the description.
 - assets/loop-state-template.md: read before writing the loop state file. It is its format.
-- assets/run-report-template.md: read before writing the report. It is the output format.
+- assets/report-template.md: read before writing the report. It is the output format.

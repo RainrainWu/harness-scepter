@@ -32,7 +32,7 @@ Provided by the caller:
 3. Compare with the previous update, the key points the last run saved in the caller's memory, or
    else the state at the start of the window, and mark what changed.
 4. Write the draft with assets/weekly-update-template.md, adjusting tone and depth with
-   references/audience-guide.md.
+   references/audience.md.
 5. Save this update's key points to the caller's memory, replacing the previous update's, so the
    next run can compare: the period covered, each item's status, the open risks and asks, the
    pending decisions, and the next cycle focus.
@@ -49,6 +49,6 @@ Stop and return to the caller when:
 ## References
 - references/inclusion-criteria.md: read before deciding what goes in. It covers what stays out,
   keeping secretary's status labels, and how to present carryover and scope changes.
-- references/audience-guide.md: read before writing the draft. It sets the tone and depth for each
+- references/audience.md: read before writing the draft. It sets the tone and depth for each
   audience.
 - assets/weekly-update-template.md: read before writing the draft. It is the output format.

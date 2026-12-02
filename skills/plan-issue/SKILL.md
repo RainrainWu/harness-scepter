@@ -28,20 +28,20 @@ Provided by the caller:
 1. If the parent already has sub-tickets, reconcile with them instead of creating duplicates: give
    them to architect to reuse, and update them to match the plan.
 2. Send architect one task in design mode: read the parent ticket (its Prompt and References, as
-   references/linear-templates.md describes), its linked documents and
+   references/ticket-writing.md describes), its linked documents and
    conversations, and the code, then produce the design spec, the breakdown, the decisions that
    need a human call, and the open questions, marked blocking or not. Pass it the principles in
    references/breakdown-principles.md, and ask it to rate each sub-ticket's size and risk and to
    say whether the working directory is the relevant repository.
 3. Pass every user gate below.
 4. Fetch the team's issue template, then create the missing sub-tickets and update the existing
-   ones in its layout with assets/sub-ticket-template.md, following references/linear-templates.md
-   and references/ticket-writing.md, and set their dependency links.
+   ones in its layout with assets/sub-ticket-template.md, following references/ticket-writing.md,
+   and set their dependency links.
 5. Attach the design spec to the parent as a linked document when the tracker supports one,
    otherwise as a comment.
 6. Read back every ticket, dependency link and the design spec attachment, and record pass or fail
    for each; when a write fails or times out, read back before retrying.
-7. Write the report with assets/plan-report-template.md.
+7. Write the report with assets/report-template.md.
 
 ## User gates
 Before creating or editing any ticket, stop and return to the caller when:
@@ -59,9 +59,8 @@ creating or editing anything.
 ## References
 - references/breakdown-principles.md: read before sending the design task. It adds the splitting
   rules beyond architect's own, and how to rate size and risk.
-- references/linear-templates.md: read before sending the design task, and again before creating or
-  updating the sub-tickets. It maps the plan and issue templates' fields.
-- references/ticket-writing.md: read before creating or updating the sub-tickets.
+- references/ticket-writing.md: read before sending the design task, and again before creating or
+  updating the sub-tickets. It maps the plan and issue templates' fields and how to write each one.
 - assets/sub-ticket-template.md: read before creating or updating the sub-tickets. It is the body
   of each one.
-- assets/plan-report-template.md: read before writing the report. It is the output format.
+- assets/report-template.md: read before writing the report. It is the output format.
