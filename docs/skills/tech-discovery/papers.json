@@ -60,7 +60,7 @@
       "type": "external",
       "label": "/tech-discovery papers",
       "sublabel": "plans, architecture, focus",
-      "tag": "last three years"
+      "tag": "last three years \u00b7 effort medium"
     },
     {
       "id": "scout",
@@ -68,7 +68,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "ranked shortlist of 3\u20135",
+      "sublabel": "ranked shortlist of 3\u20135 \u00b7 high",
       "tag": "each tied to a plan or system"
     },
     {

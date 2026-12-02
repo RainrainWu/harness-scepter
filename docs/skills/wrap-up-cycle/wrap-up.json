@@ -66,7 +66,7 @@
       "type": "external",
       "label": "/wrap-up-cycle",
       "sublabel": "scope, window, audience",
-      "tag": "default last 7 days"
+      "tag": "default last 7 days \u00b7 effort high"
     },
     {
       "id": "sec",
@@ -74,7 +74,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "status vs commitment",
+      "sublabel": "status vs commitment \u00b7 high",
       "tag": "carryover causes"
     },
     {

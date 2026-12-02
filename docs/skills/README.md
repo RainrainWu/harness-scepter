@@ -17,6 +17,9 @@ Lanes, top to bottom:
 | User gates | `security` | Every user gate, as an exception lane |
 | Memory and files | `database` | Memory reads and writes, and files the skill keeps |
 
+The invocation node's tag shows the skill's own `effort`; each sub-agent node ends with the effort
+that task runs at.
+
 Edges: solid green is the main path, solid gray an ordinary step, dashed purple a branch, an
 asynchronous write or a return, and dashed red leads into a user gate. Keep at most six columns (0 to 5) per diagram; split a mode
 into its own diagram instead of crowding one.

@@ -2,6 +2,7 @@
 name: tool-watch
 description: Follows the caller's core tools by having tech-scout track their releases, deprecations, security advisories and end-of-life dates, the momentum of their alternatives, and replacement feasibility, and returns recommendations to the caller.
 disable-model-invocation: true
+effort: medium
 argument-hint: "[scan | trends | replace <tool> <alternative> | size <tool> <target-version>]"
 ---
 
@@ -24,27 +25,29 @@ Provided by the caller:
 
 ## Process
 Scan (default):
-1. Send tech-scout one task with the tools and versions, the time window and any focus list. Ask for
-   releases, deprecations, security advisories, end-of-life dates, and pricing or license changes:
-   its usual entry per tool, plus current → latest version, change type, and end-of-support date.
+1. Send tech-scout one task at high effort with the tools and versions, the time window and any
+   focus list. Ask for releases, deprecations, security advisories, end-of-life dates, and pricing
+   or license changes: its usual entry per tool, plus current → latest version, change type, and
+   end-of-support date.
 2. Sort the results and choose each recommended action with references/classification.md.
 3. When run inside the repository, check the caller's versions against its lock files and report
    any that differ, so the caller can update its records. Skip this check elsewhere.
 4. Write the report with assets/report-template.md.
 
 Trends:
-1. Send tech-scout one task with the core tools, confirmed alternatives and time window. Ask for
-   each alternative's momentum, core tool status changes, and proposals where none is confirmed.
+1. Send tech-scout one task at high effort with the core tools, confirmed alternatives and time
+   window. Ask for each alternative's momentum, core tool status changes, and proposals where none
+   is confirmed.
 2. Write the report with assets/report-template.md, including its trends section.
 
 Replace <tool> <alternative>:
-1. Send tech-scout one task with the tool, its current version, the alternative and the focus
-   list, asking for a replacement assessment and, when the evidence is not first-hand, a bounded
-   trial plan. No draft change.
+1. Send tech-scout one task at max effort with the tool, its current version, the alternative and
+   the focus list, asking for a replacement assessment and, when the evidence is not first-hand, a
+   bounded trial plan. No draft change.
 2. Write the report with assets/report-template.md, including its replace-mode section.
 
 Size <tool> <target-version>:
-1. Run the steps in references/size-procedure.md through one tech-scout task.
+1. Run the steps in references/size-procedure.md through one tech-scout task at xhigh effort.
 2. Write the report with assets/report-template.md, including its size-mode section.
 
 ## User gates

@@ -59,7 +59,8 @@
       "col": 0,
       "type": "external",
       "label": "/tool-watch trends",
-      "sublabel": "tools, confirmed alternatives"
+      "sublabel": "tools, confirmed alternatives",
+      "tag": "effort medium"
     },
     {
       "id": "scout",
@@ -67,7 +68,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "momentum of alternatives",
+      "sublabel": "momentum of alternatives \u00b7 high",
       "tag": "proposes where none confirmed"
     },
     {
