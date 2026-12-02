@@ -4,9 +4,9 @@ How the implement and review loop runs. Read this before the first round.
 
 ## Instances
 
-- One implementation instance of code-maintainer, in implement mode, for the whole run; continue
-  it for every round.
-- A new review instance of code-maintainer, in review mode, for every round. Never resume or fork
+- One implementation instance of code-maintainer, in implement mode at xhigh effort, for the whole
+  run; continue it for every round.
+- A new review instance of code-maintainer, in review mode at xhigh effort, for every round. Never resume or fork
   the implementation instance for review.
 
 ## Before the first round

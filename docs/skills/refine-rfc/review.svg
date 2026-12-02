@@ -995,16 +995,17 @@ opened. The complete license is preserved in
         <path data-edge-from="write" data-edge-to="out" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="588,220;588,120;662,120" d="M 588 220 L 588 128 Q 588 120 596 120 L 662 120" class="a-emphasis" data-animate="edge" style="--step: 2;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc review" tabindex="0" role="button" aria-label="Focus /refine-rfc review, document, focus, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="document, focus" data-node-context="Caller">
-          <title>/refine-rfc review · document, focus · Caller</title>
-          <rect x="48" y="94" width="120" height="52" rx="8" class="c-mask"/>
-          <rect x="48" y="94" width="120" height="52" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 100) scale(0.6875)">
+        <g id="node-invoke" data-node-id="invoke" data-node-label="/refine-rfc review" tabindex="0" role="button" aria-label="Focus /refine-rfc review, document, focus, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="document, focus" data-node-tag="effort medium" data-node-context="Caller">
+          <title>/refine-rfc review · document, focus · Caller · effort medium</title>
+          <rect x="48" y="86" width="120" height="68" rx="8" class="c-mask"/>
+          <rect x="48" y="86" width="120" height="68" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(54 92) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="108" y="125.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">/refine-rfc review</text>
-          <text x="108" y="140.1" class="t-muted" font-size="8" text-anchor="middle">document, focus</text>
+          <text data-node-label="" x="108" y="117.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">/refine-rfc review</text>
+          <text x="108" y="132.1" class="t-muted" font-size="8" text-anchor="middle">document, focus</text>
+        <text x="108" y="144.9" class="t-external" font-size="7" text-anchor="middle">effort medium</text>
         </g>
 
         <g id="node-out" data-node-id="out" data-node-label="Review" tabindex="0" role="button" aria-label="Focus Review, concerns ranked, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="concerns ranked" data-node-context="Caller">
@@ -1030,8 +1031,8 @@ opened. The complete license is preserved in
           <text x="588" y="266.8" class="t-muted" font-size="7.7" text-anchor="middle">review-template.md</text>
         </g>
 
-        <g id="node-arch" data-node-id="arch" data-node-label="architect" tabindex="0" role="button" aria-label="Focus architect, review mode, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="review mode" data-node-tag="no rewrite" data-node-context="Sub-agents">
-          <title>architect · review mode · Sub-agents · no rewrite</title>
+        <g id="node-arch" data-node-id="arch" data-node-label="architect" tabindex="0" role="button" aria-label="Focus architect, review mode · xhigh, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="review mode · xhigh" data-node-tag="no rewrite" data-node-context="Sub-agents">
+          <title>architect · review mode · xhigh · Sub-agents · no rewrite</title>
           <rect x="302" y="338" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="302" y="338" width="92" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(308 344) scale(0.6875)">
@@ -1041,7 +1042,7 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="350.7" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">architect</text>
-          <text x="348" y="376" class="t-muted" font-size="8" text-anchor="middle">review mode</text>
+          <text x="348" y="376" class="t-muted" font-size="7.3" text-anchor="middle">review mode · xhigh</text>
         <text x="348" y="394" class="t-messagebus" font-size="7" text-anchor="middle">no rewrite</text>
         </g>
 

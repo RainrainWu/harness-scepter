@@ -2,6 +2,7 @@
 name: implement-issue
 description: Takes a ticket to a qualified pull request by detecting its current state, then implementing it from scratch or addressing the feedback on its existing pull request, with code-maintainer implementing and reviewing in a loop until the change passes, and is always safe to rerun.
 disable-model-invocation: true
+effort: high
 argument-hint: "<ticket-link-or-id> [max-rounds]"
 ---
 
@@ -15,8 +16,8 @@ argument-hint: "<ticket-link-or-id> [max-rounds]"
 - Do not wait for continuous integration. Failures come back as a later run.
 - Keep loop state in a file that is never committed (exclude it through .git/info/exclude), so it
   survives context compaction.
-- Delegate only to code-maintainer, starting a new review instance every round. Never resume or
-  fork the implementation instance for review.
+- Delegate only to code-maintainer, at xhigh effort, starting a new review instance every round.
+  Never resume or fork the implementation instance for review.
 
 ## Inputs
 Provided by the caller:

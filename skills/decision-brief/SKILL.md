@@ -2,6 +2,7 @@
 name: decision-brief
 description: Maintains the priority brief that engineering planning reads, by having secretary trace business needs, roadmap changes and the work of upstream and downstream teams into causal and decision chains, and returns either the refreshed brief or a change note for a single event to the caller.
 disable-model-invocation: true
+effort: high
 argument-hint: "refresh | event <link-or-description>"
 ---
 
@@ -25,9 +26,9 @@ Provided by the caller:
 
 ## Process
 Refresh:
-1. Send secretary one task with the scope and the time since the last refresh: collect the changes
-   in that window and trace their causal and decision chains, reporting every conflict between
-   sources with both links instead of resolving it.
+1. Send secretary one task at high effort with the scope and the time since the last refresh:
+   collect the changes in that window and trace their causal and decision chains, reporting every
+   conflict between sources with both links instead of resolving it.
 2. Rank the initiatives with references/prioritization-framework.md.
 3. Write the full brief with assets/priority-brief-template.md, marking what changed.
 4. Save the brief's key points and the refresh date to the caller's memory.
@@ -36,7 +37,7 @@ On the first run, with no current brief, build the brief from scratch: ask secre
 current state of every initiative in scope instead of the changes.
 
 Event <link-or-description>:
-1. Send secretary one task with the scope and the single change, to trace following
+1. Send secretary one task at medium effort with the scope and the single change, to trace following
    references/causal-chains.md.
 2. Write a change note with assets/change-note-template.md that says which priorities the change
    affects and how.

@@ -62,7 +62,7 @@
       "type": "external",
       "label": "/plan-issue",
       "sublabel": "parent, thresholds",
-      "tag": "plan and issue template names"
+      "tag": "plan and issue template names \u00b7 effort high"
     },
     {
       "id": "recon",
@@ -79,7 +79,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "design mode",
+      "sublabel": "design mode \u00b7 max",
       "tag": "reads Prompt + References"
     },
     {

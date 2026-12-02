@@ -64,7 +64,8 @@
       "col": 0,
       "type": "external",
       "label": "/decision-brief refresh",
-      "sublabel": "scope, brief, time since"
+      "sublabel": "scope, brief, time since",
+      "tag": "effort high"
     },
     {
       "id": "sec",
@@ -72,7 +73,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "changes and their chains",
+      "sublabel": "changes and their chains \u00b7 high",
       "tag": "first run: current state"
     },
     {

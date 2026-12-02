@@ -59,7 +59,8 @@
       "col": 0,
       "type": "external",
       "label": "/tool-watch replace",
-      "sublabel": "tool, alternative"
+      "sublabel": "tool, alternative",
+      "tag": "effort medium"
     },
     {
       "id": "scout",
@@ -67,7 +68,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "replacement assessment",
+      "sublabel": "replacement assessment \u00b7 max",
       "tag": "trial plan if not first-hand"
     },
     {

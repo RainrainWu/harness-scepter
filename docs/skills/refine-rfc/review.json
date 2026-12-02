@@ -59,7 +59,8 @@
       "col": 0,
       "type": "external",
       "label": "/refine-rfc review",
-      "sublabel": "document, focus"
+      "sublabel": "document, focus",
+      "tag": "effort medium"
     },
     {
       "id": "arch",
@@ -67,7 +68,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "review mode",
+      "sublabel": "review mode \u00b7 xhigh",
       "tag": "no rewrite"
     },
     {

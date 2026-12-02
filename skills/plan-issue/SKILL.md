@@ -2,6 +2,7 @@
 name: plan-issue
 description: Turns an abstract parent ticket into independently shippable sub-tickets with explicit dependencies, backed by a design spec from architect, creates them once every gate has passed, and returns the dispatch order to the caller without starting implementation.
 disable-model-invocation: true
+effort: high
 argument-hint: "<parent-ticket-link>"
 ---
 
@@ -27,12 +28,12 @@ Provided by the caller:
 ## Process
 1. If the parent already has sub-tickets, reconcile with them instead of creating duplicates: give
    them to architect to reuse, and update them to match the plan.
-2. Send architect one task in design mode: read the parent ticket (its Prompt and References, as
-   references/ticket-writing.md describes), its linked documents and
-   conversations, and the code, then produce the design spec, the breakdown, the decisions that
-   need a human call, and the open questions, marked blocking or not. Pass it the principles in
-   references/breakdown-principles.md, and ask it to rate each sub-ticket's size and risk and to
-   say whether the working directory is the relevant repository.
+2. Send architect one task at max effort in design mode: read the parent ticket (its Prompt and
+   References, as references/ticket-writing.md describes), its linked documents and conversations,
+   and the code, then produce the design spec, the breakdown, the decisions that need a human call,
+   and the open questions, marked blocking or not. Pass it the principles in
+   references/breakdown-principles.md, and ask it to rate each sub-ticket's size and risk and to say
+   whether the working directory is the relevant repository.
 3. Pass every user gate below.
 4. Fetch the team's issue template, then create the missing sub-tickets and update the existing
    ones in its layout with assets/sub-ticket-template.md, following references/ticket-writing.md,

@@ -3,7 +3,7 @@ name: tech-scout
 description: Follows the core tools named in the task, covering their news, the momentum of their alternatives, whether a replacement is feasible, and version upgrades. Suggests recent papers tied to the product plans and system context in the task. Keeps a watchlist in memory, and on request drafts a change that shows the scope of an upgrade. Use only when explicitly assigned; do not delegate automatically.
 tools: Read, Grep, Glob, WebSearch, WebFetch, Edit, Write, Bash
 model: claude-opus-5-5
-effort: max
+effort: high
 memory: user
 ---
 
