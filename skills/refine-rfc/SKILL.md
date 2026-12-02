@@ -17,8 +17,8 @@ argument-hint: "draft <requirements-link> | revise <rfc-link> | review <doc-link
 
 ## Inputs
 Provided by the caller:
-- draft: the requirements (ticket or parent ticket), constraints, audience, related documents, and
-  optionally the organization's RFC template.
+- draft: the requirements (ticket, parent ticket, or an RFC request in the team's RFC template),
+  constraints, audience, related documents, and optionally the organization's RFC template.
 - revise: the RFC link and, if separate, the design spec link.
 - review: the document link and an optional focus.
 
@@ -26,8 +26,9 @@ Provided by the caller:
 Draft <requirements-link>:
 1. Send architect one task in design mode with the requirements, constraints, audience, related
    documents and the organization's RFC template, if given. Ask it to analyze once and derive both
-   the design spec and the RFC, writing the RFC to the organization's template, or to
-   assets/rfc-template.md when none is given.
+   the design spec and the RFC. For an RFC request, read it with references/rfc-request-template.md
+   and pass the checked sections from assets/agentic-rfc-template.md. The organization's template
+   wins over both; with neither, use assets/rfc-template.md.
 2. Return the RFC with the design spec.
 
 Revise <rfc-link>:
@@ -54,7 +55,11 @@ Stop and return to the caller when:
 ## References
 - references/comment-resolution.md: read before sending the revise task, and again before writing
   the reply drafts.
-- assets/rfc-template.md: read before sending the draft task without the organization's template,
-  and pass it to architect. It is the section skeleton.
+- references/rfc-request-template.md: read before sending the draft task for an RFC request. It
+  maps the RFC template's fields and sets which template wins.
+- assets/agentic-rfc-template.md: read before sending the draft task for an RFC request, and pass
+  the checked sections to architect.
+- assets/rfc-template.md: read before sending the draft task with neither the organization's
+  template nor an RFC request, and pass it to architect. It is the section skeleton.
 - assets/revision-template.md: read before writing the output of revise mode.
 - assets/review-template.md: read before writing the output of review mode.

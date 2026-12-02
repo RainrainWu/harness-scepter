@@ -60,7 +60,7 @@
       "col": 0,
       "type": "external",
       "label": "/refine-rfc draft",
-      "sublabel": "requirements, audience"
+      "sublabel": "requirements or RFC request"
     },
     {
       "id": "pick",
@@ -68,8 +68,8 @@
       "col": 1,
       "type": "backend",
       "label": "Pick the template",
-      "sublabel": "org template",
-      "tag": "else rfc-template.md"
+      "sublabel": "org \u00b7 checked sections \u00b7 default",
+      "tag": "rfc-request-template.md"
     },
     {
       "id": "arch",
