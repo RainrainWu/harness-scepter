@@ -24,7 +24,7 @@ Someone else's pull request. code-maintainer applies its own review checklist; t
 - Correctness against what the description and ticket say, and the risks that block a merge:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
-  written it. Skip nits unless they matter.
+  written it. Skip nits unless they matter, and ask why before suggesting a different approach.
 
 ## Dependency
 

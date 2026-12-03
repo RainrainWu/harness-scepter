@@ -14,10 +14,22 @@ Label every comment:
 
 ## Phrasing
 
-- Be specific and actionable: point to the file and line, explain why it matters, and suggest a
-  fix.
-- Ask rather than assert when the intent is unclear: "What happens here when the list is empty?"
-  rather than "This breaks on empty lists."
+Say as much as the label needs, no more. The evidence behind a finding goes in the draft for the
+owner, never in the comment.
+
+| Label | Length | Shape |
+|---|---|---|
+| must-fix | two or three sentences | What breaks, one concrete case, and the fix. Link one piece of evidence at most. |
+| suggestion | one or two sentences | The alternative and its benefit, or a question. |
+| question | one sentence | Why this and not that. |
+| nit | one short line | Only when it matters at all; otherwise drop it. |
+
+- Default to a question when the code might be intentional: "Why a list here rather than a set?"
+  The author often has a reason; a question invites it, where a case built on evidence puts them on
+  the defensive.
+- Never list several examples, quote long excerpts, or explain at length to prove a minor point.
+- Point to the file and line, and keep one point per comment, so each can be resolved on its own.
 - Keep the tone kind and neutral: critique the code, never the author. Write "this function" or
   "the change", not "you".
-- One point per comment, so each can be resolved on its own.
+- Keep the review light: at most five comments that are not must-fix, the ones that matter most.
+  Report how many minor findings were dropped, without listing them.

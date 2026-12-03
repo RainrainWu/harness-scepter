@@ -11,8 +11,10 @@ line and the kind of secret but never its value, say that it needs rotating, and
 
 ## Comments
 - <file>:<line> [<must-fix, suggestion, question or nit>]
-  - Comment: <the comment text>
-  - Suggested fix: <the fix, where useful>
+  - Comment: <the comment text, as short as references/comment-style.md sets for its label>
+  - For the owner, not posted: <the evidence behind it, where useful>
+
+Minor findings dropped: <count>
 
 ## Existing threads taken into account
 - <thread link>: <what it raises, and how this review treated it>
