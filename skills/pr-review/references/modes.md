@@ -1,4 +1,4 @@
-# pr-review mode guide
+# pr-review modes
 
 What each mode focuses on. Read this before sending the review task, and pass the focus for the
 mode along with it.
@@ -24,7 +24,7 @@ Someone else's pull request. code-maintainer applies its own review checklist; t
 - Correctness against what the description and ticket say, and the risks that block a merge:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
-  written it. Skip nits unless they matter.
+  written it. Skip nits unless they matter, and ask why before suggesting a different approach.
 
 ## Dependency
 
@@ -46,12 +46,3 @@ A pull request is large when it changes more than about 400 lines outside genera
 files, or mixes several concerns.
 - Review the highest-risk parts first: security, data, shared contracts and migrations.
 - Suggest splitting it, naming the parts that could ship on their own.
-
-## Suggested verdict
-
-- Request changes when there is at least one must-fix.
-- Comment when there are suggestions or questions but no must-fix.
-- Approve when there is nothing, or only nits.
-- In self mode, approve means ready to ask for reviewers.
-- In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only
-  when the verdict is approve and no decision needs a human call.
