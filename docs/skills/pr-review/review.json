@@ -114,9 +114,9 @@
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Merge and label",
+      "label": "Label and write",
       "sublabel": "drop existing threads",
-      "tag": "comment-style.md"
+      "tag": "comments.md, open tone"
     },
     {
       "id": "draft",
@@ -151,6 +151,23 @@
       "label": "Human call",
       "sublabel": "breaking, major, advisory",
       "tag": "or design direction"
+    },
+    {
+      "id": "pending",
+      "lane": "skill",
+      "col": 5,
+      "type": "backend",
+      "label": "Pending review",
+      "sublabel": "peer mode, read back",
+      "tag": "owner submits"
+    },
+    {
+      "id": "haspending",
+      "lane": "gates",
+      "col": 5,
+      "type": "security",
+      "label": "Pending exists",
+      "sublabel": "create none"
     }
   ],
   "edges": [
@@ -212,6 +229,25 @@
     {
       "from": "merge",
       "to": "human",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "merge",
+      "to": "pending",
+      "label": "peer",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "from": "pending",
+      "to": "draft",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "pending",
+      "to": "haspending",
       "variant": "security",
       "role": "error"
     }

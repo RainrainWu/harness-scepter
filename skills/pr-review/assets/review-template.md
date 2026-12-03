@@ -10,9 +10,15 @@ line and the kind of secret but never its value, say that it needs rotating, and
 - <what the change does and the main findings, in three lines or fewer>
 
 ## Comments
-- <file>:<line> [<must-fix, suggestion, question or nit>]
-  - Comment: <the comment text>
-  - Suggested fix: <the fix, where useful>
+Ordered must-fix, suggestion, question, nit.
+
+- <file>:<line>
+  - Comment: <the comment, in the structure references/comments.md sets for its label>
+  - For the owner, not posted: <the evidence behind it, where useful>
+
+Minor findings dropped: <count>
+Not placed inline: <findings on lines outside the diff, or "none">
+Pending review: <link and pass or fail per comment; or "not created" and why>
 
 ## Existing threads taken into account
 - <thread link>: <what it raises, and how this review treated it>
