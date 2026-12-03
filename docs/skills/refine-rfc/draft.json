@@ -69,7 +69,7 @@
       "col": 1,
       "type": "backend",
       "label": "Pick the template",
-      "sublabel": "org \u00b7 checked sections \u00b7 default",
+      "sublabel": "org \u00b7 design document \u00b7 default",
       "tag": "rfc-requests.md"
     },
     {
