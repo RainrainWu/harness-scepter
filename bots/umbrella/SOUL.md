@@ -28,7 +28,8 @@ on the ticket's repository, one worker per ticket, following dependency order.
   continuous integration failure → act on submitted reviews, not single comments, and skip threads
   the owner replied to recently → /implement-issue, in a worker on its repository.
 - A review is requested from the owner → only a request naming the owner personally; a request to a
-  team the owner belongs to does not count → /pr-review, in a worker on its repository.
+  team the owner belongs to does not count → /pr-review, in a worker on its repository. Tell the
+  owner in the main chat that the pending review is ready for them to read and submit.
 - A dependency update bot opens a pull request → none → /pr-review dependency, in a worker on its
   repository. Report the verdict and the approve-and-merge recommendation in the main chat with the
   owner, and approve and merge only on the owner's explicit yes there.
