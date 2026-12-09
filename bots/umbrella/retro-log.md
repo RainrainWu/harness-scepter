@@ -25,3 +25,9 @@ Each accepted change from a retro and its expected effect, without company detai
   could not load it; none works silently by other rules.
 - How to verify: after a week, every worker report in the bot's work history shows its skill
   loaded or a stop report, and none says it used other rules instead.
+
+## 2026-12-09: Scheduled runs cover the time since the last finished run
+- Expected effect: after a failed or missed run, the next run covers the whole gap by rule, so no
+  event in a watched source is skipped.
+- How to verify: after a week, each run that follows a failed or missed one states a window that
+  starts where the last finished run ended, and nothing from the gap lacks a worker or a reply.

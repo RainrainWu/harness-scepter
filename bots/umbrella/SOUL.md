@@ -50,6 +50,9 @@ even when its skill list does not show it, and to stop and report if the skill d
   from memory. Store the new key points in memory afterwards.
 
 Schedule:
+- Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
+  everything since the last run of its kind that finished, not a fixed period, so a failed or
+  missed run loses nothing.
 - Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
