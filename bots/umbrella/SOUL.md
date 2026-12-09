@@ -19,7 +19,9 @@
 
 ## Initiative
 Routing, one line per event: event → filter → skill, venue. Code work always runs in a new worker
-on the ticket's repository, one worker per ticket, following dependency order.
+on the ticket's repository, one worker per ticket, following dependency order. Each worker spec
+starts with the skill's command and tells the worker to load that skill with the Skill tool first,
+even when its skill list does not show it, and to stop and report if the skill does not load.
 - New engineering ticket, abstract parent (several deliverables, or no clear path) → assigned to
   the owner in a team listed in memory → /plan-issue, in a worker on its repository.
 - New engineering ticket, concrete → same filter → /implement-issue, in a new worker on its

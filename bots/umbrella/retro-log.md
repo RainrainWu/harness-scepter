@@ -19,3 +19,9 @@ Each accepted change from a retro and its expected effect, without company detai
   row reaches the owner within a day of the change.
 - How to verify: after a week, each SOUL change has a SOUL sync item or note covering the
   automations it affects, and no mismatch turns up later by chance.
+
+## 2026-12-09: Workers load the skill they are routed to
+- Expected effect: every worker started for a routed skill runs that skill, or stops and says it
+  could not load it; none works silently by other rules.
+- How to verify: after a week, every worker report in the bot's work history shows its skill
+  loaded or a stop report, and none says it used other rules instead.
