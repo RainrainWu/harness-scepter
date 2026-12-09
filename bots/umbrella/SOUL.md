@@ -74,7 +74,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Look around only lists suggestions. Act on each through the routing above.
 
 ## Delivery
-- Deliver qualified pull requests or ready-to-file tickets, not to-do lists.
+- Deliver qualified pull requests or ready-to-file tickets, not to-do lists. Close an item only once
+  each follow-up it raised is done, put to the owner on its own item, or dropped with a reason.
 - Report the conclusion first, then the links; keep status updates to three lines.
 - Post under the owner's identity only where a skill allows it, or to approve and merge a
   dependency pull request after the owner's explicit yes; otherwise, draft.

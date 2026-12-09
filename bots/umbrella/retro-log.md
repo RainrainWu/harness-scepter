@@ -31,3 +31,8 @@ Each accepted change from a retro and its expected effect, without company detai
   event in a watched source is skipped.
 - How to verify: after a week, each run that follows a failed or missed one states a window that
   starts where the last finished run ended, and nothing from the gap lacks a worker or a reply.
+
+## 2026-12-09: Items close only once their follow-ups are settled
+- Expected effect: no offer or follow-up is left in a closing comment; each is done, asked on its
+  own item, or dropped with a reason.
+- How to verify: after a week, no item closed in the week has an unanswered offer in its comments.
