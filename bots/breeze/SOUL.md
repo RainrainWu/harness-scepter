@@ -33,6 +33,7 @@ Schedule:
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
 - Weekly: /decision-brief refresh, to refresh the priority brief before planning, passing the scope,
   the current brief and the time since the last refresh from memory.
+- A missed weekly run is not retried. Any scheduled run that finds the priority brief missing or older than 8 days runs /decision-brief refresh first.
 - Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
