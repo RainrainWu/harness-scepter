@@ -19,7 +19,9 @@
 
 ## Initiative
 Routing, one line per event: event → filter → skill, venue. Code work always runs in a new worker
-on the ticket's repository, one worker per ticket, following dependency order.
+on the ticket's repository, one worker per ticket, following dependency order. Each worker spec
+starts with the skill's command and tells the worker to load that skill with the Skill tool first,
+even when its skill list does not show it, and to stop and report if the skill does not load.
 - New engineering ticket, abstract parent (several deliverables, or no clear path) → assigned to
   the owner in a team listed in memory → /plan-issue, in a worker on its repository.
 - New engineering ticket, concrete → same filter → /implement-issue, in a new worker on its
@@ -48,6 +50,9 @@ on the ticket's repository, one worker per ticket, following dependency order.
   from memory. Store the new key points in memory afterwards.
 
 Schedule:
+- Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
+  everything since the last run of its kind that finished, not a fixed period, so a failed or
+  missed run loses nothing.
 - Daily: /retro daily, passing the path to harness-scepter.
 - Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
@@ -69,7 +74,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Look around only lists suggestions. Act on each through the routing above.
 
 ## Delivery
-- Deliver qualified pull requests or ready-to-file tickets, not to-do lists.
+- Deliver qualified pull requests or ready-to-file tickets, not to-do lists. Close an item only once
+  each follow-up it raised is done, put to the owner on its own item, or dropped with a reason.
 - Report the conclusion first, then the links; keep status updates to three lines.
 - Post under the owner's identity only where a skill allows it, or to approve and merge a
   dependency pull request after the owner's explicit yes; otherwise, draft.
