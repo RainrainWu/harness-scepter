@@ -19,3 +19,20 @@ Each accepted change from a retro and its expected effect, without company detai
   row reaches the owner within a day of the change.
 - How to verify: after a week, each SOUL change has a SOUL sync item or note covering the
   automations it affects, and no mismatch turns up later by chance.
+
+## 2026-12-09: Workers load the skill they are routed to
+- Expected effect: every worker started for a routed skill runs that skill, or stops and says it
+  could not load it; none works silently by other rules.
+- How to verify: after a week, every worker report in the bot's work history shows its skill
+  loaded or a stop report, and none says it used other rules instead.
+
+## 2026-12-09: Scheduled runs cover the time since the last finished run
+- Expected effect: after a failed or missed run, the next run covers the whole gap by rule, so no
+  event in a watched source is skipped.
+- How to verify: after a week, each run that follows a failed or missed one states a window that
+  starts where the last finished run ended, and nothing from the gap lacks a worker or a reply.
+
+## 2026-12-09: Items close only once their follow-ups are settled
+- Expected effect: no offer or follow-up is left in a closing comment; each is done, asked on its
+  own item, or dropped with a reason.
+- How to verify: after a week, no item closed in the week has an unanswered offer in its comments.
