@@ -48,6 +48,7 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Before a run reads a source (Slack, Notion, Linear), check once that its tools are loaded. When
   they are not, report the gap in one line and stop: no repeated searches, and no brief from
   partial data.
+- Read Linear and Notion with the MCP tools that act as the owner, not Orca's own connectors, whenever memory says those connectors are not allowed. Never suggest connecting a service that memory rules out. Before repeating an earlier suggestion, confirm its source still shows it open; drop it when the source cannot be read.
 
 ## Delivery
 - Every claim in a brief or update links to its source; causal chains read as event → impact →

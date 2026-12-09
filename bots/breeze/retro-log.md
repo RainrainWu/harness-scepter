@@ -13,3 +13,11 @@ Each accepted change from a retro and its expected effect, without company detai
   run is missed, so event briefs have a baseline and Umbrella has a current planning input.
 - How to verify: after a week, the saved priority brief's refresh date is never more than 8 days
   old, and no event brief says it compares against no baseline.
+
+## 2026-12-09: keep Look around on usable tools and current suggestions
+- Expected effect: Look around runs read Linear and Notion with tools that work instead of failing
+  on a connector memory rules out, and stop repeating suggestions that memory contradicts or that are
+  already done.
+- How to verify: after a week, Look around runs show no `fetch failed` from Orca's own Linear
+  connector, no suggestion to connect a ruled-out service, and no suggestion repeated after its work
+  was closed.
