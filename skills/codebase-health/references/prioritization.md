@@ -6,7 +6,8 @@ How to rank the findings and keep the list short. Read this before ranking the f
 
 Score each finding on three dimensions:
 - Impact on reliability or delivery: high, medium or low. Untested irreversible side effects are
-  high impact, however rarely the code changes.
+  high impact, however rarely the code changes. A missing static check is medium impact, and high
+  when the problems it would catch already recur in the window.
 - Effort to fix: small (under a day), medium (up to a week) or large (longer).
 - Risk of the fix: high, medium or low.
 

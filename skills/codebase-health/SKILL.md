@@ -25,9 +25,9 @@ Provided by the caller:
 
 ## Process
 1. Send code-maintainer one task at high effort in review mode, with the repository rather than a
-   diff as its subject: measure the code-level and delivery signals in references/health-signals.md,
-   within the focus area if there is one, without editing anything. Ask it to update its memory once
-   at the end, only with durable repository knowledge.
+   diff as its subject: measure the code-level, static-analysis coverage and delivery signals in
+   references/health-signals.md, within the focus area if there is one, without editing anything.
+   Ask it to update its memory once at the end, only with durable repository knowledge.
 2. Send architect one task at xhigh effort in review mode: assess the structural signals in
    references/health-signals.md, and check the issue tracker for any finding from either agent
    that is already tracked.
