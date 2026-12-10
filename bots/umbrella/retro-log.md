@@ -54,3 +54,9 @@ Each accepted change from a retro and its expected effect, without company detai
   behind their base, with no wait for the update bot and no extra question to the owner.
 - How to verify: after a week, no approved dependency update pull request waits longer than one
   CI run between merges, and no item asks the owner about updating a branch.
+
+## 2026-12-10: Peer reviews keep description, rollout and scope findings for the owner
+- Expected effect: posted peer review comments are about the change itself, and the owner keeps
+  most drafted comments when submitting a pending review.
+- How to verify: after a week, no posted peer comment is about the description, rollout timing or
+  ticket scope, and submitted pending reviews keep most of their drafted comments.
