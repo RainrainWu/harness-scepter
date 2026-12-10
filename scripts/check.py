@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Check harness-scepter against every rule in its CLAUDE.md that a tool can decide.
 
-Usage, from the repository root: python3 scripts/check.py
+Usage, from the repository root: python3 scripts/check.py [--base <git ref>]
 Prints one line per violation as path:line: message, and exits 1 when any is found.
+With --base, also warns about skills whose SKILL.md changed since that ref while their diagrams
+did not. Warnings never fail the run.
+Set HARNESS_DENY_LIST to a file of work-content terms (one per line, # for comments) kept outside
+this repository to scan for them; without it, the scan is skipped with a notice.
 The rules this script cannot decide still rest on CLAUDE.md.
 """
 
+import argparse
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,8 +26,10 @@ AGENT_MODEL = "claude-opus-5-5"
 AGENT_EFFORT = "high"
 AGENT_LINK_PREFIX = "/Users/rainwu/.claude-work/agents/"
 HOOK_DIRECTORIES = [".githooks", ".husky", ".git-hooks"]
+SCANNED_SUFFIXES = {".md", ".json", ".py", ".sh", ".yml", ".yaml", ".txt"}
 
 violations = []
+warnings = []
 
 
 def report(path, line, message):
@@ -143,6 +152,13 @@ def check_diagrams(skill, readme):
             report(source, 1, "no exported .svg next to this diagram source")
         if f"docs/skills/{skill}/{source.stem}.svg" not in readme:
             report(ROOT / "README.md", 1, f"README does not show docs/skills/{skill}/{source.stem}.svg")
+    for source in sources:
+        text = source.read_text(encoding="utf-8")
+        for name in sorted(set(re.findall(r"[a-z0-9][a-z0-9-]*\.md\b", text))):
+            in_skill = any((ROOT / "skills" / skill).glob(f"*/{name}")) or (ROOT / "skills" / skill / name).exists()
+            elsewhere = any(path.name == name for path in ROOT.glob(f"bots/*/{name}"))
+            if not in_skill and not elsewhere:
+                report(source, line_of(text, name), f"names {name}, which is not in skills/{skill}")
     for export in sorted(folder.glob("*.svg")) if folder.is_dir() else []:
         if not export.with_suffix(".json").exists():
             report(export, 1, "no .json source for this diagram")
@@ -210,6 +226,51 @@ def check_roster(skills, agents, bots):
                    f"{label} roster lists {', '.join(listed)}; the folders hold {', '.join(sorted(actual))}")
 
 
+def check_diagrams_changed(base, skills):
+    """Warn when a skill's SKILL.md changed since base while none of its diagrams did."""
+    try:
+        changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base],
+                                 capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError) as error:
+        report(ROOT, 1, f"cannot compare with {base}: {error}")
+        return
+    for skill in skills:
+        if f"skills/{skill}/SKILL.md" in changed and not any(
+                path.startswith(f"docs/skills/{skill}/") for path in changed):
+            warnings.append(f"skills/{skill}/SKILL.md: changed since {base}, but no diagram under "
+                            f"docs/skills/{skill}/ did; regenerate it if the process, inputs, gates, "
+                            f"agents or outputs changed")
+
+
+def check_work_content():
+    """Fail on any term from the deny list named by HARNESS_DENY_LIST."""
+    deny_file = os.environ.get("HARNESS_DENY_LIST")
+    if not deny_file:
+        warnings.append("work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside "
+                        "this repository")
+        return
+    deny_path = Path(deny_file).expanduser()
+    if not deny_path.is_file():
+        report(ROOT, 1, f"HARNESS_DENY_LIST points to {deny_path}, which is not a file")
+        return
+    if ROOT in deny_path.resolve().parents:
+        report(ROOT, 1, "the deny list must live outside this repository")
+        return
+    terms = [line.strip() for line in deny_path.read_text(encoding="utf-8").split("\n")
+             if line.strip() and not line.strip().startswith("#")]
+    if not terms:
+        return
+    pattern = re.compile("|".join(re.escape(term) for term in terms), re.IGNORECASE)
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True).stdout.split()
+    for relative in tracked:
+        path = ROOT / relative
+        if path.suffix not in SCANNED_SUFFIXES or not path.is_file():
+            continue
+        for number, line in enumerate(read_lines(path), 1):
+            if pattern.search(line):
+                report(path, number, "contains a deny-listed work-content term")
+
+
 def check_no_hooks():
     for name in HOOK_DIRECTORIES:
         if (ROOT / name).exists():
@@ -217,6 +278,9 @@ def check_no_hooks():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Check harness-scepter against its CLAUDE.md rules.")
+    parser.add_argument("--base", help="git ref to compare against for diagram-change warnings")
+    args = parser.parse_args()
     skills = names_in("skills")
     agents = names_in("agents")
     bot_folders = names_in("bots")
@@ -235,6 +299,11 @@ def main():
             report(ROOT / "bots" / name, 1, "missing SOUL.md")
     check_roster(skills, agents, bots)
     check_no_hooks()
+    if args.base:
+        check_diagrams_changed(args.base, skills)
+    check_work_content()
+    for line in warnings:
+        print(f"warning: {line}")
     for line in violations:
         print(line)
     if violations:

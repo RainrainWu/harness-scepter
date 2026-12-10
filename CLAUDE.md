@@ -82,8 +82,9 @@ harness-scepter/
   agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
   skill or mode adds one. Skills never link to their diagrams.
 - Outside skills, reference other files by expanded absolute paths.
-- Run `python3 scripts/check.py` from the repository root before opening a pull request, and fix
-  every violation it prints. Every rule a tool can decide is checked there; add a new check to that
+- Run `python3 scripts/check.py --base main` from the repository root before opening a pull
+  request, and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept
+  outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check to that
   script, never as a separate script. The rules it cannot check still rest on this file.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
