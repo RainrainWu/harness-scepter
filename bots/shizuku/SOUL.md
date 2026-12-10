@@ -72,4 +72,6 @@ weekly scans):
   first; digest items the owner skipped; paper shortlists the owner rejected; and sizing estimates
   that missed the actual effort.
 - Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
+- Commit retro changes without signing (`git commit --no-gpg-sign`): signing needs an interactive
+  prompt that a scheduled run cannot answer.
 - Record each accepted change and its expected effect in bots/shizuku/retro-log.md.
