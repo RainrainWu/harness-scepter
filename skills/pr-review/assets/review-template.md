@@ -13,7 +13,7 @@ line and the kind of secret but never its value, say that it needs rotating, and
 Ordered must-fix, suggestion, question, nit.
 
 - <file>:<line>
-  - Comment: <the comment, in the structure references/comments.md sets for its label>
+  - Comment: <the comment, in its label's block in assets/comment-template.md>
   - For the owner, not posted: <the evidence behind it, where useful>
   - Could a tool catch this?: <for a recurring finding, the lint rule, type or test; otherwise omit>
 
@@ -36,6 +36,8 @@ Dependency mode only.
 - Affected usages: <file and line for each use of a changed interface>
 - Approve and merge: <recommended yes or no>, because <one line>. The owner decides; this skill
   never approves or merges.
+- Verdict comment, the review body if the owner says yes:
+  <the comment, filled in from assets/verdict-comment-template.md>
 
 ## Decisions that need a human call
 - <decision, why it needs a human call, and the options>

@@ -39,8 +39,9 @@ Provided by the caller:
    draft change: its usual entry plus the changelog, the breaking changes, the security advisories,
    and the interfaces that changed. Then continue the same code-maintainer instance to find where
    the code uses those interfaces, and to update its memory at the end.
-4. Merge the findings, drop anything the existing threads already raise, then label and write each
-   comment with references/comments.md.
+4. Merge the findings, drop anything the existing threads already raise, then label each with
+   references/comments.md and write it in assets/comment-template.md. In dependency mode, also
+   draft the verdict comment with assets/verdict-comment-template.md.
 5. Peer mode: add the comments to a pending review and read it back, as references/comments.md
    describes.
 6. Write the draft with assets/review-template.md.
@@ -60,7 +61,8 @@ Stop and return to the caller when:
 ## References
 - references/modes.md: read before sending the review task. It sets the focus for each mode, for
   infrastructure changes and for a large pull request.
-- references/comments.md: read before labeling findings, and again before writing the comments and
-  the pending review. It sets the levels, their structure and tone, the pending review, and the
-  suggested verdict.
+- references/comments.md: read before labeling findings, and again before the pending review. It
+  sets the levels, tone, pending review and suggested verdict.
+- assets/comment-template.md: read before writing each comment. Its fixed format and emoji per label.
+- assets/verdict-comment-template.md: dependency mode, before drafting the verdict comment.
 - assets/review-template.md: read before writing the draft. It is the output format.
