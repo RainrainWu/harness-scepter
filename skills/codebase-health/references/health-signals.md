@@ -28,11 +28,25 @@ Default window: the last six months of history.
 - Lint and type-check warnings: run the project's own lint and type-check commands, and count the
   warnings and suppression comments, with their trend over the window.
 
+## Static analysis coverage
+
+Whether the checks that stop problems before review exist, not how many warnings they raise. Read
+each from the repository's own configuration and its continuous integration workflows.
+- Type checking: present, in strict mode, and run in continuous integration.
+- Lint and format: a formatter enforced in continuous integration, and custom lint rules for the
+  repository's own recurring patterns.
+- Dead code: a tool that finds unused exports and unreachable modules, such as the language's own
+  or one like vulture or knip, run in continuous integration.
+
+A missing check is a finding even with no current violation: it is what lets the next one in.
+
 ## Structural
 
 - Module boundary violations: imports or calls that cross the layers the repository documents or
   clearly follows.
 - Dependency cycles: cycles in the import graph, found with the language's own analysis tools.
+- Missing boundary rules: no import-boundary or dependency rules between modules, such as
+  import-linter, dependency-cruiser or ArchUnit, run in continuous integration.
 - Coupling between areas that should be independent: files in different areas that keep changing
   in the same commits, from `git log`.
 - Drift from the recorded architecture: differences between the architecture documents and
