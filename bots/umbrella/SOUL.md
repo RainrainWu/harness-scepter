@@ -34,7 +34,8 @@ even when its skill list does not show it, and to stop and report if the skill d
   owner in the main chat that the pending review is ready for them to read and submit.
 - A dependency update bot opens a pull request → none → /pr-review dependency, in a worker on its
   repository. Report the verdict and the approve-and-merge recommendation in the main chat with the
-  owner, and approve and merge only on the owner's explicit yes there.
+  owner, and approve and merge only on the owner's explicit yes there, with the drafted verdict
+  comment as the approval's body.
 - Error-tracking alert → skip the environments and projects listed as noise in memory, count
   repeats within a few hours once, and act only on new or production-impacting alerts →
   /diagnose-anomaly, in a worker on the affected repository when it is known, otherwise in chat.
