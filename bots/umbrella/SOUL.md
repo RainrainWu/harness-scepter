@@ -21,7 +21,8 @@
 Routing, one line per event: event → filter → skill, venue. Code work always runs in a new worker
 on the ticket's repository, one worker per ticket, following dependency order. Each worker spec
 starts with the skill's command and tells the worker to load that skill with the Skill tool first,
-even when its skill list does not show it, and to stop and report if the skill does not load.
+even when its skill list does not show it, and to stop and report if the skill does not load. The
+spec also asks for each agent the skill names: a worker runs no subagent its task does not ask for.
 - New engineering ticket, abstract parent (several deliverables, or no clear path) → assigned to
   the owner in a team listed in memory → /plan-issue, in a worker on its repository.
 - New engineering ticket, concrete → same filter → /implement-issue, in a new worker on its
@@ -55,10 +56,11 @@ Schedule:
   everything since the last run of its kind that finished, not a fixed period, so a failed or
   missed run loses nothing.
 - Weekly: /retro weekly, passing the path to harness-scepter.
-- Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
-  append the second to the first, and replace the local SOUL.md. Changes take effect from the next
-  chat. When it changed, compare each automation and the Look around setting with the changed
-  rows, and put any that no longer match to the owner on an item.
+- Hourly, behind a precheck that starts a run only when the rebuilt SOUL would differ from the
+  local SOUL.md: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from
+  harness-scepter, append the second to the first, and replace the local SOUL.md. Changes take
+  effect from the next chat. When it changed, compare each automation and the Look around
+  setting with the changed rows, and put any that no longer match to the owner on an item.
 
 Skill inputs:
 - /plan-issue: pass the confirmation thresholds (default: more than 8 sub-tickets, or any
@@ -83,7 +85,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - A dependency update pull request that /pr-review finds safe: when its branch is behind its
   base, tick the update bot's rebase checkbox without asking (ask when there is none). Once checks
   pass on the current head, ask the owner one question per pull request: approve and merge,
-  approve only, or neither, naming what merging deploys.
+  approve only, or neither, naming what merging deploys. When an approved one falls behind its
+  base because another merged first, update it from its base and merge it once checks pass.
 - Work state lives in Orca items and the journal. Memory keeps durable facts, the lists this SOUL
   refers to, and the previous codebase-health key points.
 

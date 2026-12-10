@@ -36,3 +36,27 @@ Each accepted change from a retro and its expected effect, without company detai
 - Expected effect: no offer or follow-up is left in a closing comment; each is done, asked on its
   own item, or dropped with a reason.
 - How to verify: after a week, no item closed in the week has an unanswered offer in its comments.
+
+## 2026-12-10: Worker specs ask for the agents their skill names
+- Expected effect: every worker started for a routed skill runs the agents the skill names; none
+  skips them because its task did not ask for helpers.
+- How to verify: after a week, every routed worker's report or transcript shows the skill's agents
+  ran, and none says it skipped a step because the task allowed no helpers.
+
+## 2026-12-10: SOUL sync runs hourly behind a precheck
+- Expected effect: a merged change to the bot's SOUL or the shared rules reaches the local SOUL
+  within about an hour of the machine being up, with no skipped days and no reruns by hand.
+- How to verify: after a week, the sync's run history shows no failed or skipped run without a
+  completed run within two hours, and no manual run.
+
+## 2026-12-10: Approved dependency updates that fall behind are updated, then merged
+- Expected effect: approved dependency update pull requests merge one CI run after falling
+  behind their base, with no wait for the update bot and no extra question to the owner.
+- How to verify: after a week, no approved dependency update pull request waits longer than one
+  CI run between merges, and no item asks the owner about updating a branch.
+
+## 2026-12-10: Peer reviews keep description, rollout and scope findings for the owner
+- Expected effect: posted peer review comments are about the change itself, and the owner keeps
+  most drafted comments when submitting a pending review.
+- How to verify: after a week, no posted peer comment is about the description, rollout timing or
+  ticket scope, and submitted pending reviews keep most of their drafted comments.
