@@ -32,7 +32,8 @@ Provided by the caller:
    marked "retro:" and the accepted proposals in the bot's retro-log.md.
 2. Classify each event as went well, friction, or failure. Rank patterns seen at least twice, in
    the window or in earlier retro reports, above single incidents.
-3. Attribute each pattern to a layer with references/layer-attribution.md.
+3. Attribute each pattern to a layer with references/layer-attribution.md, asking first whether a
+   tool could catch it.
 4. Check each accepted change once, after it has run for a week, against its expected effect;
    propose a revert for any that did not have it.
 5. Write the proposals with assets/proposal-template.md, following references/proposal-rules.md,
@@ -55,7 +56,8 @@ available.
 ## References
 - references/signals-and-evidence.md: read before collecting evidence. It lists the sources and
   what counts as evidence.
-- references/layer-attribution.md: read before attributing patterns to layers.
+- references/layer-attribution.md: read before attributing patterns to layers. It puts a tool
+  before any written rule.
 - references/proposal-rules.md: read before writing any proposal. It sets the allowed targets and
   what every proposal needs.
 - assets/proposal-template.md: read before writing a proposal.

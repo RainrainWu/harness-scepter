@@ -5,7 +5,8 @@ One improvement proposal and its retro-log entry. Fill every field.
 ## <title>
 - Pattern: <what keeps happening>
 - Evidence: <links to the incidents>; <single incident or repeated pattern>
-- Layer: <SOUL, skill, agent or memory>
+- Could a tool catch this?: <no, and why; or the tool, which makes this a tool proposal>
+- Layer: <tool, SOUL, skill, agent or memory>
 - File to change: <path in harness-scepter>
 - Diff:
   ```diff
