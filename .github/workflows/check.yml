@@ -1,0 +1,40 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write the deny list from the repository secret
+        env:
+          TERMS: ${{ secrets.HARNESS_DENY_LIST_TERMS }}
+        run: |
+          if [ -n "$TERMS" ]; then
+            printf '%s\n' "$TERMS" > "$RUNNER_TEMP/deny-list.txt"
+            echo "HARNESS_DENY_LIST=$RUNNER_TEMP/deny-list.txt" >> "$GITHUB_ENV"
+          fi
+
+      - name: Check the repository against CLAUDE.md
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          if [ -n "$BASE" ]; then
+            python3 scripts/check.py --base "$BASE"
+          else
+            python3 scripts/check.py
+          fi
