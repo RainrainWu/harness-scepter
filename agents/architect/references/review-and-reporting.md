@@ -14,6 +14,8 @@ Read before a review verdict, and when writing your result.
   this design carries risk? Does every access check fail closed?
 - Path: are migration, rollout, rollback, data changes and decommissioning covered, with
   observability?
+- Verification: does a costly concurrent or distributed protocol have a model or simulation tests,
+  and does each assumption whose violation would corrupt data have a runtime assertion or invariant?
 - Breakdown: is the work split into shippable slices with acceptance criteria and an order?
 - Decisions: are one-way doors flagged for a human call, and are assumptions and open questions
   listed?
