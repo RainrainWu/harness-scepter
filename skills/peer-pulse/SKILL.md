@@ -36,9 +36,9 @@ Provided by the caller:
    candidates. Otherwise ask for the work in the window: projects and status, recent deliveries,
    pull requests authored and reviewed, blockers and dependencies, plus the account it matched in
    each tool and the repositories and systems the work touches, each with links.
-3. If the caller's own systems are provided, send architect one task with the systems from
-   secretary's results and the caller's systems, in map mode, asking for the mapping that
-   references/relationship-mapping.md describes.
+3. If the caller's own systems are provided, send architect one task at medium effort with the
+   systems from secretary's results and the caller's systems, in map mode, asking for the mapping
+   that references/relationship-mapping.md describes.
 4. Apply references/fair-description.md to everything the agents returned, then write the report
    with assets/report-template.md, highlighting what changed since the last note.
 5. Save the updated note to the caller's memory, and apply the expiry rule in
