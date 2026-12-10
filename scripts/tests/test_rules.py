@@ -1,0 +1,191 @@
+"""Unit tests for the rules and the service, on in-memory snapshots: no files, no git.
+
+Run from the repository root: python3 -m unittest discover -s scripts/tests -t scripts
+"""
+
+import unittest
+from dataclasses import replace
+
+from harness_check.application.service import CheckService, check
+from harness_check.domain.findings import Severity
+from harness_check.domain.model import (AgentFolder, BotFolder, ChangeSet, DenyList, DiagramFolder,
+                                        RepositorySnapshot, SkillFolder, TextFile)
+from harness_check.rules import (check_agents, check_diagram_changes, check_diagrams, check_roster,
+                                 check_skills, check_souls, check_work_content)
+
+SKILL_MD = """---
+name: alpha
+disable-model-invocation: true
+effort: medium
+---
+
+# alpha
+
+## Process
+1. Send worker one task at high effort with the input.
+2. Write the report with assets/report-template.md.
+
+## References
+- references/topic.md: read first.
+- assets/report-template.md: read before writing.
+"""
+
+AGENT_MD = """---
+name: worker
+model: claude-opus-5-5
+effort: high
+memory: user
+---
+
+## References
+- /Users/rainwu/.claude-work/agents/worker/references/notes.md: when needed.
+"""
+
+SOUL_MD = "# Umbrella\n\n## Scope\n## Peer\n## Initiative\n## Delivery\n## Iteration\n"
+
+CLAUDE_MD = """## Roster
+- Bots (created): Umbrella
+- Skills (created): alpha
+- Sub-agents (created): worker
+
+## Settled decisions
+"""
+
+
+def valid_snapshot() -> RepositorySnapshot:
+    skill = SkillFolder("alpha", TextFile("skills/alpha/SKILL.md", SKILL_MD),
+                        {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
+                        {"report-template.md": TextFile("skills/alpha/assets/report-template.md", "# report\n")})
+    agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
+                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")})
+    bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
+    diagram = DiagramFolder("alpha", {"main": TextFile("docs/skills/alpha/main.json", '{"tag": "topic.md"}')}, ("main",))
+    readme = TextFile("README.md", "skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
+    return RepositorySnapshot((skill,), (agent,), (bot,), {"alpha": diagram}, readme,
+                              TextFile("CLAUDE.md", CLAUDE_MD))
+
+
+def with_skill_md(snapshot, text):
+    skill = replace(snapshot.skills[0], skill_md=TextFile("skills/alpha/SKILL.md", text))
+    return replace(snapshot, skills=(skill,))
+
+
+def messages(findings):
+    return [finding.message for finding in findings]
+
+
+class ValidRepository(unittest.TestCase):
+    def test_a_valid_repository_has_no_findings_besides_the_skipped_scan(self):
+        result = check(valid_snapshot())
+        self.assertEqual(result.errors, ())
+        self.assertEqual(messages(result.warnings), [
+            "work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository"])
+
+
+class SkillRules(unittest.TestCase):
+    def test_body_over_the_limit(self):
+        snapshot = with_skill_md(valid_snapshot(), SKILL_MD + "- filler\n" * 60)
+        self.assertIn("SKILL.md body is", " ".join(messages(check_skills(snapshot))))
+
+    def test_missing_link_and_unlinked_file(self):
+        snapshot = with_skill_md(valid_snapshot(), SKILL_MD.replace("references/topic.md", "references/other.md"))
+        found = messages(check_skills(snapshot))
+        self.assertIn("links references/other.md, which does not exist", found)
+        self.assertIn("not linked from SKILL.md", found)
+
+    def test_delegation_without_effort(self):
+        snapshot = with_skill_md(valid_snapshot(), SKILL_MD.replace(" at high effort", ""))
+        self.assertIn("a step that delegates to a sub-agent must name its effort", messages(check_skills(snapshot)))
+
+    def test_reference_with_a_guide_suffix(self):
+        snapshot = valid_snapshot()
+        skill = replace(snapshot.skills[0], references={"topic-guide.md": TextFile("x", "")})
+        found = messages(check_skills(replace(snapshot, skills=(skill,))))
+        self.assertIn("name a reference by its topic, without a -guide or -template suffix", found)
+
+    def test_link_to_its_own_diagram(self):
+        snapshot = with_skill_md(valid_snapshot(), SKILL_MD + "See docs/skills/alpha/main.svg\n")
+        self.assertIn("skills never link to their diagrams", messages(check_skills(snapshot)))
+
+
+class AgentRules(unittest.TestCase):
+    def test_wrong_effort_and_memory(self):
+        snapshot = valid_snapshot()
+        text = AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("frontmatter must set effort: high", found)
+        self.assertIn("sub-agent memory, when used, is memory: user", found)
+
+    def test_naming_a_bot_or_skill(self):
+        snapshot = valid_snapshot()
+        notes = TextFile("agents/worker/references/notes.md", "Hand it to Umbrella, then run alpha.\n")
+        agent = replace(snapshot.agents[0], references={"notes.md": notes})
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertEqual(len([m for m in found if m.startswith("names ")]), 2)
+
+
+class BotAndRosterRules(unittest.TestCase):
+    def test_sections_out_of_order(self):
+        snapshot = valid_snapshot()
+        soul = TextFile("bots/umbrella/SOUL.md", SOUL_MD.replace("## Peer\n", "## Peers\n"))
+        found = messages(check_souls(replace(snapshot, bots=(replace(snapshot.bots[0], soul=soul),))))
+        self.assertTrue(found and found[0].startswith("sections must be"))
+
+    def test_roster_does_not_match_the_folders(self):
+        snapshot = replace(valid_snapshot(), claude_md=TextFile("CLAUDE.md", CLAUDE_MD.replace("alpha", "alpha, ghost")))
+        self.assertTrue(messages(check_roster(snapshot))[0].startswith("Skills roster lists"))
+
+
+class DiagramRules(unittest.TestCase):
+    def test_source_without_an_export(self):
+        snapshot = valid_snapshot()
+        diagrams = {"alpha": replace(snapshot.diagrams["alpha"], exports=())}
+        self.assertIn("no exported .svg next to this diagram source",
+                      messages(check_diagrams(replace(snapshot, diagrams=diagrams))))
+
+    def test_diagram_naming_a_missing_file(self):
+        snapshot = valid_snapshot()
+        source = TextFile("docs/skills/alpha/main.json", '{"tag": "gone.md"}')
+        diagrams = {"alpha": replace(snapshot.diagrams["alpha"], sources={"main": source})}
+        self.assertIn("names gone.md, which is not in skills/alpha",
+                      messages(check_diagrams(replace(snapshot, diagrams=diagrams))))
+
+    def test_skill_changed_without_its_diagram_warns(self):
+        snapshot = replace(valid_snapshot(), changes=ChangeSet("main", ("skills/alpha/SKILL.md",)))
+        findings = list(check_diagram_changes(snapshot))
+        self.assertEqual([f.severity for f in findings], [Severity.WARNING])
+
+
+class WorkContentRule(unittest.TestCase):
+    def test_a_hit_fails_without_printing_the_term(self):
+        files = (TextFile("bots/umbrella/retro-log.md", "talk to acme-internal\n"),)
+        snapshot = replace(valid_snapshot(), tracked_text_files=files,
+                           deny_list=DenyList(terms=("acme-internal",), configured=True))
+        findings = list(check_work_content(snapshot))
+        self.assertEqual(len(findings), 1)
+        self.assertNotIn("acme-internal", findings[0].render())
+
+
+class Service(unittest.TestCase):
+    def test_runs_rules_on_the_snapshot_from_the_ports(self):
+        class Repository:
+            def snapshot(self):
+                return valid_snapshot()
+
+        class Changes:
+            def changed_since(self, base):
+                return ChangeSet(base, ("skills/alpha/SKILL.md",))
+
+        class Deny:
+            def load(self):
+                return DenyList(terms=("never-present",), configured=True)
+
+        result = CheckService(Repository(), Changes(), Deny()).run("main")
+        self.assertTrue(result.passed)
+        self.assertEqual(len(result.warnings), 1)
+        self.assertEqual((result.skills, result.agents, result.bots), (1, 1, 1))
+
+
+if __name__ == "__main__":
+    unittest.main()
