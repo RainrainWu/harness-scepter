@@ -24,3 +24,7 @@ Shared rules for every bot, appended to each bot's SOUL.
 - `--reuse-session` cannot be combined with `--extra-agent-args`, and it continues only a session
   that is still open. When the previous session was closed, the next run starts a fresh one.
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
+
+### Changes to harness-scepter
+- Run `python3 scripts/check.py` in harness-scepter on the branch before opening a pull request
+  there, and open it only when the check passes.
