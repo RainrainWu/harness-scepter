@@ -48,3 +48,9 @@ Each accepted change from a retro and its expected effect, without company detai
   within about an hour of the machine being up, with no skipped days and no reruns by hand.
 - How to verify: after a week, the sync's run history shows no failed or skipped run without a
   completed run within two hours, and no manual run.
+
+## 2026-12-10: Approved dependency updates that fall behind are updated, then merged
+- Expected effect: approved dependency update pull requests merge one CI run after falling
+  behind their base, with no wait for the update bot and no extra question to the owner.
+- How to verify: after a week, no approved dependency update pull request waits longer than one
+  CI run between merges, and no item asks the owner about updating a branch.

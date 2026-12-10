@@ -85,7 +85,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - A dependency update pull request that /pr-review finds safe: when its branch is behind its
   base, tick the update bot's rebase checkbox without asking (ask when there is none). Once checks
   pass on the current head, ask the owner one question per pull request: approve and merge,
-  approve only, or neither, naming what merging deploys.
+  approve only, or neither, naming what merging deploys. When an approved one falls behind its
+  base because another merged first, update it from its base and merge it once checks pass.
 - Work state lives in Orca items and the journal. Memory keeps durable facts, the lists this SOUL
   refers to, and the previous codebase-health key points.
 
