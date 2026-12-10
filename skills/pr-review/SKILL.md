@@ -31,7 +31,8 @@ Provided by the caller:
    a temporary worktree if possible, and remove it at the end; never change the caller's checkout.
 2. Send code-maintainer one task in review mode, at xhigh effort (high in dependency mode), with the
    worktree path, the diff, the description and linked ticket as the stated plan, the focus for this
-   mode from references/modes.md, and the caller's focus when there is one. Outside dependency mode,
+   mode from references/modes.md, and the caller's focus when there is one. Ask it to mark each
+   finding its memory records as a recurring pitfall in this repository. Outside dependency mode,
    ask it to update its memory at the end.
 3. Dependency mode only: send tech-scout one task at high effort with the dependency, its current
    and target versions, and the repository's language and runtime, asking for analysis only, with no
