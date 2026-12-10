@@ -28,6 +28,8 @@ the author can scan the review by weight. The lengths and link limits above stil
 - Critique the code, never the author: "this function", not "you".
 - One point per comment, anchored to its file and line. Never list several examples or quote long
   excerpts; evidence beyond the reference links goes in the draft for the owner.
+- Comment on the change itself. Findings about the description's wording, the rollout timing or
+  the ticket's scope go in the draft for the owner, never in a comment.
 - At most five comments that are not must-fix, the ones that matter most. Report how many minor
   findings were dropped, without listing them.
 
