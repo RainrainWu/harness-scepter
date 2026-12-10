@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Check the repository against the structural rules in CLAUDE.md.
+"""Check harness-scepter against the structural rules in its CLAUDE.md.
 
-Run from the repository root: python3 scripts/check.py
+Usage: python3 skills/harness-check/assets/check.py [--root <path to harness-scepter>]
+Without --root, the repository is found from this file's own location, following symlinks.
 Prints one line per violation as path:line: message, and exits 1 when any is found.
 """
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 BODY_LIMIT = 65
 SOUL_LIMIT = 100
 SOUL_SECTIONS = ["Scope", "Peer", "Initiative", "Delivery", "Iteration"]
@@ -71,9 +73,9 @@ def check_skill(skill_dir):
     check_body_limit(skill_md, frontmatter_lines, body, "SKILL.md")
 
     text = skill_md.read_text(encoding="utf-8")
-    linked = set(re.findall(r"\b((?:references|assets)/[a-z0-9-]+\.md)\b", text))
+    linked = set(re.findall(r"\b((?:references|assets)/[a-z0-9-]+\.[a-z]+)\b", text))
     present = {f"{p.parent.name}/{p.name}" for folder in ("references", "assets")
-               for p in (skill_dir / folder).glob("*.md")}
+               for p in (skill_dir / folder).glob("*") if p.is_file()}
     for link in sorted(linked - present):
         report(skill_md, line_of(text, link), f"links {link}, which does not exist")
     for file in sorted(present - linked):
@@ -82,9 +84,9 @@ def check_skill(skill_dir):
     for reference in (skill_dir / "references").glob("*.md"):
         if re.search(r"-(guide|template)\.md$", reference.name):
             report(reference, 1, "name a reference by its topic, without a -guide or -template suffix")
-    for asset in (skill_dir / "assets").glob("*"):
-        if asset.is_file() and not asset.name.endswith("-template.md"):
-            report(asset, 1, "name an asset <artifact>-template.md")
+    for asset in (skill_dir / "assets").glob("*.md"):
+        if not asset.name.endswith("-template.md"):
+            report(asset, 1, "name a Markdown asset <artifact>-template.md")
 
 
 def check_agent(agent_dir, agents, skills, bots):
@@ -138,6 +140,15 @@ def line_of(text, needle):
 
 
 def main():
+    global ROOT
+    parser = argparse.ArgumentParser(description="Check harness-scepter against its CLAUDE.md rules.")
+    parser.add_argument("--root", type=Path, help="path to harness-scepter")
+    args = parser.parse_args()
+    if args.root:
+        ROOT = args.root.resolve()
+    if not (ROOT / "CLAUDE.md").exists() or not (ROOT / "skills").is_dir():
+        print(f"{ROOT} is not harness-scepter: no CLAUDE.md or skills/ there.", file=sys.stderr)
+        return 2
     skills = names_in("skills")
     agents = names_in("agents")
     bots = [name.capitalize() for name in names_in("bots")]

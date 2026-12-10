@@ -17,7 +17,6 @@ harness-scepter/
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── install.sh                     # Creates the ~/.claude-work symlinks
-├── scripts/check.py               # Checks the structural rules below
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Process, user gates, boundaries only
@@ -74,17 +73,18 @@ harness-scepter/
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
-  `-template` suffix. Name an asset `<artifact>-template.md`; a skill's main report is
-  `assets/report-template.md`. Fold a short file read at the same moment as another into it.
+  `-template` suffix. Name a Markdown asset `<artifact>-template.md` and a script asset by what it
+  does (`check.py`); a skill's main report is `assets/report-template.md`. Fold a short file read at the same moment as another into it.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
   README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated
   agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
   skill or mode adds one. Skills never link to their diagrams.
 - Outside skills, reference other files by expanded absolute paths.
-- Run `python3 scripts/check.py` from the repository root before opening a pull request, and fix
-  every violation it prints. It checks line limits, SOUL sections, frontmatter, links, file names
-  and sub-agent isolation; the rules it cannot check still rest on this file.
+- Before opening a pull request, run /harness-check, or at least its script
+  (`python3 skills/harness-check/assets/check.py`), and fix every violation. Checks live in that
+  skill, never as standalone scripts elsewhere: a new check is a function in its script when a tool
+  can decide it, or a judgment check in its references/rules.md when only review can.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.
@@ -92,7 +92,8 @@ harness-scepter/
 ## Roster
 - Bots (created): Umbrella, Breeze, Shizuku
 - Skills (created): tool-watch, tech-discovery, peer-pulse, wrap-up-cycle, diagnose-anomaly,
-  pr-review, refine-rfc, plan-issue, implement-issue, codebase-health, decision-brief, retro
+  pr-review, refine-rfc, plan-issue, implement-issue, codebase-health, decision-brief, retro,
+  harness-check
 - Sub-agents (created): secretary, code-maintainer, architect, anomaly-investigator, tech-scout
 
 ## Settled decisions
