@@ -1,0 +1,11 @@
+"""The thresholds and fixed values CLAUDE.md sets. Change them here when CLAUDE.md changes."""
+
+BODY_LIMIT = 65
+SOUL_LIMIT = 100
+SOUL_SECTIONS = ("Scope", "Peer", "Initiative", "Delivery", "Iteration")
+EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})
+AGENT_MODEL = "claude-opus-5-5"
+AGENT_EFFORT = "high"
+AGENT_MEMORY = "user"
+AGENT_LINK_PREFIX = "/Users/rainwu/.claude-work/agents/"
+HOOK_DIRECTORIES = (".githooks", ".husky", ".git-hooks")

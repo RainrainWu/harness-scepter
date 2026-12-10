@@ -20,7 +20,11 @@ harness-scepter/
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── install.sh                     # Creates the ~/.claude-work symlinks
-├── scripts/check.py               # Checks the rules below that a tool can decide
+├── scripts/
+│   ├── check.py                   # Entry point: checks the rules below that a tool can decide
+│   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
+│   │                              # never import outer ones, and rules are pure functions
+│   └── tests/                     # Unit tests on in-memory snapshots
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Process, user gates, boundaries only
@@ -87,8 +91,9 @@ harness-scepter/
 - Outside skills, reference other files by expanded absolute paths.
 - Run `python3 scripts/check.py --base main` from the repository root before opening a pull
   request, and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept
-  outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check to that
-  script, never as a separate script. The rules it cannot check still rest on this file.
+  outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check as a pure
+  function in scripts/harness_check/rules/ with a test in scripts/tests/, never as a separate
+  script, and run `python3 -m unittest discover -s scripts/tests -t scripts`. The rules it cannot check still rest on this file.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.
@@ -103,7 +108,7 @@ harness-scepter/
 - Sub-agents keeps area knowledge in its own memory: one topic file per area,
   with MEMORY.md as the index.
 - Bots pull their own SOUL.md; no sync scripts or git hooks in this repo.
-- CI runs scripts/check.py on every pull request and on main, as a required check. Its work-content
+- CI runs the tests and scripts/check.py on every pull request and on main, as a required check. Its work-content
   scan reads the HARNESS_DENY_LIST_TERMS repository secret, never a file in this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
