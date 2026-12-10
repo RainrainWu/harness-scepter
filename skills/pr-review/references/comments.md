@@ -1,7 +1,7 @@
 # pr-review comments
 
-How to label and write review comments, leave them in a pending review, and choose the suggested
-verdict. Read this before labeling findings, and again before writing the comments and the pending
+How to label and write review comments, propose tools for recurring findings, leave the comments
+in a pending review, and choose the suggested verdict. Read this before labeling findings, and again before writing the comments and the pending
 review.
 
 ## Levels
@@ -41,6 +41,13 @@ is a question.
   excerpts; evidence beyond the reference links goes in the draft for the owner.
 - At most five comments that are not must-fix, the ones that matter most. Report how many minor
   findings were dropped, without listing them.
+
+## Recurring findings
+
+When code-maintainer marks a finding as recurring in this repository, a comment is the most
+expensive fix: it catches the problem once, after the fact. In the field for the owner, add one line
+proposing the lint rule, type or test that would catch it before review. Keep the posted comment at
+its level's length, and never mention the proposal in it.
 
 ## Pending review
 
