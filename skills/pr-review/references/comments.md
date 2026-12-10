@@ -16,21 +16,10 @@ review.
 When a finding fits two labels, use the lower one. A must-fix without a concrete situation and harm
 is a question.
 
-## Structure
+## Format
 
-```
-**must-fix:** When <situation>, <what breaks>, which <harm>. Would <fix> work here?
-- <reference link>
-- <reference link>
-
-**suggestion:** <alternative> would <benefit>. What do you think?
-- <reference link>
-
-**question:** I wonder whether <alternative> might suit this better than <current approach>, since
-<reason>. What led you to this approach?
-
-**nit (optional, your call):** <the small change>.
-```
+Write every comment in its label's block in assets/comment-template.md, with its emoji first, so
+the author can scan the review by weight. The lengths and link limits above still apply.
 
 ## Tone and limits
 
@@ -67,4 +56,6 @@ Peer mode only. The owner reads the pending review and submits it; this skill ne
 - Approve when there is nothing, or only nits.
 - In self mode, approve means ready to ask for reviewers.
 - In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only
-  when the verdict is approve and no decision needs a human call.
+  when the verdict is approve and no decision needs a human call. Draft the verdict comment with
+  assets/verdict-comment-template.md; it is posted only as the body of an approval the owner said yes
+  to, never by this skill.
