@@ -17,6 +17,7 @@ harness-scepter/
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── install.sh                     # Creates the ~/.claude-work symlinks
+├── scripts/check.py               # Checks the structural rules below
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Process, user gates, boundaries only
@@ -81,6 +82,9 @@ harness-scepter/
   agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
   skill or mode adds one. Skills never link to their diagrams.
 - Outside skills, reference other files by expanded absolute paths.
+- Run `python3 scripts/check.py` from the repository root before opening a pull request, and fix
+  every violation it prints. It checks line limits, SOUL sections, frontmatter, links, file names
+  and sub-agent isolation; the rules it cannot check still rest on this file.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.
