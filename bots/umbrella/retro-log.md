@@ -36,3 +36,9 @@ Each accepted change from a retro and its expected effect, without company detai
 - Expected effect: no offer or follow-up is left in a closing comment; each is done, asked on its
   own item, or dropped with a reason.
 - How to verify: after a week, no item closed in the week has an unanswered offer in its comments.
+
+## 2026-12-10: Worker specs ask for the agents their skill names
+- Expected effect: every worker started for a routed skill runs the agents the skill names; none
+  skips them because its task did not ask for helpers.
+- How to verify: after a week, every routed worker's report or transcript shows the skill's agents
+  ran, and none says it skipped a step because the task allowed no helpers.
