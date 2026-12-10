@@ -1,0 +1,32 @@
+"""Repository-wide rules: no git hooks, and no work content."""
+
+import re
+from typing import Iterator
+
+from ..domain.findings import Finding, error, warning
+from ..domain.model import RepositorySnapshot
+from .policy import HOOK_DIRECTORIES
+
+
+def check_no_hooks(snapshot: RepositorySnapshot) -> Iterator[Finding]:
+    for name in HOOK_DIRECTORIES:
+        if name in snapshot.top_level_entries:
+            yield error(name, 1, "this repository ships no git hooks")
+
+
+def check_work_content(snapshot: RepositorySnapshot) -> Iterator[Finding]:
+    """Fail on any deny-listed term; the message never repeats the term, so logs stay clean."""
+    deny_list = snapshot.deny_list
+    if not deny_list.configured:
+        yield warning("work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository")
+        return
+    if deny_list.error:
+        yield error(".", 1, deny_list.error)
+        return
+    if not deny_list.terms:
+        return
+    pattern = re.compile("|".join(re.escape(term) for term in deny_list.terms), re.IGNORECASE)
+    for file in snapshot.tracked_text_files:
+        for number, line in enumerate(file.lines, 1):
+            if pattern.search(line):
+                yield error(file.path, number, "contains a deny-listed work-content term")

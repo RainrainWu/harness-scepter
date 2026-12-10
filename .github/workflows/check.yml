@@ -29,6 +29,9 @@ jobs:
             echo "HARNESS_DENY_LIST=$RUNNER_TEMP/deny-list.txt" >> "$GITHUB_ENV"
           fi
 
+      - name: Test the checks
+        run: python3 -m unittest discover -s scripts/tests -t scripts
+
       - name: Check the repository against CLAUDE.md
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
