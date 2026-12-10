@@ -15,6 +15,7 @@ Ordered must-fix, suggestion, question, nit.
 - <file>:<line>
   - Comment: <the comment, in the structure references/comments.md sets for its label>
   - For the owner, not posted: <the evidence behind it, where useful>
+  - Could a tool catch this?: <for a recurring finding, the lint rule, type or test; otherwise omit>
 
 Minor findings dropped: <count>
 Not placed inline: <findings on lines outside the diff, or "none">
