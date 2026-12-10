@@ -3,7 +3,7 @@ name: retro
 description: Lets a bot review its own recent work and return one to three evidence-backed improvement proposals for harness-scepter, with their retro-log entries and feedback for the owner, as a package the caller turns into a pull request.
 disable-model-invocation: true
 effort: high
-argument-hint: "[daily | joint] [window]"
+argument-hint: "[weekly | joint] [window]"
 ---
 
 # retro
@@ -23,8 +23,8 @@ argument-hint: "[daily | joint] [window]"
 ## Inputs
 Provided by the caller:
 - The bot's name.
-- The mode. Default: daily.
-- The window. Default: since the last run, or the last day.
+- The mode. Default: weekly.
+- The window. Default: since the last run, or the last seven days.
 - The path to harness-scepter.
 
 ## Process
@@ -40,7 +40,7 @@ Provided by the caller:
 6. Write the report with assets/report-template.md.
 
 ## Modes
-- daily: one bot reviews its own work.
+- weekly: one bot reviews its own work.
 - joint: run in the group room with all bots, and review hand-offs, deadlocks, escalations and
   misrouted events. Proposals may also target the shared collaboration rules
   (bots/_shared/collaboration.md) and the Peer sections of the participating bots.
