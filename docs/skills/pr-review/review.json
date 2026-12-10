@@ -89,7 +89,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode \u00b7 xhigh, high for deps",
-      "tag": "modes.md focus"
+      "tag": "modes.md focus \u00b7 marks recurring"
     },
     {
       "id": "scout",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "drop existing threads",
-      "tag": "comments.md, open tone"
+      "tag": "comments.md \u00b7 tool for recurring"
     },
     {
       "id": "draft",
