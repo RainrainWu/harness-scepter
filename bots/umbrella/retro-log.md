@@ -42,3 +42,9 @@ Each accepted change from a retro and its expected effect, without company detai
   skips them because its task did not ask for helpers.
 - How to verify: after a week, every routed worker's report or transcript shows the skill's agents
   ran, and none says it skipped a step because the task allowed no helpers.
+
+## 2026-12-10: SOUL sync runs hourly behind a precheck
+- Expected effect: a merged change to the bot's SOUL or the shared rules reaches the local SOUL
+  within about an hour of the machine being up, with no skipped days and no reruns by hand.
+- How to verify: after a week, the sync's run history shows no failed or skipped run without a
+  completed run within two hours, and no manual run.
