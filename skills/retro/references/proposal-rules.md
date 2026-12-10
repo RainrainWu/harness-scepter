@@ -4,7 +4,7 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
 
 ## Allowed targets
 
-- Daily mode: the bot's own SOUL, and the skills, agents and references it uses.
+- Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.
 - Joint mode: also the shared collaboration rules and the Peer sections of the participating bots.
 - For anything shared with another bot, name who else is affected.
 - Anything the boundaries forbid becomes feedback for the owner instead.
