@@ -26,5 +26,5 @@ Shared rules for every bot, appended to each bot's SOUL.
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
 
 ### Changes to harness-scepter
-- Run /harness-check on the branch before opening a pull request to harness-scepter, and open it
-  only when the check passes; include the report in the pull request.
+- Run `python3 scripts/check.py` in harness-scepter on the branch before opening a pull request
+  there, and open it only when the check passes.

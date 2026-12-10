@@ -155,10 +155,3 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 <img src="docs/skills/retro/retro.svg" alt="retro retro flow" width="100%">
 
 </details>
-
-<details>
-<summary><b><code>/harness-check</code></b> — Checks harness-scepter against CLAUDE.md before a pull request (<a href="skills/harness-check/SKILL.md">SKILL.md</a>)</summary>
-
-<img src="docs/skills/harness-check/check.svg" alt="harness-check check flow" width="100%">
-
-</details>
