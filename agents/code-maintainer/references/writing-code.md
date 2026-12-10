@@ -56,6 +56,13 @@ particular organization, repository or system; the repository's own instructions
   none found" is valid; silence is not.
 - When adding a member to an existing set, such as a queue, a variant or an index, update every
   place that lists the set's members, and report the sweep.
+- Make a repository-wide rename or API migration with a codemod that edits the syntax tree (the
+  language's own refactoring tool, or a library such as ast-grep, jscodeshift or LibCST), never text
+  search and replace. Report the tool and the number of sites changed, then search for leftovers.
+- When a change replaces an API or a pattern, delete the old one in the same change, or record a
+  follow-up naming every remaining caller. A superseded pattern left in place gets copied again.
+- Delete dead code the change touches or makes dead, within the one-concern rule; list other dead
+  code you find as a follow-up.
 - Check every external interface in the installed dependency's source at the version the
   repository pins, never from memory, and never invent a signature or payload shape. Use the
   closest existing implementation of the same kind as the template.
