@@ -57,6 +57,15 @@ Pitfalls:
   runbooks, and who responds when it breaks. Alert only when someone must act, and route alerts by
   the ownership data teams already maintain, with a default owner.
 - Cost: infrastructure, licenses, people's time to build and run it, and cost per unit of value.
+- Verification, matched to risk:
+  - A concurrent or distributed protocol where an interleaving bug is costly (locking, leader
+    election, exactly-once processing, multi-step state across services): recommend a TLA+ model of
+    the protocol before building it.
+  - A distributed component whose failures are hard to reproduce: consider deterministic
+    simulation testing, which replays the same faults and orderings on every run.
+  - An assumption whose violation would corrupt data: a runtime assertion or invariant at the point
+    it must hold.
+  - Proof assistants such as Lean or Coq are out of scope for product design.
 - Compare options in a table against the attributes the goals care about, with the reason behind
   every rating, and name the attribute you are trading away.
 
