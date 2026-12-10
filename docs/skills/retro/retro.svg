@@ -1116,8 +1116,8 @@ opened. The complete license is preserved in
         <text x="370" y="268" class="t-backend" font-size="7" text-anchor="middle">repeats rank first</text>
         </g>
 
-        <g id="node-attr" data-node-id="attr" data-node-label="Attribute to a layer" tabindex="0" role="button" aria-label="Focus Attribute to a layer, layer-attribution.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="layer-attribution.md" data-node-tag="check changes a week old" data-node-context="Skill">
-          <title>Attribute to a layer · layer-attribution.md · Skill · check changes a week old</title>
+        <g id="node-attr" data-node-id="attr" data-node-label="Attribute to a layer" tabindex="0" role="button" aria-label="Focus Attribute to a layer, layer-attribution.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="layer-attribution.md" data-node-tag="tool first · check last week" data-node-context="Skill">
+          <title>Attribute to a layer · layer-attribution.md · Skill · tool first · check last week</title>
           <rect x="474.4" y="212" width="132" height="68" rx="8" class="c-mask"/>
           <rect x="474.4" y="212" width="132" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(480.4 218) scale(0.6875)">
@@ -1125,7 +1125,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="540.4" y="243.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Attribute to a layer</text>
           <text x="540.4" y="258.1" class="t-muted" font-size="8" text-anchor="middle">layer-attribution.md</text>
-        <text x="540.4" y="270.9" class="t-backend" font-size="7" text-anchor="middle">check changes a week old</text>
+        <text x="540.4" y="270.9" class="t-backend" font-size="7" text-anchor="middle">tool first · check last week</text>
         </g>
 
         <g id="node-prop" data-node-id="prop" data-node-label="Write proposals" tabindex="0" role="button" aria-label="Focus Write proposals, proposal-rules.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="proposal-rules.md" data-node-tag="one to three" data-node-context="Skill">
