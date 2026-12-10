@@ -10,6 +10,9 @@ is the single source of truth.
 ## Target structure
 ```
 harness-scepter/
+├── .github/
+│   ├── CODEOWNERS                 # The owner reviews every pull request
+│   └── workflows/check.yml        # Runs scripts/check.py on every pull request and on main
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
 ├── README.md                      # Overview, architecture diagram, skill flowcharts
 ├── docs/
@@ -100,6 +103,8 @@ harness-scepter/
 - Sub-agents keeps area knowledge in its own memory: one topic file per area,
   with MEMORY.md as the index.
 - Bots pull their own SOUL.md; no sync scripts or git hooks in this repo.
+- CI runs scripts/check.py on every pull request and on main, as a required check. Its work-content
+  scan reads the HARNESS_DENY_LIST_TERMS repository secret, never a file in this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
 - peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,
