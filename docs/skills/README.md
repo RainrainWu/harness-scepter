@@ -46,6 +46,8 @@ npx -y skills@latest add https://archify.si --skill archify --skill archify-pr -
    The exporter refuses to overwrite an existing file, so remove the old SVG first.
 
 3. Commit the JSON and the SVG together. `.archify/` holds the intermediate HTML and is ignored.
+4. Run `python3 scripts/check.py --base main`: it fails when a diagram names a file its skill does
+   not have, and warns when a SKILL.md changed while none of its diagrams did.
 
 `finalize` fails on layout problems, and a non-zero exit is never a pass. Fix the JSON and rerun
 both commands. Without Archify, update the JSON anyway and say in the change that the SVG still
