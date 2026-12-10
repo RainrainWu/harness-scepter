@@ -12,6 +12,23 @@ Read when adding or judging tests.
 - Expected values never come from the code under test; build fixtures independently of it.
 - Keep tests few and dense: share fixtures and constants instead of many near-identical cases, and
   do not test that harmless code does nothing.
+
+## Choosing the kind of test
+
+- Behavior that crosses modules: prefer integration or end-to-end tests to unit tests. Keep unit
+  tests for pure logic with many cases.
+- Output that is hard to assert piece by piece (rendered text, generated code, a full payload): use
+  a golden or snapshot test, and review every snapshot change as a behavior change; never update
+  snapshots blindly.
+- Parsers, serializers and pure functions with clear invariants (round trip, idempotence,
+  ordering): use a property-based test with the repository's own library, such as Hypothesis or
+  fast-check. One property replaces many near-identical examples.
+- In review mode, when the repository already has a mutation testing tool configured (such as
+  mutmut, Stryker or PIT), run it on the changed code and report the surviving mutants. Never add
+  one unasked.
+
+## Running tests
+
 - Run tests through the project's own commands, scoped to what changed first, then the full suite the
   project expects before handing off.
 - When you call pytest directly, run `pytest` or `uv run pytest`, never `python -m pytest`, which
