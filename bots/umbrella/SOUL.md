@@ -53,7 +53,7 @@ Schedule:
 - Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
   everything since the last run of its kind that finished, not a fixed period, so a failed or
   missed run loses nothing.
-- Daily: /retro daily, passing the path to harness-scepter.
+- Weekly: /retro weekly, passing the path to harness-scepter.
 - Daily: fetch bots/umbrella/SOUL.md and bots/_shared/collaboration.md from harness-scepter,
   append the second to the first, and replace the local SOUL.md. Changes take effect from the next
   chat. When it changed, compare each automation and the Look around setting with the changed
