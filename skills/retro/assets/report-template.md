@@ -18,6 +18,11 @@ to report.
 One to three, each as a full proposal with its retro-log entry. None only when the window held no
 activity.
 
+## Tool proposals
+For other repositories, as ticket drafts for the owner.
+- <repository>: <the check (lint rule, type, test or CI gate)>; catches <the pattern>; incidents:
+  <links>
+
 ## Feedback for the owner
 Up to three.
 - <the finding, the evidence, and the suggested change in the owner's process or permissions>
