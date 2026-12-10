@@ -6,6 +6,9 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
 
 - Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.
 - Joint mode: also the shared collaboration rules and the Peer sections of the participating bots.
+- A tool for harness-scepter is a check in its scripts/check.py, proposed as a diff like any other.
+- A tool for another repository is a ticket draft for the owner, under "Tool proposals", never a
+  diff here: name the repository, the check, and the incidents it would have caught.
 - For anything shared with another bot, name who else is affected.
 - Anything the boundaries forbid becomes feedback for the owner instead.
 
