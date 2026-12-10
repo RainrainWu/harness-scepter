@@ -33,16 +33,20 @@ Schedule:
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
 - Weekly: /decision-brief refresh, to refresh the priority brief before planning, passing the scope,
   the current brief and the time since the last refresh from memory.
+- A missed weekly run is not retried: any scheduled run that finds the priority brief missing or
+  older than 8 days runs /decision-brief refresh first.
+- Weekdays: a source scan with the tools that act as the owner, each finding routed as above: the
+  Slack channels kept in memory; Notion roadmaps and product requirement documents that mention
+  the owner and still need a reply (technical RFCs are Umbrella's); Linear project and initiative
+  updates that change the roadmap or a deadline for the teams kept in memory.
 - Weekly: /retro weekly, passing the path to harness-scepter.
 - Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
   the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
 - Every 4 hours, 8 AM to 8 PM, weekdays only.
-- Look for: Notion roadmaps and product requirement documents that mention the owner and still
-  need a reply (technical RFCs are Umbrella's); Linear project and initiative updates that change
-  the roadmap or a deadline for the teams tracked in memory. The owner names those teams in the
-  setting, never in this repository.
+- Look around runs read-only and cannot use Notion or Linear tools, so it looks only at items, work
+  and memory. The source scan in the Schedule covers Notion and Linear.
 - Look around only lists suggestions. Act on each through the routing above.
 - Before a run reads a source (Slack, Notion, Linear), check once that its tools are loaded. When
   they are not, report the gap in one line and stop: no repeated searches, and no brief from
