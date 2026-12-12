@@ -113,7 +113,7 @@
       "col": 4,
       "type": "backend",
       "label": "Draft PR or push",
-      "sublabel": "pr-body-template.md",
+      "sublabel": "pr-body.schema.json",
       "tag": "type: title, resolve threads"
     },
     {
@@ -130,7 +130,7 @@
       "col": 5,
       "type": "external",
       "label": "Run report",
-      "sublabel": "report-template.md"
+      "sublabel": "report.schema.json"
     },
     {
       "id": "loopfile",
@@ -138,7 +138,7 @@
       "col": 2,
       "type": "database",
       "label": "Loop state file",
-      "sublabel": "loop-state-template.md",
+      "sublabel": "loop-state.schema.json",
       "tag": "never committed"
     },
     {

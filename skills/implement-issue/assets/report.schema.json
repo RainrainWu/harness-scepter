@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "implement-issue run report",
+  "description": "The run report returned to the caller.",
+  "type": "object",
+  "required": ["state_and_outcome", "rounds", "pull_request", "checks", "replies", "writes_read_back",
+               "decisions_made", "decisions_for_a_human", "remaining_risks", "memory"],
+  "properties": {
+    "state_and_outcome": {
+      "title": "State and outcome",
+      "type": "object",
+      "required": ["state_detected", "what_was_done"],
+      "properties": {
+        "state_detected": { "title": "State detected", "enum": ["no pull request", "pending items", "nothing left to do"] },
+        "what_was_done": { "title": "What was done", "type": "string", "description": "One or two lines." }
+      }
+    },
+    "rounds": {
+      "title": "Rounds",
+      "type": "object",
+      "required": ["rounds_run", "per_round", "final_check_results"],
+      "properties": {
+        "rounds_run": { "title": "Rounds run", "type": "string", "description": "<number> of <maximum>" },
+        "per_round": {
+          "title": "Must-fix items per round",
+          "type": "array",
+          "items": { "type": "string", "description": "Round <number>: <must-fix items>" }
+        },
+        "final_check_results": { "title": "Final check results", "enum": ["passed", "failed"],
+                                 "description": "The combined check that continuous integration runs." }
+      }
+    },
+    "pull_request": { "title": "Pull request", "type": "string", "format": "uri" },
+    "checks": {
+      "title": "Checks",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status", "scope", "run"],
+        "properties": {
+          "check": { "title": "Check", "type": "string" },
+          "status": { "title": "Status", "enum": ["failing", "fixed", "waiting on an approval"] },
+          "scope": { "title": "Scope", "enum": ["in scope", "out of scope"] },
+          "run": { "title": "Run", "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "replies": {
+      "title": "Replies",
+      "type": "object",
+      "required": ["posted", "threads_left_open", "review_bodies_acknowledged", "drafts_waiting"],
+      "properties": {
+        "posted": { "title": "Posted", "type": "array",
+                    "items": { "type": "string", "description": "<comment link>: <the reply, and the commit it points to>; <thread resolved or left open>" } },
+        "threads_left_open": { "title": "Threads left open", "type": "array",
+                               "items": { "type": "string", "description": "<thread link>: <what remains>" } },
+        "review_bodies_acknowledged": { "title": "Review bodies acknowledged", "type": "array",
+                                        "items": { "type": "string", "format": "uri" } },
+        "drafts_waiting": { "title": "Drafts waiting for a decision", "type": "array",
+                            "items": { "type": "string", "description": "<comment link>: <the draft reply>" } }
+      }
+    },
+    "writes_read_back": {
+      "title": "Writes read back",
+      "type": "array",
+      "items": { "type": "string", "description": "<the write>: <pass or fail, and what differed>" }
+    },
+    "decisions_made": {
+      "title": "Decisions made",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision: the alternatives rejected, and the precedent it copies." }
+    },
+    "decisions_for_a_human": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision, the options, and what it waits on." }
+    },
+    "remaining_risks": { "title": "Remaining risks", "type": "array", "items": { "type": "string" } },
+    "memory": { "title": "Memory", "type": "string",
+                "description": "Whether code-maintainer's memory was updated, and with what." }
+  }
+}

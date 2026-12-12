@@ -36,13 +36,13 @@ Provided by the caller:
    whether the working directory is the relevant repository.
 3. Pass every user gate below.
 4. Fetch the team's issue template, then create the missing sub-tickets and update the existing
-   ones in its layout with assets/sub-ticket-template.md, following references/ticket-writing.md,
-   and set their dependency links.
+   ones in its layout, each written to assets/sub-ticket.schema.json following
+   references/ticket-writing.md, and set their dependency links.
 5. Attach the design spec to the parent as a linked document when the tracker supports one,
    otherwise as a comment.
 6. Read back every ticket, dependency link and the design spec attachment, and record pass or fail
    for each; when a write fails or times out, read back before retrying.
-7. Write the report with assets/report-template.md.
+7. Write the report to assets/report.schema.json.
 
 ## User gates
 Before creating or editing any ticket, stop and return to the caller when:
@@ -54,6 +54,8 @@ Before creating or editing any ticket, stop and return to the caller when:
 - The working directory is not the relevant repository: recommend rerunning there, because a plan
   without the code is unreliable.
 
+When a gate stops the run, the report's first line is "Stopped before changing tickets: <the
+gate>", with the blocking questions or the approval needed under it, and the sub-tickets as drafts.
 When the caller answers, continue the same architect instance and check every gate again before
 creating or editing anything.
 
@@ -62,6 +64,6 @@ creating or editing anything.
   rules beyond architect's own, and how to rate size and risk.
 - references/ticket-writing.md: read before sending the design task, and again before creating or
   updating the sub-tickets. It maps the plan and issue templates' fields and how to write each one.
-- assets/sub-ticket-template.md: read before creating or updating the sub-tickets. It is the body
+- assets/sub-ticket.schema.json: read before creating or updating the sub-tickets. It is the body
   of each one.
-- assets/report-template.md: read before writing the report. It is the output format.
+- assets/report.schema.json: read before writing the report. It is the output format.

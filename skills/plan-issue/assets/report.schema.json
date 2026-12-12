@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan-issue plan report",
+  "description": "The plan report returned to the caller.",
+  "type": "object",
+  "required": ["summary", "sub_tickets", "dispatch_order", "design_spec", "decisions_for_a_human",
+               "non_blocking_questions", "writes_read_back"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "What the plan delivers, how many sub-tickets it has, and its critical path, in three lines or fewer."
+    },
+    "sub_tickets": {
+      "title": "Sub-tickets",
+      "description": "Created, or drafted when a gate stopped the run.",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "title": "new",
+            "type": "object",
+            "required": ["title", "link", "size", "risk"],
+            "properties": {
+              "title": { "title": "Title", "type": "string" },
+              "link": { "title": "Link", "type": "string", "description": "The ticket link, or \"draft\"." },
+              "size": { "title": "Size", "enum": ["small", "medium", "large"] },
+              "risk": { "title": "Risk", "enum": ["high", "medium", "low"] }
+            }
+          },
+          {
+            "title": "reused",
+            "type": "object",
+            "required": ["title", "link", "reused", "update"],
+            "properties": {
+              "title": { "title": "Existing sub-ticket", "type": "string" },
+              "link": { "title": "Link", "type": "string", "format": "uri" },
+              "reused": { "const": true },
+              "update": { "title": "Update", "type": "string", "description": "What was updated, or \"unchanged\"." }
+            }
+          }
+        ]
+      }
+    },
+    "dispatch_order": {
+      "title": "Dependency graph and dispatch order",
+      "type": "object",
+      "required": ["start_now", "then"],
+      "properties": {
+        "start_now": { "title": "Start now, in parallel", "type": "array", "items": { "type": "string" } },
+        "then": {
+          "title": "Then",
+          "type": "array",
+          "items": { "type": "string", "description": "<ticket>, after <the tickets it waits on>" }
+        }
+      }
+    },
+    "design_spec": { "title": "Design spec", "type": "string", "format": "uri" },
+    "decisions_for_a_human": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision, the options, and what it shapes in the breakdown." }
+    },
+    "non_blocking_questions": {
+      "title": "Non-blocking open questions",
+      "type": "array",
+      "items": { "type": "string", "description": "The question, and who can answer it." }
+    },
+    "writes_read_back": {
+      "title": "Writes read back",
+      "type": "array",
+      "items": { "type": "string", "description": "<ticket, dependency link or design spec>: <pass or fail, and what differed>" }
+    }
+  }
+}
