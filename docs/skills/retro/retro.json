@@ -89,7 +89,7 @@
       "type": "backend",
       "label": "Attribute to a layer",
       "sublabel": "layer-attribution.md",
-      "tag": "tool first \u00b7 check last week"
+      "tag": "tool first \u00b7 check log"
     },
     {
       "id": "prop",
@@ -122,7 +122,7 @@
       "col": 4,
       "type": "database",
       "label": "retro-log entry",
-      "sublabel": "one per proposal"
+      "sublabel": "add new, drop verified"
     },
     {
       "id": "gap",
