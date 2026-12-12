@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "implement-issue loop state",
+  "description": "The loop state file kept in the ticket's worktree, so a run can resume.",
+  "type": "object",
+  "required": ["ticket", "branch", "state_detected", "current_round", "maximum_rounds", "rounds",
+               "check_attempts", "acknowledged_review_bodies", "decisions", "open_questions"],
+  "properties": {
+    "ticket": { "title": "Ticket", "type": "string", "format": "uri" },
+    "branch": { "title": "Branch", "type": "string" },
+    "state_detected": { "title": "State detected", "enum": ["no pull request", "pending items", "nothing left to do"] },
+    "current_round": { "title": "Current round", "type": "integer", "minimum": 1 },
+    "maximum_rounds": { "title": "Maximum rounds", "type": "integer", "minimum": 1 },
+    "rounds": {
+      "title": "Round history",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "must_fix_items", "check_results", "review_verdict"],
+        "properties": {
+          "number": { "title": "Round", "type": "integer", "minimum": 1 },
+          "must_fix_items": { "title": "Must-fix items", "type": "array", "items": { "type": "string" } },
+          "check_results": {
+            "title": "Check results",
+            "type": "object",
+            "required": ["format", "lint", "type_check", "tests"],
+            "properties": {
+              "format": { "enum": ["passed", "failed"] },
+              "lint": { "enum": ["passed", "failed"] },
+              "type_check": { "enum": ["passed", "failed"] },
+              "tests": { "enum": ["passed", "failed"] }
+            }
+          },
+          "review_verdict": { "title": "Review verdict", "enum": ["pass", "changes required"] }
+        }
+      }
+    },
+    "check_attempts": {
+      "title": "Check attempts",
+      "description": "Counted across runs.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "attempts", "scope"],
+        "properties": {
+          "check": { "type": "string", "description": "The check name." },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "scope": { "enum": ["in scope", "out of scope"] }
+        }
+      }
+    },
+    "acknowledged_review_bodies": {
+      "title": "Acknowledged review bodies",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["review", "round", "acknowledgement"],
+        "properties": {
+          "review": { "type": "string", "format": "uri", "description": "The review link." },
+          "round": { "type": "integer", "minimum": 1 },
+          "acknowledgement": { "type": "string", "description": "The comment that acknowledged it." }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions made",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision, the alternatives rejected and why, and the precedent it copies." }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string", "description": "The question, and who can answer it." }
+    }
+  },
+  "x-render": "- Ticket: {{ticket}}\n- Branch: {{branch}}\n- State detected: {{state_detected}}\n- Current round: {{current_round}} of {{maximum_rounds}}\n\n## Round history\n{{#rounds}}\n### Round {{number}}\n- Must-fix items:{{#must_fix_items}}\n  - {{.}}{{/must_fix_items}}{{^must_fix_items}} none{{/must_fix_items}}\n- Check results: format {{check_results.format}}, lint {{check_results.lint}}, type check {{check_results.type_check}}, tests {{check_results.tests}}\n- Review verdict: {{review_verdict}}\n{{/rounds}}\n## Check attempts\nCounted across runs.\n{{#check_attempts}}- {{check}}: {{attempts}}; {{scope}}\n{{/check_attempts}}{{^check_attempts}}- none\n{{/check_attempts}}\n## Acknowledged review bodies\n{{#acknowledged_review_bodies}}- {{review}}: round {{round}}, {{acknowledgement}}\n{{/acknowledged_review_bodies}}{{^acknowledged_review_bodies}}- none\n{{/acknowledged_review_bodies}}\n## Decisions made\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}\n## Open questions\n{{#open_questions}}- {{.}}\n{{/open_questions}}{{^open_questions}}- none\n{{/open_questions}}"
+}

@@ -37,15 +37,17 @@ Provided by the caller:
    confirming check that would touch a running system instead of running it, and to say whether it
    needed source code it could not read.
 4. Write a ticket draft for the permanent fix with references/handoff.md.
-5. Write the report with assets/report-template.md.
+5. Write the report to assets/report.schema.json.
 
 ## User gates
 Stop and return to the caller when:
 - There is no alert and no description: say what is needed.
 - The environment is missing and not clear from the alert: ask for it.
-- The anomaly is classified as noise: return early with the reason.
+- The anomaly is classified as noise: return early with the reason, filling only the
+  classification, the evidence links, and the open unknowns and data gaps.
 - The impact is ongoing and severe (production down, data loss, security breach): return
-  immediately with what is known, marked urgent, and continue only if the caller asks.
+  immediately with "URGENT: ongoing and severe" on the first line and what is known, writing "not
+  yet investigated" in the sections that depend on the root cause; continue only if the caller asks.
 - Confirming the root cause would need a risky test on a running system: list it under "Decisions
   that need a human call".
 - Source code is needed but the working directory is not the affected repository: finish with what
@@ -57,4 +59,4 @@ Stop and return to the caller when:
   changes urgency.
 - references/handoff.md: read before writing the ticket draft. It lists what the draft
   contains and what stays out of it.
-- assets/report-template.md: read before writing the report. It is the output format.
+- assets/report.schema.json: read before writing the report. It is the output format.

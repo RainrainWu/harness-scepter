@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tech-discovery report",
+  "description": "The digest returned to the caller: highlights, the papers shortlist or the entries, and what was set aside.",
+  "type": "object",
+  "required": ["highlights", "core_tools_noted", "decisions", "data_gaps"],
+  "properties": {
+    "highlights": {
+      "title": "Highlights",
+      "type": "array",
+      "maxItems": 3,
+      "description": "The three most important items.",
+      "items": { "type": "string" }
+    },
+    "papers": {
+      "title": "Papers",
+      "description": "Papers mode only. Ranked; the owner chooses one.",
+      "type": "object",
+      "required": ["shortlist", "recommended_pick"],
+      "properties": {
+        "shortlist": {
+          "title": "Shortlist",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["title", "authors", "venue", "year", "link", "bears_on", "key_claim_and_evidence_strength",
+                         "code_or_data_released", "length_and_prerequisites", "presentation_angle"],
+            "properties": {
+              "title": { "title": "Title", "type": "string" },
+              "authors": { "title": "Authors", "type": "string" },
+              "venue": { "title": "Venue", "type": "string", "description": "The venue or preprint server." },
+              "year": { "title": "Year", "type": "integer" },
+              "link": { "title": "Link", "type": "string", "format": "uri" },
+              "bears_on": { "title": "Bears on", "type": "string",
+                            "description": "The plan or system, and why, in one or two lines." },
+              "key_claim_and_evidence_strength": { "title": "Key claim and evidence strength", "type": "string",
+                                                   "maxLength": 200, "description": "One line." },
+              "code_or_data_released": { "title": "Code or data released", "enum": ["yes", "no"] },
+              "length_and_prerequisites": { "title": "Length and prerequisites", "type": "string",
+                                            "maxLength": 200, "description": "One line." },
+              "presentation_angle": { "title": "Presentation angle", "type": "string",
+                                      "description": "What the audience takes away for their own work." }
+            }
+          }
+        },
+        "recommended_pick": {
+          "title": "Recommended pick",
+          "type": "object",
+          "required": ["number", "why"],
+          "properties": {
+            "number": { "title": "Number", "type": "integer", "minimum": 1, "maximum": 5 },
+            "why": { "title": "Why", "type": "string" }
+          }
+        }
+      }
+    },
+    "entries": {
+      "title": "Entries",
+      "description": "Scan and evaluate modes. Grouped by type: papers, then articles, then tools.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "name", "link", "relevance_to_our_stack", "why_it_matters", "evidence",
+                     "next_step", "re_check_by"],
+        "properties": {
+          "type": { "title": "Type", "enum": ["paper", "article", "tool"] },
+          "name": { "title": "Name", "type": "string" },
+          "link": { "title": "Link", "type": "string", "format": "uri" },
+          "relevance_to_our_stack": { "title": "Relevance to our stack", "type": "string",
+                                      "maxLength": 200, "description": "One line." },
+          "why_it_matters": { "title": "Why it matters", "type": "string", "maxLength": 200,
+                              "description": "One line." },
+          "evidence": { "title": "Evidence", "type": "array", "items": { "type": "string", "format": "uri" } },
+          "next_step": { "title": "Next step", "enum": ["try", "watch", "skip"] },
+          "re_check_by": { "title": "Re-check by", "type": "string", "format": "date",
+                           "description": "YYYY-MM-DD" },
+          "reading_notes": { "title": "Reading notes", "type": "string",
+                             "description": "A chosen paper only: claims against evidence, what must hold for the stack, and the cheapest way to test it." }
+        }
+      }
+    },
+    "core_tools_noted": {
+      "title": "Core tools noted for tool-watch",
+      "type": "array",
+      "items": { "type": "string", "description": "<name>: what was found." }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The item, why it can only be judged hands-on, and what it waits on." }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string", "description": "A source that was unreachable or incomplete, and why." }
+    }
+  }
+}

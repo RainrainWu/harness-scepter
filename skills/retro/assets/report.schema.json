@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "retro report",
+  "description": "The retro report for the owner: what the window showed, the proposals, and the feedback.",
+  "type": "object",
+  "required": ["summary", "what_happened", "changes_due_for_a_check", "proposals", "tool_proposals",
+               "feedback_for_the_owner", "memory_lines_to_remove", "data_gaps"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "object",
+      "required": ["overview", "proposals"],
+      "properties": {
+        "overview": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string" },
+                      "description": "What the window showed and what is proposed." },
+        "proposals": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "One table row per proposal, in the order of the Proposals section.",
+          "items": {
+            "type": "object",
+            "required": ["number", "priority", "category", "title"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1, "maximum": 3 },
+              "priority": { "enum": ["🔴 High", "🟡 Medium", "🟢 Low"] },
+              "category": { "enum": ["🛠️ Tool", "🧭 SOUL", "📋 Skill", "🧠 Agent", "🗂️ Memory"] },
+              "title": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "what_happened": {
+      "title": "What happened",
+      "type": "object",
+      "required": ["went_well", "friction", "failures"],
+      "properties": {
+        "went_well": { "$ref": "#/$defs/event_group" },
+        "friction": { "$ref": "#/$defs/event_group" },
+        "failures": { "$ref": "#/$defs/event_group" }
+      }
+    },
+    "changes_due_for_a_check": {
+      "title": "Changes due for a check",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change", "observed_effect", "links", "outcome"],
+        "properties": {
+          "change": { "type": "string" },
+          "observed_effect": { "type": "string" },
+          "links": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+          "outcome": { "enum": ["remove entry", "revert", "keep entry"] }
+        }
+      }
+    },
+    "proposals": {
+      "title": "Proposals",
+      "type": "array",
+      "maxItems": 3,
+      "description": "Highest priority first, each rendered from proposal.schema.json with its retro-log entry.",
+      "items": { "type": "string" }
+    },
+    "tool_proposals": {
+      "title": "Tool proposals",
+      "type": "array",
+      "description": "Checks for other repositories, as ticket drafts for the owner.",
+      "items": {
+        "type": "object",
+        "required": ["priority", "repository", "check", "catches", "incidents"],
+        "properties": {
+          "priority": { "enum": ["🔴 High", "🟡 Medium", "🟢 Low"] },
+          "repository": { "type": "string" },
+          "check": { "type": "string", "description": "A lint rule, type, test or continuous integration gate." },
+          "catches": { "type": "string", "description": "The pattern." },
+          "incidents": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "feedback_for_the_owner": {
+      "title": "Feedback for the owner",
+      "type": "array",
+      "maxItems": 3,
+      "description": "Highest priority first.",
+      "items": {
+        "type": "object",
+        "required": ["priority", "category", "finding", "evidence", "suggested_change"],
+        "properties": {
+          "priority": { "enum": ["🔴 High", "🟡 Medium", "🟢 Low"] },
+          "category": { "enum": ["👤 Owner process", "🔐 Tool permissions"] },
+          "finding": { "type": "string" },
+          "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+          "suggested_change": { "type": "string", "description": "In the owner's process or permissions." }
+        }
+      }
+    },
+    "memory_lines_to_remove": {
+      "title": "Memory lines to remove",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line", "why_wrong"],
+        "properties": {
+          "line": { "type": "string", "description": "The exact line." },
+          "why_wrong": { "type": "string", "description": "Why it is wrong." }
+        }
+      }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string", "description": "A source that was unavailable or incomplete." }
+    }
+  },
+  "$defs": {
+    "event_group": {
+      "type": "object",
+      "required": ["count", "patterns"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "link"],
+            "properties": {
+              "pattern": { "type": "string" },
+              "link": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-render": "## Summary\n{{#summary.overview}}{{.}}\n{{/summary.overview}}\n| # | Priority | Category | Proposal |\n|---|---|---|---|\n{{#summary.proposals}}| {{number}} | {{priority}} | {{category}} | {{title}} |\n{{/summary.proposals}}{{^summary.proposals}}| none | | | |\n{{/summary.proposals}}\n## What happened\n- ✅ Went well: {{what_happened.went_well.count}}\n{{#what_happened.went_well.patterns}}  - {{pattern}}: {{link}}\n{{/what_happened.went_well.patterns}}- 🐢 Friction: {{what_happened.friction.count}}\n{{#what_happened.friction.patterns}}  - {{pattern}}: {{link}}\n{{/what_happened.friction.patterns}}- ❌ Failures: {{what_happened.failures.count}}\n{{#what_happened.failures.patterns}}  - {{pattern}}: {{link}}\n{{/what_happened.failures.patterns}}\n## Changes due for a check\n{{#changes_due_for_a_check}}- {{change}}: {{observed_effect}}, {{#links}}{{.}} {{/links}}; {{outcome}}\n{{/changes_due_for_a_check}}{{^changes_due_for_a_check}}none\n{{/changes_due_for_a_check}}\n## Proposals\n{{#proposals}}{{{.}}}\n\n{{/proposals}}{{^proposals}}none\n\n{{/proposals}}## Tool proposals\n{{#tool_proposals}}- {{priority}} {{repository}}: {{check}}\n  - Catches: {{catches}}\n  - Incidents: {{#incidents}}{{.}} {{/incidents}}\n{{/tool_proposals}}{{^tool_proposals}}none\n{{/tool_proposals}}\n## Feedback for the owner\n{{#feedback_for_the_owner}}- {{priority}} {{category}}: {{finding}}\n  - Evidence: {{#evidence}}{{.}} {{/evidence}}\n  - Suggested change: {{suggested_change}}\n{{/feedback_for_the_owner}}{{^feedback_for_the_owner}}none\n{{/feedback_for_the_owner}}\n## Memory lines to remove\n{{#memory_lines_to_remove}}- {{line}}: {{why_wrong}}\n{{/memory_lines_to_remove}}{{^memory_lines_to_remove}}none\n{{/memory_lines_to_remove}}\n## Data gaps\n{{#data_gaps}}- {{.}}\n{{/data_gaps}}{{^data_gaps}}none\n{{/data_gaps}}"
+}

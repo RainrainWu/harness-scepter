@@ -40,16 +40,17 @@ Provided by the caller:
    and the interfaces that changed. Then continue the same code-maintainer instance to find where
    the code uses those interfaces, and to update its memory at the end.
 4. Merge the findings, drop anything the existing threads already raise, then label each with
-   references/comments.md and write it in assets/comment-template.md. In dependency mode, also
-   draft the verdict comment with assets/verdict-comment-template.md.
+   references/comments.md and write it to assets/comment.schema.json. In dependency mode, also
+   draft the verdict comment to assets/verdict-comment.schema.json.
 5. Peer mode: add the comments to a pending review and read it back, as references/comments.md
    describes.
-6. Write the draft with assets/review-template.md.
+6. Write the draft to assets/review.schema.json.
 
 ## User gates
 Stop and return to the caller when:
 - The pull request link is missing or inaccessible: say what is needed.
-- The diff exposes a secret: return immediately, marked urgent.
+- The diff exposes a secret: return only "URGENT: secret exposed" with the file, line and kind of
+  secret, never its value, and say that it needs rotating.
 - Dependency mode finds a major version, a breaking change, or a security advisory that affects our
   usage: list it under "Decisions that need a human call".
 - Peer mode finds a concern about the overall design direction rather than the change itself: list
@@ -63,6 +64,6 @@ Stop and return to the caller when:
   infrastructure changes and for a large pull request.
 - references/comments.md: read before labeling findings, and again before the pending review. It
   sets the levels, tone, pending review and suggested verdict.
-- assets/comment-template.md: read before writing each comment. Its fixed format and emoji per label.
-- assets/verdict-comment-template.md: dependency mode, before drafting the verdict comment.
-- assets/review-template.md: read before writing the draft. It is the output format.
+- assets/comment.schema.json: read before writing each comment. Its fields and emoji per label.
+- assets/verdict-comment.schema.json: dependency mode, before drafting the verdict comment.
+- assets/review.schema.json: read before writing the draft. It is the output format.

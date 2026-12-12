@@ -32,23 +32,23 @@ Scan (default):
 2. Sort the results and choose each recommended action with references/classification.md.
 3. When run inside the repository, check the caller's versions against its lock files and report
    any that differ, so the caller can update its records. Skip this check elsewhere.
-4. Write the report with assets/report-template.md.
+4. Write the report to assets/report.schema.json.
 
 Trends:
 1. Send tech-scout one task at high effort with the core tools, confirmed alternatives and time
    window. Ask for each alternative's momentum, core tool status changes, and proposals where none
    is confirmed.
-2. Write the report with assets/report-template.md, including its trends section.
+2. Write the report to assets/report.schema.json, filling its trends section.
 
 Replace <tool> <alternative>:
 1. Send tech-scout one task at max effort with the tool, its current version, the alternative and
    the focus list, asking for a replacement assessment and, when the evidence is not first-hand, a
    bounded trial plan. No draft change.
-2. Write the report with assets/report-template.md, including its replace-mode section.
+2. Write the report to assets/report.schema.json, filling its replace-mode section.
 
 Size <tool> <target-version>:
 1. Run the steps in references/size-procedure.md through one tech-scout task at xhigh effort.
-2. Write the report with assets/report-template.md, including its size-mode section.
+2. Write the report to assets/report.schema.json, filling its size-mode section.
 
 ## User gates
 Stop and return to the caller when:
@@ -65,4 +65,4 @@ Stop and return to the caller when:
   the categories, the patch rule, and how a watchlist status maps to a recommended action.
 - references/size-procedure.md: read before starting size mode. It holds the sizing steps and how to
   estimate effort.
-- assets/report-template.md: read before writing any report. It is the output format.
+- assets/report.schema.json: read before writing any report. It is the output format.

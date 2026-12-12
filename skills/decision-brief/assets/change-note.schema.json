@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decision-brief change note",
+  "description": "Event mode: which priorities a single change affects, and how.",
+  "type": "object",
+  "required": ["the_change", "causal_chain", "priorities_affected", "decisions"],
+  "properties": {
+    "the_change": {
+      "title": "The change",
+      "type": "object",
+      "required": ["what_and_when", "source"],
+      "properties": {
+        "what_and_when": { "title": "What and when", "type": "string", "description": "What changed, and when." },
+        "source": { "title": "Source", "type": "string", "format": "uri" }
+      }
+    },
+    "causal_chain": {
+      "title": "Causal chain",
+      "type": "string",
+      "description": "<event> → <impact> → <decision> → <follow-up>; <links>"
+    },
+    "priorities_affected": {
+      "title": "Priorities affected",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["initiative", "effect", "recommended_adjustment", "rationale"],
+        "properties": {
+          "initiative": { "title": "Initiative", "type": "string" },
+          "effect": { "title": "Effect", "type": "string", "description": "How the change affects it." },
+          "recommended_adjustment": { "title": "Recommended adjustment", "type": "string",
+                                      "description": "The new position or treatment." },
+          "rationale": { "title": "Rationale", "type": "string", "description": "Why, in one line." }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The conflict or decision, the options, and what it affects." }
+    }
+  }
+}

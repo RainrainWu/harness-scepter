@@ -1,11 +1,12 @@
-"""Rules for skills/<name>/: frontmatter, length, links, file names, effort, diagram links."""
+"""Rules for skills/<name>/: frontmatter, length, links, file names, output specs, effort, diagram links."""
 
+import json
 import re
 from typing import Iterator
 
 from ..domain.findings import Finding, error
 from ..domain.model import RepositorySnapshot, SkillFolder, TextFile
-from .policy import BODY_LIMIT, EFFORTS
+from .policy import BODY_LIMIT, EFFORTS, SPEC_DIALECT
 from .text import line_of, list_items, parse_frontmatter
 
 
@@ -22,6 +23,7 @@ def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
     yield from _check_frontmatter(skill, skill_md)
     yield from _check_links(skill, skill_md)
     yield from _check_names(skill)
+    yield from _check_specs(skill)
     for file in (skill_md, *_sorted(skill.references)):
         yield from _check_delegation_effort(file, agents)
     yield from _check_no_own_diagram_link(skill, skill_md)
@@ -44,7 +46,7 @@ def _check_frontmatter(skill: SkillFolder, skill_md: TextFile) -> Iterator[Findi
 
 
 def _check_links(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
-    linked = set(re.findall(r"\b((?:references|assets)/[a-z0-9-]+\.[a-z]+)\b", skill_md.text))
+    linked = set(re.findall(r"\b((?:references|assets)/[a-z0-9-]+(?:\.[a-z]+)+)\b", skill_md.text))
     present = {f"references/{name}" for name in skill.references} | {f"assets/{name}" for name in skill.assets}
     for link in sorted(linked - present):
         yield error(skill_md.path, line_of(skill_md.text, link), f"links {link}, which does not exist")
@@ -58,8 +60,30 @@ def _check_names(skill: SkillFolder) -> Iterator[Finding]:
             yield error(f"{skill.path}/references/{name}", 1,
                         "name a reference by its topic, without a -guide or -template suffix")
     for name in sorted(skill.assets):
-        if not name.endswith("-template.md"):
-            yield error(f"{skill.path}/assets/{name}", 1, "name an asset <artifact>-template.md")
+        if not re.fullmatch(r"[a-z0-9-]+\.schema\.json", name):
+            yield error(f"{skill.path}/assets/{name}", 1,
+                        "an output format is a JSON Schema named <artifact>.schema.json")
+
+
+def _check_specs(skill: SkillFolder) -> Iterator[Finding]:
+    """Every output spec parses as JSON and declares its schema, title and object type."""
+    for name, file in sorted(skill.assets.items()):
+        if file is None or not name.endswith(".schema.json"):
+            continue
+        try:
+            spec = json.loads(file.text)
+        except json.JSONDecodeError as problem:
+            yield error(file.path, problem.lineno, f"not valid JSON: {problem.msg}")
+            continue
+        if not isinstance(spec, dict):
+            yield error(file.path, 1, "a spec must be a JSON object")
+            continue
+        if spec.get("$schema") != SPEC_DIALECT:
+            yield error(file.path, 1, f"$schema must be {SPEC_DIALECT}")
+        if not spec.get("title"):
+            yield error(file.path, 1, "a spec needs a title")
+        if spec.get("type") != "object":
+            yield error(file.path, 1, "a spec's top level must have type object")
 
 
 def _check_delegation_effort(file: TextFile, agents) -> Iterator[Finding]:

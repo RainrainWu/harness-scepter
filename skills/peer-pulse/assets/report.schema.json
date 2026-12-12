@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "peer-pulse report",
+  "description": "The report on one person's work, returned only to the caller.",
+  "type": "object",
+  "required": ["summary", "changes_since_last_note", "current_projects", "recent_deliveries",
+               "systems", "blockers", "topics", "data_gaps"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "Where the person's work stands, in three lines or fewer."
+    },
+    "changes_since_last_note": {
+      "title": "What changed since the last note",
+      "oneOf": [
+        { "const": "first note", "description": "The caller's memory held no earlier note." },
+        {
+          "type": "array",
+          "items": { "type": "string", "description": "<fact>: <as the last note had it> → <as it is now>; <link>" }
+        }
+      ]
+    },
+    "current_projects": {
+      "title": "Current projects",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["project", "status", "where_it_stands", "links"],
+        "properties": {
+          "project": { "title": "Project", "type": "string" },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "where_it_stands": { "title": "Where it stands", "type": "string", "description": "Where it stands and why, in one line." },
+          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "recent_deliveries": {
+      "title": "Recent deliveries",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["delivery", "what_changed", "date", "links"],
+        "properties": {
+          "delivery": { "title": "Delivery", "type": "string" },
+          "what_changed": { "title": "What changed because of it", "type": "string" },
+          "date": { "title": "Date", "type": "string", "format": "date" },
+          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "systems": {
+      "title": "Systems they own and how they relate to mine",
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "When the caller's systems were not provided: what is missing."
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["system", "owner", "ownership_source", "upstream", "downstream", "integration_points",
+                         "their_work_affects_mine", "mine_affects_theirs", "shared_risks", "evidence"],
+            "properties": {
+              "system": { "title": "System", "type": "string" },
+              "owner": { "title": "Owned by", "type": "string" },
+              "ownership_source": { "title": "According to", "type": "string", "description": "The source that names the owner." },
+              "upstream": { "title": "Upstream", "type": "string", "description": "What it depends on." },
+              "downstream": { "title": "Downstream", "type": "string", "description": "What depends on it." },
+              "integration_points": { "title": "Integration points with mine", "type": "string",
+                                      "description": "Interfaces, events, data or schedules." },
+              "their_work_affects_mine": { "title": "Where their work affects mine", "type": "string", "description": "One line." },
+              "mine_affects_theirs": { "title": "Where mine affects theirs", "type": "string", "description": "One line." },
+              "shared_risks": { "title": "Shared risks", "type": "string", "description": "One line." },
+              "evidence": { "title": "Evidence", "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "title": "Blockers, and where I could help",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["blocker", "waits_on", "where_i_could_help", "links"],
+        "properties": {
+          "blocker": { "title": "Blocker", "type": "string" },
+          "waits_on": { "title": "Waits on", "type": "string", "description": "What it waits on, and since when." },
+          "where_i_could_help": { "title": "Where I could help", "type": "string", "description": "A concrete offer, or \"none\"." },
+          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "topics": {
+      "title": "Topics worth discussing with them",
+      "type": "array",
+      "items": { "type": "string", "description": "<topic>: <why it is worth raising now>; <link>" }
+    },
+    "data_gaps": {
+      "title": "Data gaps, and context for any numbers shown",
+      "type": "object",
+      "required": ["sources", "numbers"],
+      "properties": {
+        "sources": { "title": "Sources unreachable or incomplete", "type": "array",
+                     "items": { "type": "string", "description": "The source, and why." } },
+        "numbers": { "title": "Numbers shown", "type": "array",
+                     "items": { "type": "string", "description": "Each number shown, with its time window, its denominator and its context." } }
+      }
+    }
+  }
+}

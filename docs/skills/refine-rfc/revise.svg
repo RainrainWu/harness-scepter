@@ -1050,15 +1050,15 @@ opened. The complete license is preserved in
         <text x="228" y="270.4" class="t-backend" font-size="7" text-anchor="middle">RFC and spec</text>
         </g>
 
-        <g id="node-write" data-node-id="write" data-node-label="Write revision" tabindex="0" role="button" aria-label="Focus Write revision, revision-template.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="revision-template.md" data-node-tag="reply draft per comment" data-node-context="Skill">
-          <title>Write revision · revision-template.md · Skill · reply draft per comment</title>
+        <g id="node-write" data-node-id="write" data-node-label="Write revision" tabindex="0" role="button" aria-label="Focus Write revision, revision.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="revision.schema.json" data-node-tag="reply draft per comment" data-node-context="Skill">
+          <title>Write revision · revision.schema.json · Skill · reply draft per comment</title>
           <rect x="542" y="212" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="542" y="212" width="92" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(548 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="588" y="243" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Write revision</text>
-          <text x="588" y="256.4" class="t-muted" font-size="7" text-anchor="middle">revision-template.md</text>
+          <text x="588" y="256.4" class="t-muted" font-size="7" text-anchor="middle">revision.schema.json</text>
         <text x="588" y="268" class="t-backend" font-size="6" text-anchor="middle">reply draft per comment</text>
         </g>
 

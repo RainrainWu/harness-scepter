@@ -52,7 +52,8 @@ the attempts on each failing check, and the decisions made.
 
 Keep it at `.implement-issue/<ticket identifier>.md` in the root of the ticket's worktree. Add
 `.implement-issue/` to the repository's `.git/info/exclude`, which its worktrees share, before
-writing it, so it is never committed.
+writing it, so it is never committed. Write it to assets/loop-state.schema.json, and update it
+after every step, so that the run can resume after context compaction or a rerun.
 
 ## Stopping
 

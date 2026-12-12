@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pr-review inline comment",
+  "description": "One inline review comment, anchored to a file and line.",
+  "type": "object",
+  "required": ["file", "line", "label"],
+  "properties": {
+    "file": { "type": "string" },
+    "line": { "type": "integer", "minimum": 1 },
+    "label": { "enum": ["concern", "suggestion", "question", "nit"] }
+  },
+  "oneOf": [
+    {
+      "title": "concern",
+      "properties": {
+        "label": { "const": "concern" },
+        "what_breaks": { "type": "string", "description": "When it happens and what breaks." },
+        "impact": { "type": "string", "description": "The harm that follows." },
+        "idea": { "type": "string", "description": "A possible fix, asked as a question." },
+        "references": { "type": "array", "maxItems": 2, "items": { "type": "string", "format": "uri" } }
+      },
+      "required": ["what_breaks", "impact", "idea"],
+      "x-render": "🔴 **concern**\n\n{{what_breaks}}\n\n{{impact}}\n\n{{idea}}\n\n{{#references}}- {{.}}\n{{/references}}"
+    },
+    {
+      "title": "suggestion",
+      "properties": {
+        "label": { "const": "suggestion" },
+        "alternative": { "type": "string", "description": "The better way and its benefit." },
+        "ask": { "type": "string", "description": "A short open question." },
+        "reference": { "type": "string", "format": "uri" }
+      },
+      "required": ["alternative", "ask"],
+      "x-render": "💡 **suggestion**\n\n{{alternative}}\n\n{{ask}}\n{{#reference}}\n\nRef: {{reference}}\n{{/reference}}"
+    },
+    {
+      "title": "question",
+      "properties": {
+        "label": { "const": "question" },
+        "wondering": { "type": "string", "description": "The other approach that might fit better." },
+        "reasons": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "ask": { "type": "string", "description": "Asks what led to the current approach." }
+      },
+      "required": ["wondering", "reasons", "ask"],
+      "x-render": "❓ **question**\n\n{{wondering}}\n\n{{#reasons}}- {{.}}\n{{/reasons}}\n\n{{ask}}"
+    },
+    {
+      "title": "nit",
+      "properties": {
+        "label": { "const": "nit" },
+        "change": { "type": "string", "description": "The small change, one line." }
+      },
+      "required": ["change"],
+      "x-render": "🧹 **nit (optional, your call):** {{change}}"
+    }
+  ],
+  "examples": [
+    {
+      "file": "src/cache.py",
+      "line": 42,
+      "label": "concern",
+      "what_breaks": "Looks like when two requests miss the cache at once, both write the entry and the second one wins.",
+      "impact": "That'd mean a stale value can stick around until the next expiry.",
+      "idea": "Maybe a lock or a compare-and-set here? Not sure if I'm missing something though."
+    },
+    {
+      "file": "src/cache.py",
+      "line": 57,
+      "label": "question",
+      "wondering": "Curious if a time-to-live per key would fit better than one global expiry here, since:",
+      "reasons": ["the config entries change far less often than the sessions", "it'd cut the refresh traffic"],
+      "ask": "What made you go this way?"
+    }
+  ]
+}

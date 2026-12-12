@@ -108,7 +108,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write report",
-      "sublabel": "report-template.md",
+      "sublabel": "report.schema.json",
       "tag": "changes since the note"
     },
     {

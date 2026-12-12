@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codebase-health ticket draft",
+  "description": "One ticket draft for a finding: its title and body.",
+  "type": "object",
+  "required": ["title", "summary", "evidence", "why_it_matters_now", "proposed_approach",
+               "scope", "acceptance_criteria", "effort_and_risk"],
+  "properties": {
+    "title": { "title": "Title", "type": "string", "description": "A verb plus the outcome. Not part of the body." },
+    "summary": { "title": "Summary", "type": "string",
+                 "description": "What is wrong, and what fixing it achieves, in two or three sentences." },
+    "evidence": {
+      "title": "Evidence",
+      "type": "object",
+      "required": ["files", "metrics", "links"],
+      "properties": {
+        "files": { "title": "Files", "type": "array", "items": { "type": "string" },
+                   "description": "Paths, with lines where they matter." },
+        "metrics": { "title": "Metrics", "type": "array", "items": { "type": "string" },
+                     "description": "The measurements, with their window." },
+        "links": { "title": "Links", "type": "array", "items": { "type": "string" },
+                   "description": "Commits, runs and documents." }
+      }
+    },
+    "why_it_matters_now": { "title": "Why it matters now", "type": "string",
+                            "description": "The impact on reliability or delivery, and any upcoming change in this area." },
+    "proposed_approach": { "title": "Proposed approach", "type": "array", "minItems": 1,
+                           "items": { "type": "string" }, "description": "The fix, in a few steps." },
+    "scope": {
+      "title": "Scope and out of scope",
+      "type": "object",
+      "required": ["in_scope", "out_of_scope"],
+      "properties": {
+        "in_scope": { "title": "In scope", "type": "string", "description": "What changes." },
+        "out_of_scope": { "title": "Out of scope", "type": "string", "description": "What stays as it is." }
+      }
+    },
+    "acceptance_criteria": { "title": "Acceptance criteria", "type": "array", "minItems": 1,
+                             "items": { "type": "string" },
+                             "description": "Observable conditions, such as a measurement back under a threshold." },
+    "effort_and_risk": {
+      "title": "Effort and risk",
+      "type": "object",
+      "required": ["effort", "risk", "risk_reason"],
+      "properties": {
+        "effort": { "title": "Effort", "enum": ["small", "medium", "large"] },
+        "risk": { "title": "Risk", "enum": ["high", "medium", "low"] },
+        "risk_reason": { "type": "string", "description": "Why the risk is at that level." }
+      }
+    }
+  },
+  "x-render": "## Summary\n{{summary}}\n\n## Evidence\n- Files:{{^evidence.files}} none{{/evidence.files}}\n{{#evidence.files}}  - {{.}}\n{{/evidence.files}}- Metrics:{{^evidence.metrics}} none{{/evidence.metrics}}\n{{#evidence.metrics}}  - {{.}}\n{{/evidence.metrics}}- Links:{{^evidence.links}} none{{/evidence.links}}\n{{#evidence.links}}  - {{.}}\n{{/evidence.links}}\n## Why it matters now\n{{why_it_matters_now}}\n\n## Proposed approach\n{{#proposed_approach}}- {{.}}\n{{/proposed_approach}}\n## Scope and out of scope\n- In scope: {{scope.in_scope}}\n- Out of scope: {{scope.out_of_scope}}\n\n## Acceptance criteria\n{{#acceptance_criteria}}- [ ] {{.}}\n{{/acceptance_criteria}}\n## Effort and risk\n- Effort: {{effort_and_risk.effort}}\n- Risk: {{effort_and_risk.risk}}, because {{effort_and_risk.risk_reason}}"
+}

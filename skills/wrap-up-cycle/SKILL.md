@@ -31,9 +31,10 @@ Provided by the caller:
    or key points, also ask for the state at the start of the window.
 2. Apply references/inclusion-criteria.md to decide what goes in, keeping secretary's status labels.
 3. Compare with the previous update, the key points the last run saved in the caller's memory, or
-   else the state at the start of the window, and mark what changed.
-4. Write the draft with assets/weekly-update-template.md, adjusting tone and depth with
-   references/audience.md.
+   else the state at the start of the window, and mark each entry that changed: "(new)", or
+   "(was <what the previous update said>)".
+4. Write the draft to assets/weekly-update.schema.json, adjusting tone and depth with
+   references/audience.md, and put the reviewer notes after a `---` line below the draft.
 5. Save this update's key points to the caller's memory, replacing the previous update's, so the
    next run can compare: the period covered, each item's status, the open risks and asks, the
    pending decisions, and the next cycle focus.
@@ -44,12 +45,12 @@ Stop and return to the caller when:
 - A main source is unreachable and the draft would be misleading: report the gap instead of
   writing a partial update.
 - The draft contains something that may be sensitive for the audience (customer-facing incidents,
-  unannounced plans, people matters): finish the draft, but mark it "needs review before posting"
-  and list why.
+  unannounced plans, people matters): finish the draft, but put "Needs review before posting" on
+  its first line and list why under the reviewer notes.
 
 ## References
 - references/inclusion-criteria.md: read before deciding what goes in. It covers what stays out,
   keeping secretary's status labels, and how to present carryover and scope changes.
 - references/audience.md: read before writing the draft. It sets the tone and depth for each
   audience.
-- assets/weekly-update-template.md: read before writing the draft. It is the output format.
+- assets/weekly-update.schema.json: read before writing the draft. It is the output format.

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "refine-rfc RFC",
+  "description": "The section skeleton of an RFC drafted with neither the organization's template nor an RFC request.",
+  "type": "object",
+  "required": ["title", "decision_requested", "audience", "design_spec", "context",
+               "goals_and_non_goals", "proposal", "alternatives_considered", "risks",
+               "rollout_and_migration", "open_questions", "related_scope"],
+  "properties": {
+    "title": { "title": "Title", "type": "string" },
+    "decision_requested": { "title": "Decision requested", "type": "string",
+                            "description": "The decision, who makes it, and by when." },
+    "audience": { "title": "Audience", "type": "string", "description": "Who the RFC is for." },
+    "design_spec": { "title": "Design spec", "type": "string", "format": "uri" },
+    "context": { "title": "Context", "type": "string",
+                 "description": "The problem, why now, and the current state." },
+    "goals_and_non_goals": {
+      "title": "Goals and non-goals",
+      "type": "object",
+      "required": ["goals", "non_goals"],
+      "properties": {
+        "goals": { "title": "Goals", "type": "array", "items": { "type": "string" },
+                   "description": "What the proposal must achieve." },
+        "non_goals": { "title": "Non-goals", "type": "array", "items": { "type": "string" },
+                       "description": "What it deliberately leaves out." }
+      }
+    },
+    "proposal": { "title": "Proposal", "type": "string",
+                  "description": "The recommended design, at the level of detail the audience needs." },
+    "alternatives_considered": {
+      "title": "Alternatives considered",
+      "type": "array",
+      "minItems": 1,
+      "description": "Each real option, including doing nothing.",
+      "items": {
+        "type": "object",
+        "required": ["option", "why_it_lost"],
+        "properties": {
+          "option": { "type": "string" },
+          "why_it_lost": { "type": "string" }
+        }
+      }
+    },
+    "risks": {
+      "title": "Risks",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk", "likelihood", "reduction"],
+        "properties": {
+          "risk": { "type": "string", "description": "What could go wrong." },
+          "likelihood": { "type": "string" },
+          "reduction": { "type": "string", "description": "How the risk is reduced." }
+        }
+      }
+    },
+    "rollout_and_migration": {
+      "title": "Rollout and migration",
+      "type": "object",
+      "required": ["rollout", "migration", "rollback"],
+      "properties": {
+        "rollout": { "title": "Rollout", "type": "string", "description": "How the change ships." },
+        "migration": { "title": "Migration", "type": "string",
+                       "description": "How existing data and users move over." },
+        "rollback": { "title": "Rollback", "type": "string", "description": "How to roll back." }
+      }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "who_can_answer", "blocks_decision"],
+        "properties": {
+          "question": { "type": "string" },
+          "who_can_answer": { "type": "string" },
+          "blocks_decision": { "enum": ["blocks the decision", "does not block"] }
+        }
+      }
+    },
+    "related_scope": {
+      "title": "Related scope",
+      "type": "array",
+      "description": "Topics mentioned but not asked for.",
+      "items": {
+        "type": "object",
+        "required": ["what", "why_it_relates", "what_including_it_adds"],
+        "properties": {
+          "what": { "type": "string" },
+          "why_it_relates": { "type": "string" },
+          "what_including_it_adds": { "type": "string" }
+        }
+      }
+    }
+  },
+  "x-render": "Title: {{title}}\nDecision requested: {{decision_requested}}\nAudience: {{audience}}\nDesign spec: {{design_spec}}\n\n## Context\n{{context}}\n\n## Goals and non-goals\nGoals:\n{{#goals_and_non_goals.goals}}- {{.}}\n{{/goals_and_non_goals.goals}}{{^goals_and_non_goals.goals}}- none\n{{/goals_and_non_goals.goals}}\nNon-goals:\n{{#goals_and_non_goals.non_goals}}- {{.}}\n{{/goals_and_non_goals.non_goals}}{{^goals_and_non_goals.non_goals}}- none\n{{/goals_and_non_goals.non_goals}}\n## Proposal\n{{proposal}}\n\n## Alternatives considered\n{{#alternatives_considered}}- {{option}}: {{why_it_lost}}\n{{/alternatives_considered}}\n## Risks\n{{#risks}}- {{risk}}\n  - Likelihood: {{likelihood}}\n  - Reduced by: {{reduction}}\n{{/risks}}{{^risks}}none\n{{/risks}}\n## Rollout and migration\n- Rollout: {{rollout_and_migration.rollout}}\n- Migration: {{rollout_and_migration.migration}}\n- Rollback: {{rollout_and_migration.rollback}}\n\n## Open questions\n{{#open_questions}}- {{question}}: {{who_can_answer}}; {{blocks_decision}}\n{{/open_questions}}{{^open_questions}}none\n{{/open_questions}}\n## Related scope\n{{#related_scope}}- {{what}}: {{why_it_relates}}; {{what_including_it_adds}}\n{{/related_scope}}{{^related_scope}}none\n{{/related_scope}}"
+}
