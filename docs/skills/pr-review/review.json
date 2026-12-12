@@ -115,7 +115,7 @@
       "col": 4,
       "type": "backend",
       "label": "Label and write",
-      "sublabel": "comment-template.md · emoji per label",
+      "sublabel": "comment.schema.json · emoji per label",
       "tag": "comments.md · tool for recurring"
     },
     {
@@ -124,7 +124,7 @@
       "col": 5,
       "type": "external",
       "label": "Review draft",
-      "sublabel": "review-template.md",
+      "sublabel": "review.schema.json",
       "tag": "dependency: verdict comment for the owner"
     },
     {
@@ -158,7 +158,7 @@
       "col": 5,
       "type": "backend",
       "label": "Pending review",
-      "sublabel": "peer mode, templated inline",
+      "sublabel": "peer mode, from comment.schema.json",
       "tag": "owner submits"
     },
     {

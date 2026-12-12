@@ -29,7 +29,7 @@ harness-scepter/
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Process, user gates, boundaries only
 │   ├── references/                # Criteria, procedures, documentation
-│   └── assets/                    # Templates and static resources
+│   └── assets/                    # Output specs: <artifact>.schema.json
 ├── agents/<agent-name>/
 │   ├── <agent-name>.md            # Responsibilities, boundaries, principles,
 │   │                              # memory, communication style
@@ -77,12 +77,15 @@ harness-scepter/
   wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
   routine reports, medium for lookups. Continuing an instance keeps the effort it started with.
 - SKILL.md holds only the process, user gates, and boundaries, at most 65
-  lines. Documentation goes in references/ and templates in assets/. Link
+  lines. Documentation goes in references/ and output specs in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
-  `-template` suffix. Name an asset `<artifact>-template.md`; a skill's main report is
-  `assets/report-template.md`. Fold a short file read at the same moment as another into it.
+  `-template` suffix. Fold a short file read at the same moment as another into it.
+- An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
+  structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
+  Instructions about it go in SKILL.md or references/. A skill's main report is
+  `assets/report.schema.json`; profile/CLAUDE.md says how a session fills and renders a spec.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
   README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated

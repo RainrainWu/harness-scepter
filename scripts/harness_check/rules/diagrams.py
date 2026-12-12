@@ -22,7 +22,7 @@ def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:
                 yield error(source.path, 1, "no exported .svg next to this diagram source")
             if f"docs/skills/{skill.name}/{mode}.svg" not in readme.text:
                 yield error(readme.path, 1, f"README does not show docs/skills/{skill.name}/{mode}.svg")
-            for name in sorted(set(re.findall(r"[a-z0-9][a-z0-9-]*\.md\b", source.text))):
+            for name in sorted(set(re.findall(r"[a-z0-9][a-z0-9-]*(?:\.schema\.json|\.md)\b", source.text))):
                 if name not in skill_files and name not in bot_files:
                     yield error(source.path, line_of(source.text, name), f"names {name}, which is not in skills/{skill.name}")
         for mode in sorted(set(folder.exports) - set(folder.sources)):
