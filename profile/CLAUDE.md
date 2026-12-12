@@ -38,6 +38,20 @@ state) lives in memory, never here.
 - Surface API and tool errors as soon as they happen; never retry silently.
 - One sentence per takeaway, and show each number once.
 
+## Output specs
+- A skill's output format is a JSON Schema at `assets/<artifact>.schema.json`. Read it only when
+  writing that output. It holds structure only; the skill's SKILL.md and references hold the rules.
+- Fill the fields, honouring `required`, `enum`, `const`, `oneOf`, `minItems`, `maxItems` and each
+  field's `description`; an emoji in an enum value is part of the value. `examples` show the shape
+  and tone, never content to copy.
+- Render Markdown from the filled fields. Where the schema or the chosen `oneOf` branch has
+  `x-render`, a Mustache template, follow it exactly, inserting values as written, never
+  HTML-escaped. Otherwise each top-level property becomes a `## <title>` section in schema order,
+  an object becomes `- **<title>:** <value>` lines, and an array a bulleted list.
+- Either way, keep one blank line between blocks, so a paragraph, list, table or heading never runs
+  into the one before it. An empty array renders as "none"; an optional property left out of the
+  instance, such as a mode-only section, is left out of the output.
+
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
 - When two rules genuinely contradict, stop and report the conflict instead of silently picking one.

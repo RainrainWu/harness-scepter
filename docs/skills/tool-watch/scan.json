@@ -95,7 +95,7 @@
       "col": 5,
       "type": "external",
       "label": "Report",
-      "sublabel": "report-template.md",
+      "sublabel": "report.schema.json",
       "tag": "act now \u00b7 plan \u00b7 watch \u00b7 ignore"
     },
     {

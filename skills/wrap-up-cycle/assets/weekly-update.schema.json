@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wrap-up-cycle weekly update",
+  "description": "The update draft, followed by reviewer notes kept separate from it.",
+  "type": "object",
+  "required": ["headline", "shipped", "in_progress", "at_risk_or_blocked", "decisions",
+               "next_cycle_focus", "metrics", "reviewer_notes"],
+  "properties": {
+    "headline": {
+      "title": "Headline",
+      "type": "string",
+      "description": "Where the cycle landed and what needs attention, in three lines or fewer."
+    },
+    "shipped": {
+      "title": "Shipped in this period",
+      "type": "array",
+      "items": { "type": "string", "description": "<what shipped>: <its effect>; <links>" }
+    },
+    "in_progress": {
+      "title": "In progress",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "status", "where_it_stands", "link"],
+        "properties": {
+          "item": { "title": "Item", "type": "string" },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "where_it_stands": { "title": "Where it stands", "type": "string" },
+          "link": { "title": "Link", "type": "string" }
+        }
+      }
+    },
+    "at_risk_or_blocked": {
+      "title": "At risk or blocked",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "status", "cause", "ask", "links"],
+        "properties": {
+          "item": { "title": "Item", "type": "string" },
+          "status": { "title": "Status", "enum": ["at risk", "blocked"] },
+          "cause": { "title": "Cause", "type": "string" },
+          "ask": { "title": "Ask", "type": "string", "description": "What would resolve it, and from whom." },
+          "links": { "title": "Links", "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions made and pending",
+      "type": "object",
+      "required": ["made", "pending"],
+      "properties": {
+        "made": { "title": "Made", "type": "array",
+                  "items": { "type": "string", "description": "<decision>, by <role or name as the source gives it>, on <date>; <link>" } },
+        "pending": { "title": "Pending", "type": "array",
+                     "items": { "type": "string", "description": "<decision>, waiting on <who or what> since <date>; <link>" } }
+      }
+    },
+    "next_cycle_focus": {
+      "title": "Next cycle focus",
+      "type": "array",
+      "items": { "type": "string", "description": "<focus>: why it comes next." }
+    },
+    "metrics": {
+      "title": "Metrics with context",
+      "type": "object",
+      "required": ["completion", "scope_change"],
+      "properties": {
+        "completion": { "title": "Completion", "type": "string",
+                        "description": "<completed> of <committed> committed; <added> added and <carried over> carried over" },
+        "carryover": { "title": "Carryover", "type": "array",
+                       "items": { "type": "string", "description": "Each carried-over item, and why." },
+                       "description": "Only for a cycle that ended in this period." },
+        "scope_change": { "title": "Scope change", "type": "string", "description": "What was added or removed, and why." }
+      }
+    },
+    "reviewer_notes": {
+      "title": "Reviewer notes",
+      "description": "Kept separate from the draft; removed before posting.",
+      "type": "object",
+      "required": ["sensitive_items", "data_gaps", "comparison"],
+      "properties": {
+        "sensitive_items": { "title": "Sensitive items", "type": "array",
+                             "items": { "type": "string", "description": "The item, and why it may be sensitive for this audience." } },
+        "data_gaps": { "title": "Data gaps", "type": "array",
+                       "items": { "type": "string", "description": "Sources that were unreachable or incomplete, and what they affect." } },
+        "comparison": { "title": "Comparison", "type": "string",
+                        "description": "The previous update or saved key points compared with, or \"the state at the start of the window\"." },
+        "audience_guide": { "title": "Audience guide", "type": "string",
+                            "description": "The guide used, when the audience was neither team nor leadership." }
+      }
+    }
+  }
+}

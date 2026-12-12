@@ -29,8 +29,8 @@ Draft <requirements-link>:
    audience, related documents and the organization's RFC template, if given. Ask it to analyze once
    and derive both the design spec and the RFC, covering only the scope the request asks for and
    listing the rest under Related scope (references/rfc-requests.md). For an RFC request, have it
-   write the RFC in assets/design-document-template.md, covering the checked sections. The
-   organization's template wins over both; with neither, use assets/rfc-template.md.
+   write the RFC to assets/design-document.schema.json, covering the checked sections. The
+   organization's template wins over both; with neither, use assets/rfc.schema.json.
 2. Return the RFC with the design spec, and list the Related scope items for the caller to raise.
 
 Revise <rfc-link>:
@@ -39,12 +39,13 @@ Revise <rfc-link>:
    comments. Ask it to resolve each comment following references/comment-resolution.md, and to
    update the spec first, then the affected RFC sections. With no design spec at all, ask it to
    rebuild one from the RFC first and to say what it had to infer.
-3. Write the output with assets/revision-template.md, including a reply draft for every comment.
+3. Write the output to assets/revision.schema.json, including a reply draft for every comment.
 
 Review <doc-link>:
 1. Send architect one task at xhigh effort in review mode with the document and the focus, if there
    is one.
-2. Write the output with assets/review-template.md.
+2. Write the output to assets/review.schema.json. The verdict is rework when any concern is
+   blocking, approve with changes when the worst concern is major, and approve otherwise.
 
 ## User gates
 Stop and return to the caller when:
@@ -61,9 +62,9 @@ Stop and return to the caller when:
 - references/rfc-requests.md: read before sending any draft task. It maps the RFC template's
   fields onto the design document, sets which template wins, and limits a draft to the requested
   scope.
-- assets/design-document-template.md: read before sending the draft task for an RFC request, and
+- assets/design-document.schema.json: read before sending the draft task for an RFC request, and
   pass it to architect. It is the RFC's layout.
-- assets/rfc-template.md: read before sending the draft task with neither the organization's
+- assets/rfc.schema.json: read before sending the draft task with neither the organization's
   template nor an RFC request, and pass it to architect. It is the section skeleton.
-- assets/revision-template.md: read before writing the output of revise mode.
-- assets/review-template.md: read before writing the output of review mode.
+- assets/revision.schema.json: read before writing the output of revise mode.
+- assets/review.schema.json: read before writing the output of review mode.

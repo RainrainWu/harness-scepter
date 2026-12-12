@@ -77,7 +77,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write review",
-      "sublabel": "review-template.md"
+      "sublabel": "review.schema.json"
     },
     {
       "id": "out",

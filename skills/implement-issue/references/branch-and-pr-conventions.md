@@ -25,8 +25,9 @@ request or replying to a comment, and again before reading back the writes.
 - Open every pull request as a draft; the owner marks it ready for review.
 - The title is the change type, a colon, then the ticket title, such as `feat: Add retries to the
   export upload`.
-- The description follows the pull request body template, including the ticket link; that link is
-  the only connection the ticket needs.
+- The description follows assets/pr-body.schema.json, including the ticket link; that link is the
+  only connection the ticket needs. It holds the disclosure line, then exactly its two sections and
+  nothing else: context that does not fit belongs in the commit messages or the review threads.
 
 ## Replies to review comments
 

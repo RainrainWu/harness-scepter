@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pr-review review draft",
+  "description": "The review draft returned to the caller.",
+  "type": "object",
+  "required": ["summary", "comments", "existing_threads", "continuous_integration",
+               "decisions", "edits_limitations_and_gaps"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "object",
+      "required": ["mode", "suggested_verdict", "overview"],
+      "properties": {
+        "mode": { "title": "Mode", "enum": ["self", "peer", "dependency"] },
+        "suggested_verdict": { "title": "Suggested verdict", "enum": ["approve", "comment", "request changes"] },
+        "overview": { "title": "Overview", "type": "array", "maxItems": 3, "items": { "type": "string" },
+                      "description": "What the change does and the main findings." }
+      }
+    },
+    "comments": {
+      "title": "Comments",
+      "type": "object",
+      "required": ["items", "minor_findings_dropped", "not_placed_inline", "pending_review"],
+      "properties": {
+        "items": {
+          "title": "Comments",
+          "type": "array",
+          "description": "Ordered concern, suggestion, question, nit.",
+          "items": {
+            "type": "object",
+            "required": ["location", "comment"],
+            "properties": {
+              "location": { "title": "Location", "type": "string", "description": "<file>:<line>" },
+              "comment": { "title": "Comment", "type": "string", "description": "Rendered from comment.schema.json." },
+              "for_the_owner": { "title": "For the owner, not posted", "type": "string" },
+              "tool": { "title": "Could a tool catch this?", "type": "string",
+                        "description": "Recurring findings only: the lint rule, type or test." }
+            }
+          }
+        },
+        "minor_findings_dropped": { "title": "Minor findings dropped", "type": "integer", "minimum": 0 },
+        "not_placed_inline": { "title": "Not placed inline", "type": "array", "items": { "type": "string" } },
+        "pending_review": { "title": "Pending review", "type": "string",
+                            "description": "Link and pass or fail per comment; or \"not created\" and why." }
+      }
+    },
+    "existing_threads": {
+      "title": "Existing threads taken into account",
+      "type": "array",
+      "items": { "type": "string", "description": "<thread link>: what it raises, and how this review treated it." }
+    },
+    "continuous_integration": {
+      "title": "Continuous integration status",
+      "type": "array",
+      "items": { "type": "string", "description": "<check>: passed, failed or pending; <link>" }
+    },
+    "version_change": {
+      "title": "Version change analysis",
+      "description": "Dependency mode only.",
+      "type": "object",
+      "required": ["version", "changelog", "breaking_changes", "security_advisories",
+                   "affected_usages", "approve_and_merge", "verdict_comment"],
+      "properties": {
+        "version": { "title": "Version", "type": "string", "description": "<current> → <target>" },
+        "changelog": { "title": "Changelog", "type": "array", "items": { "type": "string" } },
+        "breaking_changes": { "title": "Breaking changes", "type": "array", "items": { "type": "string" } },
+        "security_advisories": { "title": "Security advisories", "type": "array", "items": { "type": "string" } },
+        "affected_usages": { "title": "Affected usages", "type": "array", "items": { "type": "string" } },
+        "approve_and_merge": { "title": "Approve and merge", "type": "string",
+                               "description": "Recommended yes or no, because <one line>. The owner decides." },
+        "verdict_comment": { "title": "Verdict comment, the review body if the owner says yes", "type": "string",
+                             "description": "Rendered from verdict-comment.schema.json." }
+      }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision, why it needs a human call, and the options." }
+    },
+    "edits_limitations_and_gaps": {
+      "title": "Edits, limitations and data gaps",
+      "type": "object",
+      "required": ["edits", "limitations", "data_gaps"],
+      "properties": {
+        "edits": { "title": "Edits made by agents", "type": "array", "items": { "type": "string" } },
+        "limitations": { "title": "Limitations", "type": "array", "items": { "type": "string" } },
+        "data_gaps": { "title": "Data gaps", "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

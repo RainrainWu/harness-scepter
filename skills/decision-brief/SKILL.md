@@ -30,16 +30,17 @@ Refresh:
    collect the changes in that window and trace their causal and decision chains, reporting every
    conflict between sources with both links instead of resolving it.
 2. Rank the initiatives with references/prioritization-framework.md.
-3. Write the full brief with assets/priority-brief-template.md, marking what changed.
+3. Write the full brief to assets/priority-brief.schema.json, marking each initiative that moved:
+   "(new)", or "(was <previous position>)".
 4. Save the brief's key points and the refresh date to the caller's memory.
 
 On the first run, with no current brief, build the brief from scratch: ask secretary for the
-current state of every initiative in scope instead of the changes.
+current state of every initiative in scope instead of the changes, and say "first brief".
 
 Event <link-or-description>:
 1. Send secretary one task at medium effort with the scope and the single change, to trace following
    references/causal-chains.md.
-2. Write a change note with assets/change-note-template.md that says which priorities the change
+2. Write a change note to assets/change-note.schema.json that says which priorities the change
    affects and how.
 
 ## User gates
@@ -50,11 +51,12 @@ Stop and return to the caller when:
 - A change would stop or cancel engineering work already in progress: list it under "Decisions that
   need a human call".
 - The brief contains something not meant for wide circulation (unannounced plans, people matters):
-  finish it, but mark those sections restricted.
+  finish it, but put "Restricted: not for wide circulation" under each such section's heading and
+  list it under "Restricted sections".
 
 ## References
 - references/causal-chains.md: read before sending either task. It sets how much each kind of source
   counts, and that disagreements are reported, never settled.
 - references/prioritization-framework.md: read before ranking the initiatives.
-- assets/priority-brief-template.md: read before writing the full brief.
-- assets/change-note-template.md: read before writing a change note.
+- assets/priority-brief.schema.json: read before writing the full brief. It is the output format.
+- assets/change-note.schema.json: read before writing a change note. It is the output format.

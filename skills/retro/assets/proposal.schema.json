@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "retro proposal",
+  "description": "One improvement proposal for harness-scepter and its retro-log entry.",
+  "type": "object",
+  "required": ["priority", "category", "title", "why", "change", "after_a_week", "impact",
+               "retro_log_entry"],
+  "properties": {
+    "priority": { "title": "Priority", "enum": ["🔴 High", "🟡 Medium", "🟢 Low"] },
+    "category": { "title": "Category", "enum": ["🛠️ Tool", "🧭 SOUL", "📋 Skill", "🧠 Agent", "🗂️ Memory"] },
+    "title": { "title": "Title", "type": "string" },
+    "why": {
+      "title": "Why",
+      "type": "object",
+      "required": ["pattern", "evidence", "tool_check"],
+      "properties": {
+        "pattern": { "title": "Pattern", "type": "string", "description": "What keeps happening, in one sentence." },
+        "evidence": {
+          "title": "Evidence",
+          "type": "object",
+          "required": ["kind", "incidents"],
+          "properties": {
+            "kind": { "enum": ["single incident", "repeated pattern"] },
+            "incidents": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" },
+                           "description": "Links to the incidents." }
+          }
+        },
+        "tool_check": { "title": "Could a tool catch this?", "type": "string",
+                        "description": "No, and why; or the tool, which makes this a tool proposal." }
+      }
+    },
+    "change": {
+      "title": "Change",
+      "type": "object",
+      "required": ["file", "diff"],
+      "properties": {
+        "file": { "title": "File", "type": "string", "description": "The path in harness-scepter." },
+        "diff": { "title": "Diff", "type": "string", "description": "The concrete change, as a unified diff." }
+      }
+    },
+    "after_a_week": {
+      "title": "After a week",
+      "type": "object",
+      "required": ["expected_effect", "how_to_verify"],
+      "properties": {
+        "expected_effect": { "title": "Expected effect", "type": "string",
+                             "description": "What should change, and by how much." },
+        "how_to_verify": { "title": "How to verify", "type": "string",
+                           "description": "The signal to check, and where." }
+      }
+    },
+    "impact": {
+      "title": "Impact",
+      "type": "object",
+      "required": ["who_else_is_affected", "asks_or_reviews_less"],
+      "properties": {
+        "who_else_is_affected": { "title": "Who else is affected", "type": "string",
+                                  "description": "Other bots that use this file, or \"no one\"." },
+        "asks_or_reviews_less": { "title": "Asks or reviews less",
+                                  "enum": ["⚠️ yes, flagged for the owner", "no"] }
+      }
+    },
+    "retro_log_entry": {
+      "title": "retro-log entry",
+      "type": "object",
+      "required": ["date", "change", "expected_effect", "how_to_verify"],
+      "properties": {
+        "date": { "type": "string", "format": "date", "description": "YYYY-MM-DD" },
+        "change": { "type": "string" },
+        "expected_effect": { "type": "string", "description": "What should change." },
+        "how_to_verify": { "type": "string", "description": "The signal to check after a week." }
+      }
+    }
+  },
+  "x-render": "## {{priority}} · {{category}} · {{title}}\n\n**Why**\n- Pattern: {{why.pattern}}\n- Evidence: {{why.evidence.kind}}\n{{#why.evidence.incidents}}  - {{.}}\n{{/why.evidence.incidents}}- Could a tool catch this?: {{why.tool_check}}\n\n**Change**\n- File: `{{change.file}}`\n\n  ```diff\n{{{change.diff}}}\n  ```\n\n**After a week**\n- Expected effect: {{after_a_week.expected_effect}}\n- How to verify: {{after_a_week.how_to_verify}}\n\n**Impact**\n- Who else is affected: {{impact.who_else_is_affected}}\n- Asks or reviews less: {{impact.asks_or_reviews_less}}\n\n### retro-log entry\n\n#### {{retro_log_entry.date}}: {{retro_log_entry.change}}\n- Expected effect: {{retro_log_entry.expected_effect}}\n- How to verify: {{retro_log_entry.how_to_verify}}"
+}

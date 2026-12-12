@@ -18,8 +18,14 @@ is a question. code-maintainer's must-fix findings become concerns.
 
 ## Format
 
-Write every comment in its label's block in assets/comment-template.md, with its emoji first, so
-the author can scan the review by weight. The lengths and link limits above still apply.
+Write every comment to its label's shape in assets/comment.schema.json, whose rendering puts the
+emoji first, so the author can scan the review by weight. Its examples show the tone, not a script.
+The lengths and link limits above still apply. Comments are read by people:
+- One idea per part, with a blank line between parts.
+- Two or more items, such as reasons, cases or links, go in a list, never in one sentence.
+- Code, names and paths in backticks; a short code block for a proposed change of a few lines.
+- Drop an optional part that has nothing in it; never leave a placeholder.
+- No greeting, sign-off or summary: one point per comment.
 
 ## Tone and limits
 
@@ -61,6 +67,7 @@ Peer mode only. The owner reads the pending review and submits it; this skill ne
 - Approve when there is nothing, or only nits.
 - In self mode, approve means ready to ask for reviewers.
 - In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only
-  when the verdict is approve and no decision needs a human call. Draft the verdict comment with
-  assets/verdict-comment-template.md; it is posted only as the body of an approval the owner said yes
-  to, never by this skill.
+  when the verdict is approve and no decision needs a human call. Draft the verdict comment to
+  assets/verdict-comment.schema.json; it is posted only as the body of an approval the owner said
+  yes to, never by this skill. One line per item; detail stays in the draft. Never name a person,
+  an internal system or a deployment target in it.

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan-issue sub-ticket",
+  "description": "One sub-ticket: its title field and its description in the issue template's layout.",
+  "type": "object",
+  "required": ["title", "repositories", "types_of_changes", "what", "scope", "out_of_scope",
+               "acceptance_criteria", "waits_on", "unblocks", "risk", "references"],
+  "properties": {
+    "title": { "type": "string", "description": "The ticket's title field, not part of the description: a verb plus the outcome." },
+    "repositories": {
+      "title": "Repository",
+      "type": "array",
+      "minItems": 1,
+      "description": "Every option the team's issue template lists; exactly one checked, the one repository this ticket changes.",
+      "items": {
+        "type": "object",
+        "required": ["name", "checked"],
+        "properties": { "name": { "type": "string" }, "checked": { "type": "boolean" } }
+      },
+      "contains": { "properties": { "checked": { "const": true } } },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "types_of_changes": {
+      "title": "Type of Changes",
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "All eight options in this order; exactly one checked.",
+      "prefixItems": [
+        { "properties": { "name": { "const": "feature" } } },
+        { "properties": { "name": { "const": "fix" } } },
+        { "properties": { "name": { "const": "docs" } } },
+        { "properties": { "name": { "const": "style" } } },
+        { "properties": { "name": { "const": "refactor" } } },
+        { "properties": { "name": { "const": "test" } } },
+        { "properties": { "name": { "const": "build" } } },
+        { "properties": { "name": { "const": "others" } } }
+      ],
+      "items": {
+        "type": "object",
+        "required": ["name", "checked"],
+        "properties": {
+          "name": { "enum": ["feature", "fix", "docs", "style", "refactor", "test", "build", "others"] },
+          "checked": { "type": "boolean" }
+        }
+      },
+      "contains": { "properties": { "checked": { "const": true } } },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "what": { "type": "string", "description": "What this ticket delivers and why, in two or three sentences." },
+    "scope": { "type": "array", "items": { "type": "string", "description": "What changes." } },
+    "out_of_scope": { "type": "array", "items": { "type": "string", "description": "What this ticket leaves to other tickets, with links where they exist." } },
+    "acceptance_criteria": { "type": "array", "minItems": 1, "items": { "type": "string", "description": "An observable condition that shows the ticket is done." } },
+    "waits_on": { "type": "string", "description": "Ticket links, or \"none\"." },
+    "unblocks": { "type": "string", "description": "Ticket links, or \"none\"." },
+    "risk": {
+      "type": "object",
+      "required": ["level", "reason"],
+      "properties": {
+        "level": { "enum": ["high", "medium", "low"] },
+        "reason": { "type": "string", "description": "Why, and the rollback path." }
+      }
+    },
+    "references": {
+      "title": "References",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "description": "The design spec part this ticket implements, then the parent ticket and other documents it needs." }
+    }
+  },
+  "x-render": "**Repository**\n\n{{#repositories}}- [{{#checked}}x{{/checked}}{{^checked}} {{/checked}}] {{name}}\n{{/repositories}}\n**Type of Changes**\n\n{{#types_of_changes}}- [{{#checked}}x{{/checked}}{{^checked}} {{/checked}}] {{name}}\n{{/types_of_changes}}\n**Prompts**\n\n{{what}}\n\nScope:\n{{#scope}}- {{.}}\n{{/scope}}{{^scope}}- none\n{{/scope}}\nOut of scope:\n{{#out_of_scope}}- {{.}}\n{{/out_of_scope}}{{^out_of_scope}}- none\n{{/out_of_scope}}\nAcceptance criteria:\n{{#acceptance_criteria}}- [ ] {{.}}\n{{/acceptance_criteria}}\nDependencies:\n- Waits on: {{waits_on}}\n- Unblocks: {{unblocks}}\n\nRisk: {{risk.level}}: {{risk.reason}}\n\n**References**\n\n{{#references}}- {{.}}\n{{/references}}"
+}

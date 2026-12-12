@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "refine-rfc review",
+  "description": "The output of review mode: a verdict on someone else's design document, its concerns, and what it lacks.",
+  "type": "object",
+  "required": ["overall_verdict", "concerns", "missing_sections_and_open_questions"],
+  "properties": {
+    "overall_verdict": {
+      "title": "Overall verdict",
+      "type": "object",
+      "required": ["verdict", "reason"],
+      "properties": {
+        "verdict": { "title": "Verdict", "enum": ["approve", "approve with changes", "rework"] },
+        "reason": { "title": "Reason", "type": "string", "maxLength": 200, "description": "One line." }
+      }
+    },
+    "concerns": {
+      "title": "Concerns",
+      "type": "array",
+      "description": "Ranked: blocking first, then major, then minor.",
+      "items": {
+        "type": "object",
+        "required": ["severity", "concern", "rationale", "suggested_change"],
+        "properties": {
+          "severity": { "title": "Severity", "enum": ["blocking", "major", "minor"] },
+          "concern": { "title": "Concern", "type": "string" },
+          "rationale": { "title": "Rationale", "type": "string", "description": "Why it matters." },
+          "suggested_change": { "title": "Suggested change", "type": "string",
+                                "description": "What would resolve it." }
+        }
+      }
+    },
+    "missing_sections_and_open_questions": {
+      "title": "Missing sections and open questions",
+      "type": "object",
+      "required": ["missing_sections", "open_questions"],
+      "properties": {
+        "missing_sections": {
+          "title": "Missing sections",
+          "type": "array",
+          "description": "Sections an RFC needs that the document lacks.",
+          "items": { "type": "string" }
+        },
+        "open_questions": {
+          "title": "Open questions",
+          "type": "array",
+          "items": { "type": "string", "description": "The question, and who can answer it." }
+        }
+      }
+    }
+  }
+}
