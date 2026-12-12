@@ -105,7 +105,7 @@
       "col": 5,
       "type": "external",
       "label": "Plan report",
-      "sublabel": "report-template.md"
+      "sublabel": "report.schema.json"
     },
     {
       "id": "gate",

@@ -40,7 +40,7 @@ Provided by the caller:
    systems from secretary's results and the caller's systems, in map mode, asking for the mapping
    that references/relationship-mapping.md describes.
 4. Apply references/fair-description.md to everything the agents returned, then write the report
-   with assets/report-template.md, highlighting what changed since the last note.
+   to assets/report.schema.json, highlighting what changed since the last note.
 5. Save the updated note to the caller's memory, and apply the expiry rule in
    references/person-notes.md.
 6. Invite follow-up questions. When the caller's answers add or correct facts, update the note.
@@ -49,7 +49,7 @@ Provided by the caller:
 Stop and return to the caller when:
 - The person cannot be identified, or more than one person matches: list the candidates.
 - The caller's own systems are not provided: skip the relationship mapping, return the rest of the
-  report, and say what is missing.
+  report, and say what is missing in its systems section.
 - The request asks for ratings, scores, or personality judgments: return the work facts instead
   and say why.
 
@@ -60,4 +60,4 @@ Stop and return to the caller when:
   for each system and how to present the mapping.
 - references/fair-description.md: read before writing the report. It covers how to describe
   someone's work fairly.
-- assets/report-template.md: read before writing the report. It is the output format.
+- assets/report.schema.json: read before writing the report. It is the output format.

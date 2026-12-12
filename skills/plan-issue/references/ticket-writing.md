@@ -27,7 +27,7 @@ A parent written without the template is read from its description as before.
 | Title | yes | A verb plus the outcome. |
 | Repository | yes | Exactly one option from the team's template. A repository missing from the options is a user gate: return it to the caller. |
 | Type of Changes | yes | Exactly one of feature, fix, docs, style, refactor, test, build or others. |
-| Prompts | yes | The instructions for the implementing agent, following assets/sub-ticket-template.md. |
+| Prompts | yes | The instructions for the implementing agent, following assets/sub-ticket.schema.json. |
 | References | no | The design spec section, the parent, and the documents the ticket needs. |
 | Priority | on some teams | Set the issue's priority field; default Medium. |
 | Label groups | no | Team-specific. Set one only when the breakdown clearly calls for it. |
@@ -39,7 +39,11 @@ layout without the Repository options it would list.
 
 ## Writing a sub-ticket
 
-- Title: a verb plus the outcome, such as "Add retries to the export upload".
+- Title: a verb plus the outcome, such as "Add retries to the export upload". It goes in the
+  ticket's title field, not the description.
+- Under Repository and under Type of Changes, list every option the team's template lists and check
+  exactly one box.
+- Write "none" where a part of the description has nothing to say.
 - Every ticket states its one repository and one type of change, its scope, what is out of scope,
   the acceptance criteria, the dependencies, the risk, and a link to the design spec.
 - Write the Prompts part for the agent that will implement it: requirements and constraints, never
