@@ -62,7 +62,7 @@
       "type": "external",
       "label": "/retro",
       "sublabel": "bot, mode, window",
-      "tag": "weekly \u00b7 joint \u00b7 effort high"
+      "tag": "weekly · joint · effort high"
     },
     {
       "id": "ev",
@@ -89,7 +89,7 @@
       "type": "backend",
       "label": "Attribute to a layer",
       "sublabel": "layer-attribution.md",
-      "tag": "tool first \u00b7 check log"
+      "tag": "tool first · check log"
     },
     {
       "id": "prop",
@@ -98,7 +98,7 @@
       "type": "backend",
       "label": "Write proposals",
       "sublabel": "proposal-rules.md",
-      "tag": "one to three"
+      "tag": "priority · category · one to three"
     },
     {
       "id": "out",
