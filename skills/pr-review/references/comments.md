@@ -8,13 +8,13 @@ review.
 
 | Label | When | Length | Reference links |
 |---|---|---|---|
-| must-fix | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. | Up to two, as a list. |
+| concern | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. | Up to two, as a list. |
 | suggestion | Nothing is seriously wrong, but a known, objectively better way exists. | One or two sentences: the alternative and its benefit. | Up to one. |
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. | None. |
 | nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. | None. |
 
-When a finding fits two labels, use the lower one. A must-fix without a concrete situation and harm
-is a question.
+When a finding fits two labels, use the lower one. A concern without a concrete situation and harm
+is a question. code-maintainer's must-fix findings become concerns.
 
 ## Format
 
@@ -25,12 +25,15 @@ the author can scan the review by weight. The lengths and link limits above stil
 
 - Keep an open mind: describe what you see and ask, because the author may know something you do
   not. Prefer "it looks like", "could" and "would it help" to "this is wrong", "must" and "always".
+- Write the way a teammate talks in a chat: plain everyday words, short sentences, contractions.
+  No formal or stiff phrasing ("it should be noted", "consider leveraging", "in order to"), no
+  jargon where a plain word works. Slightly loose grammar is fine; sounding natural matters more.
 - Critique the code, never the author: "this function", not "you".
 - One point per comment, anchored to its file and line. Never list several examples or quote long
   excerpts; evidence beyond the reference links goes in the draft for the owner.
 - Comment on the change itself. Findings about the description's wording, the rollout timing or
   the ticket's scope go in the draft for the owner, never in a comment.
-- At most five comments that are not must-fix, the ones that matter most. Report how many minor
+- At most five comments that are not concerns, the ones that matter most. Report how many minor
   findings were dropped, without listing them.
 
 ## Recurring findings
@@ -53,8 +56,8 @@ Peer mode only. The owner reads the pending review and submits it; this skill ne
 
 ## Suggested verdict
 
-- Request changes when there is at least one must-fix.
-- Comment when there are suggestions or questions but no must-fix.
+- Request changes when there is at least one concern.
+- Comment when there are suggestions or questions but no concern.
 - Approve when there is nothing, or only nits.
 - In self mode, approve means ready to ask for reviewers.
 - In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only

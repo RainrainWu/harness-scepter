@@ -8,9 +8,9 @@ Pick the heading by the outcome:
 
 | Heading | When |
 |---|---|
-| ✅ Safe to merge | Suggested verdict approve, and no decision needs a human call. |
-| ⚠️ Needs a human call | Any item under "Decisions that need a human call". |
-| ⛔ Not safe to merge | At least one must-fix. |
+| ✅ Approve | Suggested verdict approve, and no decision needs a human call. |
+| 💬 Worth discussing | Any item under "Decisions that need a human call" in the draft. |
+| ⛔ Request changes | At least one concern. |
 
 ```
 ## <heading emoji and text>
