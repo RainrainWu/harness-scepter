@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "refine-rfc draft",
+    "title": "refine-rfc draft proposal",
     "output": ".archify/skills/refine-rfc-draft.html",
     "quality_profile": "showcase",
     "locale": "en",
@@ -60,7 +60,7 @@
       "col": 0,
       "type": "external",
       "label": "/refine-rfc draft",
-      "sublabel": "requirements or RFC request",
+      "sublabel": "proposal branch",
       "tag": "effort medium"
     },
     {
@@ -69,7 +69,7 @@
       "col": 1,
       "type": "backend",
       "label": "Pick the template",
-      "sublabel": "org \u00b7 design document \u00b7 default",
+      "sublabel": "org · design document · default",
       "tag": "rfc-requests.md"
     },
     {
@@ -78,7 +78,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "design mode \u00b7 max",
+      "sublabel": "design mode · max",
       "tag": "requested scope only"
     },
     {
