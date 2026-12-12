@@ -46,7 +46,7 @@ class FilesystemRepository:
         base = f"skills/{name}"
         references = {p.name: self._text(f"{base}/references/{p.name}")
                       for p in sorted((self._root / base / "references").glob("*")) if p.is_file()}
-        assets = {p.name: (self._text(f"{base}/assets/{p.name}") if p.suffix == ".md" else None)
+        assets = {p.name: (self._text(f"{base}/assets/{p.name}") if p.suffix in (".md", ".json") else None)
                   for p in sorted((self._root / base / "assets").glob("*")) if p.is_file()}
         return SkillFolder(name, self._optional_text(f"{base}/SKILL.md"), references, assets)
 

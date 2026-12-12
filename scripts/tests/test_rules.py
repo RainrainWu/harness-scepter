@@ -23,12 +23,15 @@ effort: medium
 
 ## Process
 1. Send worker one task at high effort with the input.
-2. Write the report with assets/report-template.md.
+2. Write the report to assets/report.schema.json.
 
 ## References
 - references/topic.md: read first.
-- assets/report-template.md: read before writing.
+- assets/report.schema.json: read before writing.
 """
+
+REPORT_SPEC = ('{"$schema": "https://json-schema.org/draft/2020-12/schema", '
+               '"title": "alpha report", "type": "object", "properties": {}}')
 
 AGENT_MD = """---
 name: worker
@@ -55,7 +58,7 @@ CLAUDE_MD = """## Roster
 def valid_snapshot() -> RepositorySnapshot:
     skill = SkillFolder("alpha", TextFile("skills/alpha/SKILL.md", SKILL_MD),
                         {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
-                        {"report-template.md": TextFile("skills/alpha/assets/report-template.md", "# report\n")})
+                        {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", REPORT_SPEC)})
     agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
                         {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")})
     bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
@@ -102,6 +105,24 @@ class SkillRules(unittest.TestCase):
         skill = replace(snapshot.skills[0], references={"topic-guide.md": TextFile("x", "")})
         found = messages(check_skills(replace(snapshot, skills=(skill,))))
         self.assertIn("name a reference by its topic, without a -guide or -template suffix", found)
+
+    def test_markdown_template_asset(self):
+        snapshot = valid_snapshot()
+        skill = snapshot.skills[0]
+        assets = {"report-template.md": TextFile("skills/alpha/assets/report-template.md", "# report\n")}
+        found = messages(check_skills(replace(snapshot, skills=(replace(skill, assets=assets),))))
+        self.assertIn("an output format is a JSON Schema named <artifact>.schema.json", found)
+
+    def test_spec_that_is_not_valid_json_or_lacks_fields(self):
+        snapshot = valid_snapshot()
+        skill = snapshot.skills[0]
+        broken = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", "{")}
+        found = messages(check_skills(replace(snapshot, skills=(replace(skill, assets=broken),))))
+        self.assertTrue(any(message.startswith("not valid JSON") for message in found))
+        bare = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", "{}")}
+        found = messages(check_skills(replace(snapshot, skills=(replace(skill, assets=bare),))))
+        self.assertIn("a spec needs a title", found)
+        self.assertIn("a spec's top level must have type object", found)
 
     def test_link_to_its_own_diagram(self):
         snapshot = with_skill_md(valid_snapshot(), SKILL_MD + "See docs/skills/alpha/main.svg\n")

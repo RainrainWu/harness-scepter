@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pr-review verdict comment",
+  "description": "Dependency mode: the verdict on a version bump, used as the approval's review body.",
+  "type": "object",
+  "required": ["heading", "dependency", "current_version", "target_version", "reason",
+               "changelog", "breaking_changes", "security_advisories", "affected_usages",
+               "continuous_integration"],
+  "properties": {
+    "heading": {
+      "enum": ["✅ Approve", "💬 Worth discussing", "⛔ Request changes"],
+      "description": "Approve: verdict approve and no decision for a human. Worth discussing: verdict comment, or any decision for a human. Request changes: at least one concern."
+    },
+    "dependency": { "type": "string" },
+    "current_version": { "type": "string" },
+    "target_version": { "type": "string" },
+    "reason": { "type": "string", "description": "One sentence: why this outcome." },
+    "changelog": { "type": "array", "items": { "type": "string" }, "description": "The changes that matter." },
+    "breaking_changes": { "type": "array", "items": { "type": "string" }, "description": "Each with whether this code is affected." },
+    "security_advisories": { "type": "array", "items": { "type": "string" }, "description": "Identifier: fixed or introduced." },
+    "affected_usages": { "type": "array", "items": { "type": "string" }, "description": "`file:line`: the changed interface it uses." },
+    "continuous_integration": {
+      "type": "object",
+      "required": ["result", "coverage"],
+      "properties": {
+        "result": { "enum": ["passed", "failed", "pending"] },
+        "coverage": { "type": "string", "description": "Whether the checks exercise the changed code." }
+      }
+    }
+  },
+  "x-render": "## {{heading}}\n\n**{{dependency}}** `{{current_version}}` → `{{target_version}}`\n\n{{reason}}\n\n### 📋 Changelog\n{{#changelog}}- {{.}}\n{{/changelog}}{{^changelog}}- None\n{{/changelog}}\n### 💥 Breaking changes\n{{#breaking_changes}}- {{.}}\n{{/breaking_changes}}{{^breaking_changes}}- None\n{{/breaking_changes}}\n### 🛡️ Security advisories\n{{#security_advisories}}- {{.}}\n{{/security_advisories}}{{^security_advisories}}- None\n{{/security_advisories}}\n### 🔍 Affected usages\n{{#affected_usages}}- {{.}}\n{{/affected_usages}}{{^affected_usages}}- None\n{{/affected_usages}}\n### 🧪 Continuous integration\n- Result: {{continuous_integration.result}}\n- Coverage: {{continuous_integration.coverage}}"
+}
