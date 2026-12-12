@@ -1,12 +1,13 @@
 # pr-review comment template
 
 The fixed format of every inline comment. Use the block for the comment's label, keep its emoji and
-bold label as the first line, and fill only the angle-bracket parts. The emoji lets the author scan
-the review by weight; never use one outside its label.
+bold label as the first line, and fill the angle-bracket parts in your own casual words: the
+wording in each block is an example of the tone, not a script to copy. The emoji lets the author
+scan the review by weight; never use one outside its label.
 
 | Emoji | Label | Weight |
 |---|---|---|
-| 🔴 | must-fix | Blocks the merge. |
+| 🔴 | concern | Something likely breaks; worth sorting out before merge. |
 | 💡 | suggestion | A better way; the author decides. |
 | ❓ | question | Asks for the author's judgment. |
 | 🧹 | nit | Optional polish. |
@@ -23,15 +24,15 @@ Comments are read by people, so lay them out for reading:
 ## Blocks
 
 ```
-🔴 **must-fix**
+🔴 **concern**
 
-**When** <situation>, <what breaks>.
+Looks like when <situation>, <what breaks>.
 
-**Impact:** <harm>.
+That'd mean <harm>.
 
-Would <fix> work here?
+Maybe <fix>? Not sure if I'm missing something though.
 
-References:
+Refs:
 - <reference link>
 - <reference link>
 ```
@@ -39,21 +40,21 @@ References:
 ```
 💡 **suggestion**
 
-<alternative> would <benefit>.
+Could try <alternative> here, it'd <benefit>.
 
 What do you think?
 
-Reference: <reference link>
+Ref: <reference link>
 ```
 
 ```
 ❓ **question**
 
-I wonder whether <alternative> might suit this better than <current approach>, since:
+Curious if <alternative> would fit better than <current approach> here, since:
 - <reason>
 - <reason>
 
-What led you to this approach?
+What made you go this way?
 ```
 
 ```
