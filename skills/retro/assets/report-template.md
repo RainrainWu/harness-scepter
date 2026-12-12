@@ -12,7 +12,10 @@ to report.
 - Failures: <count>; <the patterns, with links>
 
 ## Changes due for a check
-- <change>: <the effect observed>; <keep or revert>
+- <change>: <the effect observed, with links>; <remove entry, revert or keep entry>
+
+The caller deletes each "remove entry" item from the bot's retro-log.md in the same pull request
+as the proposals.
 
 ## Proposals
 One to three, each as a full proposal with its retro-log entry. None only when the window held no

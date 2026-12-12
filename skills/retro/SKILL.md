@@ -34,8 +34,9 @@ Provided by the caller:
    the window or in earlier retro reports, above single incidents.
 3. Attribute each pattern to a layer with references/layer-attribution.md, asking first whether a
    tool could catch it.
-4. Check each accepted change once, after it has run for a week, against its expected effect;
-   propose a revert for any that did not have it.
+4. Check each change logged in retro-log.md, once it has run for a week, against its expected
+   effect: had it, list the entry for removal; did not, propose a revert that also removes the
+   entry; cannot tell, keep the entry.
 5. Write the proposals with assets/proposal-template.md, following references/proposal-rules.md,
    each with its retro-log entry.
 6. Write the report with assets/report-template.md.
