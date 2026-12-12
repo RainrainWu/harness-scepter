@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codebase-health report",
+  "description": "The health report returned to the caller.",
+  "type": "object",
+  "required": ["summary", "findings", "changes_since_previous_report", "other_findings",
+               "decisions", "key_points"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "The overall health and the top finding, in three lines or fewer."
+    },
+    "findings": {
+      "title": "Findings",
+      "type": "array",
+      "maxItems": 5,
+      "description": "Ranked, highest first.",
+      "items": {
+        "type": "object",
+        "required": ["title", "impact", "effort", "risk", "area_about_to_change", "ticket_draft"],
+        "properties": {
+          "title": { "title": "Finding", "type": "string" },
+          "impact": { "title": "Impact", "enum": ["high", "medium", "low"] },
+          "effort": { "title": "Effort", "enum": ["small", "medium", "large"] },
+          "risk": { "title": "Risk", "enum": ["high", "medium", "low"] },
+          "area_about_to_change": { "title": "In an area about to change", "enum": ["yes", "no"] },
+          "ticket_draft": { "title": "Ticket draft", "type": "string",
+                            "description": "Rendered from ticket-draft.schema.json." }
+        }
+      }
+    },
+    "changes_since_previous_report": {
+      "title": "Changes since the previous report",
+      "oneOf": [
+        { "const": "first report", "description": "There are no previous key points." },
+        {
+          "type": "object",
+          "required": ["new", "worse", "improved"],
+          "properties": {
+            "new": { "title": "New", "type": "array", "items": { "type": "string" } },
+            "worse": { "title": "Worse", "type": "array",
+                       "items": { "type": "string", "description": "The finding, and how it changed." } },
+            "improved": { "title": "Improved", "type": "array",
+                          "items": { "type": "string", "description": "The finding, and how it changed." } }
+          }
+        }
+      ]
+    },
+    "other_findings": {
+      "title": "Other findings",
+      "type": "array",
+      "items": { "type": "string", "description": "One line each." }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "Design proposal: the problem, the options, and their trade-offs." }
+    },
+    "key_points": {
+      "title": "Key points to remember",
+      "type": "array",
+      "description": "For the caller to store for the next run.",
+      "items": { "type": "string", "description": "A finding or measurement, with its value and date." }
+    }
+  }
+}

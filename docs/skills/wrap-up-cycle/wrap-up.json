@@ -100,7 +100,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write draft",
-      "sublabel": "weekly-update-template.md",
+      "sublabel": "weekly-update.schema.json",
       "tag": "audience.md"
     },
     {

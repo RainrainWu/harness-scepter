@@ -90,7 +90,7 @@
       "col": 3,
       "type": "backend",
       "label": "Write the brief",
-      "sublabel": "priority-brief-template.md",
+      "sublabel": "priority-brief.schema.json",
       "tag": "changes marked"
     },
     {

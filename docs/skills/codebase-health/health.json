@@ -109,8 +109,8 @@
       "col": 5,
       "type": "external",
       "label": "Report + tickets",
-      "sublabel": "report-template.md",
-      "tag": "ticket-draft-template.md"
+      "sublabel": "report.schema.json",
+      "tag": "ticket-draft.schema.json"
     },
     {
       "id": "mem",

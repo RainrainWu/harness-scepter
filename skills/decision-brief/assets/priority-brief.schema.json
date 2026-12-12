@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decision-brief priority brief",
+  "description": "Refresh mode: the full priority brief.",
+  "type": "object",
+  "required": ["summary", "initiatives", "changes_since_last_brief", "decisions", "signals",
+               "decisions_for_human", "restricted_sections"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "The top three priorities and what changed, in three lines or fewer."
+    },
+    "initiatives": {
+      "title": "Initiatives in priority order",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["initiative", "rationale", "status", "owning_team", "links"],
+        "properties": {
+          "initiative": { "title": "Initiative", "type": "string" },
+          "moved": { "title": "Moved", "type": "string",
+                     "description": "\"(new)\", or \"(was <previous position>)\"; left out when the position did not change." },
+          "rationale": { "title": "Rationale", "type": "string", "description": "One line." },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "owning_team": { "title": "Owning team", "type": "string" },
+          "links": { "title": "Links", "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "changes_since_last_brief": {
+      "title": "Changes since the last brief",
+      "oneOf": [
+        { "const": "first brief", "description": "There was no earlier brief." },
+        { "type": "array", "items": { "type": "string",
+          "description": "<event> → <impact> → <decision> → <follow-up>; <links>" } }
+      ]
+    },
+    "decisions": {
+      "title": "Decisions",
+      "type": "object",
+      "required": ["made", "pending"],
+      "properties": {
+        "made": { "title": "Made", "type": "array",
+                  "items": { "type": "string", "description": "<decision>, by <who>, on <date>; <link>" } },
+        "pending": { "title": "Pending", "type": "array",
+                     "items": { "type": "string", "description": "<decision>, decided by <who>, waiting since <date>; <link>" } }
+      }
+    },
+    "signals": {
+      "title": "Signals to watch",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["signal", "confidence", "link"],
+        "properties": {
+          "signal": { "title": "Signal", "type": "string" },
+          "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+          "link": { "title": "Link", "type": "string" }
+        }
+      }
+    },
+    "decisions_for_human": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The conflict or decision, the options, and what it affects." }
+    },
+    "restricted_sections": {
+      "title": "Restricted sections",
+      "type": "array",
+      "items": { "type": "string", "description": "<section>: why it is restricted." }
+    }
+  }
+}
