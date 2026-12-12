@@ -1,6 +1,7 @@
 # retro proposal rules
 
-Allowed targets, and what every proposal needs. Read this before writing any proposal.
+Allowed targets, priority and category, and what every proposal needs. Read this before writing
+any proposal.
 
 ## Allowed targets
 
@@ -11,6 +12,25 @@ Allowed targets, and what every proposal needs. Read this before writing any pro
   diff here: name the repository, the check, and the incidents it would have caught.
 - For anything shared with another bot, name who else is affected.
 - Anything the boundaries forbid becomes feedback for the owner instead.
+
+## Priority
+
+Give every proposal and feedback item one priority, and order them by it, highest first.
+
+| Priority | When |
+|---|---|
+| 🔴 High | A failure: wrong work reached someone, an escalation was missed, or a run broke. Every revert. |
+| 🟡 Medium | Friction seen at least twice: repeated slowness, rework, or corrections by the owner. |
+| 🟢 Low | Friction seen once, or a rule drawn from something that went well. |
+
+When a finding fits two priorities, use the lower one, and never raise a priority to fit the limit
+of three.
+
+## Category
+
+The category is the layer from references/layer-attribution.md, shown with its emoji:
+🛠️ Tool, 🧭 SOUL, 📋 Skill, 🧠 Agent, 🗂️ Memory. Feedback for the owner is 👤 Owner process or
+🔐 Tool permissions.
 
 ## Every proposal
 
