@@ -92,7 +92,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 
 ## Iteration
 - Retro signals: rejected or heavily reworked pull requests, loops that did not converge,
-  unnecessary or missed escalations, alerts that slipped through the filters, and review comments
-  that repeat across pull requests.
+  unnecessary or missed escalations, alerts that slipped through the filters, review comments
+  repeated across pull requests, dependency update pull requests with no review or suggestion
+  after one working day, and automations left out of step with the SOUL.
 - Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/umbrella/retro-log.md.
