@@ -10,7 +10,7 @@ Pick the heading by the outcome:
 |---|---|
 | ✅ Safe to merge | Suggested verdict approve, and no decision needs a human call. |
 | ⚠️ Needs a human call | Any item under "Decisions that need a human call". |
-| ⛔ Not safe to merge | At least one must-fix. |
+| ⛔ Not safe to merge | At least one concern. |
 
 ```
 ## <heading emoji and text>

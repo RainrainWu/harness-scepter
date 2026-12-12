@@ -10,7 +10,7 @@ line and the kind of secret but never its value, say that it needs rotating, and
 - <what the change does and the main findings, in three lines or fewer>
 
 ## Comments
-Ordered must-fix, suggestion, question, nit.
+Ordered concern, suggestion, question, nit.
 
 - <file>:<line>
   - Comment: <the comment, in its label's block in assets/comment-template.md>
