@@ -29,7 +29,7 @@ Papers [focus]:
 1. Send tech-scout one task at high effort with the product plans, the system architecture, the
    stack context, the focus and the time window. Ask for a ranked shortlist of three to five papers,
    each tied to a named plan or system, with a recommended pick.
-2. Write the digest with assets/report-template.md, including its papers section.
+2. Write the digest to assets/report.schema.json, filling its papers section.
 
 Scan <topic>:
 1. Find notable papers, technical articles and new tools on the topic within the time window,
@@ -39,14 +39,14 @@ Scan <topic>:
 3. Send tech-scout one task at high effort with the stack context and the remaining items. Ask for
    its usual entry for each, with the type as paper, article or tool, plus the link, the relevance
    to the stack, and why it matters.
-4. Write the digest with assets/report-template.md.
+4. Write the digest to assets/report.schema.json.
 
 Evaluate <url-or-name>:
 1. If the item is a core tool or a release of one, note it for the caller and evaluate nothing.
 2. Send tech-scout one task at xhigh effort with the stack context and the single item, asking for a
    deep evaluation with the same entry and fields as in scan; for a chosen paper, ask for reading
    notes and record the choice.
-3. Write the digest with assets/report-template.md.
+3. Write the digest to assets/report.schema.json.
 
 ## User gates
 Stop and return to the caller when:
@@ -63,4 +63,4 @@ When a source cannot be reached (a paywall, a removed page), record it under dat
   tool announcements.
 - references/relevance-criteria.md: read before filtering scan results. It defines what is worth
   evaluating, what to skip, and how to rank.
-- assets/report-template.md: read before writing any digest. It is the output format.
+- assets/report.schema.json: read before writing any digest. It is the output format.

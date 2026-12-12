@@ -77,7 +77,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write trends section",
-      "sublabel": "report-template.md",
+      "sublabel": "report.schema.json",
       "tag": "status changes per tool"
     },
     {

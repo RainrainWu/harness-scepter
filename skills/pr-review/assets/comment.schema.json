@@ -20,7 +20,7 @@
         "references": { "type": "array", "maxItems": 2, "items": { "type": "string", "format": "uri" } }
       },
       "required": ["what_breaks", "impact", "idea"],
-      "x-render": "🔴 **concern**\n\n{{what_breaks}}\n\n{{impact}}\n\n{{idea}}\n{{#references}}\n- {{.}}{{/references}}"
+      "x-render": "🔴 **concern**\n\n{{what_breaks}}\n\n{{impact}}\n\n{{idea}}\n\n{{#references}}- {{.}}\n{{/references}}"
     },
     {
       "title": "suggestion",
@@ -31,7 +31,7 @@
         "reference": { "type": "string", "format": "uri" }
       },
       "required": ["alternative", "ask"],
-      "x-render": "💡 **suggestion**\n\n{{alternative}}\n\n{{ask}}\n{{#reference}}\nRef: {{reference}}{{/reference}}"
+      "x-render": "💡 **suggestion**\n\n{{alternative}}\n\n{{ask}}\n{{#reference}}\n\nRef: {{reference}}\n{{/reference}}"
     },
     {
       "title": "question",
@@ -42,7 +42,7 @@
         "ask": { "type": "string", "description": "Asks what led to the current approach." }
       },
       "required": ["wondering", "reasons", "ask"],
-      "x-render": "❓ **question**\n\n{{wondering}}\n{{#reasons}}\n- {{.}}{{/reasons}}\n\n{{ask}}"
+      "x-render": "❓ **question**\n\n{{wondering}}\n\n{{#reasons}}- {{.}}\n{{/reasons}}\n\n{{ask}}"
     },
     {
       "title": "nit",

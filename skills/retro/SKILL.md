@@ -36,11 +36,13 @@ Provided by the caller:
    tool could catch it.
 4. Check each change logged in retro-log.md, once it has run for a week, against its expected
    effect: had it, list the entry for removal; did not, propose a revert that also removes the
-   entry; cannot tell, keep the entry.
+   entry; cannot tell, keep the entry. The caller deletes each entry listed for removal from
+   retro-log.md in the same pull request as the proposals.
 5. Give each proposal and feedback item a priority and a category, and write the proposals with
-   assets/proposal-template.md, following references/proposal-rules.md, each with its retro-log
+   assets/proposal.schema.json, following references/proposal-rules.md, each with its retro-log
    entry.
-6. Write the report with assets/report-template.md.
+6. Write the report to assets/report.schema.json: one item per bullet, one line each, never a
+   paragraph where a list works.
 
 ## Modes
 - weekly: one bot reviews its own work.
@@ -62,5 +64,6 @@ available.
   before any written rule.
 - references/proposal-rules.md: read before writing any proposal. It sets the allowed targets, the
   priority and category, and what every proposal needs.
-- assets/proposal-template.md: read before writing a proposal.
-- assets/report-template.md: read before writing the report. It is the output format.
+- assets/proposal.schema.json: read before writing a proposal. It holds the proposal and its
+  retro-log entry.
+- assets/report.schema.json: read before writing the report. It is the output format.

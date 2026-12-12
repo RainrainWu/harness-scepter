@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tool-watch report",
+  "description": "The report returned to the caller: recommendations per core tool and the mode's findings.",
+  "type": "object",
+  "required": ["summary", "tools", "decisions", "version_discrepancies", "data_gaps"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "array",
+      "maxItems": 3,
+      "description": "The top recommendations.",
+      "items": { "type": "string" }
+    },
+    "tools": {
+      "title": "Tools",
+      "type": "array",
+      "description": "One entry per tool, grouped as act now, plan, watch and ignore.",
+      "items": {
+        "type": "object",
+        "required": ["tool", "current_version", "latest_version", "change_type", "status", "risk",
+                     "recommended_action", "evidence", "re_check_by"],
+        "properties": {
+          "tool": { "title": "Tool", "type": "string" },
+          "current_version": { "title": "Current version", "type": "string" },
+          "latest_version": { "title": "Latest version", "type": "string" },
+          "change_type": { "title": "Change type", "enum": ["security", "end of life", "major", "minor"] },
+          "status": { "title": "Status", "enum": ["keep", "watch alternatives", "evaluate replacement", "replace"] },
+          "risk": { "title": "Risk", "type": "string", "maxLength": 200, "description": "One line." },
+          "recommended_action": { "title": "Recommended action", "enum": ["upgrade now", "plan", "watch", "ignore"] },
+          "evidence": { "title": "Evidence", "type": "array", "items": { "type": "string", "format": "uri" } },
+          "re_check_by": { "title": "Re-check by", "type": "string", "format": "date", "description": "YYYY-MM-DD" }
+        }
+      }
+    },
+    "trends": {
+      "title": "Trends",
+      "description": "Trends mode only. One entry per core tool.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["core_tool", "status", "change_since_last_run", "alternatives", "re_check_by"],
+        "properties": {
+          "core_tool": { "title": "Core tool", "type": "string" },
+          "status": { "title": "Status", "type": "string" },
+          "change_since_last_run": { "title": "Change since last run", "type": "string",
+                                     "description": "Or \"unchanged\"." },
+          "alternatives": {
+            "title": "Alternatives",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["alternative", "verdict", "momentum", "evidence"],
+              "properties": {
+                "alternative": { "title": "Alternative", "type": "string" },
+                "verdict": { "title": "Verdict", "enum": ["watching", "worth a trial", "not now"] },
+                "momentum": { "title": "Momentum", "type": "string", "maxLength": 200, "description": "One line." },
+                "evidence": { "title": "Evidence", "type": "array", "items": { "type": "string", "format": "uri" } }
+              }
+            }
+          },
+          "re_check_by": { "title": "Re-check by", "type": "string", "format": "date", "description": "YYYY-MM-DD" }
+        }
+      }
+    },
+    "alternatives_to_confirm": {
+      "title": "Alternatives to confirm",
+      "description": "Trends mode only. Followed only once the caller confirms them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["core_tool", "alternative", "why_credible", "biggest_gap"],
+        "properties": {
+          "core_tool": { "title": "Core tool", "type": "string" },
+          "alternative": { "title": "Alternative", "type": "string" },
+          "why_credible": { "title": "Why credible", "type": "string" },
+          "biggest_gap": { "title": "Biggest gap against the incumbent", "type": "string" }
+        }
+      }
+    },
+    "replace": {
+      "title": "Replace",
+      "description": "Replace mode only.",
+      "type": "object",
+      "required": ["verdict", "confidence", "hard_constraints", "coverage", "migration_size",
+                   "reversibility", "cost_of_ownership", "what_would_change_the_verdict"],
+      "properties": {
+        "verdict": { "title": "Verdict", "enum": ["replace", "trial first", "keep"] },
+        "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+        "hard_constraints": { "title": "Hard constraints", "type": "string",
+                              "description": "\"pass\", or the failing one." },
+        "coverage": {
+          "title": "Coverage of the features the stack uses",
+          "type": "object",
+          "required": ["covered", "covered_differently", "missing"],
+          "properties": {
+            "covered": { "title": "Covered", "type": "array", "items": { "type": "string" } },
+            "covered_differently": { "title": "Covered differently", "type": "array", "items": { "type": "string" } },
+            "missing": { "title": "Missing", "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "migration_size": { "title": "Migration size", "type": "string", "maxLength": 200, "description": "One line." },
+        "reversibility": { "title": "Reversibility", "type": "string", "maxLength": 200, "description": "One line." },
+        "cost_of_ownership": { "title": "Cost of ownership against the incumbent", "type": "string",
+                               "maxLength": 200, "description": "One line." },
+        "trial_plan": {
+          "title": "Trial plan",
+          "description": "Only when a trial is needed.",
+          "type": "object",
+          "required": ["decision", "workload", "exit_criteria", "stop_conditions", "time_box", "teardown"],
+          "properties": {
+            "decision": { "title": "Decision", "type": "string" },
+            "workload": { "title": "Workload", "type": "string" },
+            "exit_criteria": { "title": "Exit criteria", "type": "string" },
+            "stop_conditions": { "title": "Stop conditions", "type": "string" },
+            "time_box": { "title": "Time box", "type": "string" },
+            "teardown": { "title": "Teardown", "type": "string" }
+          }
+        },
+        "what_would_change_the_verdict": { "title": "What would change the verdict", "type": "string",
+                                           "maxLength": 200, "description": "One line." }
+      }
+    },
+    "size": {
+      "title": "Size",
+      "description": "Size mode only.",
+      "type": "object",
+      "required": ["working_branch", "files_touched", "build_and_test_results", "what_broke", "effort_estimate"],
+      "properties": {
+        "working_branch": { "title": "Working branch", "type": "string", "description": "The branch that holds the draft." },
+        "files_touched": { "title": "Files touched", "type": "array", "items": { "type": "string" } },
+        "build_and_test_results": {
+          "title": "Build and test results",
+          "type": "array",
+          "items": { "type": "string", "description": "<command run>: <outcome>" }
+        },
+        "what_broke": {
+          "title": "What broke",
+          "type": "array",
+          "items": { "type": "string", "description": "<file>: <error>; <cause>" }
+        },
+        "effort_estimate": {
+          "title": "Effort estimate",
+          "type": "object",
+          "required": ["size", "based_on"],
+          "properties": {
+            "size": { "title": "Size", "enum": ["small", "medium", "large"] },
+            "based_on": { "title": "Based on", "type": "string" }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The decision, the options, and what it waits on." }
+    },
+    "version_discrepancies": {
+      "title": "Version discrepancies",
+      "description": "Checked only when run inside the repository; otherwise \"not checked\".",
+      "oneOf": [
+        { "const": "not checked" },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "<tool>: the caller's record says <version>; the lock file says <version>; <lock file path>"
+          }
+        }
+      ]
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string", "description": "A source that was unreachable or incomplete." }
+    }
+  }
+}

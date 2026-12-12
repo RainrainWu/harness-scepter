@@ -97,7 +97,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write digest",
-      "sublabel": "report-template.md",
+      "sublabel": "report.schema.json",
       "tag": "data gaps listed"
     },
     {

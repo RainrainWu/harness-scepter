@@ -1080,15 +1080,15 @@ opened. The complete license is preserved in
         <text x="372" y="268.4" class="t-backend" font-size="7" text-anchor="middle">core tools set aside</text>
         </g>
 
-        <g id="node-write" data-node-id="write" data-node-label="Write digest" tabindex="0" role="button" aria-label="Focus Write digest, report-template.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="report-template.md" data-node-tag="data gaps listed" data-node-context="Skill">
-          <title>Write digest · report-template.md · Skill · data gaps listed</title>
+        <g id="node-write" data-node-id="write" data-node-label="Write digest" tabindex="0" role="button" aria-label="Focus Write digest, report.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="report.schema.json" data-node-tag="data gaps listed" data-node-context="Skill">
+          <title>Write digest · report.schema.json · Skill · data gaps listed</title>
           <rect x="566" y="212" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="566" y="212" width="92" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(572 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="612" y="244.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Write digest</text>
-          <text x="612" y="258.8" class="t-muted" font-size="7.7" text-anchor="middle">report-template.md</text>
+          <text x="612" y="258.8" class="t-muted" font-size="7.7" text-anchor="middle">report.schema.json</text>
         <text x="612" y="271.6" class="t-backend" font-size="7" text-anchor="middle">data gaps listed</text>
         </g>
 
