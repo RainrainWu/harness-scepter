@@ -34,14 +34,15 @@ Provided by the caller:
 3. Drop the tracked findings, then rank the rest with references/prioritization.md, favoring the
    areas about to change.
 4. Compare with the previous report's key points, and mark what is new, what got worse, and what
-   improved.
-5. Write a ticket draft for each finding with assets/ticket-draft-template.md, and the report with
-   assets/report-template.md.
+   improved; with no previous key points, say "first report".
+5. Write a ticket draft for each finding to assets/ticket-draft.schema.json, and the report to
+   assets/report.schema.json.
 
 ## User gates
 Stop and return to the caller when:
 - The working directory is not a git repository: say this skill must run inside the repository.
-- The code exposes a secret: return immediately, marked urgent.
+- The code exposes a secret: return only "URGENT: secret exposed" with the file, line and kind of
+  secret, never its value, and say that it needs rotating.
 - A finding needs a large refactor or an architecture change: present it as a design proposal
   under "Decisions that need a human call", not as a ticket draft.
 
@@ -49,5 +50,5 @@ Stop and return to the caller when:
 - references/health-signals.md: read before sending either task. It lists the signals and how to
   measure each one with the repository's own history and tools.
 - references/prioritization.md: read before ranking the findings.
-- assets/ticket-draft-template.md: read before writing the ticket drafts.
-- assets/report-template.md: read before writing the report. It is the output format.
+- assets/ticket-draft.schema.json: read before writing the ticket drafts. Its exact body layout.
+- assets/report.schema.json: read before writing the report. It is the output format.

@@ -77,7 +77,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write change note",
-      "sublabel": "change-note-template.md",
+      "sublabel": "change-note.schema.json",
       "tag": "priorities affected"
     },
     {

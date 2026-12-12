@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "diagnose-anomaly report",
+  "description": "The diagnosis report returned to the caller.",
+  "type": "object",
+  "required": ["classification", "evidence_links", "open_unknowns"],
+  "if": { "properties": { "classification": { "properties": { "category": { "const": "noise" } } } } },
+  "else": {
+    "required": ["severity_and_urgency", "impact", "timeline", "root_cause_hypotheses", "fix_plan",
+                 "ticket_draft", "known_pattern_match", "decisions"]
+  },
+  "properties": {
+    "classification": {
+      "title": "Classification",
+      "type": "object",
+      "required": ["category", "reason"],
+      "properties": {
+        "category": { "title": "Category", "enum": ["real incident", "known pattern", "noise"] },
+        "reason": { "title": "Reason", "type": "string", "description": "One line." }
+      }
+    },
+    "severity_and_urgency": {
+      "title": "Severity and urgency",
+      "description": "Left out when the anomaly is noise.",
+      "type": "object",
+      "required": ["severity", "set_by", "urgency", "confidence_effect"],
+      "properties": {
+        "severity": { "title": "Severity", "enum": ["critical", "high", "medium", "low"] },
+        "set_by": { "title": "Set by", "type": "string", "description": "The criterion that reached it." },
+        "urgency": { "title": "Urgency", "enum": ["now", "today", "within the current cycle", "backlog"] },
+        "confidence_effect": { "title": "Effect of confidence", "type": "string",
+                               "description": "How confidence in the root cause changed the urgency." }
+      }
+    },
+    "impact": {
+      "title": "Impact",
+      "description": "Left out when the anomaly is noise.",
+      "type": "object",
+      "required": ["scope", "start_time", "trend", "affected_systems", "time_window", "window_source"],
+      "properties": {
+        "scope": { "title": "Scope", "type": "string",
+                   "description": "Users, tenants, requests, data and downstream systems affected, and what is not affected." },
+        "start_time": { "title": "Start time", "type": "string",
+                        "description": "First bad moment, in Coordinated Universal Time." },
+        "trend": { "title": "Trend", "enum": ["growing", "stable", "recovering"] },
+        "affected_systems": { "title": "Affected systems", "type": "array", "items": { "type": "string" } },
+        "time_window": { "title": "Time window", "type": "string" },
+        "window_source": { "title": "Window source",
+                           "enum": ["given", "inferred from the onset the investigation pinned"] }
+      }
+    },
+    "timeline": {
+      "title": "Timeline",
+      "description": "Left out when the anomaly is noise.",
+      "type": "array",
+      "items": { "type": "string", "description": "<time, in Coordinated Universal Time>: <event>; <link>" }
+    },
+    "evidence_links": {
+      "title": "Evidence links",
+      "type": "array",
+      "items": { "type": "string", "description": "<link>: what it shows." }
+    },
+    "root_cause_hypotheses": {
+      "title": "Root-cause hypotheses",
+      "description": "Left out when the anomaly is noise.",
+      "oneOf": [
+        { "const": "not yet investigated" },
+        {
+          "type": "object",
+          "required": ["hypotheses", "most_likely"],
+          "properties": {
+            "hypotheses": {
+              "title": "Hypotheses",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["hypothesis", "confidence", "state", "confirm_by"],
+                "properties": {
+                  "hypothesis": { "title": "Hypothesis", "type": "string" },
+                  "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+                  "state": { "title": "State", "enum": ["confirmed", "likely", "possible", "ruled out"] },
+                  "confirm_by": { "title": "Confirm by", "type": "string", "description": "The check." }
+                }
+              }
+            },
+            "most_likely": { "title": "Most likely root cause", "type": "string",
+                             "description": "Trigger, cause and symptom." }
+          }
+        }
+      ]
+    },
+    "fix_plan": {
+      "title": "Fix plan",
+      "description": "Left out when the anomaly is noise.",
+      "oneOf": [
+        { "const": "not yet investigated" },
+        {
+          "type": "object",
+          "required": ["immediate_mitigation", "permanent_fix"],
+          "properties": {
+            "immediate_mitigation": { "title": "Immediate mitigation", "type": "array", "items": { "$ref": "#/$defs/step" } },
+            "permanent_fix": { "title": "Permanent fix", "type": "array", "items": { "$ref": "#/$defs/step" } }
+          }
+        }
+      ]
+    },
+    "ticket_draft": {
+      "title": "Ticket draft for the permanent fix",
+      "description": "Left out when the anomaly is noise.",
+      "oneOf": [
+        { "const": "not yet investigated" },
+        {
+          "type": "object",
+          "required": ["title", "root_cause_summary", "evidence", "change_scope", "acceptance_criteria",
+                       "risks", "validation_plan"],
+          "properties": {
+            "title": { "title": "Title", "type": "string" },
+            "root_cause_summary": { "title": "Summary of the root cause", "type": "string" },
+            "evidence": { "title": "Evidence", "type": "array", "items": { "type": "string" } },
+            "change_scope": { "title": "Scope of the change", "type": "string" },
+            "acceptance_criteria": { "title": "Acceptance criteria", "type": "array", "items": { "type": "string" } },
+            "risks": { "title": "Risks", "type": "string" },
+            "validation_plan": { "title": "Validation plan", "type": "string" }
+          }
+        }
+      ]
+    },
+    "known_pattern_match": {
+      "title": "Known pattern match",
+      "description": "The pattern from memory, and what differs this time. Left out when the anomaly is noise.",
+      "type": "string"
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "description": "Left out when the anomaly is noise.",
+      "type": "array",
+      "items": { "type": "string",
+                 "description": "The decision, such as a confirming test that would touch a running system, the options, and what it waits on." }
+    },
+    "open_unknowns": {
+      "title": "Open unknowns and data gaps",
+      "type": "array",
+      "items": { "type": "string",
+                 "description": "Unknowns and unreachable sources; for missing source code, a recommendation to rerun inside the affected repository." }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["step", "change_scope", "risk", "validation"],
+      "properties": {
+        "step": { "title": "Step", "type": "string" },
+        "change_scope": { "title": "Change scope", "type": "string", "description": "What changes." },
+        "risk": { "title": "Risk", "type": "string", "description": "What could go wrong, and how to undo it." },
+        "validation": { "title": "Validation", "type": "string", "description": "How to confirm it worked." }
+      }
+    }
+  }
+}
