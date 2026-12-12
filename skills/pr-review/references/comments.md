@@ -1,8 +1,8 @@
 # pr-review comments
 
 How to label and write review comments, propose tools for recurring findings, leave the comments
-in a pending review, and choose the suggested verdict. Read this before labeling findings, and again before writing the comments and the pending
-review.
+in a pending review, and choose the suggested verdict. Read this before labeling findings, and again
+before writing the comments and the pending review.
 
 ## Levels
 

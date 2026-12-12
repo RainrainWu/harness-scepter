@@ -9,7 +9,7 @@ Pick the heading by the outcome:
 | Heading | When |
 |---|---|
 | ✅ Approve | Suggested verdict approve, and no decision needs a human call. |
-| 💬 Worth discussing | Any item under "Decisions that need a human call" in the draft. |
+| 💬 Worth discussing | Suggested verdict comment, or any item under "Decisions that need a human call". |
 | ⛔ Request changes | At least one concern. |
 
 ```
