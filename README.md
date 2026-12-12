@@ -55,11 +55,15 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/refine-rfc</code></b> — Drafts, revises or reviews an RFC or design document (<a href="skills/refine-rfc/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/refine-rfc</code></b> — Drafts a technical proposal or a comparison of alternatives, revises an RFC, or reviews a design document (<a href="skills/refine-rfc/SKILL.md">SKILL.md</a>)</summary>
 
-<b>draft</b>
+<b>draft: proposal</b>
 
-<img src="docs/skills/refine-rfc/draft.svg" alt="refine-rfc draft flow" width="100%">
+<img src="docs/skills/refine-rfc/draft.svg" alt="refine-rfc draft proposal flow" width="100%">
+
+<b>draft: comparison</b>
+
+<img src="docs/skills/refine-rfc/comparison.svg" alt="refine-rfc draft comparison flow" width="100%">
 
 <b>revise</b>
 

@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "refine-rfc comparison",
+  "description": "A comparison of alternative tools or approaches, ending in a recommendation.",
+  "type": "object",
+  "required": [
+    "title",
+    "decision_requested",
+    "summary",
+    "candidates",
+    "criteria",
+    "scored_candidates",
+    "matrix",
+    "candidate_notes",
+    "recommendation",
+    "decisions",
+    "related_scope"
+  ],
+  "$defs": {
+    "weight": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "rating": {
+      "enum": [
+        "✅ strong",
+        "🟡 adequate",
+        "❌ weak",
+        "⛔ fails",
+        "❔ unknown"
+      ]
+    }
+  },
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "decision_requested": {
+      "type": "string",
+      "description": "What is being chosen, for what, by when."
+    },
+    "summary": {
+      "type": "string",
+      "description": "The decision, the candidates and the recommendation, in three lines or fewer."
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "With its version when it is a tool."
+          },
+          "status": {
+            "enum": [
+              "baseline",
+              "candidate",
+              "disqualified",
+              "ruled out"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why disqualified or ruled out."
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "hard requirement",
+              "weighted"
+            ]
+          },
+          "weight": {
+            "$ref": "#/$defs/weight"
+          },
+          "assumed": {
+            "type": "boolean",
+            "description": "True when the weight was proposed, not given."
+          }
+        }
+      }
+    },
+    "scored_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "The candidates that were scored, in the matrix's column order."
+    },
+    "matrix": {
+      "type": "array",
+      "description": "One row per criterion, one cell per scored candidate, in scored_candidates order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "cells"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate",
+                "rating",
+                "evidence"
+              ],
+              "properties": {
+                "rating": {
+                  "$ref": "#/$defs/rating"
+                },
+                "evidence": {
+                  "type": "string",
+                  "description": "A short fact with its source, or \"assumption\"."
+                },
+                "candidate": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidate_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "strengths",
+          "weaknesses",
+          "cost",
+          "migration"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weaknesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cost": {
+            "type": "string",
+            "description": "Licenses, infrastructure and operating effort, as ranges."
+          },
+          "migration": {
+            "type": "string",
+            "description": "Effort, reversibility and lock-in."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Link, with the date read."
+            }
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "choice",
+        "confidence",
+        "deciding_criteria",
+        "would_change_if",
+        "unconfirmed"
+      ],
+      "properties": {
+        "choice": {
+          "type": "string",
+          "description": "A candidate, keeping the current state, or a proof of concept first."
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "deciding_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "would_change_if": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unconfirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proof_of_concept": {
+          "type": "object",
+          "description": "Only when the remaining uncertainty decides the outcome.",
+          "required": [
+            "question",
+            "time_box",
+            "success_criteria"
+          ],
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "time_box": {
+              "type": "string"
+            },
+            "success_criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "The decision, why it needs a human call, and the options."
+      }
+    },
+    "related_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "What it is, why it relates, and what including it would add."
+      }
+    }
+  },
+  "x-render": "Title: {{title}}\nDecision requested: {{decision_requested}}\n\n## Summary\n\n{{summary}}\n\n## Candidates\n\n{{#candidates}}- **{{name}}** ({{status}}){{#reason}}: {{reason}}{{/reason}}\n{{/candidates}}\n\n## Criteria\n\n{{#criteria}}- {{name}}: {{kind}}{{#weight}}, weight {{weight}}{{/weight}}{{#assumed}} (assumed){{/assumed}}\n{{/criteria}}\n\n## Comparison matrix\n\n| Criterion |{{#scored_candidates}} {{.}} |{{/scored_candidates}}\n|---|{{#scored_candidates}}---|{{/scored_candidates}}\n{{#matrix}}| {{criterion}} |{{#cells}} {{rating}} |{{/cells}}\n{{/matrix}}\n\n### Evidence\n\n{{#matrix}}- **{{criterion}}**\n{{#cells}}  - {{candidate}}: {{evidence}}\n{{/cells}}{{/matrix}}\n\n## Candidates in detail\n\n{{#candidate_notes}}### {{name}}\n\n- Strengths:\n{{#strengths}}  - {{.}}\n{{/strengths}}- Weaknesses:\n{{#weaknesses}}  - {{.}}\n{{/weaknesses}}- Cost: {{cost}}\n- Migration: {{migration}}\n{{#sources}}- Source: {{.}}\n{{/sources}}{{! end of candidate }}\n\n{{/candidate_notes}}## Recommendation\n\n**{{recommendation.choice}}**, confidence {{recommendation.confidence}}.\n\n- Decided by:\n{{#recommendation.deciding_criteria}}  - {{.}}\n{{/recommendation.deciding_criteria}}- Would change if:\n{{#recommendation.would_change_if}}  - {{.}}\n{{/recommendation.would_change_if}}{{^recommendation.would_change_if}}  - none\n{{/recommendation.would_change_if}}- Unconfirmed:\n{{#recommendation.unconfirmed}}  - {{.}}\n{{/recommendation.unconfirmed}}{{^recommendation.unconfirmed}}  - none\n{{/recommendation.unconfirmed}}{{#recommendation.proof_of_concept}}- Proof of concept: {{question}}, within {{time_box}}\n{{#success_criteria}}  - Success: {{.}}\n{{/success_criteria}}{{/recommendation.proof_of_concept}}\n\n## Decisions that need a human call\n\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}\n\n## Related scope\n\n{{#related_scope}}- {{.}}\n{{/related_scope}}{{^related_scope}}- none\n{{/related_scope}}",
+  "examples": [
+    {
+      "title": "Choose a job queue",
+      "decision_requested": "Which queue backs background jobs, by the next planning cycle.",
+      "summary": "Comparing the current cron jobs with two queues; recommending queue A.",
+      "candidates": [
+        {
+          "name": "Current cron jobs",
+          "status": "baseline"
+        },
+        {
+          "name": "Queue A 3.2",
+          "status": "candidate"
+        },
+        {
+          "name": "Queue B 1.0",
+          "status": "disqualified",
+          "reason": "no retries with backoff"
+        }
+      ],
+      "criteria": [
+        {
+          "name": "Retries with backoff",
+          "kind": "hard requirement"
+        },
+        {
+          "name": "Operating effort",
+          "kind": "weighted",
+          "weight": "high",
+          "assumed": true
+        }
+      ],
+      "scored_candidates": [
+        "Current cron jobs",
+        "Queue A 3.2"
+      ],
+      "matrix": [
+        {
+          "criterion": "Operating effort",
+          "cells": [
+            {
+              "candidate": "Current cron jobs",
+              "rating": "🟡 adequate",
+              "evidence": "no new service"
+            },
+            {
+              "candidate": "Queue A 3.2",
+              "rating": "✅ strong",
+              "evidence": "managed offering, docs read 2026-12-12"
+            }
+          ]
+        }
+      ],
+      "candidate_notes": [
+        {
+          "name": "Queue A 3.2",
+          "strengths": [
+            "retries built in"
+          ],
+          "weaknesses": [
+            "new dependency"
+          ],
+          "cost": "low",
+          "migration": "two weeks, reversible",
+          "sources": [
+            "https://example.com/docs (read 2026-12-12)"
+          ]
+        }
+      ],
+      "recommendation": {
+        "choice": "Queue A 3.2",
+        "confidence": "medium",
+        "deciding_criteria": [
+          "Operating effort"
+        ],
+        "would_change_if": [
+          "pricing doubles"
+        ],
+        "unconfirmed": []
+      },
+      "decisions": [],
+      "related_scope": [
+        "Dead-letter handling: relates to retries; adds alerting"
+      ]
+    }
+  ]
+}
