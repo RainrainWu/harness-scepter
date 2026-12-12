@@ -1124,15 +1124,15 @@ opened. The complete license is preserved in
           <text x="539.6" y="264.9" class="t-muted" font-size="7.7" text-anchor="middle">fair-description.md</text>
         </g>
 
-        <g id="node-write" data-node-id="write" data-node-label="Write report" tabindex="0" role="button" aria-label="Focus Write report, report-template.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="report-template.md" data-node-tag="changes since the note" data-node-context="Skill">
-          <title>Write report · report-template.md · Skill · changes since the note</title>
+        <g id="node-write" data-node-id="write" data-node-label="Write report" tabindex="0" role="button" aria-label="Focus Write report, report.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="report.schema.json" data-node-tag="changes since the note" data-node-context="Skill">
+          <title>Write report · report.schema.json · Skill · changes since the note</title>
           <rect x="619.6" y="212" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="619.6" y="212" width="92" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(625.6 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="665.6" y="244.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Write report</text>
-          <text x="665.6" y="258.8" class="t-muted" font-size="7.7" text-anchor="middle">report-template.md</text>
+          <text x="665.6" y="258.8" class="t-muted" font-size="7.7" text-anchor="middle">report.schema.json</text>
         <text x="665.6" y="270.7" class="t-backend" font-size="6.3" text-anchor="middle">changes since the note</text>
         </g>
 

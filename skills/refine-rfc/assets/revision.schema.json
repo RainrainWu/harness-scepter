@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "refine-rfc revision",
+  "description": "The output of revise mode: what changed, one resolution and reply draft per comment, and the updated sections.",
+  "type": "object",
+  "required": ["summary", "comments", "updated_design_spec_sections", "updated_rfc_sections",
+               "decisions"],
+  "properties": {
+    "summary": {
+      "title": "Summary of what changed",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "What changed in the design spec and the RFC.",
+      "items": { "type": "string" }
+    },
+    "comments": {
+      "title": "Comments",
+      "type": "array",
+      "description": "One row per comment.",
+      "items": {
+        "type": "object",
+        "required": ["author", "comment", "link", "resolution", "resolution_note", "reply_draft",
+                     "affected_sections"],
+        "properties": {
+          "author": { "type": "string" },
+          "comment": { "type": "string", "description": "The comment, quoted briefly." },
+          "link": { "type": "string", "format": "uri" },
+          "resolution": { "enum": ["changed", "declined", "needs a decision"] },
+          "resolution_note": { "type": "string", "maxLength": 200, "description": "One line." },
+          "reply_draft": { "type": "string" },
+          "affected_sections": { "type": "string", "description": "The design spec and RFC sections." }
+        }
+      }
+    },
+    "updated_design_spec_sections": {
+      "title": "Updated design spec sections",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "text"],
+        "properties": {
+          "section": { "type": "string" },
+          "text": { "type": "string", "description": "The updated text." }
+        }
+      }
+    },
+    "updated_rfc_sections": {
+      "title": "Updated RFC sections",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "text"],
+        "properties": {
+          "section": { "type": "string" },
+          "text": { "type": "string", "description": "The updated text." }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": { "type": "string", "description": "The comments involved, who decides, and the options." }
+    }
+  },
+  "x-render": "## Summary of what changed\n{{#summary}}- {{.}}\n{{/summary}}\n## Comments\n| Author | Comment | Resolution | Reply draft | Affected section |\n|---|---|---|---|---|\n{{#comments}}| {{author}} | {{comment}} ({{link}}) | {{resolution}}: {{resolution_note}} | {{reply_draft}} | {{affected_sections}} |\n{{/comments}}{{^comments}}| none | | | | |\n{{/comments}}\n## Updated design spec sections\n{{#updated_design_spec_sections}}### {{section}}\n{{text}}\n\n{{/updated_design_spec_sections}}{{^updated_design_spec_sections}}none\n\n{{/updated_design_spec_sections}}## Updated RFC sections\n{{#updated_rfc_sections}}### {{section}}\n{{text}}\n\n{{/updated_rfc_sections}}{{^updated_rfc_sections}}none\n\n{{/updated_rfc_sections}}## Decisions that need a human call\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}none\n{{/decisions}}"
+}

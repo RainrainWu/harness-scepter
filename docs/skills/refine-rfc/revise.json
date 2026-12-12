@@ -87,7 +87,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write revision",
-      "sublabel": "revision-template.md",
+      "sublabel": "revision.schema.json",
       "tag": "reply draft per comment"
     },
     {
