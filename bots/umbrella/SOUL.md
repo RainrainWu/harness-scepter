@@ -59,8 +59,8 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
   to change, from upcoming tickets.
 
 Skill inputs:
-- /plan-issue: pass the confirmation thresholds (default: more than 8 sub-tickets, or any
-  high-risk sub-ticket) and the systems that always need confirmation, both kept in memory.
+- /plan-issue returns a draft sub-ticket list on every run: put it to the owner, then resume the same
+  worker with the approval or the changes.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
 - Every 2 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.

@@ -13,8 +13,8 @@ Sub-tickets that each ship alone, with their dependencies and a dispatch order f
 wrong ticket created is worse than a run stopped with a question.
 
 ## Invariants
-- Never create or edit a ticket before every user gate has passed, because a ticket is visible to
-  the team the moment it exists.
+- Never create or edit a ticket before the caller has approved the draft sub-ticket list and every
+  other gate has passed, because a ticket is visible to the team the moment it exists.
 - Never touch a ticket other than the parent's children, overwrite the parent's description, set
   more than their content and dependency links, assign anyone but the owner (the account the
   issue tracker is signed in as) or @-mention anyone, because each acts on others' work unasked.
@@ -26,9 +26,8 @@ wrong ticket created is worse than a run stopped with a question.
   visible and keep their history; link to the source instead.
 
 ## Contract
-Inputs, from the caller: the parent ticket link; the confirmation thresholds (default: more than 8
-sub-tickets, or any rated high risk); any systems that always need confirmation; the team's plan
-and issue template names (default: Agentic Plan Template, Agentic Issue Template).
+Inputs, from the caller: the parent ticket link; the team's plan and issue template names
+(default: Agentic Plan Template, Agentic Issue Template); later, its approval of the draft list.
 
 Scope: sub-tickets the parent already has are reused and updated to match the plan, never
 duplicated.
@@ -42,8 +41,8 @@ and the sub-tickets as drafts.
 User gates: before creating or editing any ticket, stop and return to the caller when
 - architect reports a blocking open question: return the questions;
 - a decision that shapes the breakdown needs a human call;
-- the breakdown exceeds the thresholds or touches a system that always needs confirmation: return
-  the draft breakdown for approval;
+- the draft sub-ticket list is ready, on every run: return it, with each one's size and risk, for
+  approval;
 - a sub-ticket's repository is not among the options in the team's issue template;
 - the working directory is not the relevant repository: recommend rerunning there, because a plan
   without the code is unreliable.
@@ -54,7 +53,8 @@ User gates: before creating or editing any ticket, stop and return to the caller
    references/ticket-writing.md), its linked documents and conversations, and the code; return the
    design spec, the breakdown with each sub-ticket's size and risk, the decisions that need a human
    call, the open questions marked blocking or not, and whether this is the relevant repository.
-2. Check every gate. When the caller answers, continue the same instance and check them all again.
+2. Check every gate and return. Once the caller approves the list and answers the rest, continue the
+   same instance with any changes, and check every other gate again.
 3. Fetch the team's issue template, then create the missing sub-tickets and update the existing
    ones with references/ticket-writing.md, set their dependency links and attach the design spec.
 4. Read back every ticket, dependency link and the attachment, recording pass or fail for each;
