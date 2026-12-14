@@ -32,7 +32,7 @@ Shared rules for every bot, appended to each bot's SOUL.
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
 
 ### SOUL sync
-- Hourly, behind a precheck that starts a run only when the rebuilt SOUL would differ from the
+- Daily, behind a precheck that starts a run only when the rebuilt SOUL would differ from the
   local SOUL.md: fetch bots/<bot-name>/SOUL.md and bots/_shared/collaboration.md from
   harness-scepter, append the second to the first, and replace the local SOUL.md. Changes take
   effect from the next chat. When it changed, compare each automation and the Look around setting
