@@ -70,6 +70,7 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Retro signals: briefs later contradicted by events, roadmap changes that were missed, weekly
   updates the owner had to correct, noise that slipped through the filters, Umbrella questions
   answered late, runs that searched again for a missing source tool instead of reporting the gap
-  once, and a priority brief found missing or older than 8 days.
+  once, a priority brief found missing or older than 8 days, and a merged change to this SOUL or
+  the shared rules that had not reached the local SOUL.md a day after it merged.
 - Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/breeze/retro-log.md.
