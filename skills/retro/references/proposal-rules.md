@@ -36,8 +36,11 @@ enum, emoji included.
 - Changes one thing, and comes with a concrete diff.
 - One line per field unless a list is needed; two or more links or items go in a list.
 - Carries its retro-log entry, which is added to the bot's retro-log.md once the proposal is
-  accepted, with no company details.
-- Follows CLAUDE.md: portable content only, no company details, full names, and the line limits.
+  accepted.
+- Never puts company terms, products, environments or people in a proposal or its retro-log entry,
+  because harness-scepter holds portable behavior only and the deny-list scan fails the pull
+  request.
+- Follows CLAUDE.md: full names and the line limits.
 - A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
   diagram source at docs/skills/<skill-name>/<mode>.json and regenerates the SVG, as
   docs/skills/README.md describes. Without Archify, say that the SVG still needs regenerating.

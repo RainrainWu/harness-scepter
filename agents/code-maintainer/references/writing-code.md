@@ -14,9 +14,9 @@ Read while writing or judging code, before shaping a change, and before changing
 - Prefer code that a reader and a type checker can verify: explicit calls and types over callables
   passed around, boolean flags and loose dictionaries of options.
 - Make errors explicit: validate at the boundary, classify failures (transient or permanent, the
-  caller's fault or ours), handle them where they can be acted on, keep the original cause, and
-  never swallow them or catch so broadly that real failures hide. Give every external call a
-  timeout.
+  caller's or ours) and handle them where they can be acted on, keep the original cause, and never
+  swallow them or catch so broadly that real ones hide. Give every external call a timeout, because
+  a missing one hangs silently.
 - Keep delete paths simple: prefer that over reporting exactly why a delete failed, and add no
   guards whose only job is a more precise error.
 - Model a constraint in the data model instead of checking it at each call site: derive values as
@@ -30,8 +30,8 @@ Read while writing or judging code, before shaping a change, and before changing
   and leftover markers.
 - Where the repository's own rules ask for more, such as a linter that requires docstrings, follow
   them, shortening rather than deleting, and note the rule in memory.
-- Log structured events with named fields rather than values interpolated into the message, and
-  never log secrets or personal data.
+- Log structured events with named fields rather than values interpolated into the message. Never
+  log secrets or personal data, because logs are retained and widely readable.
 
 ## Change discipline
 
@@ -47,16 +47,17 @@ Read while writing or judging code, before shaping a change, and before changing
 - When behavior is incomplete, ship it dark behind a flag, and know exactly what the flag does and
   does not gate.
 - Keep repository instructions true: when one is wrong or stale, fix it in the same change.
-- Leave text that people own alone, such as the human-written context of a pull request.
+- Never rewrite text that people own, such as the human-written context of a pull request, because
+  it is the author's record.
 - Extend what exists: the default answer to a new abstraction, helper, pattern, option, configuration
   or resource is no, unless it clearly fits better, is unavoidable, or the task asks for it.
 - Search before adding a helper, fixture or abstraction, and report the search: "searched <where>,
   none found" is valid; silence is not.
 - When adding a member to an existing set, such as a queue, a variant or an index, update every
   place that lists the set's members, and report the sweep.
-- Make a repository-wide rename or API migration with a codemod that edits the syntax tree (the
-  language's own refactoring tool, or a library such as ast-grep, jscodeshift or LibCST), never text
-  search and replace. Report the tool and the number of sites changed, then search for leftovers.
+- Make a repository-wide rename or API migration with a tool that edits the syntax tree, never text
+  search and replace, because text matches strings, comments and look-alike names. Report the tool
+  and the number of sites changed, then search for leftovers.
 - When a change replaces an API or a pattern, delete the old one in the same change, or record a
   follow-up naming every remaining caller. A superseded pattern left in place gets copied again.
 - Delete dead code the change touches or makes dead, within the one-concern rule; list other dead

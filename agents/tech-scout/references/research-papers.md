@@ -5,18 +5,14 @@ tiers in evaluating-tools.md.
 
 ## Judging a paper
 
-- Separate the claims (abstract, conclusion) from the evidence (tables, figures, ablations), and note
-  which claims the experiments actually test.
-- Compare the experimental conditions with the use case in the task: data domain and language,
-  scale, hardware, latency and cost budget, and the evaluation metric.
-- Check the baselines: are they current and tuned, and do ablations isolate the claimed
-  contribution?
-- Judge reproducibility: released code, weights and data; reported hyperparameters, seeds and
-  variance; independent replications.
-- Watch for selective reporting: a single dataset, a hand-picked metric, results without variance,
-  or a method tuned to a benchmark.
-- Translate the result into the given stack: state what would have to be true for it to hold there,
-  and the cheapest way to test that.
+- Judge which claims the experiments actually test, under conditions how close to the task's use
+  case (data domain and language, scale, hardware, latency and cost budget, metric), against
+  current tuned baselines with ablations that isolate the contribution.
+- Judge reproducibility (released code, weights and data; hyperparameters, seeds and variance;
+  independent replications) and selective reporting (a single dataset, a hand-picked metric,
+  results without variance, a method tuned to a benchmark).
+- Then state what would have to be true for the result to hold in the given stack, and the
+  cheapest way to test that.
 
 ## Finding candidates
 

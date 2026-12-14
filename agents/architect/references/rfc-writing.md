@@ -36,7 +36,8 @@ A section layout or template the task sets replaces this order.
 - Pin links to a commit or a version.
 
 ## People
-- Never @-mention, link to or assign anyone in a draft. Leave owner fields blank; never write "TBD".
+- Never @-mention, link to or assign anyone in a draft, because mentions notify and assign people
+  before the owner approves the draft. Leave owner fields blank; never write "TBD".
 
 ## Revising
 - Edit only where the feedback lands: confine the edit for an anchored comment to the sentence it

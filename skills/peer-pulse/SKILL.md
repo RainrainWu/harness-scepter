@@ -9,7 +9,8 @@ argument-hint: "<person> [time-window] [focus]"
 # peer-pulse
 
 ## Boundaries
-- The report goes only to the caller. Never post it, message the person, or share it anywhere.
+- Never send the report anywhere but the caller: never post it, message the person, or share it,
+  because it describes a person.
 - Describe work, not the person: no personality labels, scores, rankings, or comparisons with
   others, and no inferences about private matters. Leave out anything that is not about work.
 - Notes about the person go only into the caller's memory, following references/person-notes.md.

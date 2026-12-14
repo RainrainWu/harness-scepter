@@ -9,7 +9,8 @@ caller, and the target version.
 - Confirm the working directory is inside a git repository (`git rev-parse --is-inside-work-tree`);
   if it is not, the user gate in SKILL.md applies.
 - Record the current branch (`git branch --show-current`). If it is the default branch, create a
-  working branch for the draft and record its name.
+  working branch for the draft and record its name. Never commit on the default branch or push,
+  because size mode works in the caller's own checkout and the draft stays local.
 
 ## 2. Apply the upgrade
 

@@ -4,8 +4,7 @@ How to write the ticket draft for the permanent fix. Read this before writing th
 
 ## What the draft contains
 
-- Title: the fix in the imperative, naming the system and the condition, such as "Add a timeout to
-  the export client's upstream calls".
+- Title: the fix in the imperative, naming the system and the condition, so it says what to do.
 - Summary of the root cause: the trigger, the cause and the symptom in two or three sentences, with
   the confidence and what confirmed it.
 - Evidence: links to the alerts, queries, traces, logs, commits and dashboards that support the

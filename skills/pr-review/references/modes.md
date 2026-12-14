@@ -12,11 +12,9 @@ mode along with it.
 ## Self
 
 The caller's own pull request, before asking for reviewers.
-- Completeness against the linked ticket: every requirement covered, and nothing unrelated added.
-- Tests: new behavior and bug fixes covered, and the checks pass.
-- Readability: names, structure and comments a reviewer can follow without asking.
-- Anything a reviewer would ask about: unexplained choices, missing context in the description,
-  leftover debugging code, unrelated changes.
+- Whatever a reviewer would ask about, so reviewers can approve without a round trip: every ticket
+  requirement covered and nothing unrelated, tests for new behavior and fixes with passing checks,
+  readable names and structure, unexplained choices, missing context, leftover debugging code.
 
 ## Peer
 
