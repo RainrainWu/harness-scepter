@@ -6,22 +6,20 @@
   "required": ["ticket", "branch", "state_detected", "current_round", "maximum_rounds", "rounds",
                "check_attempts", "acknowledged_review_bodies", "decisions", "open_questions"],
   "properties": {
-    "ticket": { "title": "Ticket", "type": "string", "format": "uri" },
-    "branch": { "title": "Branch", "type": "string" },
-    "state_detected": { "title": "State detected", "enum": ["no pull request", "pending items", "nothing left to do"] },
-    "current_round": { "title": "Current round", "type": "integer", "minimum": 1 },
-    "maximum_rounds": { "title": "Maximum rounds", "type": "integer", "minimum": 1 },
+    "ticket": { "type": "string", "format": "uri" },
+    "branch": { "type": "string" },
+    "state_detected": { "enum": ["no pull request", "pending items", "nothing left to do"] },
+    "current_round": { "type": "integer", "minimum": 1 },
+    "maximum_rounds": { "type": "integer", "minimum": 1 },
     "rounds": {
-      "title": "Round history",
       "type": "array",
       "items": {
         "type": "object",
         "required": ["number", "must_fix_items", "check_results", "review_verdict"],
         "properties": {
-          "number": { "title": "Round", "type": "integer", "minimum": 1 },
-          "must_fix_items": { "title": "Must-fix items", "type": "array", "items": { "type": "string" } },
+          "number": { "type": "integer", "minimum": 1 },
+          "must_fix_items": { "type": "array", "items": { "type": "string" } },
           "check_results": {
-            "title": "Check results",
             "type": "object",
             "required": ["format", "lint", "type_check", "tests"],
             "properties": {
@@ -31,12 +29,11 @@
               "tests": { "enum": ["passed", "failed"] }
             }
           },
-          "review_verdict": { "title": "Review verdict", "enum": ["pass", "changes required"] }
+          "review_verdict": { "enum": ["pass", "changes required"] }
         }
       }
     },
     "check_attempts": {
-      "title": "Check attempts",
       "description": "Counted across runs.",
       "type": "array",
       "items": {
@@ -50,7 +47,6 @@
       }
     },
     "acknowledged_review_bodies": {
-      "title": "Acknowledged review bodies",
       "type": "array",
       "items": {
         "type": "object",
@@ -63,12 +59,10 @@
       }
     },
     "decisions": {
-      "title": "Decisions made",
       "type": "array",
       "items": { "type": "string", "description": "The decision, the alternatives rejected and why, and the precedent it copies." }
     },
     "open_questions": {
-      "title": "Open questions",
       "type": "array",
       "items": { "type": "string", "description": "The question, and who can answer it." }
     }

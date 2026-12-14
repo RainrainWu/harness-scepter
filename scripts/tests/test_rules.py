@@ -124,6 +124,19 @@ class SkillRules(unittest.TestCase):
         self.assertIn("a spec needs a title", found)
         self.assertIn("a spec's top level must have type object", found)
 
+    def test_spec_with_a_template_and_unused_titles(self):
+        snapshot = valid_snapshot()
+        skill = snapshot.skills[0]
+        text = ('{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "alpha report", '
+                '"type": "object", "properties": {"title": {"type": "string"}, '
+                '"summary": {"title": "Summary", "type": "string"}}, "x-render": "{{summary}}"}')
+        spec = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", text)}
+        found = messages(check_skills(replace(snapshot, skills=(replace(skill, assets=spec),))))
+        self.assertIn("a spec with x-render renders by its template; drop the unused property titles", found)
+        fixed = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json",
+                                                text.replace('"title": "Summary", ', ""))}
+        self.assertEqual(messages(check_skills(replace(snapshot, skills=(replace(skill, assets=fixed),)))), [])
+
     def test_six_sections_are_checked_once_a_skill_opts_in(self):
         good = SKILL_MD.replace("# alpha\n", """# alpha
 

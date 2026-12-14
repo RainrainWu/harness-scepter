@@ -7,7 +7,6 @@
                "feedback_for_the_owner", "memory_lines_to_remove", "data_gaps"],
   "properties": {
     "summary": {
-      "title": "Summary",
       "type": "object",
       "required": ["overview", "proposals"],
       "properties": {
@@ -31,7 +30,6 @@
       }
     },
     "what_happened": {
-      "title": "What happened",
       "type": "object",
       "required": ["went_well", "friction", "failures"],
       "properties": {
@@ -41,7 +39,6 @@
       }
     },
     "changes_due_for_a_check": {
-      "title": "Changes due for a check",
       "type": "array",
       "items": {
         "type": "object",
@@ -55,14 +52,12 @@
       }
     },
     "proposals": {
-      "title": "Proposals",
       "type": "array",
       "maxItems": 3,
       "description": "Highest priority first, each rendered from proposal.schema.json with its retro-log entry.",
       "items": { "type": "string" }
     },
     "tool_proposals": {
-      "title": "Tool proposals",
       "type": "array",
       "description": "Checks for other repositories, as ticket drafts for the owner.",
       "items": {
@@ -78,7 +73,6 @@
       }
     },
     "feedback_for_the_owner": {
-      "title": "Feedback for the owner",
       "type": "array",
       "maxItems": 3,
       "description": "Highest priority first.",
@@ -95,7 +89,6 @@
       }
     },
     "memory_lines_to_remove": {
-      "title": "Memory lines to remove",
       "type": "array",
       "items": {
         "type": "object",
@@ -107,7 +100,6 @@
       }
     },
     "data_gaps": {
-      "title": "Data gaps",
       "type": "array",
       "items": { "type": "string", "description": "A source that was unavailable or incomplete." }
     }

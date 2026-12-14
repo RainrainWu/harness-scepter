@@ -121,6 +121,20 @@ def _check_specs(skill: SkillFolder) -> Iterator[Finding]:
             yield error(file.path, 1, "a spec needs a title")
         if spec.get("type") != "object":
             yield error(file.path, 1, "a spec's top level must have type object")
+        if "x-render" in spec and _has_nested_title(spec.get("properties", {})):
+            nested = file.text.find('"title"', file.text.find('"properties"'))
+            yield error(file.path, file.text.count("\n", 0, max(nested, 0)) + 1,
+                        "a spec with x-render renders by its template; drop the unused property titles")
+
+
+def _has_nested_title(node) -> bool:
+    if isinstance(node, dict):
+        if isinstance(node.get("title"), str):
+            return True
+        return any(_has_nested_title(value) for key, value in node.items() if key not in ("examples", "enum", "const"))
+    if isinstance(node, list):
+        return any(_has_nested_title(item) for item in node)
+    return False
 
 
 def _check_delegation_effort(file: TextFile, agents) -> Iterator[Finding]:
