@@ -11,7 +11,7 @@ EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})
 AGENT_MODEL = "claude-opus-5-5"
 AGENT_EFFORT = "high"
 AGENT_MEMORY = "user"
-AGENT_LINK_PREFIX = "/Users/rainwu/.claude-work/agents/"
+AGENT_LINK_PREFIX = "{{CLAUDE_WORK_HOME}}/agents/"
 HOOK_DIRECTORIES = (".githooks", ".husky", ".git-hooks")
 
 SPEC_DIALECT = "https://json-schema.org/draft/2020-12/schema"

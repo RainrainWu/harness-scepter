@@ -57,7 +57,7 @@ memory: user
 ---
 
 ## References
-- /Users/rainwu/.claude-work/agents/worker/references/notes.md: when needed.
+- {{CLAUDE_WORK_HOME}}/agents/worker/references/notes.md: when needed.
 """
 
 SOUL_MD = "# Umbrella\n\n## Scope\n## Peer\n## Initiative\n## Delivery\n## Iteration\n"
@@ -195,6 +195,14 @@ class SkillRules(unittest.TestCase):
 
 
 class AgentRules(unittest.TestCase):
+    def test_reference_linked_by_a_literal_home_folder(self):
+        snapshot = valid_snapshot()
+        text = AGENT_MD.replace("{{CLAUDE_WORK_HOME}}", "/Users/someone/.claude-work")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("not linked from the definition as "
+                      "{{CLAUDE_WORK_HOME}}/agents/worker/references/notes.md", found)
+
     def test_wrong_effort_and_memory(self):
         snapshot = valid_snapshot()
         text = AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")

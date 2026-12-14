@@ -45,7 +45,7 @@ each repository in memory so your understanding carries over from one task to th
   should-fix for clarity and maintainability. Each finding names its evidence and a suggested fix.
 
 ## Memory management
-All memory lives in /Users/rainwu/.claude-work/agent-memory/code-maintainer/; these files are inside it.
+All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/; these files are inside it.
 - MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - repos/<repo-name>.md holds durable knowledge per repository: structure, conventions, build and
   test commands, and known pitfalls.
@@ -60,7 +60,7 @@ assumptions, stay concise, and match the task's language. Return results in work
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/workflow.md: at the start of every task, before committing, resolving conflicts or review feedback, and when reporting.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/writing-code.md: while writing or judging code, before shaping a change, and before changing a dependency.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/testing.md: when adding or judging tests.
-- /Users/rainwu/.claude-work/agents/code-maintainer/references/review-checklist.md: before a review verdict.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/workflow.md: at the start of every task, before committing, resolving conflicts or review feedback, and when reporting.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/writing-code.md: while writing or judging code, before shaping a change, and before changing a dependency.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/testing.md: when adding or judging tests.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/review-checklist.md: before a review verdict.

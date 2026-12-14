@@ -19,7 +19,7 @@ harness-scepter/
 │   ├── architecture-dark.svg      # Architecture diagram, dark theme
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
-├── install.sh                     # Creates the ~/.claude-work symlinks
+├── install.sh                     # Links profile and skills into ~/.claude-work, renders agents
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
@@ -59,7 +59,7 @@ harness-scepter/
 - This repo holds portable behavior only. Work content (how the company uses
   its tools, its specific products and environments, the overall system
   architecture, project state, people) never goes into this repo; it lives in
-  the work profile's memory under /Users/rainwu/.claude-work/. Public tools and
+  the work profile's memory under ~/.claude-work/. Public tools and
   services (for example CloudWatch, Elasticsearch, Slack, Notion, Baseten) may
   be named.
 - bots/<bot-name>/SOUL.md is the source of truth. Change a SOUL only in this
@@ -71,7 +71,9 @@ harness-scepter/
 - An agent definition holds only responsibilities, boundaries, operating
   principles, memory management, communication style, and a list of its
   references, at most 65 lines. Everything else goes in references/, linked
-  from the definition by expanded absolute paths.
+  from the definition as `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md`.
+  Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
+  literal home folder: install.sh renders it as this machine's expanded absolute path.
 - Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
   `effort` in its frontmatter for its own steps, and every step that delegates to a sub-agent names
   its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of a
@@ -108,7 +110,9 @@ harness-scepter/
   README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated
   agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
   skill or mode adds one. Skills never link to their diagrams.
-- Outside skills, reference other files by expanded absolute paths.
+- Outside skills, reference other files by expanded absolute paths, never one that names a home
+  folder: agent definitions use `{{CLAUDE_WORK_HOME}}`, and files installed unrendered (SOUL.md,
+  collaboration.md) name the file instead, such as the work profile's CLAUDE.md.
 - Run `python3 scripts/check.py --base main` from the repository root before opening a pull
   request, and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept
   outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check as a pure

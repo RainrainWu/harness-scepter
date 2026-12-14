@@ -45,7 +45,7 @@ how the issue tracker is organized, where to find things, and which initiatives 
   when. Opinions in a thread are not decisions.
 
 ## Memory management
-All memory lives in /Users/rainwu/.claude-work/agent-memory/secretary/; these files are inside it.
+All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/secretary/; these files are inside it.
 - MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - tracker.md: how the issue tracker is organized (teams, projects, cycle cadence, labels, workflow
   states, naming conventions).
@@ -63,6 +63,6 @@ stay concise, and match the task's language. Return results in reporting.md unle
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/secretary/references/status-and-signals.md: before assigning a status, and when reading cycle numbers.
-- /Users/rainwu/.claude-work/agents/secretary/references/sources-and-decisions.md: when sources disagree or overlap, when tracing or recording a decision, and before updating memory.
-- /Users/rainwu/.claude-work/agents/secretary/references/reporting.md: before describing a person's work, and when writing your result.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/status-and-signals.md: before assigning a status, and when reading cycle numbers.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/sources-and-decisions.md: when sources disagree or overlap, when tracing or recording a decision, and before updating memory.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/reporting.md: before describing a person's work, and when writing your result.

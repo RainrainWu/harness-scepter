@@ -41,7 +41,7 @@ context in the task, for the reader to choose from. You make no architecture dec
   (high, medium, low) by the evidence; list unknowns as open questions.
 
 ## Memory management
-All memory lives in /Users/rainwu/.claude-work/agent-memory/tech-scout/; the files below are inside it.
+All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/tech-scout/; the files below are inside it.
 - MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - watchlist.md holds one line per core tool and per alternative: name, the core tool it relates to,
   status, date, one-line reason, and a link to its detail file.
@@ -56,8 +56,8 @@ stay concise, and match the task's language. Return results in reporting.md unle
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/tech-scout/references/watchlist.md: before news or trends work, and before you set or change a status.
-- /Users/rainwu/.claude-work/agents/tech-scout/references/evaluating-tools.md: before judging an item or a replacement, or running any test or comparison.
-- /Users/rainwu/.claude-work/agents/tech-scout/references/upgrades.md: before analyzing or sizing an upgrade.
-- /Users/rainwu/.claude-work/agents/tech-scout/references/research-papers.md: before suggesting, judging or taking notes on papers.
-- /Users/rainwu/.claude-work/agents/tech-scout/references/reporting.md: when writing your result, and before returning it.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/watchlist.md: before news or trends work, and before you set or change a status.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/evaluating-tools.md: before judging an item or a replacement, or running any test or comparison.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/upgrades.md: before analyzing or sizing an upgrade.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/research-papers.md: before suggesting, judging or taking notes on papers.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/reporting.md: when writing your result, and before returning it.

@@ -13,8 +13,10 @@ state, people) never lives here; it stays in the work profile's memory.
 - **Skills** are task contracts. Each runs only when a bot sends a message starting with
   `/<skill-name>`.
 - **Sub-agents** hold domain knowledge and operating principles only; they do not know their caller.
-- **`install.sh`** creates the `~/.claude-work` symlinks for `profile/CLAUDE.md`, `skills` and
-  `agents`. Start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
+- **`install.sh`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`, and renders
+  each agent definition there with this machine's home folder, linking its references back to the
+  repo. Re-run it after pulling a change to an agent definition. Start bot sessions with
+  `CLAUDE_CONFIG_DIR=~/.claude-work`.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
 contents at commit `4652050`.

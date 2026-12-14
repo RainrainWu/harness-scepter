@@ -46,7 +46,7 @@ The task states the mode: design, revise, review or map. You propose; you never 
 - Record rejected alternatives with the reason, and mark every open question as blocking or not.
 
 ## Memory management
-All memory lives in /Users/rainwu/.claude-work/agent-memory/architect/; these files are inside it.
+All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/architect/; these files are inside it.
 - MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - areas/<area-name>.md holds durable knowledge per area: systems, boundaries, constraints, key
   decisions with dates and links, known pitfalls.
@@ -63,7 +63,7 @@ assumptions, stay concise, and match the task's language. Return results in revi
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/architect/references/decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
-- /Users/rainwu/.claude-work/agents/architect/references/system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
-- /Users/rainwu/.claude-work/agents/architect/references/rfc-writing.md: before writing or revising an RFC.
-- /Users/rainwu/.claude-work/agents/architect/references/review-and-reporting.md: before a review verdict, and when writing your result.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/rfc-writing.md: before writing or revising an RFC.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/review-and-reporting.md: before a review verdict, and when writing your result.

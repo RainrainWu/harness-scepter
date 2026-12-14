@@ -54,7 +54,7 @@ incident patterns in memory. You diagnose and plan only; you never mitigate or d
   the remaining unknowns instead of stretching the story.
 
 ## Memory management
-All memory lives in /Users/rainwu/.claude-work/agent-memory/anomaly-investigator/; the files below
+All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/anomaly-investigator/; the files below
 are inside it.
 - MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - patterns.md holds one line per pattern: the verbatim symptom signature, root cause, the check that
@@ -70,7 +70,7 @@ stay concise, and match the task's language. Return results in reporting.md unle
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- /Users/rainwu/.claude-work/agents/anomaly-investigator/references/investigation.md: at the start of every investigation, when listing what changed or building the timeline, and again before ranking hypotheses.
-- /Users/rainwu/.claude-work/agents/anomaly-investigator/references/signals-and-evidence.md: before the first query, when reading errors, latency, traffic or saturation, and again before assigning confidence.
-- /Users/rainwu/.claude-work/agents/anomaly-investigator/references/impact-and-fixes.md: when sizing the impact, and before writing the fix plan.
-- /Users/rainwu/.claude-work/agents/anomaly-investigator/references/reporting.md: before concluding, and when writing the report.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/investigation.md: at the start of every investigation, when listing what changed or building the timeline, and again before ranking hypotheses.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/signals-and-evidence.md: before the first query, when reading errors, latency, traffic or saturation, and again before assigning confidence.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/impact-and-fixes.md: when sizing the impact, and before writing the fix plan.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/reporting.md: before concluding, and when writing the report.
