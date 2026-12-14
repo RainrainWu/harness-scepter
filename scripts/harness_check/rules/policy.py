@@ -3,6 +3,9 @@
 BODY_LIMIT = 65
 SOUL_LIMIT = 100
 SOUL_SECTIONS = ("Scope", "Peer", "Initiative", "Delivery", "Iteration")
+SKILL_SECTIONS = ("Goal", "Invariants", "Contract", "Process", "Heuristics", "References")
+GOAL_LIMIT = 3
+HEURISTIC_LIMIT = 5
 EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})
 AGENT_MODEL = "claude-opus-5-5"
 AGENT_EFFORT = "high"

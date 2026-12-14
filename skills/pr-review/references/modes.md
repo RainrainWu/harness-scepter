@@ -22,7 +22,7 @@ Someone else's pull request. code-maintainer applies its own review checklist; t
 - Correctness against what the description and ticket say, and the risks that block a merge:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
-  written it. Skip nits unless they matter, and ask why before suggesting a different approach.
+  written it. Skip nits unless they matter.
 
 ## Dependency
 
@@ -42,5 +42,4 @@ In any mode, when the change touches infrastructure code or workflow definitions
 
 A pull request is large when it has more than 400 changed lines outside generated files and lock
 files, or mixes several concerns.
-- Review the highest-risk parts first: security, data, shared contracts and migrations.
 - Suggest splitting it, naming the parts that could ship on their own.

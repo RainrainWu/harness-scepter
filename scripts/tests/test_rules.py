@@ -124,6 +124,32 @@ class SkillRules(unittest.TestCase):
         self.assertIn("a spec needs a title", found)
         self.assertIn("a spec's top level must have type object", found)
 
+    def test_six_sections_are_checked_once_a_skill_opts_in(self):
+        good = SKILL_MD.replace("# alpha\n", """# alpha
+
+## Goal
+A report the caller can act on.
+
+## Invariants
+- Never post anything, because the caller decides.
+
+## Contract
+Inputs: the link.
+""").replace("## References", """## Heuristics
+- Prefer the newest source, unless it is unverified.
+
+## References""")
+        self.assertEqual(messages(check_skills(with_skill_md(valid_snapshot(), good))), [])
+        bad = (good.replace("because the caller decides", "the caller decides")
+                   .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source.")
+                   .replace("Inputs: the link.", "- Prefer short output, unless asked.\n"))
+        found = messages(check_skills(with_skill_md(valid_snapshot(), bad)))
+        self.assertIn('an invariant reads "Never …, because …"', found)
+        self.assertIn('a heuristic reads "Prefer …, unless …"', found)
+        self.assertIn('a "prefer … unless" rule belongs under Heuristics', found)
+        misordered = good.replace("## Invariants", "## Rules")
+        self.assertIn("sections must be", " ".join(messages(check_skills(with_skill_md(valid_snapshot(), misordered)))))
+
     def test_link_to_its_own_diagram(self):
         snapshot = with_skill_md(valid_snapshot(), SKILL_MD + "See docs/skills/alpha/main.svg\n")
         self.assertIn("skills never link to their diagrams", messages(check_skills(snapshot)))

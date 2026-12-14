@@ -1,4 +1,4 @@
-"""Rules for skills/<name>/: frontmatter, length, links, file names, output specs, effort, diagram links."""
+"""Rules for skills/<name>/: frontmatter, length, sections, links, file names, output specs, effort, diagram links."""
 
 import json
 import re
@@ -6,7 +6,7 @@ from typing import Iterator
 
 from ..domain.findings import Finding, error
 from ..domain.model import RepositorySnapshot, SkillFolder, TextFile
-from .policy import BODY_LIMIT, EFFORTS, SPEC_DIALECT
+from .policy import BODY_LIMIT, EFFORTS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
 from .text import line_of, list_items, parse_frontmatter
 
 
@@ -27,6 +27,43 @@ def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
     for file in (skill_md, *_sorted(skill.references)):
         yield from _check_delegation_effort(file, agents)
     yield from _check_no_own_diagram_link(skill, skill_md)
+    yield from _check_sections(skill_md)
+
+
+def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
+    """A SKILL.md that opts into the six sections (it has ## Goal) follows them exactly."""
+    body = parse_frontmatter(skill_md).body
+    offset = len(skill_md.lines) - len(body)
+    headings = [(number, line[3:].strip()) for number, line in enumerate(body, 1) if line.startswith("## ")]
+    if "Goal" not in [name for _, name in headings]:
+        return
+    names = tuple(name for _, name in headings)
+    if names != SKILL_SECTIONS:
+        yield error(skill_md.path, offset + 1, f"sections must be {', '.join(SKILL_SECTIONS)} in that order; "
+                                               f"found {', '.join(names)}")
+        return
+    bounds = [number for number, _ in headings] + [len(body) + 1]
+    sections = {name: (start, body[start:end - 1]) for (start, name), end in zip(headings, bounds[1:])}
+    start, goal = sections["Goal"]
+    if sum(1 for line in goal if line.strip()) > GOAL_LIMIT:
+        yield error(skill_md.path, offset + start, f"Goal is longer than {GOAL_LIMIT} lines")
+    start, invariants = sections["Invariants"]
+    for number, item in list_items(invariants):
+        if not (item.startswith("- Never ") and " because " in item):
+            yield error(skill_md.path, offset + start + number, "an invariant reads \"Never …, because …\"")
+    start, heuristics = sections["Heuristics"]
+    items = list(list_items(heuristics))
+    if len(items) > HEURISTIC_LIMIT:
+        yield error(skill_md.path, offset + start, f"at most {HEURISTIC_LIMIT} heuristics; move the rest to references/")
+    for number, item in items:
+        if not (item.startswith("- Prefer ") and " unless " in item):
+            yield error(skill_md.path, offset + start + number, "a heuristic reads \"Prefer …, unless …\"")
+    for name, (start, lines) in sections.items():
+        if name == "Heuristics":
+            continue
+        for number, item in list_items(lines):
+            if " prefer " in f" {item.lower()}" and " unless " in item:
+                yield error(skill_md.path, offset + start + number, "a \"prefer … unless\" rule belongs under Heuristics")
 
 
 def _check_frontmatter(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
