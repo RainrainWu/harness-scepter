@@ -125,6 +125,26 @@ def _check_specs(skill: SkillFolder) -> Iterator[Finding]:
             nested = file.text.find('"title"', file.text.find('"properties"'))
             yield error(file.path, file.text.count("\n", 0, max(nested, 0)) + 1,
                         "a spec with x-render renders by its template; drop the unused property titles")
+        for name in sorted(set(_untitled(spec))):
+            yield error(file.path, line_of(file.text, f'"{name}":'),
+                        f"property {name} renders by its title, so it needs one (or the spec needs x-render)")
+
+
+def _untitled(schema) -> Iterator[str]:
+    """Names of properties rendered by default, so by their title, that have none."""
+    if not isinstance(schema, dict) or "x-render" in schema:
+        return
+    branches = schema.get("oneOf", [])
+    if branches and all(isinstance(branch, dict) and "x-render" in branch for branch in branches):
+        return
+    for name, child in schema.get("properties", {}).items():
+        if isinstance(child, dict) and not isinstance(child.get("title"), str):
+            yield name
+        yield from _untitled(child)
+    if isinstance(schema.get("items"), dict):
+        yield from _untitled(schema["items"])
+    for branch in schema.get("oneOf", []) + schema.get("anyOf", []) + schema.get("allOf", []):
+        yield from _untitled(branch)
 
 
 def _has_nested_title(node) -> bool:

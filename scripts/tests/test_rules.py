@@ -137,6 +137,19 @@ class SkillRules(unittest.TestCase):
                                                 text.replace('"title": "Summary", ', ""))}
         self.assertEqual(messages(check_skills(replace(snapshot, skills=(replace(skill, assets=fixed),)))), [])
 
+    def test_spec_without_a_template_needs_property_titles(self):
+        snapshot = valid_snapshot()
+        skill = snapshot.skills[0]
+        text = ('{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "alpha report", '
+                '"type": "object", "properties": {"items": {"title": "Items", "type": "array", '
+                '"items": {"type": "object", "properties": {"name": {"type": "string"}}}}}}')
+        spec = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", text)}
+        found = messages(check_skills(replace(snapshot, skills=(replace(skill, assets=spec),))))
+        self.assertIn("property name renders by its title, so it needs one (or the spec needs x-render)", found)
+        fixed = {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json",
+                                                text.replace('"name": {', '"name": {"title": "Name", '))}
+        self.assertEqual(messages(check_skills(replace(snapshot, skills=(replace(skill, assets=fixed),)))), [])
+
     def test_six_sections_are_checked_once_a_skill_opts_in(self):
         good = SKILL_MD.replace("# alpha\n", """# alpha
 

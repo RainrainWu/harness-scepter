@@ -5,10 +5,11 @@
   "type": "object",
   "required": ["repository", "refreshed", "commit", "areas", "repository_wide"],
   "properties": {
-    "repository": {"type": "string"},
-    "refreshed": {"type": "string", "format": "date"},
-    "commit": {"type": "string"},
+    "repository": {"title": "Repository", "type": "string"},
+    "refreshed": {"title": "Refreshed", "type": "string", "format": "date"},
+    "commit": {"title": "Commit", "type": "string"},
     "areas": {
+      "title": "Areas",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -23,21 +24,24 @@
           "review_focus"
         ],
         "properties": {
-          "area": {"type": "string", "description": "The area's id in the topology."},
-          "risk": {"enum": ["high", "medium", "low"]},
-          "trend": {"enum": ["new", "rising", "steady", "falling"]},
+          "area": {"title": "Area", "type": "string", "description": "The area's id in the topology."},
+          "risk": {"title": "Risk", "enum": ["high", "medium", "low"]},
+          "trend": {"title": "Trend", "enum": ["new", "rising", "steady", "falling"]},
           "review_effort": {
+            "title": "Review effort",
             "enum": ["max", "xhigh", "high"],
             "description": "high risk → max, medium → xhigh, low → high."
           },
-          "about_to_change": {"type": "boolean"},
+          "about_to_change": {"title": "About to change", "type": "boolean"},
           "reasons": {
+            "title": "Reasons",
             "type": "array",
             "items": {"type": "string"},
             "minItems": 1,
             "description": "The signals behind the risk, each with a file or path."
           },
           "review_focus": {
+            "title": "Review focus",
             "type": "array",
             "items": {"type": "string"},
             "maxItems": 3,
@@ -47,6 +51,7 @@
       }
     },
     "repository_wide": {
+      "title": "Repository-wide",
       "type": "array",
       "items": {"type": "string"},
       "description": "Missing static checks and the continuous integration duration trend."
