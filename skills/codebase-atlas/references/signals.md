@@ -1,51 +1,29 @@
 # codebase-atlas signals
 
-What to measure in each area, and how, with the repository's own history and tools. Read this
-before the code-maintainer task, and pass it along. Report every signal per area, using the areas
-from the topology; a signal that spans the repository, such as a missing static check or the
-continuous integration duration, is reported once for the whole repository.
+What to measure, per area from the topology, with the repository's own history and tools. Read
+this before the code-maintainer task, and pass it along. Default window: the last six months.
 
-Default window: the last six months of history.
+## Per area
 
-## Code level
+- Hotspots: files that change often and are complex, ranked by both together, because either
+  alone misleads. Changes from `git log --since=<window> --name-only`; complexity from the
+  project's own check, or size and nesting depth when it has none.
+- Test gaps in hotspots: no matching tests, or low coverage when a coverage report exists.
+- Irreversible side effects (deleting data, schema migrations, payments, access control) with no
+  end-to-end test, even when the code rarely changes.
+- Flaky tests: failed then passed on a rerun in continuous integration, or marked to skip or retry.
+- Aging TODOs and FIXMEs: `git grep`, dated with `git blame`; older than the window is aging.
+- Dead code, duplicated logic and inconsistent error handling (broad catches, swallowed errors),
+  judged by the repository's own conventions and tooling.
+- Lint and type-check warnings and suppression comments from the project's own commands, with
+  their trend over the window.
+- Coupling: files in different areas that keep changing in the same commits, from `git log`.
 
-- Hotspots: files that change often and are complex, ranked by the two together, because either
-  alone misleads. Count the changes per file with `git log --since=<window> --name-only`; measure
-  complexity with the project's own complexity check, or by size and nesting depth when it has none.
-- Test gaps in hotspots: hotspot files with no matching tests, or with low coverage when the
-  project produces a coverage report.
-- Irreversible side effects without end-to-end tests: code that deletes data, migrates schemas,
-  handles payments or changes access control, with no end-to-end test covering it. It counts even
-  when it rarely changes.
-- Flaky tests: tests that failed and then passed on a rerun in the continuous integration history,
-  and tests marked to skip or retry.
-- Aging TODOs and FIXMEs: find them with `git grep`, and date each one with `git blame`; those older
-  than the window count as aging.
-- Dead code (unused functions, files and feature flags), duplicated logic, and inconsistent error
-  handling (broad catches, swallowed errors, one failure handled several ways): judge them with the
-  repository's own conventions and tooling, because what counts as each differs by repository.
-- Lint and type-check warnings: run the project's own lint and type-check commands, and count the
-  warnings and suppression comments, with their trend over the window.
+## Repository-wide
 
-## Static analysis coverage
-
-Whether the checks that stop problems before review exist, not how many warnings they raise. Read
-each from the repository's own configuration and its continuous integration workflows.
-- Type checking: present, run in continuous integration, and at the checker's strictest setting
-  unless the repository records why not.
-- Lint and format: a formatter enforced in continuous integration, and custom lint rules for the
-  repository's own recurring patterns.
-- Dead code: a tool that finds unused exports and unreachable modules, run in continuous
-  integration; prefer the language's own unless it has none.
-
-A missing check is a finding even with no current violation: it is what lets the next one in.
-
-## Coupling
-
-- Coupling between areas that should be independent: files in different areas that keep changing
-  in the same commits, from `git log`. Structure, boundaries and drift come from the topology.
-
-## Delivery
-
-- Build and continuous integration duration trends: compare the median duration over the last four
-  weeks with the four weeks before, from the project's own run history.
+- Static checks that stop problems before review, read from configuration and continuous
+  integration workflows: type checking at the checker's strictest setting unless the repository
+  records why not; a formatter and custom lint rules for recurring patterns; a dead-code check,
+  the language's own when it has one. A missing check counts even with no current violation,
+  because it is what lets the next one in.
+- Continuous integration duration: the median of the last four weeks against the four before.

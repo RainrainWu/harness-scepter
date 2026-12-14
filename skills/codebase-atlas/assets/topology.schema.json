@@ -1,72 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "codebase-atlas topology",
-  "description": "The repository's areas and the edges between them, rendered to topology.md in the atlas folder.",
+  "description": "The repository's areas and the edges between them, rendered to topology.md.",
   "type": "object",
-  "required": [
-    "repository",
-    "refreshed",
-    "commit",
-    "nodes",
-    "edges",
-    "boundary_rules",
-    "drift"
-  ],
+  "required": ["repository", "refreshed", "commit", "nodes", "edges", "boundary_rules", "drift"],
   "properties": {
-    "repository": {
-      "title": "Repository",
-      "type": "string"
-    },
-    "refreshed": {
-      "title": "Refreshed",
-      "type": "string",
-      "format": "date"
-    },
-    "commit": {
-      "title": "Commit",
-      "type": "string",
-      "description": "The commit the map was read from."
-    },
+    "repository": {"type": "string"},
+    "refreshed": {"type": "string", "format": "date"},
+    "commit": {"type": "string"},
     "nodes": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "name",
-          "kind"
-        ],
+        "required": ["id", "name", "kind"],
         "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[a-z0-9-]+$"
-          },
-          "name": {
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "area",
-              "data store",
-              "external service"
-            ]
-          },
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "name": {"type": "string"},
+          "kind": {"enum": ["area", "data store", "external service"]},
           "paths": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Areas only: the globs the area owns."
+            "items": {"type": "string"},
+            "description": "Areas only: the globs it owns."
           },
-          "responsibility": {
-            "type": "string",
-            "description": "Areas only: one line."
-          },
-          "previous_id": {
-            "type": "string",
-            "description": "When the area was renamed or split from another."
-          }
+          "responsibility": {"type": "string", "description": "Areas only: one line."},
+          "previous_id": {"type": "string", "description": "When renamed or split."}
         }
       }
     },
@@ -74,51 +32,28 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "from",
-          "to",
-          "kind",
-          "evidence"
-        ],
+        "required": ["from", "to", "kind", "evidence"],
         "properties": {
-          "from": {
-            "type": "string"
-          },
-          "to": {
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "import",
-              "call",
-              "event",
-              "shared data store",
-              "external service"
-            ]
-          },
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "kind": {"enum": ["import", "call", "event", "shared data store", "external service"]},
           "evidence": {
             "type": "string",
             "description": "A file and line, or a configuration entry."
           },
-          "inferred": {
-            "type": "boolean"
-          }
+          "inferred": {"type": "boolean"}
         }
       }
     },
     "boundary_rules": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "description": "The rule, and whether a checker enforces it in continuous integration or it is only documented."
-      }
+      "items": {"type": "string"},
+      "description": "Each rule, enforced in continuous integration or only documented."
     },
     "drift": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "description": "What differs from the recorded architecture or last week's topology, with evidence."
-      }
+      "items": {"type": "string"},
+      "description": "What differs from the recorded architecture or last week, with evidence."
     }
   },
   "x-render": "# Topology: {{repository}}\n\nRefreshed {{refreshed}} at `{{commit}}`.\n\n```mermaid\nflowchart LR\n{{#nodes}}  {{id}}[\"{{name}} · {{kind}}\"]\n{{/nodes}}{{#edges}}  {{from}} -->|{{kind}}| {{to}}\n{{/edges}}```\n\n## Areas\n\n{{#nodes}}{{#responsibility}}- **{{name}}** (`{{id}}`): {{responsibility}}\n{{/responsibility}}{{/nodes}}\n## Edges\n\n{{#edges}}- `{{from}}` → `{{to}}` ({{kind}}{{#inferred}}, inferred{{/inferred}}): {{evidence}}\n{{/edges}}{{^edges}}- none\n{{/edges}}\n\n## Boundary rules\n\n{{#boundary_rules}}- {{.}}\n{{/boundary_rules}}{{^boundary_rules}}- none\n{{/boundary_rules}}\n\n## Drift\n\n{{#drift}}- {{.}}\n{{/drift}}{{^drift}}- none\n{{/drift}}",
@@ -132,33 +67,12 @@
           "id": "checkout",
           "name": "Checkout",
           "kind": "area",
-          "paths": [
-            "services/checkout/**"
-          ],
+          "paths": ["services/checkout/**"],
           "responsibility": "Takes orders and payments."
         },
-        {
-          "id": "catalog",
-          "name": "Catalog",
-          "kind": "area",
-          "paths": [
-            "services/catalog/**"
-          ],
-          "responsibility": "Serves products and prices."
-        },
-        {
-          "id": "postgres",
-          "name": "PostgreSQL",
-          "kind": "data store"
-        }
+        {"id": "postgres", "name": "PostgreSQL", "kind": "data store"}
       ],
       "edges": [
-        {
-          "from": "checkout",
-          "to": "catalog",
-          "kind": "call",
-          "evidence": "services/checkout/prices.py:12"
-        },
         {
           "from": "checkout",
           "to": "postgres",
@@ -166,9 +80,7 @@
           "evidence": "services/checkout/db.py:5"
         }
       ],
-      "boundary_rules": [
-        "checkout never imports catalog internals: documented only"
-      ],
+      "boundary_rules": ["checkout never imports catalog internals: documented only"],
       "drift": []
     }
   ]

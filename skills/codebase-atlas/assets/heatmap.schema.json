@@ -1,31 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "codebase-atlas heatmap",
-  "description": "The risk of each area and the review effort it earns, written as heatmap.json in the atlas folder.",
+  "description": "Each area's risk and the review effort it earns, written as heatmap.json.",
   "type": "object",
-  "required": [
-    "repository",
-    "refreshed",
-    "commit",
-    "window",
-    "areas",
-    "repository_wide"
-  ],
+  "required": ["repository", "refreshed", "commit", "areas", "repository_wide"],
   "properties": {
-    "repository": {
-      "type": "string"
-    },
-    "refreshed": {
-      "type": "string",
-      "format": "date"
-    },
-    "commit": {
-      "type": "string"
-    },
-    "window": {
-      "type": "string",
-      "description": "The history the signals cover, such as the last six months."
-    },
+    "repository": {"type": "string"},
+    "refreshed": {"type": "string", "format": "date"},
+    "commit": {"type": "string"},
     "areas": {
       "type": "array",
       "minItems": 1,
@@ -37,146 +19,37 @@
           "trend",
           "review_effort",
           "about_to_change",
-          "factors",
-          "hotspots",
+          "reasons",
           "review_focus"
         ],
         "properties": {
-          "area": {
-            "type": "string",
-            "description": "The area's id in the topology."
-          },
-          "risk": {
-            "enum": [
-              "high",
-              "medium",
-              "low"
-            ]
-          },
-          "trend": {
-            "enum": [
-              "new",
-              "rising",
-              "steady",
-              "falling"
-            ]
-          },
+          "area": {"type": "string", "description": "The area's id in the topology."},
+          "risk": {"enum": ["high", "medium", "low"]},
+          "trend": {"enum": ["new", "rising", "steady", "falling"]},
           "review_effort": {
-            "enum": [
-              "max",
-              "xhigh",
-              "high"
-            ],
+            "enum": ["max", "xhigh", "high"],
             "description": "high risk → max, medium → xhigh, low → high."
           },
-          "about_to_change": {
-            "type": "boolean"
-          },
-          "factors": {
-            "type": "object",
-            "required": [
-              "change_frequency",
-              "complexity",
-              "test_gaps",
-              "untested_irreversible_side_effects",
-              "coupling"
-            ],
-            "properties": {
-              "change_frequency": {
-                "enum": [
-                  "high",
-                  "medium",
-                  "low"
-                ]
-              },
-              "complexity": {
-                "enum": [
-                  "high",
-                  "medium",
-                  "low"
-                ]
-              },
-              "test_gaps": {
-                "enum": [
-                  "high",
-                  "medium",
-                  "low"
-                ]
-              },
-              "untested_irreversible_side_effects": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "Paths that delete data, migrate schemas, handle payments or change access control with no end-to-end test."
-              },
-              "coupling": {
-                "enum": [
-                  "high",
-                  "medium",
-                  "low"
-                ]
-              },
-              "other": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "Aging TODOs, flaky tests, warning trends, boundary crossings, cycles."
-              }
-            }
-          },
-          "hotspots": {
+          "about_to_change": {"type": "boolean"},
+          "reasons": {
             "type": "array",
-            "maxItems": 3,
-            "items": {
-              "type": "object",
-              "required": [
-                "file",
-                "changes"
-              ],
-              "properties": {
-                "file": {
-                  "type": "string"
-                },
-                "changes": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "note": {
-                  "type": "string"
-                }
-              }
-            }
+            "items": {"type": "string"},
+            "minItems": 1,
+            "description": "The signals behind the risk, each with a file or path."
           },
           "review_focus": {
             "type": "array",
+            "items": {"type": "string"},
             "maxItems": 3,
-            "items": {
-              "type": "string"
-            }
+            "description": "What a reviewer checks first in this area."
           }
         }
       }
     },
     "repository_wide": {
-      "type": "object",
-      "required": [
-        "static_check_gaps",
-        "ci_duration_trend"
-      ],
-      "properties": {
-        "static_check_gaps": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "ci_duration_trend": {
-          "type": "string",
-          "description": "Median of the last four weeks against the four before."
-        }
-      }
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Missing static checks and the continuous integration duration trend."
     }
   },
   "examples": [
@@ -184,7 +57,6 @@
       "repository": "shop",
       "refreshed": "2026-12-14",
       "commit": "a1b2c3d",
-      "window": "the last six months",
       "areas": [
         {
           "area": "checkout",
@@ -192,33 +64,17 @@
           "trend": "rising",
           "review_effort": "max",
           "about_to_change": true,
-          "factors": {
-            "change_frequency": "high",
-            "complexity": "medium",
-            "test_gaps": "medium",
-            "untested_irreversible_side_effects": [
-              "services/checkout/refund.py"
-            ],
-            "coupling": "low"
-          },
-          "hotspots": [
-            {
-              "file": "services/checkout/cart.py",
-              "changes": 41,
-              "note": "no tests for discounts"
-            }
+          "reasons": [
+            "services/checkout/refund.py deletes data with no end-to-end test",
+            "cart.py: 41 changes, no discount tests"
           ],
-          "review_focus": [
-            "refund path has no end-to-end test"
-          ]
+          "review_focus": ["refund path"]
         }
       ],
-      "repository_wide": {
-        "static_check_gaps": [
-          "no dead-code check in continuous integration"
-        ],
-        "ci_duration_trend": "9 min → 12 min"
-      }
+      "repository_wide": [
+        "no dead-code check in continuous integration",
+        "median build 9 → 12 minutes"
+      ]
     }
   ]
 }
