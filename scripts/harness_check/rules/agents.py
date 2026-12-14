@@ -3,10 +3,10 @@
 import re
 from typing import Iterator
 
-from ..domain.findings import Finding, error
-from ..domain.model import AgentFolder, RepositorySnapshot
-from .policy import AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, BODY_LIMIT
-from .text import line_of, parse_frontmatter
+from harness_check.domain.findings import Finding, error
+from harness_check.domain.model import AgentFolder, RepositorySnapshot
+from harness_check.rules.policy import AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, BODY_LIMIT
+from harness_check.rules.text import line_of, parse_frontmatter
 
 
 def check_agents(snapshot: RepositorySnapshot) -> Iterator[Finding]:

@@ -3,10 +3,10 @@
 from dataclasses import dataclass, replace
 from typing import Callable, Iterable, Optional, Sequence, Tuple
 
-from ..domain.findings import Finding, Severity
-from ..domain.model import RepositorySnapshot
-from ..rules import ALL_RULES
-from .ports import ChangeSource, DenyListSource, RepositorySource
+from harness_check.domain.findings import Finding, Severity
+from harness_check.domain.model import RepositorySnapshot
+from harness_check.rules import ALL_RULES
+from harness_check.application.ports import ChangeSource, DenyListSource, RepositorySource
 
 Rule = Callable[[RepositorySnapshot], Iterable[Finding]]
 

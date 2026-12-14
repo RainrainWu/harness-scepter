@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from ..domain.model import ChangeSet, DenyList, RepositorySnapshot
+from harness_check.domain.model import ChangeSet, DenyList, RepositorySnapshot
 
 
 class RepositorySource(Protocol):

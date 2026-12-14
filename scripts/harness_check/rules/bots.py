@@ -2,9 +2,9 @@
 
 from typing import Iterator
 
-from ..domain.findings import Finding, error
-from ..domain.model import RepositorySnapshot
-from .policy import SOUL_LIMIT, SOUL_SECTIONS
+from harness_check.domain.findings import Finding, error
+from harness_check.domain.model import RepositorySnapshot
+from harness_check.rules.policy import SOUL_LIMIT, SOUL_SECTIONS
 
 
 def check_souls(snapshot: RepositorySnapshot) -> Iterator[Finding]:

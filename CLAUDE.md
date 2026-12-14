@@ -23,7 +23,8 @@ harness-scepter/
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
-│   │                              # never import outer ones, and rules are pure functions
+│   │                              # never import outer ones, rules are pure functions, and
+│   │                              # imports are absolute (harness_check.<layer>.<module>)
 │   └── tests/                     # Unit tests on in-memory snapshots
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/

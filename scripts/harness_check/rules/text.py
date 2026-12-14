@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, Iterator, Tuple
 
-from ..domain.model import TextFile
+from harness_check.domain.model import TextFile
 
 
 @dataclass(frozen=True)

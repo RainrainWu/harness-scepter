@@ -3,9 +3,9 @@
 import re
 from typing import Iterator
 
-from ..domain.findings import Finding, error, warning
-from ..domain.model import DiagramFolder, RepositorySnapshot
-from .text import line_of
+from harness_check.domain.findings import Finding, error, warning
+from harness_check.domain.model import DiagramFolder, RepositorySnapshot
+from harness_check.rules.text import line_of
 
 
 def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:

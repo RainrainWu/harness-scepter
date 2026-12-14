@@ -3,8 +3,8 @@
 from pathlib import Path
 from typing import Callable, Dict, Iterable, Optional
 
-from ..domain.model import (AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder,
-                            TextFile)
+from harness_check.domain.model import (AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot,
+                                        SkillFolder, TextFile)
 
 SCANNED_SUFFIXES = {".md", ".json", ".py", ".sh", ".yml", ".yaml", ".txt"}
 
