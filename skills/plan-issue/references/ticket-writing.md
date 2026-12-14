@@ -46,4 +46,5 @@ layout without the Repository options it would list.
 - Write each ticket so that it can be implemented without reading the others: include the context
   it needs, and link to the design spec for the rest.
 - Point each dependency to the ticket it waits on, by link.
-- Keep secrets, personal data and quoted conversations out of tickets; link to the source instead.
+- Never put secrets, personal data or quoted conversations in a ticket, because tickets are widely
+  visible and keep their history; link to the source instead.

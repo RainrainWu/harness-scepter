@@ -5,10 +5,8 @@ everything the agents returned.
 
 ## Progress, not activity
 
-- Activity is not progress: messages, commits and ticket updates show effort, not outcomes. Report
-  what changed because of the work.
-- Size and complexity matter more than counts. Describe what a piece of work involved, such as a
-  migration, an incident fix or a design, rather than how many items closed.
+- Report what changed because of the work and what it involved (a migration, an incident fix, a
+  design), never activity counts, because messages, commits and closed items misrepresent effort.
 
 ## Numbers with context
 

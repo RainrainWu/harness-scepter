@@ -5,12 +5,10 @@ assigning confidence.
 
 ## Reading signals
 
-- The four golden signals: latency, traffic, errors and saturation. Read the latency of failed
-  requests separately; fast failures can make average latency look better during an outage.
-- The RED method (rate, errors, duration) for request-driven services: start at the user-facing edge
-  and walk down the call chain.
-- The USE method (utilization, saturation, errors) for resources: processors, memory, disks, network,
-  connection pools, thread pools, queues, file handles, quotas and rate limits.
+- Read traffic, errors, latency, utilization and saturation from the user-facing edge down the
+  call chain to each resource: processors, memory, disks, network, connection pools, thread pools,
+  queues, file handles, quotas and rate limits. Read the latency of failed requests separately,
+  because fast failures make average latency look better during an outage.
 - Compare against baselines: the same window on an earlier day or week, the period before the
   change, and a healthy peer (another region, instance, tenant or version).
 - Prefer distributions to averages: percentiles and breakdowns by endpoint, version, region or
@@ -54,4 +52,4 @@ Pitfalls:
 - When access to a source is missing or expired, never substitute cached data, an older reading,
   another source, another environment or a guess. Name the transport you used for each source,
   report what is blocked with the command that restores access, and continue with the live sources.
-- Keep each check to one environment.
+- Never mix environments in one check, because staging data silently dilutes production evidence.

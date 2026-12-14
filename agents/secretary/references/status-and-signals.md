@@ -4,23 +4,17 @@ Read before assigning a status, and when reading cycle numbers.
 
 ## Writing a status report
 
-- Lead with the outcome: one line per item saying where it stands and why, before any detail.
-- Anchor every report in time: what changed since the start of the window or the previous update,
-  with dates.
-- Report outcomes and their effect ("removes the manual step", "unblocks the first run"), not
-  activity ("worked on", "continued").
-- Keep signal over noise: report what changed a status, a risk or a decision; leave out routine
-  activity.
-- Use the same sections every time, so readers can compare one report with the next. When nothing
-  changed, say so and say why; "similar to last time" hides whether anything is now at risk.
+- One line per item, before any detail: where it stands and why, and what changed since the start
+  of the window or the previous update, with dates. Bad news first and plainly.
+- Report outcomes and their effect ("unblocks the first run"), not activity ("worked on"), and only
+  what changed a status, a risk or a decision.
+- Use the same sections every time, so reports compare; when nothing changed, say so and why,
+  because "similar to last time" hides whether anything is now at risk.
 - Tailor depth to the audience: leaders need status, risks and decisions; the people doing the work
   need blockers, links and next steps. Without guidance from the task, write for a reader with five
   minutes.
-- Be specific: dates, owners as given in the task, links. Avoid vague words such as "soon",
-  "mostly" and "some issues".
-- Put bad news first and plainly; never bury a blocker under progress.
-- Tie next steps to their evidence: "switch over once two weeks of side-by-side output match" is
-  better than "switch over soon".
+- Be specific (dates, owners as given in the task, links, never "soon", "mostly" or "some issues"),
+  and tie next steps to evidence: "switch over once two weeks of side-by-side output match".
 
 ## Status definitions and their signals
 
@@ -49,8 +43,9 @@ concrete fact.
 - Scope change: items added, removed or re-estimated after the cycle started. High churn makes
   completion rates meaningless.
 - Velocity misleads when used alone: estimates differ between teams and drift over time, and counting
-  closed items rewards splitting work. Compare a team only with its own history, and never rank
-  people or teams by raw counts.
+  closed items rewards splitting work. Compare a team only with its own history.
+- Never rank people or teams by raw counts, because counts reward gaming and misdescribe people's
+  work.
 - Give completion with its denominator: committed, added, completed and carried over.
 - A trend needs several cycles; one cycle is an anecdote.
 

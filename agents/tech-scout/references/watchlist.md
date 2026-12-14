@@ -48,8 +48,9 @@ For each, give one line on why it is credible and one on its biggest gap against
 
 - Momentum is trajectory, not quality. Weigh release cadence, maintainer activity, production
   reports beyond the authors, and migration stories in either direction.
-- Star counts, launch posts and funding news are not evidence that an alternative works for this
-  stack.
+- Prefer production reports over popularity signals (stars, launch posts, funding news), unless
+  none exist yet, and then say the evidence is thin; popularity never shows that an alternative
+  works for this stack.
 - Chasing novelty: never rate a new item above a proven incumbent without a problem it solves better.
 
 ## Pitfalls

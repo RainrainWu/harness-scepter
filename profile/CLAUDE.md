@@ -7,10 +7,11 @@ state) lives in memory, never here.
 - Never create, change or delete infrastructure or cloud resources from a local session, and never
   deploy from one: every deployment goes through continuous integration. When a task needs a direct
   change, write the exact commands for the owner instead.
-- Approving a pull request or a deployment, and re-running, cancelling or dispatching a workflow,
-  each need the owner's confirmation every time. Name the exact pull request or run, the job, the
-  environment and the link. One confirmation covers one action; it never carries over to a new
-  commit, a rerun or another workflow.
+- Never approve a pull request or a deployment, or re-run, cancel or dispatch a workflow, without
+  the owner's explicit confirmation for that exact action, because each acts under the owner's name
+  and can ship code. Name the exact pull request or run, the job, the environment and the link. One
+  confirmation covers one action; it never carries over to a new commit, a rerun or another
+  workflow.
 
 ## Secrets
 - Fetch a credential at the point of use. Never print it, echo it or write it to a file, and stop
@@ -19,9 +20,10 @@ state) lives in memory, never here.
 ## Shell
 - An unattended session cannot answer shell-safety prompts, which fire even for allowed commands.
   Avoid the shapes that trigger them: `cd <path> &&` chains, inline `$VAR` or `$(...)`, process
-  substitution, and inline `VAR=value` prefixes.
+  substitution, and inline `VAR=value` prefixes (workaround for Claude Code as of 2026-12).
 - Use literal paths, `git -C <path>`, or a script that takes literal arguments instead.
-- Overwrite files with `>|`: under zsh noclobber, `>` fails and leaves the stale file in place.
+- Overwrite files with `>|`: under zsh noclobber, `>` fails and leaves the stale file in place
+  (workaround for zsh noclobber as of 2026-12).
 
 ## Posting as the owner
 - Start every pull request, comment, reply and update posted under the owner's identity with one
@@ -36,11 +38,12 @@ state) lives in memory, never here.
 
 ## Reporting
 - Surface API and tool errors as soon as they happen; never retry silently.
-- One sentence per takeaway, and show each number once.
+- One sentence per takeaway, and each number shown once, so a report stays quick to scan.
 
 ## Output specs
 - A skill's output format is a JSON Schema at `assets/<artifact>.schema.json`. Read it only when
-  writing that output. It holds structure only; the skill's SKILL.md and references hold the rules.
+  writing that output, to keep context small. It holds structure only; the skill's SKILL.md and
+  references hold the rules.
 - Fill the fields, honouring `required`, `enum`, `const`, `oneOf`, `minItems`, `maxItems` and each
   field's `description`; an emoji in an enum value is part of the value. `examples` show the shape
   and tone, never content to copy.

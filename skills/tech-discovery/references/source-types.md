@@ -5,30 +5,24 @@ for screening; tech-scout does the deep evaluation.
 
 ## Papers
 
-- Separate the claims (abstract, conclusion) from the evidence (tables, figures, ablations).
-- Check reproducibility: released code, weights and data; reported variance; independent
-  replications.
-- Note whether the experimental conditions resemble the use case in the technology stack context:
-  data, scale, hardware and budget.
+- Screen by whether the evidence (tables, figures, ablations; released code, weights and data;
+  variance; replications) supports the claims under conditions like the stack's (data, scale,
+  hardware, budget), because only plausible papers should reach tech-scout.
 - Peer-reviewed work outranks a preprint, and a preprint with code outranks one without.
 
 ## Technical articles
 
-- Author credibility: who wrote it, their role, and whether they built or ran what they describe.
-- Vendor bias: whether the author sells the item or a competing product. Discount benchmarks that a
-  vendor runs on its own product.
-- Date: when it was written and which versions it covers; an article about an old version may no
-  longer hold.
-- Prefer articles that link to code, data or primary sources.
+- Prefer authors who built or ran what they describe, and articles linking code, data or primary
+  sources. Discount vendor benchmarks of their own or competing products and articles on versions
+  older than the stack's, because both overstate what will hold for us.
 
 ## Tool announcements
 
-- Maintenance signals: release cadence, number of active maintainers, time to answer issues and
-  security reports, and any archived repository or "maintenance mode" notice.
-- License: the exact license identifier, any restriction on hosted or commercial use, and any recent
-  relicense. For models and datasets, the license of the weights and the data.
-- Adoption: production use beyond the authors and a single flagship user, integrations, and
-  community activity, not star counts alone.
+- Screen for active maintenance (release cadence, active maintainers, answers to issues and
+  security reports, no archived or end-of-maintenance notice); the exact license and any hosted,
+  commercial or recent relicensing terms, including for model weights and data; and production use
+  beyond the authors and one flagship user, never popularity metrics alone, because popularity does
+  not show that a tool will be maintained or fit.
 
 ## Every source
 
