@@ -30,5 +30,7 @@ Shared rules for every bot, appended to each bot's SOUL.
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
 
 ### Changes to harness-scepter
-- Run `python3 scripts/check.py` in harness-scepter on the branch before opening a pull request
-  there, and open it only when the check passes.
+- Before opening a pull request in harness-scepter, run from its root, on the branch,
+  `HARNESS_DENY_LIST=<deny-list file> python3 scripts/check.py --base main` and
+  `python3 -m unittest discover -s scripts/tests -t scripts`; open it only when both pass. Without
+  the deny list the work-content scan is skipped silently; the file's path lives in memory.
