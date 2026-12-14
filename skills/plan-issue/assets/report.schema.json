@@ -35,7 +35,7 @@
             "properties": {
               "title": { "title": "Existing sub-ticket", "type": "string" },
               "link": { "title": "Link", "type": "string", "format": "uri" },
-              "reused": { "const": true },
+              "reused": { "title": "Reused", "const": true },
               "update": { "title": "Update", "type": "string", "description": "What was updated, or \"unchanged\"." }
             }
           }

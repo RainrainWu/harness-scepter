@@ -7,28 +7,26 @@
                "goals_and_non_goals", "proposal", "alternatives_considered", "risks",
                "rollout_and_migration", "open_questions", "related_scope"],
   "properties": {
-    "title": { "title": "Title", "type": "string" },
-    "decision_requested": { "title": "Decision requested", "type": "string",
+    "title": { "type": "string" },
+    "decision_requested": { "type": "string",
                             "description": "The decision, who makes it, and by when." },
-    "audience": { "title": "Audience", "type": "string", "description": "Who the RFC is for." },
-    "design_spec": { "title": "Design spec", "type": "string", "format": "uri" },
-    "context": { "title": "Context", "type": "string",
+    "audience": { "type": "string", "description": "Who the RFC is for." },
+    "design_spec": { "type": "string", "format": "uri" },
+    "context": { "type": "string",
                  "description": "The problem, why now, and the current state." },
     "goals_and_non_goals": {
-      "title": "Goals and non-goals",
       "type": "object",
       "required": ["goals", "non_goals"],
       "properties": {
-        "goals": { "title": "Goals", "type": "array", "items": { "type": "string" },
+        "goals": { "type": "array", "items": { "type": "string" },
                    "description": "What the proposal must achieve." },
-        "non_goals": { "title": "Non-goals", "type": "array", "items": { "type": "string" },
+        "non_goals": { "type": "array", "items": { "type": "string" },
                        "description": "What it deliberately leaves out." }
       }
     },
-    "proposal": { "title": "Proposal", "type": "string",
+    "proposal": { "type": "string",
                   "description": "The recommended design, at the level of detail the audience needs." },
     "alternatives_considered": {
-      "title": "Alternatives considered",
       "type": "array",
       "minItems": 1,
       "description": "Each real option, including doing nothing.",
@@ -42,7 +40,6 @@
       }
     },
     "risks": {
-      "title": "Risks",
       "type": "array",
       "items": {
         "type": "object",
@@ -55,18 +52,16 @@
       }
     },
     "rollout_and_migration": {
-      "title": "Rollout and migration",
       "type": "object",
       "required": ["rollout", "migration", "rollback"],
       "properties": {
-        "rollout": { "title": "Rollout", "type": "string", "description": "How the change ships." },
-        "migration": { "title": "Migration", "type": "string",
+        "rollout": { "type": "string", "description": "How the change ships." },
+        "migration": { "type": "string",
                        "description": "How existing data and users move over." },
-        "rollback": { "title": "Rollback", "type": "string", "description": "How to roll back." }
+        "rollback": { "type": "string", "description": "How to roll back." }
       }
     },
     "open_questions": {
-      "title": "Open questions",
       "type": "array",
       "items": {
         "type": "object",
@@ -79,7 +74,6 @@
       }
     },
     "related_scope": {
-      "title": "Related scope",
       "type": "array",
       "description": "Topics mentioned but not asked for.",
       "items": {

@@ -6,19 +6,16 @@
   "required": ["summary", "atlas", "changes", "heatmap", "decisions"],
   "properties": {
     "summary": {
-      "title": "Summary",
       "type": "string",
       "description": "The riskiest areas and the biggest change, in three lines or fewer."
     },
-    "atlas": {"title": "Atlas", "type": "string", "description": "The folder path."},
+    "atlas": {"type": "string", "description": "The folder path."},
     "changes": {
       "type": "array",
       "items": {"type": "string"},
-      "title": "Changes since last week",
       "description": "🔺 risk up, 🔻 risk down or 🧭 topology change, with the area and why; [\"first atlas\"] on the first run."
     },
     "heatmap": {
-      "title": "Heatmap",
       "type": "array",
       "description": "Highest risk first.",
       "items": {
@@ -35,7 +32,6 @@
     "decisions": {
       "type": "array",
       "items": {"type": "string"},
-      "title": "Decisions that need a human call",
       "description": "The area or drift, why, and the options with their trade-offs."
     }
   },

@@ -7,22 +7,19 @@
                "high_level_architecture_design", "decision_highlights", "milestones",
                "raci_matrix", "related_scope"],
   "properties": {
-    "title": { "title": "Title", "type": "string", "description": "The request's RFC Title." },
-    "decision_requested": { "title": "Decision requested", "type": "string",
+    "title": { "type": "string", "description": "The request's RFC Title." },
+    "decision_requested": { "type": "string",
                             "description": "The decision, who makes it, and by when." },
-    "design_spec": { "title": "Design spec", "type": "string", "format": "uri" },
+    "design_spec": { "type": "string", "format": "uri" },
     "summary": {
-      "title": "Summary",
       "type": "string",
       "description": "How the current system behaves, the pain point, and the expected outcome once the design rolls out; with Scope checked, also what the proposal covers and leaves out. \"none\" when Overview and Scope were left unchecked."
     },
     "high_level_architecture_design": {
-      "title": "High-level Architecture Design",
       "type": "string",
       "description": "The recommended design at the level the audience needs, ideally with a diagram; with Technical Limitations checked, also the constraints it lives with. \"none\" when its sections were left unchecked."
     },
     "decision_highlights": {
-      "title": "Decision Highlights",
       "type": "array",
       "description": "One per key decision; empty when Outstanding Trade-offs & Decisions was left unchecked.",
       "items": {
@@ -49,18 +46,15 @@
       }
     },
     "milestones": {
-      "title": "Milestones",
       "type": "array",
       "description": "The phases of the breakdown, each with its expected timeline where the request gives one.",
       "items": { "type": "string" }
     },
     "raci_matrix": {
-      "title": "RACI Matrix",
       "type": "boolean",
       "description": "True when RACI Matrix was checked: renders the role table with the People column blank. False renders \"none\"."
     },
     "related_scope": {
-      "title": "Related scope",
       "type": "array",
       "description": "Topics mentioned but not asked for.",
       "items": {
@@ -74,7 +68,6 @@
       }
     },
     "references": {
-      "title": "References",
       "type": "object",
       "description": "Present only when References was checked.",
       "required": ["links"],
