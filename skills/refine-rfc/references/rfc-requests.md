@@ -2,7 +2,7 @@
 
 How to read an RFC request written in the team's Linear RFC template (default name: "Agentic RFC
 Template"), how its sections map onto the design document, and how far a draft goes. Read this
-before sending any draft task. A request written without the template is read from its description
+before sending a proposal task. A request written without the template is read from its description
 as before.
 
 | Field | Required | How to use it |
