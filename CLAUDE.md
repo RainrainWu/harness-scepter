@@ -27,7 +27,7 @@ harness-scepter/
 │   └── tests/                     # Unit tests on in-memory snapshots
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
-│   ├── SKILL.md                   # Process, user gates, boundaries only
+│   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
 │   ├── references/                # Criteria, procedures, documentation
 │   └── assets/                    # Output specs: <artifact>.schema.json
 ├── agents/<agent-name>/
@@ -76,8 +76,13 @@ harness-scepter/
   its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of a
   wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
   routine reports, medium for lookups. Continuing an instance keeps the effort it started with.
-- SKILL.md holds only the process, user gates, and boundaries, at most 65
-  lines. Documentation goes in references/ and output specs in assets/. Link
+- SKILL.md holds, in this order: `## Goal` (at most 3 lines: the outcome, for whom, and which
+  error is worse), `## Invariants` ("Never …, because …"), `## Contract` (inputs, output, user
+  gates), `## Process` (only steps whose order matters), `## Heuristics` (at most 5, "Prefer …,
+  unless …"; the rest in references/) and `## References`, at most 65 lines. Skills move to this
+  layout one at a time; check.py applies it to a SKILL.md with `## Goal`, and until a skill moves
+  its SKILL.md holds only the process, user gates and boundaries. Documentation goes in
+  references/ and output specs in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or

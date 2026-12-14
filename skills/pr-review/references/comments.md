@@ -13,8 +13,7 @@ before writing the comments and the pending review.
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
 | nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. |
 
-When a finding fits two labels, use the lower one. A concern without a concrete situation and harm
-is a question. code-maintainer's must-fix findings become concerns.
+A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
 
 ## Format
 

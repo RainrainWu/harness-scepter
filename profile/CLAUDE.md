@@ -57,4 +57,8 @@ state) lives in memory, never here.
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
-- When two rules genuinely contradict, stop and report the conflict instead of silently picking one.
+- In a skill, a higher section wins: Invariants, then Contract, then Process, then Heuristics.
+  Depart from a heuristic only for a reason stated in the output; decide a case no rule covers by
+  the Goal, and say so.
+- When two rules at the same level genuinely contradict, stop and report the conflict instead of
+  silently picking one.
