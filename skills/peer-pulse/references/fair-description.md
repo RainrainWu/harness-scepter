@@ -18,7 +18,3 @@ everything the agents returned.
 
 - Mark every interpretation as an interpretation, and name the facts it rests on.
 - When sources disagree, give both with their links instead of choosing one silently.
-
-## What to leave out
-
-- Never explain a gap in someone's activity; the reason may be private.
