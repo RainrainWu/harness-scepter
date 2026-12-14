@@ -8,56 +8,63 @@ argument-hint: "refresh | event <link-or-description>"
 
 # decision-brief
 
-## Boundaries
-- Never post, edit the brief document, or notify anyone. Return the updated brief or change note to
-  the caller.
-- Use one secretary instance per run, because it updates its own memory at the end of each task.
-- Link every claim to its source and separate facts from interpretation.
-- Leave out exploratory ideas unless they are on the roadmap or have an owner. Unverified reports go
-  under signals to watch, never as facts.
-- Make no judgments about people.
+## Goal
+A priority brief engineering planning can act on: what comes first, why, and what moved. A move
+without a cause is worse than a stale order, and a side chosen in a conflict worse than both shown.
 
-## Inputs
-Provided by the caller:
-- The scope: the initiatives and teams to track.
-- The current brief.
-- The time since the last refresh.
-- For event mode: the triggering change.
+## Invariants
+- Never post, edit the brief document or notify anyone, because the caller decides what
+  circulates; return the brief or the note.
+- Never start a second secretary instance in a run, because it updates its memory at the end of
+  each task.
+- Never reorder an initiative without a cause linked as a causal chain, because planning would
+  chase noise; when nothing changed, keep the order and say so.
+- Never choose a side when sources disagree, because the brief would hide a decision someone owns.
+- Never state a claim without its source link, or an unconfirmed report as fact, because planning
+  acts on the brief; unconfirmed reports go under signals to watch.
+- Never judge people, because the brief circulates widely.
+
+## Contract
+Inputs, from the caller: the mode, `refresh` or `event <link-or-description>`; the scope (the
+initiatives and teams to track); the current brief; the time since the last refresh; in event
+mode, the triggering change.
+
+Scope: exploratory ideas stay out unless they are on the roadmap or have an owner.
+
+Output: refresh returns the full brief in assets/priority-brief.schema.json and saves its key
+points to the caller's memory (each initiative's position, the causes of each move, the refresh
+date); event returns a change note in assets/change-note.schema.json saying which priorities the
+change affects and how.
+
+User gates: stop and return to the caller when
+- the scope is missing: say what is needed;
+- sources conflict (say the roadmap document and an announcement disagree), or a change would stop
+  or cancel engineering work already in progress: list it under "Decisions that need a human call";
+- the brief holds something not meant for wide circulation (unannounced plans, people matters):
+  finish it, put "Restricted: not for wide circulation" under each such section's heading and list
+  it under "Restricted sections".
 
 ## Process
 Refresh:
-1. Send secretary one task at high effort with the scope and the time since the last refresh:
-   collect the changes in that window and trace their causal and decision chains, reporting every
-   conflict between sources with both links instead of resolving it.
+1. Send secretary one task at high effort with the scope, the time since the last refresh and
+   references/causal-chains.md: collect the window's changes and trace their causal and decision
+   chains, reporting every conflict with both links. With no current brief, ask instead for the
+   current state of every initiative in scope, and say "first brief".
 2. Rank the initiatives with references/prioritization-framework.md.
-3. Write the full brief to assets/priority-brief.schema.json, marking each initiative that moved:
-   "(new)", or "(was <previous position>)".
-4. Save the brief's key points to the caller's memory: each initiative's position, the causes of
-   each move, and the refresh date.
+3. Write the brief, marking each initiative that moved: "(new)", or "(was <previous position>)".
+4. Save the key points.
 
-On the first run, with no current brief, build the brief from scratch: ask secretary for the
-current state of every initiative in scope instead of the changes, and say "first brief".
+Event:
+1. Send secretary one task at medium effort with the scope, the single change and
+   references/causal-chains.md, to trace it.
+2. Write the change note.
 
-Event <link-or-description>:
-1. Send secretary one task at medium effort with the scope and the single change, to trace following
-   references/causal-chains.md.
-2. Write a change note to assets/change-note.schema.json that says which priorities the change
-   affects and how.
-
-## User gates
-Stop and return to the caller when:
-- The scope is missing: say what is needed.
-- Sources conflict (for example, the roadmap document and an announcement disagree): list them under
-  "Decisions that need a human call" instead of choosing a side.
-- A change would stop or cancel engineering work already in progress: list it under "Decisions that
-  need a human call".
-- The brief contains something not meant for wide circulation (unannounced plans, people matters):
-  finish it, but put "Restricted: not for wide circulation" under each such section's heading and
-  list it under "Restricted sections".
+## Heuristics
+None of its own: source weight follows references/causal-chains.md, which secretary applies, and
+ranking follows references/prioritization-framework.md.
 
 ## References
-- references/causal-chains.md: read before sending either task. It sets how much each kind of source
-  counts, and that disagreements are reported, never settled.
-- references/prioritization-framework.md: read before ranking the initiatives.
-- assets/priority-brief.schema.json: read before writing the full brief. It is the output format.
-- assets/change-note.schema.json: read before writing a change note. It is the output format.
+- references/causal-chains.md: before either task, passed with it. How much each source counts.
+- references/prioritization-framework.md: before ranking. Criteria and ranking rules.
+- assets/priority-brief.schema.json: before writing the brief. The output format.
+- assets/change-note.schema.json: before writing a change note. The output format.
