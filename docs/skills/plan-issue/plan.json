@@ -61,8 +61,8 @@
       "col": 0,
       "type": "external",
       "label": "/plan-issue",
-      "sublabel": "parent, thresholds",
-      "tag": "plan and issue template names \u00b7 effort high"
+      "sublabel": "parent, template names",
+      "tag": "effort high"
     },
     {
       "id": "recon",
@@ -112,8 +112,8 @@
       "lane": "gates",
       "col": 2,
       "type": "security",
-      "label": "Approval needed",
-      "sublabel": "thresholds \u00b7 blocking",
+      "label": "Draft list approval",
+      "sublabel": "every run \u00b7 blocking questions",
       "tag": "repo not in template \u00b7 wrong repo"
     }
   ],

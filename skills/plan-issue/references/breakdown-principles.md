@@ -12,7 +12,7 @@ architect with it.
 
 ## Size and risk
 
-Rate every ticket on both, so that the confirmation thresholds can be checked:
+Rate every ticket on both, so that the owner can weigh the draft list before it is created:
 - Size: small (under a day), medium (up to a week) or large (longer). Split large tickets.
 - Risk: high when it changes stored data, a shared contract, security or access, or anything hard
   to roll back; medium when it changes behavior users see and has a rollback path; low otherwise.
