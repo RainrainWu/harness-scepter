@@ -25,7 +25,8 @@ Record each decision with:
 - Context: the problem and the constraints at the time.
 - Options considered, including doing nothing.
 - Decision: what was chosen, by whom (a role, or a name as the task or the source gives it), and
-  when.
+  when. Records with "by whom" go in your result, never in memory, because memory keeps no
+  observations about individuals.
 - Rationale: why this option and not the others.
 - Consequences: what follows and what it rules out, the follow-ups and their owners, how success
   will be measured, and when to revisit.
@@ -43,5 +44,5 @@ impact, with the pending decision named.
 - Give every entry its source and an as-of date.
 - Treat the map as a pointer, not the truth: check an entry against the live source before relying
   on it, and when they disagree, trust the source and fix the map.
-- Prune at the end of each task: drop initiatives and sources that have gone quiet, and anything
-  that has been superseded.
+- Prune at the end of each task: drop initiatives and sources that have gone quiet (no activity for
+  two cycles or 30 days), and anything that has been superseded.

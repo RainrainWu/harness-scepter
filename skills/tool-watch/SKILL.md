@@ -30,8 +30,9 @@ Scan (default):
    or license changes: its usual entry per tool, plus current → latest version, change type, and
    end-of-support date.
 2. Sort the results and choose each recommended action with references/classification.md.
-3. When run inside the repository, check the caller's versions against its lock files and report
-   any that differ, so the caller can update its records. Skip this check elsewhere.
+3. When run inside the repository in the working directory, check the caller's versions against its
+   lock files and report any that differ, so the caller can update its records. Skip this check
+   elsewhere.
 4. Write the report to assets/report.schema.json.
 
 Trends:

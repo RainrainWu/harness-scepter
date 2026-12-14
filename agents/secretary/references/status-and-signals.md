@@ -22,8 +22,8 @@ Read before assigning a status, and when reading cycle numbers.
   movement on the critical items, no unresolved blockers, stable scope and dates.
 - At risk: the outcome is in doubt but recoverable with action. Signals: stale tickets (no activity
   in the window), scope churn (items added or re-estimated mid-period), missed cycle commitments,
-  unresolved dependencies, reviews waiting for days, work without an owner, a target date that
-  moved.
+  unresolved dependencies, reviews idle for more than 2 working days, work without an owner, a
+  target date that moved.
 - Blocked: progress cannot continue until something outside the item changes: an unresolved
   dependency, a pending decision, missing access or a failing prerequisite. Name the blocker and who
   or what it waits on.
@@ -47,7 +47,7 @@ concrete fact.
 - Never rank people or teams by raw counts, because counts reward gaming and misdescribe people's
   work.
 - Give completion with its denominator: committed, added, completed and carried over.
-- A trend needs several cycles; one cycle is an anecdote.
+- A trend needs at least 3 cycles; fewer is an anecdote.
 
 Pitfalls:
 - Recency bias: over-weighting the last few days of a longer window.

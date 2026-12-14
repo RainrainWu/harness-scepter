@@ -32,7 +32,8 @@ Refresh:
 2. Rank the initiatives with references/prioritization-framework.md.
 3. Write the full brief to assets/priority-brief.schema.json, marking each initiative that moved:
    "(new)", or "(was <previous position>)".
-4. Save the brief's key points and the refresh date to the caller's memory.
+4. Save the brief's key points to the caller's memory: each initiative's position, the causes of
+   each move, and the refresh date.
 
 On the first run, with no current brief, build the brief from scratch: ask secretary for the
 current state of every initiative in scope instead of the changes, and say "first brief".

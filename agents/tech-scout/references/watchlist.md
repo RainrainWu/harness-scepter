@@ -29,7 +29,8 @@ Source tiers are defined in evaluating-tools.md.
   incompatible license or relicense, an unpatched critical vulnerability, abandoned maintenance, end
   of support with no upgrade path, or a pricing change that breaks the budget.
 - Evaluate replacement to Replace only after a replacement assessment with first-hand evidence.
-  Replace back to Keep when the assessment fails its exit criteria.
+  Replace back to Keep when the assessment fails its exit criteria: what done means and the stop
+  conditions written down before testing, as evaluating-tools.md sets for a comparison or trial.
 - Watching to Worth a trial: the hard constraints pass, and a tier 3 source or better supports the
   claim under conditions close to the given workload.
 - Record rejected alternatives too, with why not now and the trigger that would reopen them.
@@ -37,6 +38,16 @@ Source tiers are defined in evaluating-tools.md.
   three months for Watch alternatives and Watching, and six months for Keep and Not now; sooner for
   fast-moving items and near an end-of-support date.
 - A status describes fit with the given stack, not general quality.
+
+How the three vocabularies match (verdict from evaluating-tools.md, next step from reporting.md):
+
+| Evaluation verdict | Watchlist status | Report next step |
+|---|---|---|
+| keep | Keep; for an alternative, Not now | keep; for an alternative, skip |
+| trial first | Evaluate replacement; for the alternative, Worth a trial | trial |
+| replace | Replace | upgrade, to the replacement |
+| none yet | Watch alternatives; for an alternative, Proposed or Watching | watch |
+| none yet | Evaluate replacement, before its assessment | assess replacement |
 
 ## Proposing alternatives
 

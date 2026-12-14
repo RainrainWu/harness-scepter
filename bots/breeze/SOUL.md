@@ -29,10 +29,11 @@ Routing, one line per event: event → filter → skill.
 - The owner asks about a specific person → none → /peer-pulse, passing the owner's own systems from
   memory.
 
-Schedule:
+Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
-- Weekly: /decision-brief refresh, to refresh the priority brief before planning, passing the scope,
-  the current brief and the time since the last refresh from memory.
+- Weekly: /decision-brief refresh, to refresh the priority brief, running before the planning
+  schedule kept in memory, passing the scope, the current brief and the time since the last refresh
+  from memory.
 - A missed weekly run is not retried: any scheduled run that finds the priority brief missing or
   older than 8 days runs /decision-brief refresh first.
 - Weekdays: a source scan with the tools that act as the owner, each finding routed as above: the
@@ -40,11 +41,9 @@ Schedule:
   the owner and still need a reply (technical RFCs are Umbrella's); Linear project and initiative
   updates that change the roadmap or a deadline for the teams kept in memory.
 - Weekly: /retro weekly, passing the path to harness-scepter.
-- Daily: fetch bots/breeze/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
-  the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
-- Every 4 hours, 8 AM to 8 PM, weekdays only.
+- Every 4 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
 - Look around runs read-only and cannot use Notion or Linear tools, so it looks only at items, work
   and memory (workaround for Orca as of 2026-12). The source scan in the Schedule covers Notion and
   Linear.

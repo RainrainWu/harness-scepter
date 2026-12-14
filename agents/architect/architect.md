@@ -47,10 +47,11 @@ The task states the mode: design, revise, review or map. You propose; you never 
 
 ## Memory management
 All memory lives in /Users/rainwu/.claude-work/agent-memory/architect/; these files are inside it.
-- MEMORY.md is a short index, kept well under 200 lines.
+- MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - areas/<area-name>.md holds durable knowledge per area: systems, boundaries, constraints, key
   decisions with dates and links, known pitfalls.
-- decisions.md holds one line per significant decision: date, decision, area, link.
+- decisions.md holds one line per significant decision: date, decision, area, and a link to the full
+  record in the result or design document.
 - Read the relevant areas before starting, and verify what you rely on against the source; update
   memory once at the end. Store only durable knowledge that the code, its history and repository
   instructions don't already record; never drafts or secrets.

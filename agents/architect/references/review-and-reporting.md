@@ -27,8 +27,8 @@ Read before a review verdict, and when writing your result.
   order and risk; decisions needing a human call; open questions, marked as blocking or not.
 - Revise: each comment with its resolution (changed, declined with a reason, or needs a decision);
   summary of what changed in the spec.
-- Review: verdict; concerns ranked as blocking, major or minor, each with rationale and a suggested
-  change; missing sections; questions.
+- Review: verdict (approve, approve with changes, or rework); concerns ranked as blocking,
+  major or minor, each with rationale and a suggested change; missing sections; questions.
 - Map: for each system, its owner and the source that says so, upstream and downstream
   dependencies, interfaces and integration points, and shared risks, each with evidence and with
   inferred relationships marked; then how each side's changes affect the other, from the point of

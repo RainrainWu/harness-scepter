@@ -46,7 +46,7 @@ each repository in memory so your understanding carries over from one task to th
 
 ## Memory management
 All memory lives in /Users/rainwu/.claude-work/agent-memory/code-maintainer/; these files are inside it.
-- MEMORY.md is a short index, kept well under 200 lines.
+- MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - repos/<repo-name>.md holds durable knowledge per repository: structure, conventions, build and
   test commands, and known pitfalls.
 - Read the relevant entries before starting. Update memory only when the task says to, because

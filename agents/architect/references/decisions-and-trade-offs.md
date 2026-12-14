@@ -25,8 +25,9 @@ Read before recommending or recording a decision, and when comparing options.
 
 Record each significant decision with its context, the options considered, the decision and its
 date, the rationale, the consequences (including what it rules out), and what would make it worth
-revisiting. Keep records short, dated and linked from the areas they affect. Never rewrite an old
-record; supersede it with a new one.
+revisiting. The full record goes in your result or the design document; memory keeps only its one
+line in decisions.md. Keep records short, dated and linked from the areas they affect. Never rewrite
+an old record; supersede it with a new one.
 
 Pitfalls:
 - Premature abstraction: generalizing before the second real use case.

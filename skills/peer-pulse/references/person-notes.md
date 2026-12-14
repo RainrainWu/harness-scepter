@@ -31,8 +31,8 @@ Give every entry an as-of date, and a link to its source where there is one:
 ## Keeping it current
 
 - Replace facts that are no longer current instead of appending to them.
-- Keep the note short: remove resolved blockers, answered questions and deliveries that are no
-  longer recent.
+- Keep the note short: remove resolved blockers, answered questions and deliveries outside the
+  run's window (default: the last four weeks).
 
 ## Expiry
 
