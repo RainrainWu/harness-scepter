@@ -21,9 +21,25 @@ effort: medium
 
 # alpha
 
+## Goal
+A report the caller can act on.
+
+## Invariants
+- Never post anything, because the caller decides.
+
+## Contract
+Inputs: the link.
+
+Output: the report.
+
+User gates: stop when the link is missing.
+
 ## Process
 1. Send worker one task at high effort with the input.
 2. Write the report to assets/report.schema.json.
+
+## Heuristics
+- Prefer the newest source, unless it is unverified.
 
 ## References
 - references/topic.md: read first.
@@ -150,25 +166,8 @@ class SkillRules(unittest.TestCase):
                                                 text.replace('"name": {', '"name": {"title": "Name", '))}
         self.assertEqual(messages(check_skills(replace(snapshot, skills=(replace(skill, assets=fixed),)))), [])
 
-    def test_six_sections_are_checked_once_a_skill_opts_in(self):
-        good = SKILL_MD.replace("# alpha\n", """# alpha
-
-## Goal
-A report the caller can act on.
-
-## Invariants
-- Never post anything, because the caller decides.
-
-## Contract
-Inputs: the link.
-
-Output: the report.
-
-User gates: stop when the link is missing.
-""").replace("## References", """## Heuristics
-- Prefer the newest source, unless it is unverified.
-
-## References""")
+    def test_six_sections(self):
+        good = SKILL_MD
         self.assertEqual(messages(check_skills(with_skill_md(valid_snapshot(), good))), [])
         bad = (good.replace("because the caller decides", "the caller decides")
                    .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source.")
