@@ -31,12 +31,10 @@ def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
 
 
 def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
-    """A SKILL.md that opts into the six sections (it has ## Goal) follows them exactly."""
+    """Every SKILL.md holds the six sections, in order, each in its form."""
     body = parse_frontmatter(skill_md).body
     offset = len(skill_md.lines) - len(body)
     headings = [(number, line[3:].strip()) for number, line in enumerate(body, 1) if line.startswith("## ")]
-    if "Goal" not in [name for _, name in headings]:
-        return
     names = tuple(name for _, name in headings)
     if names != SKILL_SECTIONS:
         yield error(skill_md.path, offset + 1, f"sections must be {', '.join(SKILL_SECTIONS)} in that order; "

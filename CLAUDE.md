@@ -82,20 +82,21 @@ harness-scepter/
   optional `Scope` for what is in or out, `Output` and `User gates`, covering every mode),
   `## Process` (only steps whose order matters; a sub-list per mode), `## Heuristics` (at most 5,
   "Prefer …, unless …"; the rest in references/, or "None of its own:" naming the reference that
-  holds the judgment) and `## References`, at most 65 lines. Skills move to this
-  layout one at a time; check.py applies it to a SKILL.md with `## Goal`, and until a skill moves
-  its SKILL.md holds only the process, user gates and boundaries. Documentation goes in
+  holds the judgment) and `## References`, at most 65 lines. Documentation goes in
   references/ and output specs in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
-- When moving a skill to that layout:
+- What goes where in a skill:
   - An invariant is a rule whose breach harms someone outside the output: a leak, an act under the
-    owner's name, a judgment about a person, an untraced claim. Lift such a `never` out of a
-    reference the skill alone reads; writing-style and decision-table rules stay where they are.
-  - A heuristic is a judgment the skill itself makes, and its exception must already exist in a
-    rule or reference. Never invent an exception to fit the form: a rule without one is a contract
-    or reference rule. Rules a sub-agent applies stay in the reference it is sent.
-  - A reference sent to a sub-agent stays whole, even where it repeats an invariant.
+    owner's name, a judgment about a person, an untraced claim. A `never` of that kind belongs in
+    SKILL.md, not only in a reference; writing-style and decision-table rules stay in references.
+    A "gate" that does not stop the run (draft instead of posting) is an invariant.
+  - A heuristic is a judgment the skill itself makes, with an exception that is a real case, never
+    one invented to fit the form; a rule without an exception is a contract or reference rule.
+  - How a sub-agent does its part (its rules, its order of work) goes in the reference sent to it,
+    not in the skill's step, and that reference stays whole even where it repeats an invariant.
+  - At the line limit, cut detail a reference already holds and fold steps every mode shares,
+    never the Goal or the invariants.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
