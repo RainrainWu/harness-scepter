@@ -198,7 +198,6 @@ class SkillRules(unittest.TestCase):
 
 
 class AgentRules(unittest.TestCase):
-
     def test_wrong_effort_and_memory(self):
         snapshot = valid_snapshot()
         text = AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")
@@ -267,6 +266,11 @@ class WorkHomeRule(unittest.TestCase):
 
     def test_placeholder_in_a_file_installed_unrendered(self):
         shared = TextFile("bots/_shared/collaboration.md", f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n")
+        findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
+        self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
+
+    def test_home_folder_in_a_file_installed_unrendered(self):
+        shared = TextFile("bots/_shared/collaboration.md", "See /Users/someone/.claude-work/CLAUDE.md.\n")
         findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
         self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
 

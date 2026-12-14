@@ -12,7 +12,7 @@ readonly MANAGED_MARKER='.managed-by-install-sh'
 
 repository_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 work_configuration_directory="${HOME}/.claude-work"
-staging_directory="${work_configuration_directory}/.agents-staging"
+staging_directory=""
 
 main() {
   mkdir -p "${work_configuration_directory}"
@@ -38,15 +38,16 @@ create_symlink() {
   echo "${link_path} -> ${target_path}"
 }
 
-# Renders every agent before touching the installed ones, so a failed run leaves them as they were.
+# Renders every agent and runs every check before touching the installed agents, so a failed render
+# or check leaves them as they were.
 install_agents() {
   local agents_directory="$1"
 
   refuse_unmanaged_agents_directory "${agents_directory}"
+  staging_directory="$(mktemp -d "${work_configuration_directory}/.agents-staging.XXXXXX")"
   trap 'rm -rf "${staging_directory}"' EXIT
-  rm -rf "${staging_directory}"
-  mkdir -p "${staging_directory}"
   render_agents_into "${staging_directory}"
+  refuse_to_replace_agents_it_did_not_install "${agents_directory}"
   prepare_agents_directory "${agents_directory}"
   remove_previously_installed_agents "${agents_directory}"
   move_staged_agents_into "${agents_directory}"
@@ -95,7 +96,6 @@ render_agent() {
   if [[ -d "${source_directory}/references" ]]; then
     ln -s "${source_directory}/references" "${target_directory}/references"
   fi
-  echo "${work_configuration_directory}/agents/${name}/${name}.md rendered from ${source_directory}/${name}.md"
 }
 
 # Copies standard input to standard output with every placeholder replaced by the work configuration
@@ -111,6 +111,35 @@ render_home_placeholder() {
       line="${line#*"${HOME_PLACEHOLDER}"}"
     done
     printf '%s%s\n' "${rendered}" "${line}"
+  done
+}
+
+# A user's own agent can share a name with one the repository adds later; it is never replaced.
+refuse_to_replace_agents_it_did_not_install() {
+  local directory="$1"
+  local name
+
+  if [[ -L "${directory}" || ! -d "${directory}" ]]; then
+    return 0
+  fi
+  for name in $(staged_agent_names); do
+    if [[ -e "${directory}/${name}" || -L "${directory}/${name}" ]] \
+      && ! grep -qxF -- "${name}" "${directory}/${MANAGED_MARKER}"; then
+      echo "error: ${directory}/${name} was not installed by this script, and the repository has an agent with that name; move it aside and re-run" >&2
+      exit 1
+    fi
+  done
+}
+
+# Agent names are lowercase letters and hyphens, so a plain word list carries them safely.
+staged_agent_names() {
+  local staged
+
+  for staged in "${staging_directory}"/*/; do
+    staged="${staged%/}"
+    if [[ -d "${staged}" ]]; then
+      basename "${staged}"
+    fi
   done
 }
 
@@ -144,17 +173,12 @@ is_plain_folder_name() {
 
 move_staged_agents_into() {
   local directory="$1"
-  local staged name
+  local name
 
-  for staged in "${staging_directory}"/*/; do
-    staged="${staged%/}"
-    if [[ ! -d "${staged}" ]]; then
-      continue
-    fi
-    name="$(basename "${staged}")"
-    rm -rf "${directory:?}/${name}"
-    mv "${staged}" "${directory}/${name}"
+  for name in $(staged_agent_names); do
+    mv "${staging_directory}/${name}" "${directory}/${name}"
     printf '%s\n' "${name}" >> "${directory}/${MANAGED_MARKER}"
+    echo "${directory}/${name}/${name}.md rendered from ${repository_directory}/agents/${name}/${name}.md"
   done
 }
 
