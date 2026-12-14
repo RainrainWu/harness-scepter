@@ -1,9 +1,6 @@
 # Watchlist
 
 Read for news and trends: setting or changing a status, following alternatives, and proposing them.
-Nothing here describes a particular organization, stack or system; the core tools, their confirmed
-alternatives and the stack always come from the task. The watchlist covers only those core tools
-and alternatives, never every technology in use.
 
 ## Core tool statuses
 
@@ -27,13 +24,13 @@ and alternatives, never every technology in use.
 
 Source tiers are defined in evaluating-tools.md.
 
-
 - Every move cites new evidence and records the date and the reason; time passing is not evidence.
 - Keep to Watch alternatives, or straight to Evaluate replacement, on a blocking finding: an
   incompatible license or relicense, an unpatched critical vulnerability, abandoned maintenance, end
   of support with no upgrade path, or a pricing change that breaks the budget.
 - Evaluate replacement to Replace only after a replacement assessment with first-hand evidence.
-  Replace back to Keep when the assessment fails its exit criteria.
+  Replace back to Keep when the assessment fails its exit criteria: what done means and the stop
+  conditions written down before testing, as evaluating-tools.md sets for a comparison or trial.
 - Watching to Worth a trial: the hard constraints pass, and a tier 3 source or better supports the
   claim under conditions close to the given workload.
 - Record rejected alternatives too, with why not now and the trigger that would reopen them.
@@ -41,6 +38,16 @@ Source tiers are defined in evaluating-tools.md.
   three months for Watch alternatives and Watching, and six months for Keep and Not now; sooner for
   fast-moving items and near an end-of-support date.
 - A status describes fit with the given stack, not general quality.
+
+How the three vocabularies match (verdict from evaluating-tools.md, next step from reporting.md):
+
+| Evaluation verdict | Watchlist status | Report next step |
+|---|---|---|
+| keep | Keep; for an alternative, Not now | keep; for an alternative, skip |
+| trial first | Evaluate replacement; for the alternative, Worth a trial | trial |
+| replace | Replace | upgrade, to the replacement |
+| none yet | Watch alternatives; for an alternative, Proposed or Watching | watch |
+| none yet | Evaluate replacement, before its assessment | assess replacement |
 
 ## Proposing alternatives
 
@@ -52,8 +59,9 @@ For each, give one line on why it is credible and one on its biggest gap against
 
 - Momentum is trajectory, not quality. Weigh release cadence, maintainer activity, production
   reports beyond the authors, and migration stories in either direction.
-- Star counts, launch posts and funding news are not evidence that an alternative works for this
-  stack.
+- Prefer production reports over popularity signals (stars, launch posts, funding news), unless
+  none exist yet, and then say the evidence is thin; popularity never shows that an alternative
+  works for this stack.
 - Chasing novelty: never rate a new item above a proven incumbent without a problem it solves better.
 
 ## Pitfalls

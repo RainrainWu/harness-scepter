@@ -5,16 +5,8 @@ include what it asks for in that task.
 
 ## What to establish for each system
 
-- Owner: the team or person that owns it, and the source that says so, such as an ownership file or
-  a design document.
-- Upstream dependencies: the systems, data and services it depends on.
-- Downstream dependencies: the systems and consumers that depend on it.
-- Interfaces and integration points: the interfaces, events, queues, shared data and schedules
-  through which it connects to the caller's systems.
-- Shared risks: failures, changes or deadlines on one side that would affect the other.
-
-Give evidence for each: a file and line, or a document or ticket link. Mark every relationship that
-was inferred rather than seen.
+Ask for architect's own map output for each system. Its evidence is a file and line, or a document
+or ticket link.
 
 ## How to present it
 

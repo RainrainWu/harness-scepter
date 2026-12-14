@@ -21,11 +21,11 @@ Read when adding or judging tests.
   a golden or snapshot test, and review every snapshot change as a behavior change; never update
   snapshots blindly.
 - Parsers, serializers and pure functions with clear invariants (round trip, idempotence,
-  ordering): use a property-based test with the repository's own library, such as Hypothesis or
-  fast-check. One property replaces many near-identical examples.
-- In review mode, when the repository already has a mutation testing tool configured (such as
-  mutmut, Stryker or PIT), run it on the changed code and report the surviving mutants. Never add
-  one unasked.
+  ordering): prefer a property-based test with the repository's own library, unless it has none.
+  One property replaces many near-identical examples.
+- In review mode, when the repository already has mutation testing configured, run it on the
+  changed code and report the surviving mutants, because they show what the tests miss. Never add
+  it unasked.
 
 ## Running tests
 
@@ -37,7 +37,3 @@ Read when adding or judging tests.
   available in the environment; otherwise list them as skipped, with the reason.
 - For behavior that tests cannot pin down (prompts, ranking, performance), compare against the main
   branch on the same inputs and report the difference.
-
-Pitfalls:
-- Retrying or skipping flaky tests instead of fixing them.
-- Trusting a green build that never exercised the change.

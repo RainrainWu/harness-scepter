@@ -27,12 +27,13 @@ feedback, and when writing your report.
   branch (`git rebase --onto <default branch> <old base>`), or its diff brings back the squashed
   commits. This rewrites history, so do it only when the task allows a force-push.
 - Commit without signing (`git commit --no-gpg-sign`): signing needs an interactive prompt, which a
-  task cannot answer.
+  task cannot answer (workaround for interactive commit signing as of 2026-12).
 
 ## Addressing review feedback
 
-- Read review comments with your server's pull request tools; when that server is unavailable, use
-  the code host's command line, such as `gh`.
+- Read every review comment, including inline threads, because a missed thread is an unanswered
+  comment: use your server's pull request tools, or the code host's command line such as `gh` when
+  that server is unavailable; if neither works, report it as blocked.
 - Address every comment: fix it and point to the commit, or explain the disagreement with evidence.
 - Never resolve or ignore a comment silently.
 - When a comment asks for something outside the change, agree on a follow-up instead of widening the
@@ -50,7 +51,5 @@ A format specified by the task overrides this one.
 
 ## Before reporting
 
-- The cause is fixed, not the symptom, and the change stays within one concern.
-- The checks ran through the project's own commands, and the change was actually exercised; a green
-  build that never ran the change proves nothing.
+- The change was actually exercised; a green build that never ran the change proves nothing.
 - Every edit, deviation from the plan, and anything you could not validate is in the report.

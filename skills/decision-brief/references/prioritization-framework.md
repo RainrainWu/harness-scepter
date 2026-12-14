@@ -4,12 +4,9 @@ How to rank the initiatives. Read this before ranking them.
 
 ## Criteria
 
-Judge every initiative on:
-- Value: the business outcome it serves, and how much of it.
-- Urgency and cost of delay: what is lost for each week it waits, and any fixed date.
-- Strategic fit: how directly it serves the stated strategy and roadmap.
-- Dependencies: what it unblocks, and what it waits on.
-- Confidence: how strong the evidence behind its value and its dates is.
+Judge every initiative on value, urgency and cost of delay (per week, and any fixed date),
+strategic fit, dependencies (what it unblocks and waits on) and confidence in its evidence, because
+the ranking below weighs all five.
 
 ## Ranking
 

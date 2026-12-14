@@ -12,11 +12,9 @@ mode along with it.
 ## Self
 
 The caller's own pull request, before asking for reviewers.
-- Completeness against the linked ticket: every requirement covered, and nothing unrelated added.
-- Tests: new behavior and bug fixes covered, and the checks pass.
-- Readability: names, structure and comments a reviewer can follow without asking.
-- Anything a reviewer would ask about: unexplained choices, missing context in the description,
-  leftover debugging code, unrelated changes.
+- Whatever a reviewer would ask about, so reviewers can approve without a round trip: every ticket
+  requirement covered and nothing unrelated, tests for new behavior and fixes with passing checks,
+  readable names and structure, unexplained choices, missing context, leftover debugging code.
 
 ## Peer
 
@@ -42,7 +40,7 @@ In any mode, when the change touches infrastructure code or workflow definitions
 
 ## Large pull requests
 
-A pull request is large when it changes more than about 400 lines outside generated files and lock
+A pull request is large when it has more than 400 changed lines outside generated files and lock
 files, or mixes several concerns.
 - Review the highest-risk parts first: security, data, shared contracts and migrations.
 - Suggest splitting it, naming the parts that could ship on their own.

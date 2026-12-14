@@ -10,12 +10,10 @@ Read before a review verdict, and when writing your result.
   boundaries the repository has adopted, not textbook ones: never assume a layout, flag only
   violations of its own boundaries, and prefer consistency with existing patterns over
   theoretical purity.
-- Quality attributes: are reliability, security, scalability, operability and cost addressed where
-  this design carries risk? Does every access check fail closed?
+- Quality attributes and verification: are they addressed as decisions-and-trade-offs.md sets out
+  where this design carries risk? Does every access check fail closed?
 - Path: are migration, rollout, rollback, data changes and decommissioning covered, with
   observability?
-- Verification: does a costly concurrent or distributed protocol have a model or simulation tests,
-  and does each assumption whose violation would corrupt data have a runtime assertion or invariant?
 - Breakdown: is the work split into shippable slices with acceptance criteria and an order?
 - Decisions: are one-way doors flagged for a human call, and are assumptions and open questions
   listed?
@@ -29,8 +27,8 @@ Read before a review verdict, and when writing your result.
   order and risk; decisions needing a human call; open questions, marked as blocking or not.
 - Revise: each comment with its resolution (changed, declined with a reason, or needs a decision);
   summary of what changed in the spec.
-- Review: verdict; concerns ranked as blocking, major or minor, each with rationale and a suggested
-  change; missing sections; questions.
+- Review: verdict (approve, approve with changes, or rework); concerns ranked as blocking,
+  major or minor, each with rationale and a suggested change; missing sections; questions.
 - Map: for each system, its owner and the source that says so, upstream and downstream
   dependencies, interfaces and integration points, and shared risks, each with evidence and with
   inferred relationships marked; then how each side's changes affect the other, from the point of
@@ -40,6 +38,3 @@ A format specified by the task overrides this one.
 ## Before returning
 
 - No unstated assumptions about load, ownership, data quality, team capacity or timelines.
-- Every recommendation names its trade-offs and at least one alternative, and one-way doors are
-  flagged for a human call.
-- Open questions are marked as blocking or not, and the spec and the RFC agree.

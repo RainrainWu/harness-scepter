@@ -9,12 +9,17 @@ caller, and the target version.
 - Confirm the working directory is inside a git repository (`git rev-parse --is-inside-work-tree`);
   if it is not, the user gate in SKILL.md applies.
 - Record the current branch (`git branch --show-current`). If it is the default branch, create a
-  working branch for the draft and record its name.
+  working branch for the draft and record its name. Never commit on the default branch or push,
+  because size mode works in the caller's own checkout and the draft stays local.
 
 ## 2. Apply the upgrade
 
-- Change the tool's version in the manifest, and update the lockfile so it resolves the target
-  version.
+- Move every pin together: base image, language version constraint, manifest, lockfile and
+  continuous integration configuration. Add a minimum-version floor so the resolver cannot fall
+  back silently.
+- Confirm the resolved version actually changed in the lockfile, the installed version or the
+  image. A pinned transitive dependency, a cached layer or an unchanged lockfile makes the upgrade
+  a silent no-op.
 - Install, build, and run the project's tests.
 
 ## 3. Collect what broke, grouped by category

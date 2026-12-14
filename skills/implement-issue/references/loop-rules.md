@@ -4,10 +4,8 @@ How the implement and review loop runs. Read this before the first round.
 
 ## Instances
 
-- One implementation instance of code-maintainer, in implement mode at xhigh effort, for the whole
-  run; continue it for every round.
-- A new review instance of code-maintainer, in review mode at xhigh effort, for every round. Never resume or fork
-  the implementation instance for review.
+- The implementation instance runs in implement mode for the whole run; continue it for every
+  round. Each round's new review instance runs in review mode.
 
 ## Before the first round
 
@@ -30,8 +28,9 @@ How the implement and review loop runs. Read this before the first round.
    must-fix items.
 3. Decide: only must-fix items start another round. Should-fix items are fixed only in a round that
    runs anyway; any left when the loop ends go to the report.
-4. If the review instance edited anything, the round does not count: restore the files it lists to
-   the last commit, and start a new review instance.
+4. If the review instance edited anything, the round does not count: restore to the last commit
+   every path `git status` shows changed since it, not only the files the review lists, because
+   unlisted edits otherwise survive silently; then start a new review instance.
 
 Record every round in the loop state file: the round number, the must-fix items, the check results,
 the attempts on each failing check, and the decisions made.

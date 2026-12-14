@@ -5,12 +5,10 @@ assigning confidence.
 
 ## Reading signals
 
-- The four golden signals: latency, traffic, errors and saturation. Read the latency of failed
-  requests separately; fast failures can make average latency look better during an outage.
-- The RED method (rate, errors, duration) for request-driven services: start at the user-facing edge
-  and walk down the call chain.
-- The USE method (utilization, saturation, errors) for resources: processors, memory, disks, network,
-  connection pools, thread pools, queues, file handles, quotas and rate limits.
+- Read traffic, errors, latency, utilization and saturation from the user-facing edge down the
+  call chain to each resource: processors, memory, disks, network, connection pools, thread pools,
+  queues, file handles, quotas and rate limits. Read the latency of failed requests separately,
+  because fast failures make average latency look better during an outage.
 - Compare against baselines: the same window on an earlier day or week, the period before the
   change, and a healthy peer (another region, instance, tenant or version).
 - Prefer distributions to averages: percentiles and breakdowns by endpoint, version, region or
@@ -24,18 +22,19 @@ assigning confidence.
   window returns nothing, say so and offer to widen it; never widen it automatically.
 
 Pitfalls:
-- Trusting the instrument blindly: sampling, missing data and changed queries distort the picture.
 - Treating a long-standing error as new: check its history before blaming it.
 - Calling a record missing before checking whether it was deleted: look for the deletion first.
 
 ## Evidence and confidence
 
+Each hypothesis carries two fields: its state (Confirmed, Likely, Possible or Ruled out) and its
+confidence (high, medium or low).
 - Confirmed: directly observed in a primary source you cite (a log line, trace, metric, commit or
   configuration), and consistent across sources.
 - Likely: fits all the evidence through a named mechanism, but the confirming check has not run.
 - Possible: fits some of the evidence; important checks are missing or some evidence conflicts.
 - Ruled out: contradicted by evidence you cite.
-- Confidence is high only when the mechanism explains the timing, the scope and the unaffected
+- Confidence: high only when the mechanism explains the timing, the scope and the unaffected
   paths and the confirming check has passed; medium when the mechanism fits but is unconfirmed; low
   otherwise.
 - Prefer primary sources to dashboards, summaries and recollection. Record queries and links so
@@ -55,4 +54,4 @@ Pitfalls:
 - When access to a source is missing or expired, never substitute cached data, an older reading,
   another source, another environment or a guess. Name the transport you used for each source,
   report what is blocked with the command that restores access, and continue with the live sources.
-- Keep each check to one environment.
+- Never mix environments in one check, because staging data silently dilutes production evidence.

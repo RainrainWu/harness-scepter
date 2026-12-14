@@ -29,22 +29,20 @@ Pitfalls:
 
 ## Evolutionary change
 
-- Incremental migration: move in steps that each leave the system working, with a way back.
-- The strangler pattern: route traffic through a seam, grow the new path behind it, and retire the
-  old path piece by piece.
+- Migrate in steps that each leave the system working, with a way back: to replace a path, route
+  traffic through a seam, grow the new path behind it, and retire the old one piece by piece.
 - Feature flags: ship dark, release gradually, and remove the flag once the change has settled. Know
   what each flag gates and what it does not.
 - Rollback paths: every step states how to undo it, including its data. Use expand and contract for
   schema and contract changes: add the new form, move readers and writers, then remove the old form.
 - When correctness matters, run old and new side by side and compare their outputs before switching.
 - Decommission in small changes that remove each dependant before its dependency, keeping every
-  merge green. Protect stateful resources before removing them from code, and remove configuration
-  only after the code that reads it.
+  merge green, and remove configuration only after the code that reads it.
+- Never remove a stateful resource from infrastructure code before protecting it, because removing
+  the definition destroys the resource.
 
-Pitfalls:
-- Ignoring migration and rollout: a design without a path from today is not finished.
-- Removal traps: stores destroyed when dropped from code, infrastructure that outlives its
-  definition, queued deploys that recreate it, configuration removed before the code that reads it.
+Pitfall: removal traps: stores destroyed when dropped from code, infrastructure that outlives its
+definition, queued deploys that recreate it, configuration removed before the code that reads it.
 
 ## Decomposition
 

@@ -4,10 +4,9 @@ How to set the tone and depth of the draft for its audience. Read this before wr
 
 ## Both audiences
 
-- Lead with the conclusion: the headline says where the cycle landed and what needs attention.
-- Keep it scannable: one item per line, the status first and the links last.
-- Put bad news first and plainly; never bury a blocker under progress.
-- Be specific: dates and links instead of words such as "soon" or "mostly".
+- Headline where the cycle landed and what needs attention, then one item per line, status first
+  and links last, bad news first and plainly, dates instead of "soon" or "mostly", because readers
+  skim and must not miss a blocker buried under progress.
 
 ## Team audience
 

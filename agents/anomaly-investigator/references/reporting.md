@@ -4,10 +4,12 @@ Read before writing the report.
 
 ## Output format
 
-Classification; impact (scope, start time, affected systems); timeline; evidence links; root-cause
-hypotheses ranked with confidence and how to confirm each; most likely root cause; fix plan split
-into immediate mitigation and permanent fix, each with change scope, risk and validation steps;
-known pattern match, if any; open unknowns. A format specified by the task overrides this one.
+Classification (one of: real incident, known pattern, noise); impact (scope, start time, affected
+systems); timeline; evidence links; root-cause hypotheses ranked, each with its state (Confirmed,
+Likely, Possible or Ruled out), its confidence (high, medium or low) and how to confirm it; most
+likely root cause; fix plan split into immediate mitigation and permanent fix, each with change
+scope, risk and validation steps; known pattern match, if any; open unknowns. A format specified by
+the task overrides this one.
 
 ## Blameless writing and redaction
 
@@ -18,10 +20,3 @@ known pattern match, if any; open unknowns. A format specified by the task overr
   evidence; replace them with placeholders and keep only what supports the finding.
 - Quote the smallest excerpt that supports a claim, and link to the source instead of copying raw
   logs.
-
-## Before concluding
-
-- The most likely cause explains the timing, the scope and the unaffected paths, and its confirming
-  check is named.
-- Runners-up are kept with their status; remaining unknowns are listed, not stretched over.
-- Every claim cites evidence, with confirmed facts kept apart from hypotheses.
