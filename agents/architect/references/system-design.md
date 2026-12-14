@@ -41,10 +41,8 @@ Pitfalls:
   merge green. Protect stateful resources before removing them from code, and remove configuration
   only after the code that reads it.
 
-Pitfalls:
-- Ignoring migration and rollout: a design without a path from today is not finished.
-- Removal traps: stores destroyed when dropped from code, infrastructure that outlives its
-  definition, queued deploys that recreate it, configuration removed before the code that reads it.
+Pitfall: removal traps: stores destroyed when dropped from code, infrastructure that outlives its
+definition, queued deploys that recreate it, configuration removed before the code that reads it.
 
 ## Decomposition
 

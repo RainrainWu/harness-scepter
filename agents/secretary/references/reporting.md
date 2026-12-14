@@ -21,9 +21,3 @@ A format specified by the task overrides this one.
   leaves little trace (mentoring, incident response, design) all change what a number means.
 - Describe the work and its effect, never the person's character, motivation or private life.
 - When a number is needed, give it with its window, its denominator and the comparison it supports.
-
-## Before returning
-
-- Bad news comes first, and every risk names its cause, its ask and what it delays.
-- Each piece of work appears once, with all its links; inferred links and matches are marked.
-- Data gaps are listed, and an unread source is reported as unknown, never as quiet.

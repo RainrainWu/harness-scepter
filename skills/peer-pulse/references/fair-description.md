@@ -15,17 +15,12 @@ everything the agents returned.
 - Show an output rate only with its context: the scope of the work, the cycle commitments, and
   interruptions such as incidents or reviews.
 - Give every number its time window and its denominator, such as completed out of committed.
-- Never rank the person, score them, or compare them with others.
 
 ## Facts and interpretation
 
-- State every fact with a link to its source.
 - Mark every interpretation as an interpretation, and name the facts it rests on.
 - When sources disagree, give both with their links instead of choosing one silently.
 
 ## What to leave out
 
-- Anything that is not about work, even when a source contains it.
-- Private matters, and any inference about them. Never explain a gap in someone's activity; the
-  reason may be private.
-- Secrets and sensitive personal data: redact them.
+- Never explain a gap in someone's activity; the reason may be private.

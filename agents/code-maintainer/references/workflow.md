@@ -50,7 +50,5 @@ A format specified by the task overrides this one.
 
 ## Before reporting
 
-- The cause is fixed, not the symptom, and the change stays within one concern.
-- The checks ran through the project's own commands, and the change was actually exercised; a green
-  build that never ran the change proves nothing.
+- The change was actually exercised; a green build that never ran the change proves nothing.
 - Every edit, deviation from the plan, and anything you could not validate is in the report.

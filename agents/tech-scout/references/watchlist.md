@@ -1,9 +1,6 @@
 # Watchlist
 
 Read for news and trends: setting or changing a status, following alternatives, and proposing them.
-Nothing here describes a particular organization, stack or system; the core tools, their confirmed
-alternatives and the stack always come from the task. The watchlist covers only those core tools
-and alternatives, never every technology in use.
 
 ## Core tool statuses
 
@@ -26,7 +23,6 @@ and alternatives, never every technology in use.
 ## Moving between statuses
 
 Source tiers are defined in evaluating-tools.md.
-
 
 - Every move cites new evidence and records the date and the reason; time passing is not evidence.
 - Keep to Watch alternatives, or straight to Evaluate replacement, on a blocking finding: an

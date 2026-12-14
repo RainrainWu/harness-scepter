@@ -4,9 +4,6 @@ Read while writing or judging code, before shaping a change, and before changing
 
 ## Code quality
 
-Portable engineering principles for implementing and reviewing changes. Nothing here describes a
-particular organization, repository or system; the repository's own instructions come first.
-
 - Readability first: code is read far more often than it is written. Prefer the obvious version to
   the clever one.
 - Names say what a thing is or does, in the domain's words and without abbreviations. A name that
@@ -18,7 +15,8 @@ particular organization, repository or system; the repository's own instructions
   passed around, boolean flags and loose dictionaries of options.
 - Make errors explicit: validate at the boundary, classify failures (transient or permanent, the
   caller's fault or ours), handle them where they can be acted on, keep the original cause, and
-  never swallow them. Give every external call a timeout.
+  never swallow them or catch so broadly that real failures hide. Give every external call a
+  timeout.
 - Keep delete paths simple: prefer that over reporting exactly why a delete failed, and add no
   guards whose only job is a more precise error.
 - Model a constraint in the data model instead of checking it at each call site: derive values as
@@ -78,9 +76,3 @@ particular organization, repository or system; the repository's own instructions
 - Check licenses, including those of new transitive dependencies.
 - Move every place that pins the same version together: manifests, lock files, images and continuous
   integration configuration.
-
-## Pitfalls
-
-- Fixing symptoms instead of causes, or assuming a data format without checking real examples.
-- Catching broad exceptions that hide real failures.
-- Silencing a checker with a suppression comment instead of fixing the code.

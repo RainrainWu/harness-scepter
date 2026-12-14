@@ -37,7 +37,3 @@ Read when adding or judging tests.
   available in the environment; otherwise list them as skipped, with the reason.
 - For behavior that tests cannot pin down (prompts, ranking, performance), compare against the main
   branch on the same inputs and report the difference.
-
-Pitfalls:
-- Retrying or skipping flaky tests instead of fixing them.
-- Trusting a green build that never exercised the change.

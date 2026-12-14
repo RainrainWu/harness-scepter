@@ -23,10 +23,7 @@ An update can be of more than one type; sort it into the most urgent category it
 - Plan: major versions and breaking changes, including deprecations that affect how the stack uses
   the tool, and end-of-life dates more than 90 days away.
 - Watch: other updates worth tracking, such as minor releases.
-- Ignore: patch updates.
-
-Patch-level updates are ignored unless they fix a security issue. A patch that fixes a security
-issue is a security update and goes under act now.
+- Ignore: patch updates, unless they fix a security issue (then act now).
 
 ## From watchlist status to recommended action
 
