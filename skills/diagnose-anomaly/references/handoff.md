@@ -25,5 +25,3 @@ How to write the ticket draft for the permanent fix. Read this before writing th
 ## When the cause is not confirmed
 
 Say so in the summary, and make the confirming check the first acceptance criterion.
-
-The draft is returned in the report; never file it.
