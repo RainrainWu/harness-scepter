@@ -78,14 +78,24 @@ harness-scepter/
   wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
   routine reports, medium for lookups. Continuing an instance keeps the effort it started with.
 - SKILL.md holds, in this order: `## Goal` (at most 3 lines: the outcome, for whom, and which
-  error is worse), `## Invariants` ("Never …, because …"), `## Contract` (inputs, output, user
-  gates), `## Process` (only steps whose order matters), `## Heuristics` (at most 5, "Prefer …,
-  unless …"; the rest in references/) and `## References`, at most 65 lines. Skills move to this
+  error is worse), `## Invariants` ("Never …, because …"), `## Contract` (paragraphs `Inputs`, an
+  optional `Scope` for what is in or out, `Output` and `User gates`, covering every mode),
+  `## Process` (only steps whose order matters; a sub-list per mode), `## Heuristics` (at most 5,
+  "Prefer …, unless …"; the rest in references/, or "None of its own:" naming the reference that
+  holds the judgment) and `## References`, at most 65 lines. Skills move to this
   layout one at a time; check.py applies it to a SKILL.md with `## Goal`, and until a skill moves
   its SKILL.md holds only the process, user gates and boundaries. Documentation goes in
   references/ and output specs in assets/. Link
   every file from SKILL.md with a path relative to the skill root and a note
   on when to read it, keeping links one level deep.
+- When moving a skill to that layout:
+  - An invariant is a rule whose breach harms someone outside the output: a leak, an act under the
+    owner's name, a judgment about a person, an untraced claim. Lift such a `never` out of a
+    reference the skill alone reads; writing-style and decision-table rules stay where they are.
+  - A heuristic is a judgment the skill itself makes, and its exception must already exist in a
+    rule or reference. Never invent an exception to fit the form: a rule without one is a contract
+    or reference rule. Rules a sub-agent applies stay in the reference it is sent.
+  - A reference sent to a sub-agent stays whole, even where it repeats an invariant.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
