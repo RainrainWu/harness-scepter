@@ -15,9 +15,8 @@ How to decide which layer a problem belongs to. Read this before attributing pat
 
 ## Choosing the layer
 
-First ask whether a tool could catch the problem. If one could, propose the tool, in the repository
-where the problem happens, instead of a written rule: rules, skills and prompts hold only what no
-tool can decide. Otherwise, fix the problem in the lowest layer that fully explains it. From lowest
+Rules, skills and prompts hold only what no tool can decide, so SKILL.md's heuristic asks about a
+tool first. Otherwise, fix the problem in the lowest layer that fully explains it. From lowest
 to highest: memory, agent, skill, SOUL. Tool permissions and the owner's process are never changed
 by a proposal; findings there become feedback for the owner.
 

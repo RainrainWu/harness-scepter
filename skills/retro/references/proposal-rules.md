@@ -11,7 +11,7 @@ any proposal.
 - A tool for another repository is a ticket draft for the owner, under "Tool proposals", never a
   diff here: name the repository, the check, and the incidents it would have caught.
 - For anything shared with another bot, name who else is affected.
-- Anything the boundaries forbid becomes feedback for the owner instead.
+- Anything the invariants forbid becomes feedback for the owner instead.
 
 ## Priority
 
@@ -37,9 +37,6 @@ enum, emoji included.
 - One line per field unless a list is needed; two or more links or items go in a list.
 - Carries its retro-log entry, which is added to the bot's retro-log.md once the proposal is
   accepted.
-- Never puts company terms, products, environments or people in a proposal or its retro-log entry,
-  because harness-scepter holds portable behavior only and the deny-list scan fails the pull
-  request.
 - Follows CLAUDE.md: full names and the line limits.
 - A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
   diagram source at docs/skills/<skill-name>/<mode>.json and regenerates the SVG, as
@@ -48,6 +45,6 @@ enum, emoji included.
   pattern. A revert rests on the verification that failed, and counts toward the limit of three
   proposals.
 - When nothing went wrong, propose from what went well or was slow: a workaround worth making a
-  rule, or a step worth removing. Never invent a problem to meet the minimum.
+  rule, or a step worth removing.
 - Flags explicitly any change that would make the bot ask the owner less or review less, even when
   it is allowed.
