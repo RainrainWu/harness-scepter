@@ -76,9 +76,9 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/codebase-health</code></b> — Ranked health findings for a repository, with ticket drafts (<a href="skills/codebase-health/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/codebase-atlas</code></b> — Weekly topology map and risk heatmap of a repository, read by design and review (<a href="skills/codebase-atlas/SKILL.md">SKILL.md</a>)</summary>
 
-<img src="docs/skills/codebase-health/health.svg" alt="codebase-health health flow" width="100%">
+<img src="docs/skills/codebase-atlas/refresh.svg" alt="codebase-atlas refresh flow" width="100%">
 
 </details>
 

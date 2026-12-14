@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codebase-atlas report",
+  "description": "What changed in the atlas this week.",
+  "type": "object",
+  "required": ["summary", "atlas", "changes", "heatmap", "decisions"],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "The riskiest areas and the biggest change, in three lines or fewer."
+    },
+    "atlas": {"title": "Atlas", "type": "string", "description": "The folder path."},
+    "changes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "title": "Changes since last week",
+      "description": "🔺 risk up, 🔻 risk down or 🧭 topology change, with the area and why; [\"first atlas\"] on the first run."
+    },
+    "heatmap": {
+      "title": "Heatmap",
+      "type": "array",
+      "description": "Highest risk first.",
+      "items": {
+        "type": "object",
+        "required": ["area", "risk", "trend", "review_effort"],
+        "properties": {
+          "area": {"type": "string"},
+          "risk": {"enum": ["high", "medium", "low"]},
+          "trend": {"enum": ["new", "rising", "steady", "falling"]},
+          "review_effort": {"enum": ["max", "xhigh", "high"]}
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "title": "Decisions that need a human call",
+      "description": "The area or drift, why, and the options with their trade-offs."
+    }
+  },
+  "x-render": "## Summary\n\n{{summary}}\n\nAtlas: {{atlas}}\n\n## Changes since last week\n\n{{#changes}}- {{.}}\n{{/changes}}\n\n## Heatmap\n\n| Area | Risk | Trend | Review effort |\n|---|---|---|---|\n{{#heatmap}}| {{area}} | {{risk}} | {{trend}} | {{review_effort}} |\n{{/heatmap}}\n\n## Decisions that need a human call\n\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}",
+  "examples": [
+    {
+      "summary": "checkout is high risk and rising: refunds have no end-to-end test.",
+      "atlas": "/Users/rainwu/.claude-work/codebase-maps/shop/",
+      "changes": [
+        "🔺 checkout: medium → high, refund path lost its test",
+        "🧭 new edge checkout → catalog (call)"
+      ],
+      "heatmap": [{"area": "checkout", "risk": "high", "trend": "rising", "review_effort": "max"}],
+      "decisions": []
+    }
+  ]
+}

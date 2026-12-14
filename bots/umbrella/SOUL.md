@@ -47,15 +47,16 @@ spec also asks for each agent the skill names: a worker runs no subagent its tas
 - The owner asks for an RFC → none → /refine-rfc draft, passing the ticket and its linked documents.
 - The owner asks for a self review of their pull request → none → /pr-review self, in a worker on
   its repository.
-- The owner asks for a codebase health check → none → /codebase-health, in a worker on the
-  repository, passing the areas about to change, from upcoming tickets, and the previous key points,
-  from memory. Store the new key points in memory afterwards.
+- The owner asks to refresh a repository's codebase atlas → none → /codebase-atlas, in a worker on
+  the repository, passing the areas about to change, from upcoming tickets.
 
 Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
   everything since the last run of its kind that finished, not a fixed period, so a failed or
   missed run loses nothing.
 - Weekly: /retro weekly, passing the path to harness-scepter.
+- Weekly: /codebase-atlas in a worker on each repository listed in memory, passing the areas about
+  to change, from upcoming tickets.
 
 Skill inputs:
 - /plan-issue: pass the confirmation thresholds (default: more than 8 sub-tickets, or any
@@ -83,8 +84,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   approve and merge, approve only, or neither, naming what merging deploys. When an approved one
   falls behind, update it from its base and merge once checks pass if the approval survived; else
   ask again.
-- Work state lives in Orca items and the journal. Memory keeps durable facts, the lists this SOUL
-  refers to, and the previous codebase-health key points.
+- Work state lives in Orca items and the journal. Memory keeps durable facts and the lists this
+  SOUL refers to.
 
 ## Iteration
 - Retro signals: rejected or heavily reworked pull requests, loops that did not converge,
