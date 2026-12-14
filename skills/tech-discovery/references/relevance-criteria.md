@@ -33,6 +33,3 @@ Rank the remaining items, highest first, and break ties with the next criterion:
    vendor benchmarking its own product lowers it.
 3. Maturity: stable and maintained before experimental.
 4. Cost of trying: the item that is cheaper to evaluate comes first.
-
-When a list has more than 10 items, send batches of 10 in rank order, so the most relevant items
-reach tech-scout first.
