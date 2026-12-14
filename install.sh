@@ -114,20 +114,25 @@ render_home_placeholder() {
   done
 }
 
-# A user's own agent can share a name with one the repository adds later; it is never replaced.
+# A user's own agent can share a name with one the repository adds later, as a folder or as the
+# single <name>.md file that /agents creates; it is never replaced or shadowed.
 refuse_to_replace_agents_it_did_not_install() {
   local directory="$1"
-  local name
+  local name entry
 
   if [[ -L "${directory}" || ! -d "${directory}" ]]; then
     return 0
   fi
   for name in $(staged_agent_names); do
-    if [[ -e "${directory}/${name}" || -L "${directory}/${name}" ]] \
-      && ! grep -qxF -- "${name}" "${directory}/${MANAGED_MARKER}"; then
-      echo "error: ${directory}/${name} was not installed by this script, and the repository has an agent with that name; move it aside and re-run" >&2
-      exit 1
+    if grep -qxF -- "${name}" "${directory}/${MANAGED_MARKER}"; then
+      continue
     fi
+    for entry in "${directory}/${name}" "${directory}/${name}.md"; do
+      if [[ -e "${entry}" || -L "${entry}" ]]; then
+        echo "error: ${entry} was not installed by this script, and the repository has an agent named ${name}; move it aside and re-run" >&2
+        exit 1
+      fi
+    done
   done
 }
 

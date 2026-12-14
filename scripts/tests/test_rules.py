@@ -257,12 +257,15 @@ class WorkContentRule(unittest.TestCase):
 
 
 class WorkHomeRule(unittest.TestCase):
+    MEMORY_LINE = AGENT_MD.split("\n").index(f"All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.") + 1
+
     def test_memory_path_with_a_literal_home_folder(self):
-        text = AGENT_MD.replace(HOME_PLACEHOLDER, "/Users/someone/.claude-work")
-        agent = replace(valid_snapshot().agents[0], definition=TextFile("agents/worker/worker.md", text))
-        findings = list(check_work_home_paths(replace(valid_snapshot(), agents=(agent,))))
-        memory_line = AGENT_MD.split("\n").index(f"All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.") + 1
-        self.assertIn(("agents/worker/worker.md", memory_line), [(f.path, f.line) for f in findings])
+        findings = self.findings_for_agent_memory_written_as("/Users/someone/.claude-work")
+        self.assertEqual([(f.path, f.line) for f in findings], [("agents/worker/worker.md", self.MEMORY_LINE)])
+
+    def test_memory_path_with_a_mistyped_placeholder(self):
+        findings = self.findings_for_agent_memory_written_as("{{CLAUDE_WROK_HOME}}")
+        self.assertEqual([(f.path, f.line) for f in findings], [("agents/worker/worker.md", self.MEMORY_LINE)])
 
     def test_placeholder_in_a_file_installed_unrendered(self):
         shared = TextFile("bots/_shared/collaboration.md", f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n")
@@ -270,14 +273,19 @@ class WorkHomeRule(unittest.TestCase):
         self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
 
     def test_home_folder_in_a_file_installed_unrendered(self):
-        shared = TextFile("bots/_shared/collaboration.md", "See /Users/someone/.claude-work/CLAUDE.md.\n")
+        shared = TextFile("bots/_shared/collaboration.md", "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n")
         findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
         self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
 
     def test_installer_that_does_not_render_the_placeholder(self):
-        installer = TextFile("install.sh", "readonly HOME_PLACEHOLDER='{{OTHER_NAME}}'\n")
+        installer = TextFile("install.sh", "#!/usr/bin/env bash\nreadonly HOME_PLACEHOLDER='{{OTHER_NAME}}'\n")
         findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(installer,))))
-        self.assertEqual([f.path for f in findings], ["install.sh"])
+        self.assertEqual([(f.path, f.line) for f in findings], [("install.sh", 2)])
+
+    def findings_for_agent_memory_written_as(self, home):
+        text = AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory")
+        agent = replace(valid_snapshot().agents[0], definition=TextFile("agents/worker/worker.md", text))
+        return list(check_work_home_paths(replace(valid_snapshot(), agents=(agent,))))
 
 
 class Service(unittest.TestCase):
