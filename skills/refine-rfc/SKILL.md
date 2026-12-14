@@ -17,9 +17,9 @@ argument-hint: "draft <requirements-link> [proposal | comparison] | revise <rfc-
 
 ## Inputs
 Provided by the caller:
-- draft: the requirements (ticket, parent ticket, or an RFC request in the team's RFC template),
-  constraints, audience, related documents, optionally the organization's RFC template, and
-  optionally the branch, proposal or comparison; without one, pick it with references/comparisons.md.
+- draft: the requirements (ticket, parent ticket, or a request in the team's RFC or scout
+  template), constraints, audience, related documents, optionally the organization's template and
+  the branch, proposal or comparison; without one, pick it with references/comparisons.md.
 - revise: the RFC link and, if separate, the design spec link.
 - review: the document link and an optional focus.
 
@@ -33,8 +33,9 @@ Draft <requirements-link> proposal:
 
 Draft <requirements-link> comparison:
 1. Frame the decision, the candidates and the criteria with references/comparisons.md.
-2. Send tech-scout one task at high effort with the candidates and the constraints, asking for the
-   evidence references/comparisons.md lists, analysis only, with no draft change.
+2. Send tech-scout one task at high effort with the candidates, checked aspects and constraints:
+   shortlist at most three when fewer than two are named, then gather the evidence
+   references/comparisons.md lists, analysis only, with no draft change.
 3. Send architect one task at max effort in design mode with the requirements, the framing and the
    evidence, to judge fit, cost and migration for every candidate and recommend one.
 4. Write the comparison to assets/comparison.schema.json and return it with the Related scope.
@@ -54,8 +55,8 @@ Review <doc-link>:
 
 ## User gates
 Stop and return to the caller when:
-- Required inputs are missing or the document is inaccessible: say what is needed. A comparison
-  with fewer than two candidates is missing input.
+- Required inputs are missing or the document is inaccessible: say what is needed. So is a
+  comparison left with fewer than two candidates, or a scout request with no aspect checked.
 - architect reports a blocking open question: return the questions before drafting further.
 - Comments conflict, or one needs a product or value decision: list them under "Decisions that
   need a human call" and revise everything else.
@@ -64,9 +65,8 @@ Stop and return to the caller when:
 
 ## References
 - references/rfc-requests.md: before any proposal task. Template fields, precedence, draft scope.
-- references/comparisons.md: before picking the draft branch and before each comparison step.
+- references/comparisons.md: before picking the draft branch and each comparison step.
 - references/comment-resolution.md: before the revise task, and again before the reply drafts.
-- assets/design-document.schema.json, assets/rfc.schema.json: pass the one the proposal uses to
-  architect; it is the RFC's layout.
+- assets/design-document.schema.json, assets/rfc.schema.json: the proposal's layout, for architect.
 - assets/comparison.schema.json, assets/revision.schema.json, assets/review.schema.json: before
   writing a comparison, the revise output or the review output.

@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/refine-rfc draft",
-      "sublabel": "comparison branch",
+      "sublabel": "comparison branch · scout request",
       "tag": "effort medium"
     },
     {
@@ -70,7 +70,7 @@
       "col": 1,
       "type": "backend",
       "label": "Frame the decision",
-      "sublabel": "candidates · criteria",
+      "sublabel": "candidates · checked aspects",
       "tag": "comparisons.md · baseline"
     },
     {
@@ -79,8 +79,8 @@
       "col": 2,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "evidence only · high",
-      "tag": "per candidate, dated"
+      "sublabel": "shortlist + evidence · high",
+      "tag": "per candidate and aspect, dated"
     },
     {
       "id": "arch",
@@ -98,7 +98,7 @@
       "type": "backend",
       "label": "Write the comparison",
       "sublabel": "comparison.schema.json",
-      "tag": "Related scope listed"
+      "tag": "comparison template headings"
     },
     {
       "id": "out",
@@ -106,7 +106,7 @@
       "col": 5,
       "type": "external",
       "label": "Comparison",
-      "sublabel": "matrix · recommendation"
+      "sublabel": "verdict · table · pros & cons"
     },
     {
       "id": "missing",
@@ -114,7 +114,7 @@
       "col": 0,
       "type": "security",
       "label": "Inputs missing",
-      "sublabel": "fewer than two candidates"
+      "sublabel": "no aspect checked"
     },
     {
       "id": "question",
@@ -123,6 +123,14 @@
       "type": "security",
       "label": "Blocking question",
       "sublabel": "return the questions"
+    },
+    {
+      "id": "few",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Too few candidates",
+      "sublabel": "fewer than two after shortlist"
     }
   ],
   "edges": [
@@ -160,6 +168,12 @@
     {
       "from": "invoke",
       "to": "missing",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "scout",
+      "to": "few",
       "variant": "security",
       "role": "error"
     }

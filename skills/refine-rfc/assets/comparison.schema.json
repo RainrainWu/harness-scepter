@@ -1,18 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "refine-rfc comparison",
-  "description": "A comparison of alternative tools or approaches, ending in a recommendation.",
+  "description": "A comparison of alternative tools or approaches, following the team's solution comparison document template.",
   "type": "object",
   "required": [
     "title",
     "decision_requested",
     "summary",
     "candidates",
-    "criteria",
+    "verdict",
+    "usage_level",
     "scored_candidates",
-    "matrix",
-    "candidate_notes",
-    "recommendation",
+    "comparison_table",
+    "pros_and_cons_highlights",
+    "questions_for_requester",
     "decisions",
     "related_scope"
   ],
@@ -32,11 +33,21 @@
         "⛔ fails",
         "❔ unknown"
       ]
+    },
+    "aspect": {
+      "enum": [
+        "Utilities",
+        "Synergy",
+        "Security",
+        "Supports",
+        "Cost"
+      ]
     }
   },
   "properties": {
     "title": {
-      "type": "string"
+      "type": "string",
+      "description": "The request's Scout Topic."
     },
     "decision_requested": {
       "type": "string",
@@ -44,7 +55,7 @@
     },
     "summary": {
       "type": "string",
-      "description": "The decision, the candidates and the recommendation, in three lines or fewer."
+      "description": "With Overview checked: the current architecture, the missing part, and the preferred state once a solution is in place. Otherwise the decision and the candidates in two lines."
     },
     "candidates": {
       "type": "array",
@@ -64,9 +75,11 @@
             "enum": [
               "baseline",
               "candidate",
+              "proposed",
               "disqualified",
               "ruled out"
-            ]
+            ],
+            "description": "proposed: shortlisted by tech-scout, not named in the request."
           },
           "reason": {
             "type": "string",
@@ -75,133 +88,13 @@
         }
       }
     },
-    "criteria": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "name",
-          "kind"
-        ],
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "hard requirement",
-              "weighted"
-            ]
-          },
-          "weight": {
-            "$ref": "#/$defs/weight"
-          },
-          "assumed": {
-            "type": "boolean",
-            "description": "True when the weight was proposed, not given."
-          }
-        }
-      }
-    },
-    "scored_candidates": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "string"
-      },
-      "description": "The candidates that were scored, in the matrix's column order."
-    },
-    "matrix": {
-      "type": "array",
-      "description": "One row per criterion, one cell per scored candidate, in scored_candidates order.",
-      "items": {
-        "type": "object",
-        "required": [
-          "criterion",
-          "cells"
-        ],
-        "properties": {
-          "criterion": {
-            "type": "string"
-          },
-          "cells": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "candidate",
-                "rating",
-                "evidence"
-              ],
-              "properties": {
-                "rating": {
-                  "$ref": "#/$defs/rating"
-                },
-                "evidence": {
-                  "type": "string",
-                  "description": "A short fact with its source, or \"assumption\"."
-                },
-                "candidate": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "candidate_notes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "name",
-          "strengths",
-          "weaknesses",
-          "cost",
-          "migration"
-        ],
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "strengths": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "weaknesses": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "cost": {
-            "type": "string",
-            "description": "Licenses, infrastructure and operating effort, as ranges."
-          },
-          "migration": {
-            "type": "string",
-            "description": "Effort, reversibility and lock-in."
-          },
-          "sources": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "description": "Link, with the date read."
-            }
-          }
-        }
-      }
-    },
-    "recommendation": {
+    "verdict": {
       "type": "object",
       "required": [
         "choice",
         "confidence",
-        "deciding_criteria",
+        "reasons",
+        "trade_offs",
         "would_change_if",
         "unconfirmed"
       ],
@@ -211,18 +104,22 @@
           "description": "A candidate, keeping the current state, or a proof of concept first."
         },
         "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ]
+          "$ref": "#/$defs/weight"
         },
-        "deciding_criteria": {
+        "reasons": {
           "type": "array",
           "minItems": 1,
+          "maxItems": 3,
           "items": {
             "type": "string"
           }
+        },
+        "trade_offs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What the choice accepts."
         },
         "would_change_if": {
           "type": "array",
@@ -262,6 +159,137 @@
         }
       }
     },
+    "usage_level": {
+      "type": "string",
+      "description": "The usage level every cost row assumes, marked \"(assumed)\" when proposed; \"none\" when Cost was left unchecked."
+    },
+    "scored_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "The candidates that were scored, in the table's column order."
+    },
+    "comparison_table": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One row per criterion, grouped by checked aspect in template order; one cell per scored candidate, in scored_candidates order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "aspect",
+          "criterion",
+          "kind",
+          "cells"
+        ],
+        "properties": {
+          "aspect": {
+            "$ref": "#/$defs/aspect"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "hard requirement",
+              "weighted"
+            ]
+          },
+          "weight": {
+            "$ref": "#/$defs/weight"
+          },
+          "assumed": {
+            "type": "boolean",
+            "description": "True when the weight was proposed, not given."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate",
+                "rating",
+                "evidence"
+              ],
+              "properties": {
+                "candidate": {
+                  "type": "string"
+                },
+                "rating": {
+                  "$ref": "#/$defs/rating"
+                },
+                "evidence": {
+                  "type": "string",
+                  "description": "A short fact with its source and the date read, or \"assumption\"."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pros_and_cons_highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "heading",
+          "context",
+          "options",
+          "impact"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string",
+            "description": "The aspect or difference zoomed in on."
+          },
+          "context": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate",
+                "pros",
+                "cons"
+              ],
+              "properties": {
+                "candidate": {
+                  "type": "string"
+                },
+                "pros": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "impact": {
+            "type": "string",
+            "description": "What adopting each means going forward: migration, reversibility, lock-in."
+          }
+        }
+      }
+    },
+    "questions_for_requester": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Facts only the requester can supply, such as an existing support contract."
+    },
     "decisions": {
       "type": "array",
       "items": {
@@ -277,12 +305,12 @@
       }
     }
   },
-  "x-render": "Title: {{title}}\nDecision requested: {{decision_requested}}\n\n## Summary\n\n{{summary}}\n\n## Candidates\n\n{{#candidates}}- **{{name}}** ({{status}}){{#reason}}: {{reason}}{{/reason}}\n{{/candidates}}\n\n## Criteria\n\n{{#criteria}}- {{name}}: {{kind}}{{#weight}}, weight {{weight}}{{/weight}}{{#assumed}} (assumed){{/assumed}}\n{{/criteria}}\n\n## Comparison matrix\n\n| Criterion |{{#scored_candidates}} {{.}} |{{/scored_candidates}}\n|---|{{#scored_candidates}}---|{{/scored_candidates}}\n{{#matrix}}| {{criterion}} |{{#cells}} {{rating}} |{{/cells}}\n{{/matrix}}\n\n### Evidence\n\n{{#matrix}}- **{{criterion}}**\n{{#cells}}  - {{candidate}}: {{evidence}}\n{{/cells}}{{/matrix}}\n\n## Candidates in detail\n\n{{#candidate_notes}}### {{name}}\n\n- Strengths:\n{{#strengths}}  - {{.}}\n{{/strengths}}- Weaknesses:\n{{#weaknesses}}  - {{.}}\n{{/weaknesses}}- Cost: {{cost}}\n- Migration: {{migration}}\n{{#sources}}- Source: {{.}}\n{{/sources}}{{! end of candidate }}\n\n{{/candidate_notes}}## Recommendation\n\n**{{recommendation.choice}}**, confidence {{recommendation.confidence}}.\n\n- Decided by:\n{{#recommendation.deciding_criteria}}  - {{.}}\n{{/recommendation.deciding_criteria}}- Would change if:\n{{#recommendation.would_change_if}}  - {{.}}\n{{/recommendation.would_change_if}}{{^recommendation.would_change_if}}  - none\n{{/recommendation.would_change_if}}- Unconfirmed:\n{{#recommendation.unconfirmed}}  - {{.}}\n{{/recommendation.unconfirmed}}{{^recommendation.unconfirmed}}  - none\n{{/recommendation.unconfirmed}}{{#recommendation.proof_of_concept}}- Proof of concept: {{question}}, within {{time_box}}\n{{#success_criteria}}  - Success: {{.}}\n{{/success_criteria}}{{/recommendation.proof_of_concept}}\n\n## Decisions that need a human call\n\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}\n\n## Related scope\n\n{{#related_scope}}- {{.}}\n{{/related_scope}}{{^related_scope}}- none\n{{/related_scope}}",
+  "x-render": "Title: {{title}}\nDecision requested: {{decision_requested}}\n\n## Summary\n\n{{summary}}\n\n{{#candidates}}- **{{name}}** ({{status}}){{#reason}}: {{reason}}{{/reason}}\n{{/candidates}}\n\n## Verdict\n\n**{{verdict.choice}}**, confidence {{verdict.confidence}}.\n\n- Why:\n{{#verdict.reasons}}  - {{.}}\n{{/verdict.reasons}}- Trade-offs:\n{{#verdict.trade_offs}}  - {{.}}\n{{/verdict.trade_offs}}{{^verdict.trade_offs}}  - none\n{{/verdict.trade_offs}}- Would change if:\n{{#verdict.would_change_if}}  - {{.}}\n{{/verdict.would_change_if}}{{^verdict.would_change_if}}  - none\n{{/verdict.would_change_if}}- Unconfirmed:\n{{#verdict.unconfirmed}}  - {{.}}\n{{/verdict.unconfirmed}}{{^verdict.unconfirmed}}  - none\n{{/verdict.unconfirmed}}{{#verdict.proof_of_concept}}- Proof of concept: {{question}}, within {{time_box}}\n{{#success_criteria}}  - Success: {{.}}\n{{/success_criteria}}{{/verdict.proof_of_concept}}\n## Comparison Table\n\nCost assumes: {{usage_level}}\n\n| Aspect | Criterion |{{#scored_candidates}} {{.}} |{{/scored_candidates}}\n|---|---|{{#scored_candidates}}---|{{/scored_candidates}}\n{{#comparison_table}}| {{aspect}} | {{criterion}} ({{kind}}{{#weight}}, {{weight}}{{/weight}}{{#assumed}}, assumed{{/assumed}}) |{{#cells}} {{rating}} |{{/cells}}\n{{/comparison_table}}\n\n### Evidence\n\n{{#comparison_table}}- **{{criterion}}**\n{{#cells}}  - {{candidate}}: {{evidence}}\n{{/cells}}{{/comparison_table}}\n## Pros & Cons Highlights\n\n{{#pros_and_cons_highlights}}### {{heading}}\n\n{{context}}\n\n{{#options}}- **{{candidate}}**\n{{#pros}}  - ➕ {{.}}\n{{/pros}}{{#cons}}  - ➖ {{.}}\n{{/cons}}{{/options}}\nImpact: {{impact}}\n\n{{/pros_and_cons_highlights}}{{^pros_and_cons_highlights}}none\n\n{{/pros_and_cons_highlights}}## Questions for the requester\n\n{{#questions_for_requester}}- {{.}}\n{{/questions_for_requester}}{{^questions_for_requester}}- none\n{{/questions_for_requester}}\n\n## Decisions that need a human call\n\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}\n\n## Related scope\n\n{{#related_scope}}- {{.}}\n{{/related_scope}}{{^related_scope}}- none\n{{/related_scope}}",
   "examples": [
     {
-      "title": "Choose a job queue",
+      "title": "Background job queue",
       "decision_requested": "Which queue backs background jobs, by the next planning cycle.",
-      "summary": "Comparing the current cron jobs with two queues; recommending queue A.",
+      "summary": "Jobs run as cron scripts with no retries; failed runs are found by hand. We need retries with backoff and visibility into failures, ideally as a managed service.",
       "candidates": [
         {
           "name": "Current cron jobs",
@@ -298,66 +326,96 @@
           "reason": "no retries with backoff"
         }
       ],
-      "criteria": [
-        {
-          "name": "Retries with backoff",
-          "kind": "hard requirement"
-        },
-        {
-          "name": "Operating effort",
-          "kind": "weighted",
-          "weight": "high",
-          "assumed": true
-        }
-      ],
-      "scored_candidates": [
-        "Current cron jobs",
-        "Queue A 3.2"
-      ],
-      "matrix": [
-        {
-          "criterion": "Operating effort",
-          "cells": [
-            {
-              "candidate": "Current cron jobs",
-              "rating": "🟡 adequate",
-              "evidence": "no new service"
-            },
-            {
-              "candidate": "Queue A 3.2",
-              "rating": "✅ strong",
-              "evidence": "managed offering, docs read 2026-12-12"
-            }
-          ]
-        }
-      ],
-      "candidate_notes": [
-        {
-          "name": "Queue A 3.2",
-          "strengths": [
-            "retries built in"
-          ],
-          "weaknesses": [
-            "new dependency"
-          ],
-          "cost": "low",
-          "migration": "two weeks, reversible",
-          "sources": [
-            "https://example.com/docs (read 2026-12-12)"
-          ]
-        }
-      ],
-      "recommendation": {
+      "verdict": {
         "choice": "Queue A 3.2",
         "confidence": "medium",
-        "deciding_criteria": [
-          "Operating effort"
+        "reasons": [
+          "Retries and a failure dashboard built in",
+          "Managed, so no new service to run"
+        ],
+        "trade_offs": [
+          "A new vendor dependency"
         ],
         "would_change_if": [
           "pricing doubles"
         ],
-        "unconfirmed": []
+        "unconfirmed": [
+          "regional availability"
+        ]
       },
+      "usage_level": "100,000 jobs a day (assumed)",
+      "scored_candidates": [
+        "Current cron jobs",
+        "Queue A 3.2"
+      ],
+      "comparison_table": [
+        {
+          "aspect": "Utilities",
+          "criterion": "Retries with backoff",
+          "kind": "hard requirement",
+          "cells": [
+            {
+              "candidate": "Current cron jobs",
+              "rating": "⛔ fails",
+              "evidence": "no retry logic in the scripts"
+            },
+            {
+              "candidate": "Queue A 3.2",
+              "rating": "✅ strong",
+              "evidence": "docs, read 2026-12-12"
+            }
+          ]
+        },
+        {
+          "aspect": "Cost",
+          "criterion": "Monthly cost",
+          "kind": "weighted",
+          "weight": "medium",
+          "assumed": true,
+          "cells": [
+            {
+              "candidate": "Current cron jobs",
+              "rating": "✅ strong",
+              "evidence": "existing hosts"
+            },
+            {
+              "candidate": "Queue A 3.2",
+              "rating": "🟡 adequate",
+              "evidence": "pricing page, read 2026-12-12"
+            }
+          ]
+        }
+      ],
+      "pros_and_cons_highlights": [
+        {
+          "heading": "Operating effort",
+          "context": "Nobody owns the cron hosts today.",
+          "options": [
+            {
+              "candidate": "Current cron jobs",
+              "pros": [
+                "no change"
+              ],
+              "cons": [
+                "failures found by hand"
+              ]
+            },
+            {
+              "candidate": "Queue A 3.2",
+              "pros": [
+                "managed"
+              ],
+              "cons": [
+                "vendor lock-in on its job format"
+              ]
+            }
+          ],
+          "impact": "Moving back from Queue A means rewriting job definitions; two weeks."
+        }
+      ],
+      "questions_for_requester": [
+        "Is there an existing support contract with the Queue A vendor?"
+      ],
       "decisions": [],
       "related_scope": [
         "Dead-letter handling: relates to retries; adds alerting"
