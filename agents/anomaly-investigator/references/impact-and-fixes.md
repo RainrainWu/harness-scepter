@@ -14,8 +14,9 @@ Read when sizing the impact, and before writing the fix plan.
 
 ## Mitigation versus permanent fix
 
-- A mitigation restores service quickly and reversibly: a rollback, disabling a feature flag,
-  failing over, shedding load, scaling, pausing a consumer. It does not have to explain the cause.
+- A mitigation, planned first, is the smallest safe step that restores service quickly and
+  reversibly: a rollback, disabling a feature flag, failing over, shedding load, scaling, pausing a
+  consumer. It does not have to explain the cause.
 - The permanent fix removes the cause and the conditions that let it do harm, and adds the
   detection that would have caught it sooner: name the assertion, invariant or trace that would have
   fired at the onset, where it runs, and the alert that would have reached someone.

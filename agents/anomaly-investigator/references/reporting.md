@@ -18,10 +18,3 @@ known pattern match, if any; open unknowns. A format specified by the task overr
   evidence; replace them with placeholders and keep only what supports the finding.
 - Quote the smallest excerpt that supports a claim, and link to the source instead of copying raw
   logs.
-
-## Before concluding
-
-- The most likely cause explains the timing, the scope and the unaffected paths, and its confirming
-  check is named.
-- Runners-up are kept with their status; remaining unknowns are listed, not stretched over.
-- Every claim cites evidence, with confirmed facts kept apart from hypotheses.

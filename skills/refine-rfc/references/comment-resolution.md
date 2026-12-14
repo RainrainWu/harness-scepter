@@ -5,12 +5,8 @@ again before writing the reply drafts.
 
 ## Resolving
 
-Resolve every comment as exactly one of:
-- Changed: say what changed, and in which sections of the design spec and the RFC.
-- Declined: give the reason, grounded in the goals, the constraints or the evidence.
-- Needs a decision: say who decides and what the options are, with the trade-off of each.
-
-Then:
+Ground a decline in the goals, the constraints or the evidence, and give each option of a needs a
+decision with its trade-off.
 - When several comments raise the same point, resolve them together and reference each one.
 - When comments conflict with each other, or one needs a product or value decision, resolve it as
   needs a decision.

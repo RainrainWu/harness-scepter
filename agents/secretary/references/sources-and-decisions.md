@@ -8,8 +8,8 @@ memory.
 - Each tool holds part of the truth: tickets hold the plan, pull requests and releases hold what
   shipped, documents hold designs and decisions, conversations hold intent and doubt, and alerts
   hold impact.
-- When ticket status and conversation evidence conflict, prefer the more recent and more specific
-  evidence, and report the conflict with both links.
+- When ticket status and conversation evidence conflict, report the conflict with both links, and
+  prefer the more recent, more specific evidence only when it clearly supersedes the rest.
 - Match items across tools by explicit links first (identifiers in titles, branch names, pull
   request descriptions), then by content; mark the matches you inferred.
 - Report each piece of work once, with all its links, so nothing is counted twice.
@@ -18,8 +18,6 @@ memory.
 - An empty result is unknown, not clean: report "none observed in <source> over <window>", where
   you looked, and whether a limit or pagination cut the results off. A source you could not read is
   unknown, never quiet.
-
-Pitfall: counting the same work twice across tools.
 
 ## Decision records
 
@@ -32,12 +30,11 @@ Record each decision with:
 - Consequences: what follows and what it rules out, the follow-ups and their owners, how success
   will be measured, and when to revisit.
 
-A decision is pending until it is made and recorded where people will find it. Report what it waits
-on and since when. When an outside event changes the plan, write the chain in full: event, impact,
+A decision is pending until someone with the authority to make it has made and recorded it where
+people will find it; opinions in a conversation are not decisions. Report what it waits on and
+since when. When an outside event changes the plan, write the chain in full: event, impact,
 decision, follow-up, with a link at each step. A chain whose decision is still pending stops at the
 impact, with the pending decision named.
-
-Pitfall: reporting opinions from a conversation as decisions.
 
 ## Keeping the workspace map
 

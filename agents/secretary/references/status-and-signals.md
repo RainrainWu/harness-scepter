@@ -2,9 +2,6 @@
 
 Read before assigning a status, and when reading cycle numbers.
 
-Portable principles for status reporting and synthesis. Nothing here describes a particular
-organization, team or person; scope, time window and context always come from the task.
-
 ## Writing a status report
 
 - Lead with the outcome: one line per item saying where it stands and why, before any detail.
@@ -41,12 +38,8 @@ organization, team or person; scope, time window and context always come from th
 - For every risk, give the cause, the ask (what would resolve it) and what it delays downstream.
 - Say what would change the status, for example "at risk until the review lands".
 
-Pitfalls:
-- Repeating a status label the evidence contradicts.
-- Missing silent risks: nothing happening is a signal; look for stalled items and unanswered
-  questions.
-- Over-summarizing: compressing away the detail that explains a risk. Keep the link and one concrete
-  fact.
+Pitfall: over-summarizing: compressing away the detail that explains a risk. Keep the link and one
+concrete fact.
 
 ## Reading cycle metrics
 

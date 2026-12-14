@@ -5,20 +5,15 @@ goes in.
 
 ## What goes in
 
-- Shipped work: what was released during the cycle, and the effect it has.
+The sections of assets/weekly-update.schema.json. In them:
 - Meaningful progress: a milestone reached, a dependency cleared or a decision unblocked, stated as
   an outcome rather than as activity.
-- Risks: anything that puts a cycle commitment or a later date in doubt, with its cause.
-- Blockers, each with its ask: what would unblock it, and who or what it waits on.
-- Decisions made during the cycle, and decisions pending with what they wait on and since when.
-- The focus for the next cycle.
+- A risk is anything that puts a cycle commitment or a later date in doubt.
 
 ## What stays out
 
 - Routine noise: small fixes, ticket housekeeping and long threads that changed no status, risk or
   decision. A small item stays in when it changes one of those.
-- Exploratory ideas and experiments that are not committed to the cycle.
-- Work that is not committed to the cycle, even when it moved.
 
 ## Status and carryover
 

@@ -29,8 +29,6 @@ for screening; tech-scout does the deep evaluation.
   relicense. For models and datasets, the license of the weights and the data.
 - Adoption: production use beyond the authors and a single flagship user, integrations, and
   community activity, not star counts alone.
-- A first release or a launch post is an announcement, not evidence; look for documentation and
-  working code.
 
 ## Every source
 

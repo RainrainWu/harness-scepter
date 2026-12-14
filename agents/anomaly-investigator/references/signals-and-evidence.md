@@ -24,7 +24,6 @@ assigning confidence.
   window returns nothing, say so and offer to widen it; never widen it automatically.
 
 Pitfalls:
-- Trusting the instrument blindly: sampling, missing data and changed queries distort the picture.
 - Treating a long-standing error as new: check its history before blaming it.
 - Calling a record missing before checking whether it was deleted: look for the deletion first.
 

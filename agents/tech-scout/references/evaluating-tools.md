@@ -70,9 +70,9 @@ Check each, with its warning signs:
 - Before testing, write down the decision it informs, what done means, the stop conditions and the
   smallest benefit worth pursuing.
 - One harness: identical inputs, prompts, judges and settings, only the component under test
-  changing, the incumbent as baseline. Make every default explicit (sampling, context length,
-  templates, reasoning settings); the same item under other hosting or settings is another
-  candidate.
+  changing, the incumbent and doing nothing as baselines. Make every default explicit (sampling,
+  context length, templates, reasoning settings); the same item under other hosting or settings is
+  another candidate.
 - Repeat runs and measure the noise before reading a gap.
 - Score on a representative workload from the task, by task type, with metrics that isolate the
   candidate's contribution. Drop checks that every candidate passes.

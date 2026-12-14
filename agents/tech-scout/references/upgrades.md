@@ -26,7 +26,5 @@ Read before analyzing or sizing a version change.
 6. Recommend a path: one step or stepwise through intermediate versions, the rollback plan, and what
    to watch after release.
 
-Pitfalls:
-- Treating a green build as a finished upgrade.
-- Partial upgrades: one pin moved while others stayed behind, or tests that resolve dependencies
-  outside the lock file.
+Pitfall: partial upgrades: one pin moved while others stayed behind, or tests that resolve
+dependencies outside the lock file.

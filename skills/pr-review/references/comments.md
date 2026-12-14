@@ -6,12 +6,12 @@ before writing the comments and the pending review.
 
 ## Levels
 
-| Label | When | Length | Reference links |
-|---|---|---|---|
-| concern | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. | Up to two, as a list. |
-| suggestion | Nothing is seriously wrong, but a known, objectively better way exists. | One or two sentences: the alternative and its benefit. | Up to one. |
-| question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. | None. |
-| nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. | None. |
+| Label | When | Length |
+|---|---|---|
+| concern | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. |
+| suggestion | Nothing is seriously wrong, but a known, objectively better way exists. | One or two sentences: the alternative and its benefit. |
+| question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
+| nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. |
 
 When a finding fits two labels, use the lower one. A concern without a concrete situation and harm
 is a question. code-maintainer's must-fix findings become concerns.
@@ -20,7 +20,7 @@ is a question. code-maintainer's must-fix findings become concerns.
 
 Write every comment to its label's shape in assets/comment.schema.json, whose rendering puts the
 emoji first, so the author can scan the review by weight. Its examples show the tone, not a script.
-The lengths and link limits above still apply. Comments are read by people:
+The lengths above still apply. Comments are read by people:
 - One idea per part, with a blank line between parts.
 - Two or more items, such as reasons, cases or links, go in a list, never in one sentence.
 - Code, names and paths in backticks; a short code block for a proposed change of a few lines.
@@ -35,8 +35,8 @@ The lengths and link limits above still apply. Comments are read by people:
   No formal or stiff phrasing ("it should be noted", "consider leveraging", "in order to"), no
   jargon where a plain word works. Slightly loose grammar is fine; sounding natural matters more.
 - Critique the code, never the author: "this function", not "you".
-- One point per comment, anchored to its file and line. Never list several examples or quote long
-  excerpts; evidence beyond the reference links goes in the draft for the owner.
+- Never list several examples or quote long excerpts; evidence beyond the reference links goes in
+  the draft for the owner.
 - Comment on the change itself. Findings about the description's wording, the rollout timing or
   the ticket's scope go in the draft for the owner, never in a comment.
 - At most five comments that are not concerns, the ones that matter most. Report how many minor

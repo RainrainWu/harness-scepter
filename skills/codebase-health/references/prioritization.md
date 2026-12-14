@@ -21,4 +21,3 @@ Score each finding on three dimensions:
 
 - Skip anything already tracked, and anything too small to deserve a ticket, such as a fix of under
   an hour that fits into the next change to the same file.
-- Keep at most five findings. Mention the rest in one line each.

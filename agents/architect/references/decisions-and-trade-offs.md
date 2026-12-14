@@ -2,9 +2,6 @@
 
 Read before recommending or recording a decision, and when comparing options.
 
-Portable principles for software design, design documents and design review. Nothing here describes
-a particular organization, system or person; requirements and context always come from the task.
-
 ## Principles
 
 - Simplicity first: the simplest design that meets the stated goals wins. Every added component,
@@ -34,7 +31,6 @@ record; supersede it with a new one.
 
 Pitfalls:
 - Premature abstraction: generalizing before the second real use case.
-- Treating a recommendation as a decision: one-way doors need a human call.
 
 ## Quality attributes and trade-off analysis
 
@@ -45,8 +41,10 @@ Pitfalls:
   and redeploys cannot touch data.
 - Security: trust boundaries, authentication and authorization at each boundary, data
   classification, secrets handling, least privilege, audit trails.
-  - Fail closed: where a predicate is the only access control, unknown or missing values mean deny.
-    Find such comparisons by pattern across the codebase, not one instance at a time.
+  - Fail closed: where a predicate is the only access control, unknown, missing or empty values
+    mean deny; a comparison over a missing value, or a branch that returns nothing only because a
+    value is empty, allows by default. Find such comparisons by pattern across the codebase, not one
+    instance at a time.
   - Verify identity once from signed evidence, then exchange it at each hop for a short-lived token
     for one audience. Never forward tokens or trust unsigned headers.
   - Reuse code, not its security posture: logic that is safe behind per-request authorization can
@@ -68,6 +66,3 @@ Pitfalls:
   - Proof assistants such as Lean or Coq are out of scope for product design.
 - Compare options in a table against the attributes the goals care about, with the reason behind
   every rating, and name the attribute you are trading away.
-
-Pitfall: defaults that allow on unknown, such as a comparison over a missing value, or a branch that
-returns nothing only because a value happens to be empty.

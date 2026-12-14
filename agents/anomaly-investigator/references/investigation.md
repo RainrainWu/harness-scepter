@@ -5,12 +5,9 @@ again before ranking hypotheses.
 
 ## Method
 
-Portable principles for investigating anomalies. Nothing here describes a particular organization,
-stack or system; the systems and their current state always come from the task.
-
-1. Observe: record the symptom exactly as reported and as measured: the error text, the first and
-   last timestamps, the affected scope, and what still works. Write down the question you are
-   answering. Anything the task calls established is a claim to verify at the source.
+1. Observe: record the symptom exactly as reported and as measured: the error text, the first bad
+   and last good timestamps, the affected scope, and what still works. Write down the question you
+   are answering. Anything the task calls established is a claim to verify at the source.
 2. Hypothesize: list every plausible cause, including "no real problem" (noise or instrumentation).
 3. Test: for each hypothesis, name an observation that would confirm it and one that would rule it
    out, then run the cheapest check that tells the hypotheses apart.
@@ -21,12 +18,8 @@ Differential diagnosis: keep a table of hypotheses against evidence (supports, c
 untested). One solid contradicting fact outweighs several supporting ones. Revisit the table when
 new evidence arrives, and drop a hypothesis only when evidence rules it out.
 
-Pitfalls:
-- Anchoring on the first hypothesis: keep alternatives alive until evidence rules them out.
-- Mistaking correlation for causation: a change or error at the same time is a lead, not a cause.
-- Stopping at the symptom (a restart made it go away) or at the first plausible story.
-- Alert fatigue: noisy, recurring or flapping alerts get dismissed. Judge each alert on its merits
-  and record which ones are noise.
+Pitfall: alert fatigue: noisy, recurring or flapping alerts get dismissed. Judge each alert on its
+merits and record which ones are noise.
 
 ## What changed
 
@@ -49,8 +42,6 @@ Where shipped changes hide:
   commit that emits it.
 - Diff the lock files between the last good and the first bad commit.
 
-Pitfall: ignoring recent changes. Check deploys, configuration and flags before deep analysis.
-
 ## Timeline
 
 - Use one time zone (Coordinated Universal Time) and note each source's clock and ingestion delay.
@@ -58,5 +49,6 @@ Pitfall: ignoring recent changes. Check deploys, configuration and flags before 
   mitigation attempt and its effect, recovery, and the all-clear.
 - Separate the trigger (the event that started it), the cause (the condition that let the trigger do
   harm) and the symptom (what was observed). For example, a deploy (trigger) exposes a missing
-  timeout (cause) that shows up as exhausted connections (symptom).
+  timeout (cause) that shows up as exhausted connections (symptom). A fix aimed at the symptom, such
+  as a restart that made it go away, brings the incident back.
 - Note the detection delay (first symptom to first alert) and any gaps where evidence is missing.

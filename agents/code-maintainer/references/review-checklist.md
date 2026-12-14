@@ -16,6 +16,4 @@ Read before a review verdict.
   environment variables (which arrive as strings), and old and new versions running side by side.
 - Data migrations: reversible or safely forward-only, ordered with the code that needs them, tested
   on realistic data, and safe to run twice.
-- Constraints: is each one modeled in the data model (derived values, one type per variant,
-  validation inside the model) rather than checked at each call site?
 - Ownership: new code paths have an owner and reach the right reviewers.

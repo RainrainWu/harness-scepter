@@ -41,8 +41,7 @@ Provided by the caller:
 5. Give each proposal and feedback item a priority and a category, and write the proposals with
    assets/proposal.schema.json, following references/proposal-rules.md, each with its retro-log
    entry.
-6. Write the report to assets/report.schema.json: one item per bullet, one line each, never a
-   paragraph where a list works.
+6. Write the report to assets/report.schema.json, one line per item.
 
 ## Modes
 - weekly: one bot reviews its own work.

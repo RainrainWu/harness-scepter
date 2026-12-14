@@ -40,6 +40,3 @@ A format specified by the task overrides this one.
 ## Before returning
 
 - No unstated assumptions about load, ownership, data quality, team capacity or timelines.
-- Every recommendation names its trade-offs and at least one alternative, and one-way doors are
-  flagged for a human call.
-- Open questions are marked as blocking or not, and the spec and the RFC agree.
