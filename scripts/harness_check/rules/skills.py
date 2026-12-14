@@ -6,7 +6,7 @@ from typing import Iterator
 
 from harness_check.domain.findings import Finding, error
 from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile
-from harness_check.rules.policy import BODY_LIMIT, EFFORTS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
+from harness_check.rules.policy import BODY_LIMIT, EFFORTS, CONTRACT_LABELS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
 from harness_check.rules.text import line_of, list_items, parse_frontmatter
 
 
@@ -48,6 +48,8 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
     if sum(1 for line in goal if line.strip()) > GOAL_LIMIT:
         yield error(skill_md.path, offset + start, f"Goal is longer than {GOAL_LIMIT} lines")
     start, invariants = sections["Invariants"]
+    if not list(list_items(invariants)):
+        yield error(skill_md.path, offset + start, 'Invariants needs at least one "Never …, because …" rule')
     for number, item in list_items(invariants):
         if not (item.startswith("- Never ") and " because " in item):
             yield error(skill_md.path, offset + start + number, "an invariant reads \"Never …, because …\"")
@@ -55,6 +57,18 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
     items = list(list_items(heuristics))
     if len(items) > HEURISTIC_LIMIT:
         yield error(skill_md.path, offset + start, f"at most {HEURISTIC_LIMIT} heuristics; move the rest to references/")
+    prose = " ".join(line.strip() for line in heuristics if line.strip())
+    if not items and not (prose.startswith("None of its own:") and "references/" in prose):
+        yield error(skill_md.path, offset + start,
+                    'with no heuristics, write "None of its own:" and name the reference that holds the judgment')
+    start, contract = sections["Contract"]
+    labels = [label for label in CONTRACT_LABELS
+              for line in contract if line.startswith(label) and line[len(label)] in ",:"]
+    if [label for label in labels if label != "Scope"] != ["Inputs", "Output", "User gates"] or (
+            "Scope" in labels and labels.index("Scope") != 1):
+        yield error(skill_md.path, offset + start,
+                    "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order")
+    start, heuristics = sections["Heuristics"]
     for number, item in items:
         if not (item.startswith("- Prefer ") and " unless " in item):
             yield error(skill_md.path, offset + start + number, "a heuristic reads \"Prefer …, unless …\"")

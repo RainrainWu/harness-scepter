@@ -161,6 +161,10 @@ A report the caller can act on.
 
 ## Contract
 Inputs: the link.
+
+Output: the report.
+
+User gates: stop when the link is missing.
 """).replace("## References", """## Heuristics
 - Prefer the newest source, unless it is unverified.
 
@@ -173,6 +177,16 @@ Inputs: the link.
         self.assertIn('an invariant reads "Never …, because …"', found)
         self.assertIn('a heuristic reads "Prefer …, unless …"', found)
         self.assertIn('a "prefer … unless" rule belongs under Heuristics', found)
+        bare = (good.replace("- Never post anything, because the caller decides.\n", "")
+                    .replace("- Prefer the newest source, unless it is unverified.", "Nothing here.")
+                    .replace("Output: the report.\n", "Scope: the repository.\n"))
+        found = messages(check_skills(with_skill_md(valid_snapshot(), bare)))
+        self.assertIn('Invariants needs at least one "Never …, because …" rule', found)
+        self.assertIn('with no heuristics, write "None of its own:" and name the reference that holds the judgment', found)
+        self.assertIn("Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order", found)
+        none = good.replace("- Prefer the newest source, unless it is unverified.",
+                            "None of its own: references/topic.md holds the judgment.")
+        self.assertEqual(messages(check_skills(with_skill_md(valid_snapshot(), none))), [])
         misordered = good.replace("## Invariants", "## Rules")
         self.assertIn("sections must be", " ".join(messages(check_skills(with_skill_md(valid_snapshot(), misordered)))))
 
