@@ -22,11 +22,7 @@ Give every entry an as-of date, and a link to its source where there is one:
 
 ## Never store
 
-- Personality labels, ratings or comparisons with others.
-- Private matters, or anything inferred about them.
-- Content that is not about work.
-- Raw messages: store the work fact with a link to its source instead.
-- Secrets.
+Anything the skill's invariants rule out, and content that is not about work.
 
 ## Keeping it current
 

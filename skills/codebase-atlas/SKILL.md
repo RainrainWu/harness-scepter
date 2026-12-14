@@ -50,8 +50,6 @@ User gates: stop and return to the caller when
 ## Heuristics
 - Prefer re-measuring only areas with commits since last week, unless the atlas is older than four
   weeks or the topology changed.
-- Prefer the higher of two risk levels when the evidence splits, unless the area had no change in
-  the window.
 
 ## References
 - references/mapping.md: before the architect task. Areas, edges, boundary rules, drift.

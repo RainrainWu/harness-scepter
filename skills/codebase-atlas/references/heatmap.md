@@ -9,6 +9,7 @@ How to rate each area. Read this before scoring.
   missing static check whose problems already recur there; an edge across a documented boundary
   or a dependency cycle.
 - Low: everything else.
+- When the evidence splits between two levels, take the higher.
 - An area about to change rises one level, at most to high.
 - Review effort: high → max, medium → xhigh, low → high. Give each area its reasons, each naming a
   file or path, and at most three review focus lines: what a reviewer checks first there.
