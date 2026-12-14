@@ -2,8 +2,8 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "codebase-health",
-    "output": ".archify/skills/codebase-health-health.html",
+    "title": "codebase-atlas refresh",
+    "output": ".archify/skills/codebase-atlas-refresh.html",
     "quality_profile": "showcase",
     "locale": "en",
     "feedback_links": false,
@@ -52,10 +52,10 @@
   ],
   "mainPath": [
     "invoke",
-    "cm",
+    "prev",
     "ar",
-    "rank",
-    "cmp",
+    "cm",
+    "score",
     "out"
   ],
   "nodes": [
@@ -64,18 +64,18 @@
       "lane": "caller",
       "col": 0,
       "type": "external",
-      "label": "/codebase-health",
-      "sublabel": "focus, areas to change",
-      "tag": "previous key points \u00b7 effort medium"
+      "label": "/codebase-atlas",
+      "sublabel": "weekly · areas about to change",
+      "tag": "effort medium"
     },
     {
-      "id": "cm",
-      "lane": "agents",
+      "id": "prev",
+      "lane": "skill",
       "col": 1,
-      "type": "messagebus",
-      "label": "code-maintainer",
-      "sublabel": "code, static checks, delivery \u00b7 high",
-      "tag": "health-signals.md"
+      "type": "backend",
+      "label": "Read previous atlas",
+      "sublabel": "topology · heatmap",
+      "tag": "none: first atlas"
     },
     {
       "id": "ar",
@@ -83,41 +83,51 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "structural, boundary rules \u00b7 xhigh",
-      "tag": "already tracked?"
+      "sublabel": "map mode · xhigh",
+      "tag": "areas · edges · drift"
     },
     {
-      "id": "rank",
-      "lane": "skill",
+      "id": "cm",
+      "lane": "agents",
       "col": 3,
-      "type": "backend",
-      "label": "Rank findings",
-      "sublabel": "prioritization.md",
-      "tag": "at most five"
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "signals per area · high",
+      "tag": "signals.md"
     },
     {
-      "id": "cmp",
+      "id": "score",
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Compare",
-      "sublabel": "new \u00b7 worse \u00b7 improved"
+      "label": "Score areas",
+      "sublabel": "risk · trend · review effort",
+      "tag": "heatmap.md"
+    },
+    {
+      "id": "write",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Atlas folder",
+      "sublabel": "topology · heatmap",
+      "tag": "read by review and design"
     },
     {
       "id": "out",
       "lane": "caller",
       "col": 5,
       "type": "external",
-      "label": "Report + tickets",
-      "sublabel": "report.schema.json",
-      "tag": "ticket-draft.schema.json"
+      "label": "Weekly report",
+      "sublabel": "what changed · heatmap",
+      "tag": "report.schema.json"
     },
     {
       "id": "mem",
       "lane": "memory",
-      "col": 1,
+      "col": 2,
       "type": "database",
-      "label": "code-maintainer memory",
+      "label": "Agent memory",
       "sublabel": "durable repo knowledge",
       "tag": "once at the end"
     },
@@ -132,48 +142,44 @@
     {
       "id": "secret",
       "lane": "gates",
-      "col": 1,
+      "col": 3,
       "type": "security",
       "label": "Secret exposed",
       "sublabel": "return now, urgent"
     },
     {
-      "id": "big",
+      "id": "high",
       "lane": "gates",
-      "col": 3,
+      "col": 4,
       "type": "security",
-      "label": "Large refactor",
-      "sublabel": "design proposal",
+      "label": "Rose to high",
+      "sublabel": "or large drift",
       "tag": "human call"
     }
   ],
   "edges": [
     {
       "from": "invoke",
-      "to": "cm",
-      "variant": "emphasis"
+      "to": "prev"
     },
     {
-      "from": "cm",
+      "from": "prev",
       "to": "ar",
-      "label": "code signals"
+      "variant": "emphasis",
+      "label": "previous topology"
     },
     {
       "from": "ar",
-      "to": "rank",
-      "label": "untracked findings"
-    },
-    {
-      "from": "rank",
-      "to": "cmp"
-    },
-    {
-      "from": "cmp",
-      "to": "out",
-      "variant": "emphasis"
+      "to": "cm",
+      "label": "areas"
     },
     {
       "from": "cm",
+      "to": "score",
+      "label": "signals"
+    },
+    {
+      "from": "ar",
       "to": "mem",
       "variant": "dashed",
       "role": "async"
@@ -191,10 +197,22 @@
       "role": "error"
     },
     {
-      "from": "rank",
-      "to": "big",
+      "from": "score",
+      "to": "high",
       "variant": "security",
       "role": "error"
+    },
+    {
+      "from": "score",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "score",
+      "to": "write",
+      "variant": "dashed",
+      "role": "async",
+      "label": "replace"
     }
   ]
 }

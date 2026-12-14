@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "codebase-atlas report",
+  "description": "What changed in the atlas this week, returned to the caller.",
+  "type": "object",
+  "required": [
+    "summary",
+    "atlas",
+    "changes",
+    "heatmap",
+    "decisions"
+  ],
+  "properties": {
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "The riskiest areas and the biggest change, in three lines or fewer."
+    },
+    "atlas": {
+      "title": "Atlas",
+      "type": "string",
+      "description": "The atlas folder path."
+    },
+    "changes": {
+      "title": "Changes since last week",
+      "oneOf": [
+        {
+          "const": "first atlas"
+        },
+        {
+          "type": "object",
+          "required": [
+            "risk_up",
+            "risk_down",
+            "topology"
+          ],
+          "properties": {
+            "risk_up": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "The area, its old and new level, and why."
+              }
+            },
+            "risk_down": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "The area, its old and new level, and why."
+              }
+            },
+            "topology": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "A new, removed or renamed area or edge, or new drift."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "heatmap": {
+      "title": "Heatmap",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "area",
+          "risk",
+          "trend",
+          "review_effort"
+        ],
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "risk": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "trend": {
+            "enum": [
+              "new",
+              "rising",
+              "steady",
+              "falling"
+            ]
+          },
+          "review_effort": {
+            "enum": [
+              "max",
+              "xhigh",
+              "high"
+            ]
+          },
+          "about_to_change": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Highest risk first."
+    },
+    "decisions": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "The area or drift, why it needs a call, and the options with their trade-offs."
+      }
+    }
+  },
+  "x-render": "## Summary\n\n{{summary}}\n\nAtlas: {{atlas}}\n\n## Changes since last week\n\n{{#changes.risk_up}}- 🔺 {{.}}\n{{/changes.risk_up}}{{#changes.risk_down}}- 🔻 {{.}}\n{{/changes.risk_down}}{{#changes.topology}}- 🧭 {{.}}\n{{/changes.topology}}{{^changes.risk_up}}{{^changes.risk_down}}{{^changes.topology}}- {{changes}}\n{{/changes.topology}}{{/changes.risk_down}}{{/changes.risk_up}}\n## Heatmap\n\n| Area | Risk | Trend | Review effort | About to change |\n|---|---|---|---|---|\n{{#heatmap}}| {{area}} | {{risk}} | {{trend}} | {{review_effort}} | {{#about_to_change}}yes{{/about_to_change}}{{^about_to_change}}no{{/about_to_change}} |\n{{/heatmap}}\n\n## Decisions that need a human call\n\n{{#decisions}}- {{.}}\n{{/decisions}}{{^decisions}}- none\n{{/decisions}}",
+  "examples": [
+    {
+      "summary": "checkout is high risk and rising: refunds have no end-to-end test.",
+      "atlas": "/Users/rainwu/.claude-work/codebase-maps/shop/",
+      "changes": {
+        "risk_up": [
+          "checkout: medium → high, refund path lost its test"
+        ],
+        "risk_down": [],
+        "topology": [
+          "new edge checkout → catalog (call)"
+        ]
+      },
+      "heatmap": [
+        {
+          "area": "checkout",
+          "risk": "high",
+          "trend": "rising",
+          "review_effort": "max",
+          "about_to_change": true
+        },
+        {
+          "area": "catalog",
+          "risk": "low",
+          "trend": "steady",
+          "review_effort": "high",
+          "about_to_change": false
+        }
+      ],
+      "decisions": []
+    }
+  ]
+}

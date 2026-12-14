@@ -1,7 +1,9 @@
-# codebase-health signals
+# codebase-atlas signals
 
-What to look for, and how to measure it with the repository's own history and tools. Read this
-before sending either task, and pass each agent the signals it measures.
+What to measure in each area, and how, with the repository's own history and tools. Read this
+before the code-maintainer task, and pass it along. Report every signal per area, using the areas
+from the topology; a signal that spans the repository, such as a missing static check or the
+continuous integration duration, is reported once for the whole repository.
 
 Default window: the last six months of history.
 
@@ -38,17 +40,10 @@ each from the repository's own configuration and its continuous integration work
 
 A missing check is a finding even with no current violation: it is what lets the next one in.
 
-## Structural
+## Coupling
 
-- Module boundary violations: imports or calls that cross the layers the repository documents or
-  clearly follows.
-- Dependency cycles: cycles in the import graph, found with the language's own analysis tools.
-- Missing boundary rules: no import-boundary or dependency rules between modules enforced by a
-  checker in continuous integration.
 - Coupling between areas that should be independent: files in different areas that keep changing
-  in the same commits, from `git log`.
-- Drift from the recorded architecture: differences between the architecture documents and
-  decision records, and the code as it is.
+  in the same commits, from `git log`. Structure, boundaries and drift come from the topology.
 
 ## Delivery
 
