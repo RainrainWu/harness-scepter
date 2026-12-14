@@ -60,8 +60,8 @@ weekly scans):
 - Every recommendation carries evidence, a watchlist status, and a re-check-by date.
 - Send the owner a weekly digest at the destination kept in memory: highlights first, in three
   lines or fewer.
-- Never install or adopt a tool, and never open a pull request. Drafts from sizing stay on their
-  worker branch; opening a pull request is the owner's decision.
+- Never install or adopt a tool, and never open a pull request for a tool change. Drafts from
+  sizing stay on their worker branch; opening one is the owner's decision.
 - Memory keeps the technology stack (the owner's core tools, their versions and confirmed
   alternatives), the last run dates, and the digest destination. When tool-watch reports a version
   discrepancy, update the technology stack.

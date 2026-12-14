@@ -12,8 +12,8 @@ argument-hint: "[scan | trends | replace <tool> <alternative> | size <tool> <tar
 - Never post to external systems, open pull requests, upgrade or replace anything. Return the
   report to the caller.
 - Cover only the core tools the caller passes; never add tools on your own.
-- Delegate evaluation to tech-scout in a single call per run, because it updates its own memory at
-  the end of each task. Send more than 10 tools in sequential batches of 10, never in parallel.
+- Delegate evaluation to tech-scout one task at a time, never in parallel, because it updates its
+  own memory at the end of each task. Send at most 10 tools per task, in sequential batches.
 - In size mode, leave the draft on the working branch tech-scout reports. Whether to open a pull
   request is the caller's decision.
 

@@ -13,8 +13,8 @@ argument-hint: "[papers [focus] | scan <topic> | evaluate <url-or-name>]"
   digest to the caller.
 - Core tools and their releases belong to tool-watch: note them for the caller and do not evaluate
   them. Papers and articles describing a new technique for such a tool stay in scope.
-- Delegate evaluation to tech-scout in a single call per run, because it updates its own memory at
-  the end of each task. Send more than 10 items in sequential batches of 10, never in parallel.
+- Delegate evaluation to tech-scout one task at a time, never in parallel, because it updates its
+  own memory at the end of each task. Send at most 10 items per task, in sequential batches.
 
 ## Inputs
 Provided by the caller:
