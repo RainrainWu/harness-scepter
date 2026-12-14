@@ -41,11 +41,12 @@ the attempts on each failing check, and the decisions made.
   fixed here without a new design decision or an unplanned dependency upgrade. Out of scope: it
   also fails on the base branch, is flaky or environmental, depends on another team's resource, or
   comes from a defect in a dependency.
-- Only in-scope failures enter the loop; an out-of-scope failure is a user gate.
+- Only in-scope failures enter the loop; an out-of-scope failure is a user gate: return it with the
+  evidence.
 - Count the attempts on each check in the loop state, across runs. After two attempts on the same
-  check, stop at the user gate instead of trying again.
+  check, stop at the user gate instead of trying again, returning the evidence.
 - A job waiting on an approval is not a failure. Approving it needs the owner's confirmation for
-  that run.
+  that run: return its run, job, environment and link.
 
 ## Loop state file
 
