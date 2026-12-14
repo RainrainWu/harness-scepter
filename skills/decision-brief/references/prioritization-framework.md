@@ -14,8 +14,3 @@ the ranking below weighs all five.
 - An initiative that unblocks higher-ranked work ranks with that work.
 - Low confidence never raises a position; show it next to the rationale.
 - State the rationale for each position in one line.
-
-## Changing the order
-
-- A priority change needs a cause, linked as a causal chain. Never reorder without one.
-- When nothing changed, keep the order and say so.
