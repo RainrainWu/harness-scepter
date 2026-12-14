@@ -38,12 +38,12 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
         yield error(definition.path, frontmatter.line_count + BODY_LIMIT + 1,
                     f"agent definition body is {len(frontmatter.body)} lines; the limit is {BODY_LIMIT}")
 
-    prefix = re.escape(f"{AGENT_LINK_PREFIX}{agent.name}/references/")
-    linked = set(re.findall(prefix + r"([a-z0-9-]+\.md)", definition.text))
+    reference_prefix = f"{AGENT_LINK_PREFIX}{agent.name}/references/"
+    linked = set(re.findall(re.escape(reference_prefix) + r"([a-z0-9-]+\.md)", definition.text))
     for name in sorted(linked - set(agent.references)):
         yield error(definition.path, line_of(definition.text, name), f"links references/{name}, which does not exist")
     for name in sorted(set(agent.references) - linked):
-        yield error(f"{agent.path}/references/{name}", 1, f"not linked from the definition as {AGENT_LINK_PREFIX}{agent.name}/references/{name}")
+        yield error(f"{agent.path}/references/{name}", 1, f"not linked from the definition as {reference_prefix}{name}")
 
     if forbidden_names:
         pattern = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, forbidden_names)) + r")(?![\w-])")

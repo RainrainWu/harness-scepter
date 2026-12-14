@@ -4,7 +4,7 @@
 # references by absolute path, which depends on this machine's home folder, so the repository writes
 # that path as a placeholder. Each rendered agent links its references back to this repository.
 # Safe to re-run, and re-run it after pulling a change to an agent definition. Real files and folders
-# are never overwritten, except inside the agents folder this script manages.
+# are never overwritten; in the agents folder it replaces only the agents it installed itself.
 set -euo pipefail
 
 readonly HOME_PLACEHOLDER='{{CLAUDE_WORK_HOME}}'
@@ -12,6 +12,7 @@ readonly MANAGED_MARKER='.managed-by-install-sh'
 
 repository_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 work_configuration_directory="${HOME}/.claude-work"
+staging_directory="${work_configuration_directory}/.agents-staging"
 
 main() {
   mkdir -p "${work_configuration_directory}"
@@ -37,33 +38,53 @@ create_symlink() {
   echo "${link_path} -> ${target_path}"
 }
 
+# Renders every agent before touching the installed ones, so a failed run leaves them as they were.
 install_agents() {
   local agents_directory="$1"
-  local source_directory
 
-  reset_managed_directory "${agents_directory}"
+  refuse_unmanaged_agents_directory "${agents_directory}"
+  trap 'rm -rf "${staging_directory}"' EXIT
+  rm -rf "${staging_directory}"
+  mkdir -p "${staging_directory}"
+  render_agents_into "${staging_directory}"
+  prepare_agents_directory "${agents_directory}"
+  remove_previously_installed_agents "${agents_directory}"
+  move_staged_agents_into "${agents_directory}"
+}
+
+refuse_unmanaged_agents_directory() {
+  local directory="$1"
+
+  if [[ -L "${directory}" || ! -e "${directory}" ]]; then
+    return 0
+  fi
+  if [[ -d "${directory}" && -f "${directory}/${MANAGED_MARKER}" && ! -L "${directory}/${MANAGED_MARKER}" ]]; then
+    return 0
+  fi
+  echo "error: ${directory} exists and was not created by this script; move it aside and re-run" >&2
+  exit 1
+}
+
+render_agents_into() {
+  local target_directory="$1"
+  local source_directory name
+
   for source_directory in "${repository_directory}"/agents/*/; do
-    install_agent "${source_directory%/}" "${agents_directory}/$(basename "${source_directory}")"
+    source_directory="${source_directory%/}"
+    name="$(basename "${source_directory}")"
+    # Folders starting with _ hold shared material, not an agent; the checker skips them too.
+    if [[ "${name}" == _* ]]; then
+      continue
+    fi
+    if [[ ! -f "${source_directory}/${name}.md" ]]; then
+      echo "warning: skipping ${source_directory}, which has no ${name}.md" >&2
+      continue
+    fi
+    render_agent "${source_directory}" "${target_directory}/${name}"
   done
 }
 
-# Rebuilds the folder on every run, so an agent removed from the repository does not linger.
-# Replaces the agents symlink that earlier versions of this script created.
-reset_managed_directory() {
-  local directory="$1"
-
-  if [[ -L "${directory}" ]]; then
-    rm "${directory}"
-  elif [[ -e "${directory}" && ! -e "${directory}/${MANAGED_MARKER}" ]]; then
-    echo "error: ${directory} exists and was not created by this script; move it aside and re-run" >&2
-    exit 1
-  fi
-  rm -rf "${directory}"
-  mkdir -p "${directory}"
-  : > "${directory}/${MANAGED_MARKER}"
-}
-
-install_agent() {
+render_agent() {
   local source_directory="$1"
   local target_directory="$2"
   local name
@@ -71,8 +92,10 @@ install_agent() {
 
   mkdir -p "${target_directory}"
   render_home_placeholder < "${source_directory}/${name}.md" > "${target_directory}/${name}.md"
-  ln -s "${source_directory}/references" "${target_directory}/references"
-  echo "${target_directory}/${name}.md rendered from ${source_directory}/${name}.md"
+  if [[ -d "${source_directory}/references" ]]; then
+    ln -s "${source_directory}/references" "${target_directory}/references"
+  fi
+  echo "${work_configuration_directory}/agents/${name}/${name}.md rendered from ${source_directory}/${name}.md"
 }
 
 # Copies standard input to standard output with every placeholder replaced by the work configuration
@@ -88,6 +111,50 @@ render_home_placeholder() {
       line="${line#*"${HOME_PLACEHOLDER}"}"
     done
     printf '%s%s\n' "${rendered}" "${line}"
+  done
+}
+
+# Replaces the agents symlink that earlier versions of this script created.
+prepare_agents_directory() {
+  local directory="$1"
+
+  if [[ -L "${directory}" ]]; then
+    rm "${directory}"
+  fi
+  mkdir -p "${directory}"
+  touch "${directory}/${MANAGED_MARKER}"
+}
+
+# The marker lists the agents this script installed, so anything else in the folder is left alone.
+remove_previously_installed_agents() {
+  local directory="$1"
+  local name
+
+  while IFS= read -r name || [[ -n "${name}" ]]; do
+    if is_plain_folder_name "${name}"; then
+      rm -rf "${directory:?}/${name}"
+    fi
+  done < "${directory}/${MANAGED_MARKER}"
+  : > "${directory}/${MANAGED_MARKER}"
+}
+
+is_plain_folder_name() {
+  [[ -n "$1" && "$1" != */* && "$1" != .* ]]
+}
+
+move_staged_agents_into() {
+  local directory="$1"
+  local staged name
+
+  for staged in "${staging_directory}"/*/; do
+    staged="${staged%/}"
+    if [[ ! -d "${staged}" ]]; then
+      continue
+    fi
+    name="$(basename "${staged}")"
+    rm -rf "${directory:?}/${name}"
+    mv "${staged}" "${directory}/${name}"
+    printf '%s\n' "${name}" >> "${directory}/${MANAGED_MARKER}"
   done
 }
 
