@@ -13,6 +13,8 @@ decision with its trade-off.
 - A comment that asks to include an item from Related scope moves it into scope: design it, and
   remove it from Related scope.
 - Leave no comment without a resolution.
+- Update the design spec first, then the RFC sections it affects. With no design spec, rebuild one
+  from the RFC first and say what had to be inferred.
 
 ## Reply drafts
 
