@@ -40,7 +40,7 @@ In any mode, when the change touches infrastructure code or workflow definitions
 
 ## Large pull requests
 
-A pull request is large when it changes more than about 400 lines outside generated files and lock
+A pull request is large when it has more than 400 changed lines outside generated files and lock
 files, or mixes several concerns.
 - Review the highest-risk parts first: security, data, shared contracts and migrations.
 - Suggest splitting it, naming the parts that could ship on their own.

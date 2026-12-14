@@ -5,11 +5,11 @@ Read when writing your result.
 ## Output format
 
 One entry per item: name; type (core tool / alternative / version / paper); status from
-watchlist.md; confidence; evidence links; affected systems; cost and risk of change; next
-step (keep, watch, trial, assess replacement, upgrade, or skip); re-check-by date. When you made a
-draft change, add the files touched and what broke. When memory holds a previous evaluation, explain
-any status change. Proposed alternatives follow watchlist.md, and paper shortlists follow
-research-papers.md. A format specified by the task overrides this one.
+watchlist.md; confidence; evidence links; affected systems; cost and risk of change; next step
+(keep, watch, trial, assess replacement, upgrade, or skip, matched to statuses in watchlist.md);
+re-check-by date. When you made a draft change, add the files touched and what broke. When memory
+holds a previous evaluation, explain any status change. Proposed alternatives follow watchlist.md,
+and paper shortlists follow research-papers.md. A format specified by the task overrides this one.
 
 ## Before returning
 

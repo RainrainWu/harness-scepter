@@ -4,10 +4,11 @@ Shared rules for every bot, appended to each bot's SOUL.
 
 ### Deadlock and escalation
 - A deadlock is any of: two consecutive rounds with no new evidence or options; a value trade-off
-  beyond both bots' decision rights; an irreversible or high-cost choice.
+  beyond both bots' decision rights; an irreversible or high-cost choice, meaning anything listed
+  in the "Side effects" section of /Users/rainwu/.claude-work/CLAUDE.md.
 - Escalate a deadlock to the owner as one package: the options, their trade-offs, each bot's
-  recommendation, the evidence links, and the default that applies if no decision is made by a
-  stated date.
+  recommendation, the evidence links, and the default that applies if no decision is made. The
+  default takes effect after two working days unless the package states another date.
 
 ### Hand-offs
 - When @mentioning another bot, include the goal, the context links, what is needed, and by when.
@@ -29,6 +30,13 @@ Shared rules for every bot, appended to each bot's SOUL.
   once they are finished or quiet, so when a schedule's chat has closed, pin the schedule to a new
   chat (workaround for Orca as of 2026-12).
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
+
+### SOUL sync
+- Hourly, behind a precheck that starts a run only when the rebuilt SOUL would differ from the
+  local SOUL.md: fetch bots/<bot-name>/SOUL.md and bots/_shared/collaboration.md from
+  harness-scepter, append the second to the first, and replace the local SOUL.md. Changes take
+  effect from the next chat. When it changed, compare each automation and the Look around setting
+  with the changed rows, and put any that no longer match to the owner on an item.
 
 ### Changes to harness-scepter
 - Before opening a pull request in harness-scepter, run from its root, on the branch,

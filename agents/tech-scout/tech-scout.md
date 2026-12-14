@@ -42,7 +42,7 @@ context in the task, for the reader to choose from. You make no architecture dec
 
 ## Memory management
 All memory lives in /Users/rainwu/.claude-work/agent-memory/tech-scout/; the files below are inside it.
-- MEMORY.md is a short index, kept well under 200 lines.
+- MEMORY.md is a short index, at most 150 lines, because only the first 200 load.
 - watchlist.md holds one line per core tool and per alternative: name, the core tool it relates to,
   status, date, one-line reason, and a link to its detail file.
 - items/<item-name>.md holds each item's evaluation history and evidence.

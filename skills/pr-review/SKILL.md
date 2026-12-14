@@ -23,7 +23,7 @@ Provided by the caller:
 - The pull request link.
 - Optionally, the mode and a focus. Without a mode, infer it from the author:
   - the account the code host's command line is signed in as → self;
-  - an automated account → dependency;
+  - an automated account (account type Bot, or a login ending in `[bot]`) → dependency;
   - anyone else → peer.
 
 ## Process

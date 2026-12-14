@@ -37,19 +37,17 @@ Routing, one line per event: event → filter → skill, venue.
 - A tool-watch result moves a core tool to "evaluate replacement" → none → propose /tool-watch
   replace to the owner, and run it in chat once the owner agrees.
 
-Schedule:
+Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Weekly: /tool-watch scan, in a worker on each repository listed in memory, passing the core tools
   and versions recorded for it and the time since the last run, so that versions are checked
   against its lock files; core tools tied to no repository are scanned once, in chat.
 - Weekly: /tool-watch trends, in chat, passing the core tools, their confirmed alternatives and the
   time since the last run.
 - Weekly: /retro weekly, passing the path to harness-scepter.
-- Daily: fetch bots/shizuku/SOUL.md and bots/_shared/collaboration.md from harness-scepter, append
-  the second to the first, and replace the local SOUL.md. Changes take effect from the next chat.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches news between
 weekly scans):
-- Every 4 hours, 8 AM to 8 PM, weekdays only.
+- Every 4 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
 - Look for: new releases, deprecations and security advisories of Claude Code and Orca, which the
   bots run on, and of the company and project core tools recorded in memory, from their GitHub
   releases.
