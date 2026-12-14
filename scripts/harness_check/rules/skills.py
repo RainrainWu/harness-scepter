@@ -4,10 +4,10 @@ import json
 import re
 from typing import Iterator
 
-from ..domain.findings import Finding, error
-from ..domain.model import RepositorySnapshot, SkillFolder, TextFile
-from .policy import BODY_LIMIT, EFFORTS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
-from .text import line_of, list_items, parse_frontmatter
+from harness_check.domain.findings import Finding, error
+from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile
+from harness_check.rules.policy import BODY_LIMIT, EFFORTS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
+from harness_check.rules.text import line_of, list_items, parse_frontmatter
 
 
 def check_skills(snapshot: RepositorySnapshot) -> Iterator[Finding]:

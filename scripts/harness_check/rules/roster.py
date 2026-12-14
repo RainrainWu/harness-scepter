@@ -3,9 +3,9 @@
 import re
 from typing import Iterator
 
-from ..domain.findings import Finding, error
-from ..domain.model import RepositorySnapshot
-from .text import line_of
+from harness_check.domain.findings import Finding, error
+from harness_check.domain.model import RepositorySnapshot
+from harness_check.rules.text import line_of
 
 
 def check_roster(snapshot: RepositorySnapshot) -> Iterator[Finding]:

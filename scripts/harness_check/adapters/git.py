@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 from typing import Tuple
 
-from ..domain.model import ChangeSet
+from harness_check.domain.model import ChangeSet
 
 
 class GitRepository:

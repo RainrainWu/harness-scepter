@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
-from .adapters.deny_list import EnvironmentDenyList
-from .adapters.filesystem import FilesystemRepository
-from .adapters.git import GitRepository
-from .application.service import CheckService
+from harness_check.adapters.deny_list import EnvironmentDenyList
+from harness_check.adapters.filesystem import FilesystemRepository
+from harness_check.adapters.git import GitRepository
+from harness_check.application.service import CheckService
 
 
 def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:
