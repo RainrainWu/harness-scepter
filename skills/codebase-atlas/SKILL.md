@@ -26,7 +26,7 @@ a safe one high, because a light review misses what a heavy one would catch.
 Inputs: the repository in the working directory; optionally a focus area; the areas about to
 change, from upcoming tickets or the roadmap.
 
-Output: /Users/rainwu/.claude-work/codebase-maps/<repository-name>/topology.md (rendered from
+Output: ~/.claude-work/codebase-maps/<repository-name>/topology.md (rendered from
 assets/topology.schema.json) and heatmap.json (assets/heatmap.schema.json), replacing last week's;
 the report to assets/report.schema.json. Agents update memory once, durable knowledge only.
 

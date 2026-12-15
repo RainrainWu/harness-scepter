@@ -11,7 +11,8 @@ from harness_check.domain.findings import Severity
 from harness_check.domain.model import (AgentFolder, BotFolder, ChangeSet, DenyList, DiagramFolder,
                                         RepositorySnapshot, SkillFolder, TextFile)
 from harness_check.rules import (check_agents, check_diagram_changes, check_diagrams, check_roster,
-                                 check_skills, check_souls, check_work_content)
+                                 check_skills, check_souls, check_work_content, check_work_home_paths)
+from harness_check.rules.policy import HOME_PLACEHOLDER
 
 SKILL_MD = """---
 name: alpha
@@ -49,15 +50,17 @@ User gates: stop when the link is missing.
 REPORT_SPEC = ('{"$schema": "https://json-schema.org/draft/2020-12/schema", '
                '"title": "alpha report", "type": "object", "properties": {}}')
 
-AGENT_MD = """---
+AGENT_MD = f"""---
 name: worker
 model: claude-opus-5-5
 effort: high
 memory: user
 ---
 
+All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.
+
 ## References
-- /Users/rainwu/.claude-work/agents/worker/references/notes.md: when needed.
+- {HOME_PLACEHOLDER}/agents/worker/references/notes.md: when needed.
 """
 
 SOUL_MD = "# Umbrella\n\n## Scope\n## Peer\n## Initiative\n## Delivery\n## Iteration\n"
@@ -251,6 +254,38 @@ class WorkContentRule(unittest.TestCase):
         findings = list(check_work_content(snapshot))
         self.assertEqual(len(findings), 1)
         self.assertNotIn("acme-internal", findings[0].render())
+
+
+class WorkHomeRule(unittest.TestCase):
+    MEMORY_LINE = AGENT_MD.split("\n").index(f"All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.") + 1
+
+    def test_memory_path_with_a_literal_home_folder(self):
+        findings = self.findings_for_agent_memory_written_as("/Users/someone/.claude-work")
+        self.assertEqual([(f.path, f.line) for f in findings], [("agents/worker/worker.md", self.MEMORY_LINE)])
+
+    def test_memory_path_with_a_mistyped_placeholder(self):
+        findings = self.findings_for_agent_memory_written_as("{{CLAUDE_WROK_HOME}}")
+        self.assertEqual([(f.path, f.line) for f in findings], [("agents/worker/worker.md", self.MEMORY_LINE)])
+
+    def test_placeholder_in_a_file_installed_unrendered(self):
+        shared = TextFile("bots/_shared/collaboration.md", f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n")
+        findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
+        self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
+
+    def test_home_folder_in_a_file_installed_unrendered(self):
+        shared = TextFile("bots/_shared/collaboration.md", "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n")
+        findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
+        self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
+
+    def test_installer_that_does_not_render_the_placeholder(self):
+        installer = TextFile("install.sh", "#!/usr/bin/env bash\nreadonly HOME_PLACEHOLDER='{{OTHER_NAME}}'\n")
+        findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(installer,))))
+        self.assertEqual([(f.path, f.line) for f in findings], [("install.sh", 2)])
+
+    def findings_for_agent_memory_written_as(self, home):
+        text = AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory")
+        agent = replace(valid_snapshot().agents[0], definition=TextFile("agents/worker/worker.md", text))
+        return list(check_work_home_paths(replace(valid_snapshot(), agents=(agent,))))
 
 
 class Service(unittest.TestCase):

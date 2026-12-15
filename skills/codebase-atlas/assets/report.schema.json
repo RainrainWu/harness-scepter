@@ -39,7 +39,7 @@
   "examples": [
     {
       "summary": "checkout is high risk and rising: refunds have no end-to-end test.",
-      "atlas": "/Users/rainwu/.claude-work/codebase-maps/shop/",
+      "atlas": "~/.claude-work/codebase-maps/shop/",
       "changes": [
         "🔺 checkout: medium → high, refund path lost its test",
         "🧭 new edge checkout → catalog (call)"

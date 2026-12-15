@@ -5,7 +5,7 @@ Shared rules for every bot, appended to each bot's SOUL.
 ### Deadlock and escalation
 - A deadlock is any of: two consecutive rounds with no new evidence or options; a value trade-off
   beyond both bots' decision rights; an irreversible or high-cost choice, meaning anything listed
-  in the "Side effects" section of /Users/rainwu/.claude-work/CLAUDE.md.
+  in the "Side effects" section of the work profile's CLAUDE.md.
 - Escalate a deadlock to the owner as one package: the options, their trade-offs, each bot's
   recommendation, the evidence links, and the default that applies if no decision is made. The
   default takes effect after two working days unless the package states another date.

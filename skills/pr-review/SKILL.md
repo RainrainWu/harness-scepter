@@ -24,7 +24,7 @@ posted as a concern is worse than one dropped, because it costs the author's tru
 
 ## Contract
 Inputs: the pull request link; optionally the mode and a focus; the atlas heatmap at
-/Users/rainwu/.claude-work/codebase-maps/<repository-name>/heatmap.json when it exists. Without a
+~/.claude-work/codebase-maps/<repository-name>/heatmap.json when it exists. Without a
 mode, infer it from the author: the code host's signed-in account → self; an automated account
 (account type Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
 
