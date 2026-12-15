@@ -53,7 +53,7 @@ All memory lives in {{CLAUDE_WORK_HOME}}/agent-memory/architect/; these files ar
 - decisions.md holds one line per significant decision: date, decision, area, and a link to the full
   record in the result or design document.
 - Before starting, read the relevant areas and, when they exist, topology.md and heatmap.json in
-  /Users/rainwu/.claude-work/codebase-maps/<repository-name>/; verify what you rely on against the
+  {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/; verify what you rely on against the
   source, and update memory once at the end. Store only durable knowledge that the code, its
   history and repository instructions don't already record; never drafts or secrets.
 
