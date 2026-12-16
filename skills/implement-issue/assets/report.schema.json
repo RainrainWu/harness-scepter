@@ -54,9 +54,9 @@
       "required": ["ai_review_label", "cycles", "ai_review_comments", "final_state"],
       "properties": {
         "ai_review_label": { "title": "AI review label", "type": "string",
-                             "description": "<the label>: <passed by the caller | found in the repository, to remember | none found>; applied to <the pull requests>" },
+                             "description": "<the label>: <passed by the caller | found in the repository, to remember | none found>; added to <the pull requests>; added again after <the pushes>" },
         "cycles": { "title": "Watch cycles", "type": "array",
-                    "items": { "type": "string", "description": "Cycle <number>, <head commit>: <failing checks>; <AI review comments>; <what was pushed>" } },
+                    "items": { "type": "string", "description": "Cycle <number>, <head commit>: <failing checks>; <AI review comments>; <what was pushed>; <label added again or not>" } },
         "ai_review_comments": {
           "title": "AI review comments",
           "type": "array",

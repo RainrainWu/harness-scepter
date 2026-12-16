@@ -1,6 +1,6 @@
 ---
 name: implement-issue
-description: Takes a ticket to a qualified pull request by detecting its current state, then implementing it from scratch or addressing the feedback on its existing pull request, with code-maintainer implementing and running a full local review of the whole stack in a loop until it finds nothing, opening no pull request before that and none as a draft, then labeling it for the AI review and fixing failing checks and AI review comments until both are clean, and is always safe to rerun.
+description: Takes a ticket to a qualified pull request by detecting its current state, then implementing it from scratch or addressing the feedback on its existing pull request, with code-maintainer implementing and running a full local review of the whole stack in a loop until it finds nothing, opening no pull request before that and none as a draft, then labeling it for the AI review, re-adding the label after each push, and fixing failing checks and AI review comments until both are clean, and is always safe to rerun.
 disable-model-invocation: true
 effort: high
 argument-hint: "<ticket-link-or-id> [ai-review-label] [max-rounds]"
@@ -56,8 +56,8 @@ User gates: stop and return the report, opening with "Stopped: <the gate>" and i
    each implementation and review instance at xhigh effort.
 4. When the whole stack passes with nothing left, open its missing pull requests bottom first or
    push; handle threads and read back writes with references/branch-and-pr-conventions.md.
-5. Label each pull request it opened and watch each head with references/checks-and-ai-review.md:
-   failing checks and the AI review's comments go back to step 3 until both are clean.
+5. Label each pull request it opened, or remove and re-add its label after a push, then watch each
+   head with references/checks-and-ai-review.md; failing checks and comments go back to step 3.
 6. Have the final implementation instance update code-maintainer's memory once; write the report.
 
 ## Heuristics

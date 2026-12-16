@@ -6,11 +6,15 @@ and loop until both are clean. Read this after opening or pushing, and again on 
 ## The label
 
 - Use the AI review label the caller passed. Without one, look among the repository's labels for
-  one whose name or description names an AI review. Use exactly one match, and name it in the
-  report so the caller can remember it. With none or several, watch the checks only, and ask the
-  owner which label to use, naming the candidates.
-- Apply it to every pull request this run opens, right after opening. A pull request that only gets
-  a push keeps the labels it has.
+  `ai-review` or `claude-review`, and then for one whose name or description names an AI review,
+  stopping at the first step that finds any. Use exactly one match, and name it in the report so
+  the caller can remember it. With none or several, watch the checks only, and ask the owner which
+  label to use, naming the candidates.
+- Add it to every pull request this run opens, right after opening.
+- After each push to a pull request that already carries an AI review label (the label above,
+  `ai-review` or `claude-review`), remove each such label and add it again, because adding it is
+  what starts a new AI review on the new head, and its feedback starts the next cycle. A pull
+  request without one keeps the labels it has.
 - Never create a label, because labels belong to the repository's maintainers.
 
 ## Watching
@@ -21,8 +25,9 @@ and loop until both are clean. Read this after opening or pushing, and again on 
   the head changes, together with any check run the label started. A bot that only reports a status
   or a link, such as coverage, a preview deployment or a ticket link, is not it.
 - The AI review has started once one of its check runs is queued or it posts anything on the head.
-  When it has not started 10 minutes after the label or the push, remove the label and add it again,
-  once. When it still has not started 10 minutes later, ask the owner whether the label is right.
+  When it has not started 10 minutes after the label was added, remove the label and add it again,
+  once more. When it still has not started 10 minutes later, ask the owner whether the label is
+  right.
 - The AI review has finished once its check runs on the head have completed and its review or
   comments for the head are posted, none still saying it is in progress.
 - Investigate a failing check as soon as it fails, without waiting for the others: read its log and
@@ -42,11 +47,12 @@ and loop until both are clean. Read this after opening or pushing, and again on 
    references/loop-rules.md as pending items; its full local review runs before anything is pushed.
    When the AI review finishes while the loop runs, add its comments to the next round, so that one
    push answers both.
-3. Push, then reply, resolve and read back as references/branch-and-pr-conventions.md says, and
-   start the next cycle on the new head.
+3. Push, remove and add again the AI review label each pull request carries, then reply, resolve
+   and read back as references/branch-and-pr-conventions.md says, and start the next cycle on the
+   new head.
 
-Record each cycle in the loop state file: its head, the failing checks, and each AI review comment
-with how it was handled.
+Record each cycle in the loop state file: its heads, whether the label was added again on each, the
+failing checks, and each AI review comment with how it was handled.
 
 ## Handling AI review comments
 
