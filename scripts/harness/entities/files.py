@@ -66,7 +66,7 @@ class Document(Value):
     sections: tuple[Section, ...]
     items: tuple[Block, ...]
     tables: tuple[int, ...]
-    has_ordered_list: bool
+    ordered_lists: tuple[int, ...]
 
     @property
     def section_names(self) -> tuple[str, ...]:

@@ -16,8 +16,8 @@ from harness.entities.policy import (
     AGENT_MEMORY,
     AGENT_MODEL,
     AGENT_SECTIONS,
-    REFERENCE_TYPES,
 )
+from harness.entities.rules.references import check_reference
 from harness.entities.rules.sections import check_body, check_links, check_rule_forms, folder_files
 from harness.entities.rules.specs import check_specs
 
@@ -66,7 +66,7 @@ def _check_agent(
     yield from check_specs(snapshot, agent.path, agent.assets, "mode")
     for name in sorted(agent.references):
         reference = agent.references[name]
-        yield from _check_reference_type(
+        yield from check_reference(
             f"{agent.path}/references/{name}", name, None if reference is None else snapshot.document(reference)
         )
 
@@ -96,9 +96,6 @@ def _check_frontmatter(agent: AgentFolder, document: Document) -> Iterator[Findi
         yield error(path, 1, f"sub-agent memory, when used, is memory: {AGENT_MEMORY}")
 
 
-REFERENCE_NAME = re.compile(
-    "(" + "|".join(reference_type.lower() for reference_type in REFERENCE_TYPES) + r")__[a-z0-9-]+\.md"
-)
 MODE_ITEM = re.compile(r"([A-Z][a-z]+(?: [a-z]+)*): ")
 
 
@@ -120,26 +117,3 @@ def _check_modes(agent: AgentFolder, document: Document) -> Iterator[Finding]:
                 1,
                 f'no mode {asset_mode}: list it in Responsibilities as "- {asset_mode.capitalize()}: …"',
             )
-
-
-def _check_reference_type(path: str, name: str, document: Document | None) -> Iterator[Finding]:
-    """A reference's name starts with its type; only Criteria uses tables, and Method lists ordered steps."""
-    match = REFERENCE_NAME.fullmatch(name)
-    if match is None:
-        yield error(
-            path,
-            1,
-            "name a reference <type>__<topic>.md, where type is "
-            + ", ".join(reference_type.lower() for reference_type in REFERENCE_TYPES),
-        )
-        return
-    if document is None:
-        yield error(path, 1, "a reference must be UTF-8 text")
-        return
-    reference_type = match.group(1).capitalize()
-    if reference_type == "Criteria" and not document.tables:
-        yield error(path, 1, "a Criteria reference judges with a table")
-    if reference_type != "Criteria" and document.tables:
-        yield error(path, document.tables[0], f"only a Criteria reference uses tables; this one is {reference_type}")
-    if reference_type == "Method" and not document.has_ordered_list:
-        yield error(path, 1, "a Method reference lists ordered steps")

@@ -92,7 +92,7 @@
       "type": "messagebus",
       "label": "architect",
       "sublabel": "map mode \u00b7 medium",
-      "tag": "relationship-mapping.md"
+      "tag": "practice__relationship-mapping.md"
     },
     {
       "id": "fair",
@@ -100,7 +100,7 @@
       "col": 3,
       "type": "backend",
       "label": "Describe fairly",
-      "sublabel": "fair-description.md"
+      "sublabel": "practice__fair-description.md"
     },
     {
       "id": "write",
@@ -126,7 +126,7 @@
       "type": "database",
       "label": "Person note",
       "sublabel": "updated, dated",
-      "tag": "person-notes.md expiry"
+      "tag": "practice__person-notes.md expiry"
     },
     {
       "id": "rate",

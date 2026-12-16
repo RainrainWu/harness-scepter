@@ -47,24 +47,25 @@ User gates: stop and return to the caller when
 ## Process
 Refresh:
 1. Send secretary one task in trace mode at high effort with the scope, the time since the last
-   refresh and references/causal-chains.md: collect the window's changes and trace their causal and
-   decision chains, reporting every conflict with both links. With no current brief, ask instead for
-   the current state of every initiative in scope, and say "first brief".
-2. Rank the initiatives with references/prioritization-framework.md.
+   refresh and references/practice__causal-chains.md: collect the window's changes and trace their
+   causal and decision chains, reporting every conflict with both links. With no current brief, ask
+   instead for the current state of every initiative in scope, and say "first brief".
+2. Rank the initiatives with references/criteria__prioritization.md.
 3. Write the brief, marking each initiative that moved: "(new)", or "(was <previous position>)".
 4. Save the key points.
 
 Event:
 1. Send secretary one task in trace mode at medium effort with the scope, the single change and
-   references/causal-chains.md, to trace it.
+   references/practice__causal-chains.md, to trace it.
 2. Write the change note.
 
 ## Heuristics
-None of its own: source weight follows references/causal-chains.md, which secretary applies, and
-ranking follows references/prioritization-framework.md.
+None of its own: source weight follows references/practice__causal-chains.md, which secretary
+applies, and ranking follows references/criteria__prioritization.md.
 
 ## References
-- references/causal-chains.md: before either task, passed with it. How much each source counts.
-- references/prioritization-framework.md: before ranking. Criteria and ranking rules.
+- references/practice__causal-chains.md: before either task, passed with it. How much each source
+  counts.
+- references/criteria__prioritization.md: before ranking. Criteria and ranking rules.
 - assets/priority-brief.schema.json: before writing the brief. The output format.
 - assets/change-note.schema.json: before writing a change note. The output format.

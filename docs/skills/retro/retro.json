@@ -70,7 +70,7 @@
       "col": 1,
       "type": "backend",
       "label": "Collect evidence",
-      "sublabel": "signals-and-evidence.md",
+      "sublabel": "practice__signals-and-evidence.md",
       "tag": "retro: notes, retro-log"
     },
     {
@@ -88,7 +88,7 @@
       "col": 3,
       "type": "backend",
       "label": "Attribute to a layer",
-      "sublabel": "layer-attribution.md",
+      "sublabel": "practice__layer-attribution.md",
       "tag": "tool first · check log"
     },
     {
@@ -97,7 +97,7 @@
       "col": 4,
       "type": "backend",
       "label": "Write proposals",
-      "sublabel": "proposal-rules.md",
+      "sublabel": "criteria__proposals.md",
       "tag": "priority · category · one to three"
     },
     {

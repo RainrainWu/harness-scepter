@@ -16,7 +16,7 @@ before writing the comments and the pending review.
 A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
 
 Label a finding by its impact, never by its kind: the same kind of finding can take any level.
-Self mode is the one exception: references/modes.md makes a convention break with a precedent a
+Self mode is the one exception: references/practice__modes.md makes a convention break with a precedent a
 concern.
 
 | Finding | concern | suggestion | nit |
@@ -77,7 +77,7 @@ sets or overrides it. Close read means the owner reads it, and the pending revie
 - Send back: draft the review body: one line asking the author to address the concerns and request
   review again, then each concern in one line with its location, at most five. It critiques the
   code, never the author.
-- After its base: no suggested action until the base is fixed (references/modes.md).
+- After its base: no suggested action until the base is fixed (references/practice__modes.md).
 
 The caller puts send back and approve to the owner as one question per stack: apply the suggested
 action (submit the pending review requesting changes with the drafted body, or approving), leave it

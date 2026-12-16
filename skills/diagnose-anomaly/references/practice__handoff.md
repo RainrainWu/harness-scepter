@@ -1,4 +1,4 @@
-# diagnose-anomaly handoff guide
+# diagnose-anomaly handoff
 
 How to write the ticket draft for the permanent fix. Read this before writing the ticket draft.
 

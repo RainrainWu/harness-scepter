@@ -1,4 +1,4 @@
-# implement-issue branch and pull request conventions
+# implement-issue pull requests
 
 How to name branches and worktrees, write commits and pull requests, reply to review comments, and
 read back writes. Read this before creating a branch or worktree, committing, opening a pull

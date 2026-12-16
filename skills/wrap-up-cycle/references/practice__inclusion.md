@@ -1,4 +1,4 @@
-# wrap-up-cycle inclusion criteria
+# wrap-up-cycle inclusion
 
 What belongs in the update. Read this before deciding what goes in.
 

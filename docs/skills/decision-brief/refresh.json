@@ -82,7 +82,7 @@
       "col": 2,
       "type": "backend",
       "label": "Rank initiatives",
-      "sublabel": "prioritization-framework.md"
+      "sublabel": "criteria__prioritization.md"
     },
     {
       "id": "write",
@@ -140,7 +140,7 @@
       "from": "invoke",
       "to": "sec",
       "variant": "emphasis",
-      "label": "causal-chains.md"
+      "label": "practice__causal-chains.md"
     },
     {
       "from": "sec",

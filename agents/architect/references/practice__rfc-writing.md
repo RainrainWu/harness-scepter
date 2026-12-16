@@ -3,16 +3,16 @@
 Read before writing or revising an RFC.
 
 ## Sections
-A section layout or template the task sets replaces this order.
-1. Context: the problem, why now, and the current state.
-2. Goals and non-goals: what the proposal must achieve, and what it deliberately leaves out.
-3. Proposal: the recommended design, at the level of detail the audience needs.
-4. Alternatives considered: each real option, including doing nothing, described fairly, and why it
-   lost.
-5. Risks: what could go wrong, how likely it is, and how each risk is reduced.
-6. Rollout and migration: how the change ships, how existing data and users move over, and how to
-   roll back.
-7. Open questions: each with who can answer it, marked as blocking or not.
+In this order, unless a section layout or template the task sets replaces it:
+- Context: the problem, why now, and the current state.
+- Goals and non-goals: what the proposal must achieve, and what it deliberately leaves out.
+- Proposal: the recommended design, at the level of detail the audience needs.
+- Alternatives considered: each real option, including doing nothing, described fairly, and why it
+  lost.
+- Risks: what could go wrong, how likely it is, and how each risk is reduced.
+- Rollout and migration: how the change ships, how existing data and users move over, and how to
+  roll back.
+- Open questions: each with who can answer it, marked as blocking or not.
 
 ## Writing
 - Link to the spec, tickets and related documents instead of repeating them.

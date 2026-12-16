@@ -1113,15 +1113,15 @@ opened. The complete license is preserved in
           <text x="812" y="139.1" class="t-muted" font-size="6.3" text-anchor="middle">returned to the caller</text>
         </g>
 
-        <g id="node-inc" data-node-id="inc" data-node-label="Decide what goes in" tabindex="0" role="button" aria-label="Focus Decide what goes in, inclusion-criteria.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="inclusion-criteria.md" data-node-tag="keep secretary's labels" data-node-context="Skill">
-          <title>Decide what goes in · inclusion-criteria.md · Skill · keep secretary's labels</title>
+        <g id="node-inc" data-node-id="inc" data-node-label="Decide what goes in" tabindex="0" role="button" aria-label="Focus Decide what goes in, practice__inclusion.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="practice__inclusion.md" data-node-tag="keep secretary's labels" data-node-context="Skill">
+          <title>Decide what goes in · practice__inclusion.md · Skill · keep secretary's labels</title>
           <rect x="328" y="212" width="124" height="68" rx="8" class="c-mask"/>
           <rect x="328" y="212" width="124" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(334 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="390" y="243.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Decide what goes in</text>
-          <text x="390" y="257.9" class="t-muted" font-size="8" text-anchor="middle">inclusion-criteria.md</text>
+          <text x="390" y="257.9" class="t-muted" font-size="8" text-anchor="middle">practice__inclusion.md</text>
         <text x="390" y="270.7" class="t-backend" font-size="7" text-anchor="middle">keep secretary's labels</text>
         </g>
 
@@ -1136,8 +1136,8 @@ opened. The complete license is preserved in
           <text x="540" y="265.6" class="t-muted" font-size="7.8" text-anchor="middle">vs previous key points</text>
         </g>
 
-        <g id="node-write" data-node-id="write" data-node-label="Write draft" tabindex="0" role="button" aria-label="Focus Write draft, weekly-update.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="weekly-update.schema.json" data-node-tag="audience.md" data-node-context="Skill">
-          <title>Write draft · weekly-update.schema.json · Skill · audience.md</title>
+        <g id="node-write" data-node-id="write" data-node-label="Write draft" tabindex="0" role="button" aria-label="Focus Write draft, weekly-update.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="weekly-update.schema.json" data-node-tag="practice__audience.md" data-node-context="Skill">
+          <title>Write draft · weekly-update.schema.json · Skill · practice__audience.md</title>
           <rect x="628" y="212" width="128" height="68" rx="8" class="c-mask"/>
           <rect x="628" y="212" width="128" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-7;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(634 218) scale(0.6875)">
@@ -1145,7 +1145,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="692" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Write draft</text>
           <text x="692" y="250" class="t-muted" font-size="8" text-anchor="middle">weekly-update.schema.json</text>
-        <text x="692" y="268" class="t-backend" font-size="7" text-anchor="middle">audience.md</text>
+        <text x="692" y="268" class="t-backend" font-size="7" text-anchor="middle">practice__audience.md</text>
         </g>
 
         <g id="node-sec" data-node-id="sec" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, status mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="status mode · high" data-node-tag="vs commitment · carryover causes" data-node-context="Sub-agents">

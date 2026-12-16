@@ -67,8 +67,10 @@ class TestSkills:
         assert "SKILL.md body is" in " ".join(skill_findings(snapshot, SKILL_MD + "- filler\n" * 60))
 
     def test_missing_link_and_unlinked_file(self, snapshot):
-        found = skill_findings(snapshot, SKILL_MD.replace("references/topic.md", "references/other.md"))
-        assert "links references/other.md, which does not exist" in found
+        found = skill_findings(
+            snapshot, SKILL_MD.replace("references/practice__topic.md", "references/practice__other.md")
+        )
+        assert "links references/practice__other.md, which does not exist" in found
         assert "not linked from SKILL.md" in found
 
     def test_delegation_without_effort(self, snapshot):
@@ -77,8 +79,14 @@ class TestSkills:
         )
 
     def test_reference_with_a_guide_suffix(self, snapshot):
-        found = messages(check_skills(with_skill(snapshot, references={"topic-guide.md": TextFile(path="x", text="")})))
-        assert "name a reference by its topic, without a -guide or -template suffix" in found
+        name = "practice__topic-guide.md"
+        reference = TextFile(path=f"skills/alpha/references/{name}", text="# topic\n")
+        modified = with_skill(
+            with_skill_md(snapshot, SKILL_MD.replace("practice__topic.md", name)), references={name: reference}
+        )
+        assert messages(check_skills(modified)) == [
+            "name a reference by its topic, without a -guide or -template suffix"
+        ]
 
     def test_markdown_template_asset(self, snapshot):
         assets = {"report-template.md": TextFile(path="skills/alpha/assets/report-template.md", text="# report\n")}
@@ -117,7 +125,7 @@ class TestSkills:
         assert CONTRACT_ORDER in found
         none = SKILL_MD.replace(
             "- Prefer the newest source, unless it is unverified.",
-            "None of its own: references/topic.md holds the judgment.",
+            "None of its own: references/practice__topic.md holds the judgment.",
         )
         assert skill_findings(snapshot, none) == []
         assert "sections must be" in " ".join(skill_findings(snapshot, SKILL_MD.replace("## Invariants", "## Rules")))
@@ -256,41 +264,6 @@ class TestAgents:
         assert 'an invariant reads "Never …, because …"' in agent_findings(snapshot, bad)
         assert 'a heuristic reads "Prefer …, unless …"' in agent_findings(snapshot, bad)
 
-    @pytest.mark.parametrize(
-        "name, text, expected",
-        [
-            ("notes.md", "# notes\n", "name a reference <type>__<topic>.md, where type is criteria, method, practice"),
-            ("criteria__notes.md", "# notes\n\n- an item\n", "a Criteria reference judges with a table"),
-            (
-                "criteria__notes.md",
-                "# notes\n\n```\n| a | b |\n|---|---|\n```\n",
-                "a Criteria reference judges with a table",
-            ),
-            (
-                "practice__notes.md",
-                "# notes\n\n| a | b |\n|---|---|\n",
-                "only a Criteria reference uses tables; this one is Practice",
-            ),
-            ("method__notes.md", "# notes\n\n- a step\n", "a Method reference lists ordered steps"),
-            ("method__notes.md", "# notes\n\n1. A step.\n", None),
-        ],
-        ids=[
-            "no type",
-            "criteria without a table",
-            "table in a code block",
-            "practice with a table",
-            "method without steps",
-            "method with steps",
-        ],
-    )
-    def test_reference_type(self, snapshot, name, text, expected):
-        notes = TextFile(path=f"agents/worker/references/{name}", text=text)
-        modified = with_agent(
-            with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)), references={name: notes}
-        )
-        found = messages(check_agents(modified))
-        assert (expected in found) if expected else found == []
-
     def test_one_schema_per_mode(self, snapshot):
         assert "mode check needs assets/check.schema.json" in agent_findings(
             snapshot, AGENT_MD.replace("- Run: do the task and report.", "- Run: do the task.\n- Check: judge it.")
@@ -330,9 +303,10 @@ class TestDiagrams:
         [
             ("gone.md", ["names gone.md, which is not in skills/alpha"]),
             ("criteria__topic.md", ["names criteria__topic.md, which is not in skills/alpha"]),
-            ("references/topic.md", []),
+            ("topic.md", ["names topic.md, which is not in skills/alpha"]),
+            ("references/practice__topic.md", []),
         ],
-        ids=["missing file", "whole name with underscores", "path to a real file"],
+        ids=["missing file", "whole name with underscores", "topic without its type", "path to a real file"],
     )
     def test_names_in_a_diagram(self, snapshot, tag, expected):
         source = TextFile(path="docs/skills/alpha/main.json", text=f'{{"tag": "{tag}"}}')
@@ -462,3 +436,67 @@ class TestService:
         assert result.passed
         assert [finding.message.split(",")[0] for finding in result.warnings] == ["changed since main"]
         assert (result.skills, result.agents, result.bots) == (1, 1, 1)
+
+
+REFERENCE_CASES = [
+    ("notes.md", "# notes\n", "name a reference <type>__<topic>.md, where type is criteria, method, practice"),
+    ("criteria__notes.md", "# notes\n\n- an item\n", "a Criteria reference judges with a table"),
+    ("criteria__notes.md", "# notes\n\n```\n| a | b |\n|---|---|\n```\n", "a Criteria reference judges with a table"),
+    ("criteria__notes.md", "# notes\n\n| a | b |\n|---|---|\n", None),
+    (
+        "practice__notes.md",
+        "# notes\n\n| a | b |\n|---|---|\n",
+        "only a Criteria reference uses tables; this one is Practice",
+    ),
+    ("method__notes.md", "# notes\n\n- a step\n", "a Method reference lists ordered steps"),
+    ("method__notes.md", "# notes\n\n1. A step.\n", None),
+    (
+        "practice__notes.md",
+        "# notes\n\n- an item\n\n1. A step.\n",
+        "only a Method reference lists ordered steps; this one is Practice",
+    ),
+    (
+        "criteria__notes.md",
+        "# notes\n\n| a | b |\n|---|---|\n\n1. A step.\n",
+        "only a Method reference lists ordered steps; this one is Criteria",
+    ),
+    ("practice__notes.md", "# notes\n\n```\n1. A step.\n```\n", None),
+]
+REFERENCE_IDS = [
+    "no type",
+    "criteria without a table",
+    "table in a code block",
+    "criteria with a table",
+    "practice with a table",
+    "method without steps",
+    "method with steps",
+    "practice with steps",
+    "criteria with steps",
+    "steps in a code block",
+]
+
+
+class TestReferenceTypes:
+    @pytest.mark.parametrize("name, text, expected", REFERENCE_CASES, ids=REFERENCE_IDS)
+    def test_agent_reference(self, snapshot, name, text, expected):
+        notes = TextFile(path=f"agents/worker/references/{name}", text=text)
+        modified = with_agent(
+            with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)), references={name: notes}
+        )
+        found = messages(check_agents(modified))
+        assert (expected in found) if expected else found == []
+
+    @pytest.mark.parametrize("name, text, expected", REFERENCE_CASES, ids=REFERENCE_IDS)
+    def test_skill_reference(self, snapshot, name, text, expected):
+        reference = TextFile(path=f"skills/alpha/references/{name}", text=text)
+        modified = with_skill(
+            with_skill_md(snapshot, SKILL_MD.replace("practice__topic.md", name)), references={name: reference}
+        )
+        found = messages(check_skills(modified))
+        assert (expected in found) if expected else found == []
+
+    def test_a_skill_reference_that_is_not_markdown(self, snapshot):
+        references = dict(snapshot.skills[0].references)
+        references["practice__image.md"] = None
+        found = messages(check_skills(with_skill(snapshot, references=references)))
+        assert "a reference must be UTF-8 text" in found

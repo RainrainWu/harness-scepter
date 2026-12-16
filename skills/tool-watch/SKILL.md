@@ -45,7 +45,7 @@ Scan:
 1. Send tech-scout tasks in watch mode at high effort, in batches of 10 tools, with the tools and
    versions, the window and the focus list: releases, deprecations, security advisories, end-of-life
    dates and pricing or license changes, with each tool's version fields filled.
-2. Sort the results and choose each action with references/classification.md.
+2. Sort the results and choose each action with references/criteria__classification.md.
 3. Inside the repository in the working directory, check the caller's versions against its lock
    files and report any that differ, so the caller can update its records; skip this elsewhere.
 
@@ -60,13 +60,13 @@ Replace:
   trial plan. No draft change.
 
 Size:
-- Send tech-scout one task in upgrade mode at xhigh effort with references/size-procedure.md, the
+- Send tech-scout one task in upgrade mode at xhigh effort with references/method__size.md, the
   tool, its current version and the target version.
 
 ## Heuristics
-None of its own: update types, categories and actions follow references/classification.md.
+None of its own: update types, categories and actions follow references/criteria__classification.md.
 
 ## References
-- references/classification.md: before sorting scan results. Update types, categories, actions.
-- references/size-procedure.md: before size mode, sent with its task. Sizing steps and estimates.
+- references/criteria__classification.md: before sorting scan results. Types, categories, actions.
+- references/method__size.md: before size mode, sent with its task. Sizing steps and estimates.
 - assets/report.schema.json: before writing any report. The output format.

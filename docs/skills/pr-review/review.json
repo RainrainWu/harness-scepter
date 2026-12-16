@@ -80,7 +80,7 @@
       "type": "backend",
       "label": "Order the stack",
       "sublabel": "each own diff, ticket, CI · scope",
-      "tag": "modes.md · top branch worktree"
+      "tag": "practice__modes.md · top branch worktree"
     },
     {
       "id": "review",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "comment.schema.json · emoji per label",
-      "tag": "comments.md · send-back body"
+      "tag": "criteria__comments.md · send-back body"
     },
     {
       "id": "draft",

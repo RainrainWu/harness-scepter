@@ -70,7 +70,7 @@
       "type": "backend",
       "label": "Pick the template",
       "sublabel": "org · design document · default",
-      "tag": "rfc-requests.md"
+      "tag": "criteria__rfc-requests.md"
     },
     {
       "id": "arch",

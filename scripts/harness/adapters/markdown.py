@@ -65,7 +65,7 @@ def parse(file: TextFile) -> Document:
         sections=sections,
         items=items,
         tables=tuple(line(token) for token in tokens if token.type == "table_open"),
-        has_ordered_list=any(token.type == "ordered_list_open" for token in tokens),
+        ordered_lists=tuple(line(token) for token in tokens if token.type == "ordered_list_open"),
     )
 
 

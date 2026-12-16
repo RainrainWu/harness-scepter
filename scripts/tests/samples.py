@@ -39,7 +39,7 @@ User gates: stop when the link is missing.
 - Prefer the newest source, unless it is unverified.
 
 ## References
-- references/topic.md: read first.
+- references/practice__topic.md: read first.
 - assets/report.schema.json: read before writing.
 """
 
@@ -91,7 +91,9 @@ def valid_snapshot() -> RepositorySnapshot:
     skill = SkillFolder(
         name="alpha",
         skill_md=TextFile(path="skills/alpha/SKILL.md", text=SKILL_MD),
-        references={"topic.md": TextFile(path="skills/alpha/references/topic.md", text="# topic\n")},
+        references={
+            "practice__topic.md": TextFile(path="skills/alpha/references/practice__topic.md", text="# topic\n")
+        },
         assets={"report.schema.json": TextFile(path="skills/alpha/assets/report.schema.json", text=REPORT_SPEC)},
     )
     agent = AgentFolder(
@@ -114,7 +116,7 @@ def valid_snapshot() -> RepositorySnapshot:
     diagram = DiagramFolder(
         skill="alpha",
         exports=("main",),
-        sources={"main": TextFile(path="docs/skills/alpha/main.json", text='{"tag": "topic.md"}')},
+        sources={"main": TextFile(path="docs/skills/alpha/main.json", text='{"tag": "practice__topic.md"}')},
     )
     readme = TextFile(path="README.md", text="skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
     return changed(

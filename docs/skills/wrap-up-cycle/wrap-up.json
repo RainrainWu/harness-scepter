@@ -83,7 +83,7 @@
       "col": 2,
       "type": "backend",
       "label": "Decide what goes in",
-      "sublabel": "inclusion-criteria.md",
+      "sublabel": "practice__inclusion.md",
       "tag": "keep secretary's labels"
     },
     {
@@ -101,7 +101,7 @@
       "type": "backend",
       "label": "Write draft",
       "sublabel": "weekly-update.schema.json",
-      "tag": "audience.md"
+      "tag": "practice__audience.md"
     },
     {
       "id": "out",

@@ -1,4 +1,4 @@
-# diagnose-anomaly severity guide
+# diagnose-anomaly severity
 
 How to judge severity and urgency. Read this before judging severity, and again before setting the
 urgency of the fix plan.

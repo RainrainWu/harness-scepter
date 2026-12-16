@@ -78,7 +78,7 @@
       "col": 2,
       "type": "backend",
       "label": "Sort and classify",
-      "sublabel": "classification.md",
+      "sublabel": "criteria__classification.md",
       "tag": "status can change action"
     },
     {

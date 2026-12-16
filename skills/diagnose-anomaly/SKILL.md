@@ -48,16 +48,16 @@ User gates: stop and return to the caller when
 1. Send anomaly-investigator one task in triage mode at max effort with the inputs, holding its
    memory update until the end unless the anomaly is noise; if the run stops early, tell it then to
    update its memory with what it found so far.
-2. Judge severity and urgency with references/severity.md.
+2. Judge severity and urgency with references/criteria__severity.md.
 3. Continue the same instance in diagnose mode, for the root cause and the fix plan.
-4. Write the ticket draft with references/handoff.md, then the report.
+4. Write the ticket draft with references/practice__handoff.md, then the report.
 
 ## Heuristics
 None of its own: severity, urgency and what to do first at each confidence follow
-references/severity.md, whose tables already hold their exceptions.
+references/criteria__severity.md, whose tables already hold their exceptions.
 
 ## References
-- references/severity.md: before judging severity, and again before setting the fix plan's
+- references/criteria__severity.md: before judging severity, and again before setting the fix plan's
   urgency. Levels, ongoing and severe, and how confidence changes urgency.
-- references/handoff.md: before the ticket draft. What it contains and what stays out.
+- references/practice__handoff.md: before the ticket draft. What it contains and what stays out.
 - assets/report.schema.json: before writing the report. The output format.

@@ -1131,27 +1131,27 @@ opened. The complete license is preserved in
           <text x="754" y="132" class="t-muted" font-size="7.7" text-anchor="middle">report.schema.json</text>
         </g>
 
-        <g id="node-sev" data-node-id="sev" data-node-label="Judge severity" tabindex="0" role="button" aria-label="Focus Judge severity, severity.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="severity.md" data-node-context="Skill">
-          <title>Judge severity · severity.md · Skill</title>
+        <g id="node-sev" data-node-id="sev" data-node-label="Judge severity" tabindex="0" role="button" aria-label="Focus Judge severity, criteria__severity.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="criteria__severity.md" data-node-context="Skill">
+          <title>Judge severity · criteria__severity.md · Skill</title>
           <rect x="338" y="220" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="338" y="220" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(344 226) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="384" y="251" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Judge severity</text>
-          <text x="384" y="265.6" class="t-muted" font-size="8" text-anchor="middle">severity.md</text>
+          <text x="384" y="264" class="t-muted" font-size="6.6" text-anchor="middle">criteria__severity.md</text>
         </g>
 
-        <g id="node-tkt" data-node-id="tkt" data-node-label="Ticket draft" tabindex="0" role="button" aria-label="Focus Ticket draft, handoff.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="handoff.md" data-node-tag="permanent fix" data-node-context="Skill">
-          <title>Ticket draft · handoff.md · Skill · permanent fix</title>
+        <g id="node-tkt" data-node-id="tkt" data-node-label="Ticket draft" tabindex="0" role="button" aria-label="Focus Ticket draft, practice__handoff.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="practice__handoff.md" data-node-tag="permanent fix" data-node-context="Skill">
+          <title>Ticket draft · practice__handoff.md · Skill · permanent fix</title>
           <rect x="588" y="212" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="588" y="212" width="92" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-10;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(594 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="634" y="244.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Ticket draft</text>
-          <text x="634" y="259.1" class="t-muted" font-size="8" text-anchor="middle">handoff.md</text>
-        <text x="634" y="271.9" class="t-backend" font-size="7" text-anchor="middle">permanent fix</text>
+          <text x="634" y="257.9" class="t-muted" font-size="7" text-anchor="middle">practice__handoff.md</text>
+        <text x="634" y="270.4" class="t-backend" font-size="7" text-anchor="middle">permanent fix</text>
         </g>
 
         <g id="node-cls" data-node-id="cls" data-node-label="anomaly-investigator" tabindex="0" role="button" aria-label="Focus anomaly-investigator, triage mode · max, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="triage mode · max" data-node-tag="classify + impact · memory held to the end" data-node-context="Sub-agents">

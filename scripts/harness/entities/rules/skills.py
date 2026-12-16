@@ -7,13 +7,14 @@ from harness.entities.files import Document, TextFile, text_files
 from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot, SkillFolder
 from harness.entities.policy import CONTRACT_LABELS, EFFORTS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS
+from harness.entities.rules.references import check_reference
 from harness.entities.rules.sections import check_body, check_links, check_rule_forms, folder_files
 from harness.entities.rules.specs import check_specs
 from harness.entities.rules.text import line_of
 
 # A Contract paragraph starts with its label, then a comma or colon; labels are matched in the order written.
 CONTRACT_LABEL = re.compile("(" + "|".join(map(re.escape, CONTRACT_LABELS)) + ")[,:]")
-SKILL_LINK = re.compile(r"\b((?:references|assets)/[a-z0-9-]+(?:\.[a-z]+)+)\b")
+SKILL_LINK = re.compile(r"\b((?:references|assets)/[a-z0-9_-]+(?:\.[a-z]+)+)\b")
 
 
 def check_skills(snapshot: RepositorySnapshot) -> Iterator[Finding]:
@@ -38,7 +39,7 @@ def _check_skill(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[F
         folder_files(skill.references, skill.assets),
         lambda file: "",
     )
-    yield from _check_reference_names(skill)
+    yield from _check_reference_names(snapshot, skill)
     yield from check_specs(snapshot, skill.path, skill.assets, "artifact")
     for file in (skill.skill_md, *text_files(skill.references)):
         yield from _check_delegation_effort(snapshot.document(file), snapshot.agent_names)
@@ -78,14 +79,12 @@ def _check_sections(document: Document) -> Iterator[Finding]:
         )
 
 
-def _check_reference_names(skill: SkillFolder) -> Iterator[Finding]:
+def _check_reference_names(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[Finding]:
     for name in sorted(skill.references):
-        if re.search(r"-(guide|template)\.md$", name):
-            yield error(
-                f"{skill.path}/references/{name}",
-                1,
-                "name a reference by its topic, without a -guide or -template suffix",
-            )
+        reference = skill.references[name]
+        yield from check_reference(
+            f"{skill.path}/references/{name}", name, None if reference is None else snapshot.document(reference)
+        )
 
 
 def _check_delegation_effort(document: Document, agents: Sequence[str]) -> Iterator[Finding]:
