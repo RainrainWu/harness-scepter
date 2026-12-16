@@ -19,28 +19,5 @@ especially, because these pass review unnoticed:
 
 ## Consistency with the repository
 
-These need reasoning rather than a linter, and pass review because each change works on its own.
-Look for every one before ranking.
-
-Learn the convention from the code nearest in kind to the change: modules in the same package or
-layer, and modules doing the same kind of work (other models, clients, handlers, jobs). Where the
-repository's own instructions or your memory of it state a convention, that comes first; a change
-that follows it is no break, even where neighbors differ. Cite the precedent a finding departs from,
-a file and line; without one it is a preference, so drop it. When the nearest modules are split,
-it is a question for the author, not a break.
-- Duplicate capability: a new dependency, library, helper or abstraction that does what an existing
-  one already does.
-- A second way of doing what the repository does one way: modeling data, validating input, handling
-  errors, configuration, logging, calling another service.
-- A closed set of values (states, kinds, modes) written as bare literals where the repository names
-  such sets in one place.
-- Misplaced responsibility: code in a module or layer that does not own its concern, or a dependency
-  against the direction the layers point.
-- Bypassing an owning interface: reaching past the module, client or service that owns a concern.
-
-Rank each by its impact, never by its kind: the same break can be must-fix or should-fix. Report its
-reach (one function, a module, a shared or public interface, stored data) and whether others are
-likely to copy it.
-
-When the owner points out a break a review missed, add the convention to the repository's notes in
-memory, so the next review checks it.
+Breaks of what the repository already settled pass review because each change works on its own. Go
+through every table in violations.md, following its rules on conventions, evidence and impact.
