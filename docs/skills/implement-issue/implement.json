@@ -197,7 +197,8 @@
       "col": 5,
       "type": "security",
       "label": "Owner's call",
-      "sublabel": "concise questions"
+      "sublabel": "concise questions",
+      "tag": "communication__pull-requests.md"
     }
   ],
   "edges": [

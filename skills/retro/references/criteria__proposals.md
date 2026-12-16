@@ -28,8 +28,8 @@ of three.
 
 ## Category
 
-The category is the layer from references/practice__layer-attribution.md, spelled exactly as the schema's
-enum, emoji included.
+The category is the layer from references/practice__layer-attribution.md, spelled exactly as the
+schema's enum, emoji included.
 
 ## Every proposal
 

@@ -50,18 +50,18 @@ User gates: stop and return to the caller when
 3. With the caller's systems, send architect one task at medium effort in map mode with the
    systems from secretary's results and the caller's, asking for the mapping in
    references/practice__relationship-mapping.md.
-4. Apply references/practice__fair-description.md to everything returned, then write the report,
-   highlighting what changed since the last note.
+4. Apply references/communication__fair-description.md to everything returned, then write the
+   report, highlighting what changed since the last note.
 5. Save the note and apply its expiry rule, then invite follow-up questions.
 
 ## Heuristics
-None of its own: how to describe work fairly is fixed in references/practice__fair-description.md.
+None of its own: references/communication__fair-description.md fixes how to describe work fairly.
 
 ## References
 - references/practice__person-notes.md: before reading, saving or updating a note. Layout, content,
   expiry.
 - references/practice__relationship-mapping.md: before the architect task. What to establish and
   present.
-- references/practice__fair-description.md: before writing the report. Progress, numbers,
+- references/communication__fair-description.md: before writing the report. Progress, numbers,
   interpretation.
 - assets/report.schema.json: before writing the report. The output format.

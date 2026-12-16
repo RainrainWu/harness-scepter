@@ -52,9 +52,9 @@ User gates: stop and return to the caller when
    it to mark findings its memory records as recurring and to update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
-4. Merge and label the findings, keep each pull request's readiness from code-maintainer
-   (references/criteria__comments.md) and write the comments; add each to its own pull request's
-   peer pending review and read it back, or draft the dependency verdict comment.
+4. Merge and label the findings (references/criteria__comments.md), keep each pull request's
+   readiness from code-maintainer, write the comments (references/communication__comments.md), add
+   each to its pull request's peer pending review and read it back, or draft the verdict comment.
 5. Write the draft.
 
 ## Heuristics
@@ -66,7 +66,7 @@ User gates: stop and return to the caller when
 
 ## References
 - references/practice__modes.md: first. Stacks, scopes, each mode's focus, infrastructure changes.
-- references/criteria__comments.md: before labeling and before the pending review. Levels, tone,
-  readiness.
+- references/criteria__comments.md: before labeling and the pending review. Levels, readiness.
+- references/communication__comments.md: before writing the comments. Format, tone, limits.
 - assets/comment.schema.json, assets/verdict-comment.schema.json, assets/review.schema.json: before
   each comment, the verdict comment and the draft.

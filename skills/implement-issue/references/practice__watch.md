@@ -1,8 +1,8 @@
 # implement-issue watch
 
 The rules for labeling pull requests for the AI review, watching their checks and the AI review,
-handling its comments and asking the owner. Read this after opening or pushing, with the watch
-cycle in references/method__loop.md.
+and handling its comments. Read this after opening or pushing, with the watch cycle in
+references/method__loop.md.
 
 ## The label
 
@@ -53,9 +53,3 @@ the design spec and the repository:
 The round's review instance confirms or overturns each judgment, as references/practice__loop.md
 describes. Never post a drafted reply that disagrees, because it speaks as the owner: put it to the
 owner, with the choice between posting it and resolving the thread, or changing the code anyway.
-
-## Asking the owner
-
-- Ask each question as one line of context, the question, the options with the recommended one
-  first, and links to the pull request, thread or check.
-- Ask only what the ticket, the design spec and the repository cannot answer.

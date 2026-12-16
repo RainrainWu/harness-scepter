@@ -1,8 +1,9 @@
 """Rules for every reference, a skill's or an agent's: its type in its name, and the form that type allows.
 
-A reference is one type: Criteria judges with a table, Method lists ordered steps, Practice groups items with
-their reasons. Only a Criteria reference uses tables and only a Method reference lists ordered steps, so every
-procedure a skill or agent follows can be found by name.
+A reference is one type: Criteria judges or looks up with a table, Method lists ordered steps, Practice groups
+items with their reasons, and Communication says how the output's text reaches its reader. Only a Criteria
+reference uses tables and only a Method reference lists ordered steps, so every procedure a skill or agent
+follows can be found by name.
 """
 
 import re

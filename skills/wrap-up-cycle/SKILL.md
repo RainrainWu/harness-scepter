@@ -50,7 +50,7 @@ User gates: stop and return to the caller when
 2. Decide what goes in with references/practice__inclusion.md.
 3. Mark each entry that changed against the previous update, else the saved key points, else the
    state at the start of the window: "(new)", or "(was <what the previous update said>)".
-4. Write the draft with references/practice__audience.md, then save the key points.
+4. Write the draft with references/communication__audience.md, then save the key points.
 
 ## Heuristics
 - Prefer leaving out small fixes, ticket housekeeping and long threads, unless one changes a
@@ -58,5 +58,5 @@ User gates: stop and return to the caller when
 
 ## References
 - references/practice__inclusion.md: before deciding what goes in. What counts as progress and risk.
-- references/practice__audience.md: before writing the draft. Tone and depth per audience.
+- references/communication__audience.md: before writing the draft. Tone and depth per audience.
 - assets/weekly-update.schema.json: before writing the draft. The output format.

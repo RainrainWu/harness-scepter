@@ -101,7 +101,7 @@
       "type": "backend",
       "label": "Write draft",
       "sublabel": "weekly-update.schema.json",
-      "tag": "practice__audience.md"
+      "tag": "communication__audience.md"
     },
     {
       "id": "out",

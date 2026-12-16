@@ -50,7 +50,7 @@ User gates: stop and return to the caller when
    update its memory with what it found so far.
 2. Judge severity and urgency with references/criteria__severity.md.
 3. Continue the same instance in diagnose mode, for the root cause and the fix plan.
-4. Write the ticket draft with references/practice__handoff.md, then the report.
+4. Write the ticket draft with references/communication__handoff.md, then the report.
 
 ## Heuristics
 None of its own: severity, urgency and what to do first at each confidence follow
@@ -59,5 +59,6 @@ references/criteria__severity.md, whose tables already hold their exceptions.
 ## References
 - references/criteria__severity.md: before judging severity, and again before setting the fix plan's
   urgency. Levels, ongoing and severe, and how confidence changes urgency.
-- references/practice__handoff.md: before the ticket draft. What it contains and what stays out.
+- references/communication__handoff.md: before the ticket draft. What it contains and what stays
+  out.
 - assets/report.schema.json: before writing the report. The output format.

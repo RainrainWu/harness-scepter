@@ -1,4 +1,4 @@
-# RFC writing
+# RFCs
 
 Read before writing or revising an RFC.
 

@@ -33,7 +33,7 @@ harness-scepter/
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
-│   ├── references/                # <type>__<topic>.md: criteria, method, practice
+│   ├── references/                # <type>__<topic>.md: criteria, method, practice, communication
 │   └── assets/                    # Output specs: <artifact>.schema.json
 ├── agents/<agent-name>/
 │   ├── <agent-name>.md            # Responsibilities, invariants, heuristics,
@@ -111,14 +111,17 @@ harness-scepter/
   - At the line limit, cut detail a reference already holds and fold steps every mode shares,
     never the Goal or the invariants.
 - A reference, a skill's or an agent's, is one type, named as its prefix before a double underscore
-  (`criteria__signals-and-evidence.md`): criteria (a table to judge and rank against, such as
-  description, where to look, severity and exceptions), method (numbered steps; an agent's
-  includes the check before returning) or practice (grouped items, each with its reason). Only
-  criteria uses tables, and only method numbers steps, so every procedure is found by its name. A
-  skill's method spells out the steps inside its Process steps; SKILL.md keeps the overall order.
-- Name a reference by its type and topic (`criteria__severity.md`, `practice__handoff.md`), never
-  with a `-guide` or `-template` suffix. Fold a short file of the same type, read at the same moment
-  as another, into it.
+  (`criteria__signals-and-evidence.md`): criteria (a table to look up, judge or rank against, such
+  as description, where to look, severity and exceptions), method (numbered steps; an agent's
+  includes the check before returning), practice (grouped items on doing the work well, each with
+  its reason) or communication (how the output's text reaches its reader: what each field or section
+  says, tone, depth per audience and what stays out; never who receives it or where it goes, and
+  never the structure its output spec holds). Only criteria uses tables, and only method numbers
+  steps, so every procedure is found by its name. A skill's method spells out the steps inside its
+  Process steps; SKILL.md keeps the overall order.
+- Name a reference by its type and topic (`criteria__severity.md`, `communication__handoff.md`),
+  never with a `-guide` or `-template` suffix. Fold a short file of the same type, read at the same
+  moment as another, into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
   Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is

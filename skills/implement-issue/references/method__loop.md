@@ -19,7 +19,8 @@ steps follow are in references/practice__loop.md and references/practice__watch.
 
 1. Implement: the implementation instance makes the change, or fixes the must-fix items from the
    last review together with its should-fix items. It runs the project's checks, including the
-   combined check that continuous integration runs, and commits its work. Tell it never to push.
+   combined check that continuous integration runs, and commits its work with the commit messages
+   references/communication__pull-requests.md sets. Tell it never to push.
 2. After a round changes a lower branch of the stack, merge it into each branch above it, never
    rebasing.
 3. Review: start a new review instance for the full local review. It returns a verdict and each pull
@@ -66,4 +67,4 @@ steps follow are in references/practice__loop.md and references/practice__watch.
   AI review still running after the wait stop the run, as references/practice__loop.md and
   references/practice__watch.md describe.
 - Keep working on everything an answer does not affect, then stop with every question for the
-  owner at once.
+  owner at once, asked as references/communication__pull-requests.md says.

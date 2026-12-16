@@ -100,7 +100,7 @@
       "col": 3,
       "type": "backend",
       "label": "Describe fairly",
-      "sublabel": "practice__fair-description.md"
+      "sublabel": "communication__fair-description.md"
     },
     {
       "id": "write",

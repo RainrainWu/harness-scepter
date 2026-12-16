@@ -251,7 +251,7 @@ class TestAgents:
         references["notes.txt"] = TextFile(path="agents/worker/references/notes.txt", text="notes\n")
         references["practice__image.md"] = None
         found = messages(check_agents(with_agent(snapshot, references=references)))
-        assert "name a reference <type>__<topic>.md, where type is criteria, method, practice" in found
+        assert "name a reference <type>__<topic>.md, where type is criteria, method, practice, communication" in found
         assert "a reference must be UTF-8 text" in found
 
     def test_six_sections_and_rule_forms(self, snapshot):
@@ -439,7 +439,11 @@ class TestService:
 
 
 REFERENCE_CASES = [
-    ("notes.md", "# notes\n", "name a reference <type>__<topic>.md, where type is criteria, method, practice"),
+    (
+        "notes.md",
+        "# notes\n",
+        "name a reference <type>__<topic>.md, where type is criteria, method, practice, communication",
+    ),
     ("criteria__notes.md", "# notes\n\n- an item\n", "a Criteria reference judges with a table"),
     ("criteria__notes.md", "# notes\n\n```\n| a | b |\n|---|---|\n```\n", "a Criteria reference judges with a table"),
     ("criteria__notes.md", "# notes\n\n| a | b |\n|---|---|\n", None),
@@ -461,6 +465,17 @@ REFERENCE_CASES = [
         "only a Method reference lists ordered steps; this one is Criteria",
     ),
     ("practice__notes.md", "# notes\n\n```\n1. A step.\n```\n", None),
+    ("communication__notes.md", "# notes\n\n- an item\n", None),
+    (
+        "communication__notes.md",
+        "# notes\n\n| a | b |\n|---|---|\n",
+        "only a Criteria reference uses tables; this one is Communication",
+    ),
+    (
+        "communication__notes.md",
+        "# notes\n\n1. A step.\n",
+        "only a Method reference lists ordered steps; this one is Communication",
+    ),
 ]
 REFERENCE_IDS = [
     "no type",
@@ -473,6 +488,9 @@ REFERENCE_IDS = [
     "practice with steps",
     "criteria with steps",
     "steps in a code block",
+    "communication with items",
+    "communication with a table",
+    "communication with steps",
 ]
 
 

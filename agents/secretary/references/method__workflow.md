@@ -13,4 +13,4 @@ Read at the start of every task, and before returning.
    resolve the person's identity across tools first, confirming the accounts the task gives; when no
    one or several match, return only the candidates.
 5. Reconcile sources and report each piece of work once (practice__sources-and-decisions.md), write
-   with practice__writing.md, fill your mode's schema, and update memory once.
+   with communication__reports.md, fill your mode's schema, and update memory once.

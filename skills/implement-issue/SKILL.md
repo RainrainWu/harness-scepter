@@ -50,10 +50,9 @@ User gates: stop and return the report, opening with "Stopped: <the gate>" and i
 1. Read the ticket and detect the state with references/criteria__state-detection.md: no pull
    request, one with pending items, one with only checks or the AI review running, or nothing left.
 2. Nothing left: report and stop, removing the worktree once merged. Only running: go to step 5.
-3. Otherwise check out the right branch in the ticket's own worktree and run the loop in
-   references/method__loop.md on the whole stack (one branch is a stack of one) with the ticket (and
-   its approved design spec, if linked) or the pending items, delegating only to code-maintainer,
-   each implementation and review instance at xhigh effort.
+3. Otherwise check out the right branch in the ticket's worktree and run references/method__loop.md
+   on the whole stack (one branch is a stack of one) with the ticket (and its approved design spec,
+   if linked) or the pending items, delegating only to code-maintainer at xhigh effort per instance.
 4. When the whole stack passes with nothing left, open its missing pull requests bottom first or
    push; handle threads and read back writes with references/practice__pull-requests.md.
 5. Label each pull request it opened, then run the watch cycles in references/method__loop.md:
@@ -66,7 +65,8 @@ None of its own: references/practice__loop.md and references/practice__watch.md 
 ## References
 - references/criteria__state-detection.md: first, before checking anything out. Fields, states.
 - references/method__loop.md, references/practice__loop.md: before the first round. Steps, rules.
-- references/practice__pull-requests.md: before a worktree, branch, commit, pull request or reply.
+- references/practice__pull-requests.md: before a worktree, branch, pull request or reply.
+- references/communication__pull-requests.md: before a commit, pull request or question.
 - references/practice__watch.md: after opening or pushing. Label, watching, AI comments, questions.
 - assets/pr-body.schema.json, assets/loop-state.schema.json, assets/report.schema.json: before
   writing the pull request description, the loop state file and the report.

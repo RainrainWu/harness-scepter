@@ -78,9 +78,9 @@ not split across separate reviews.
   the others mention it in the draft.
 - Anchor every comment to a line in its own pull request's diff and put it in that pull request's
   own pending review; never anchor one to the whole-stack diff, which no pull request shows.
-- Keep each pull request's readiness as code-maintainer returns it (references/criteria__comments.md). One
-  above a sent-back pull request is "after its base": it gets its own comments, but no suggested
-  action until the base is fixed.
+- Keep each pull request's readiness as code-maintainer returns it
+  (references/criteria__comments.md). One above a sent-back pull request is "after its base": it
+  gets its own comments, but no suggested action until the base is fixed.
 - The suggested verdict, the pending review and the quality record are per pull request; the
   draft lists them in stack order.
 

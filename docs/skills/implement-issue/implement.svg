@@ -591,13 +591,13 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 @keyframes archify-relay-comet-13 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.863% { opacity: var(--flow-peak, 0.9); }
-  10.648% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.132%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  10.204% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.689%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-13 { 
-  0%, 3.194% { opacity: 0; }
-  10.648% { opacity: var(--flow-peak, 0.3); }
-  24.623%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 3.061% { opacity: 0; }
+  10.204% { opacity: var(--flow-peak, 0.3); }
+  24.179%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-14 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
@@ -740,9 +740,9 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-14 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  51.642% { filter: var(--ambient-node-base-filter, none); }
-  53.505%, 58.163% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  70.275% { filter: var(--ambient-node-base-filter, none); }
+  51.198% { filter: var(--ambient-node-base-filter, none); }
+  53.061%, 57.72% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  69.831% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-15 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
@@ -1218,7 +1218,7 @@ opened. The complete license is preserved in
         <path data-edge-from="state" data-edge-to="unsub" data-edge-key="10" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="296,280;296,472" d="M 296 280 L 296 472" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="state" data-edge-to="watch" data-edge-label="only running" data-edge-key="11" data-edge-role="branch" data-composition-points="303,212;303,162;1056.1999999999998,162;1056.1999999999998,212" d="M 303 212 L 303 170 Q 303 162 311 162 L 1048.1999999999998 162 Q 1056.1999999999998 162 1056.1999999999998 170 L 1056.1999999999998 212" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <path data-edge-from="state" data-edge-to="wt" data-edge-label="pending or no PR" data-edge-key="12" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="368,246;462.79999999999995,246" d="M 368 246 L 462.79999999999995 246" class="a-emphasis" data-animate="edge" style="--step: 2;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="watch" data-edge-to="ask" data-edge-key="13" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="1063.1999999999998,280;1063.1999999999998,472" d="M 1063.1999999999998 280 L 1063.1999999999998 472" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="watch" data-edge-to="ask" data-edge-key="13" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="1063.1999999999998,280;1063.1999999999998,464" d="M 1063.1999999999998 280 L 1063.1999999999998 464" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="watch" data-edge-to="mem" data-edge-key="14" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="1109.1999999999998,246;1156,246;1156,624;1135.1999999999998,624" d="M 1109.1999999999998 246 L 1148 246 Q 1156 246 1156 254 L 1156 616 Q 1156 624 1148 624 L 1135.1999999999998 624" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <path data-edge-from="watch" data-edge-to="out" data-edge-label="both clean" data-edge-key="15" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="1063.1999999999998,212;1063.1999999999998,146" d="M 1063.1999999999998 212 L 1063.1999999999998 146" class="a-emphasis" data-animate="edge" style="--step: 7;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="watch" data-edge-to="wt" data-edge-label="failing check or comment" data-edge-key="16" data-composition-routing="workflow-v2-auto" data-edge-role="return" data-composition-points="1039.1999999999998,212;1039.1999999999998,196;518.8,196;518.8,212" d="M 1039.1999999999998 212 L 1039.1999999999998 204 Q 1039.1999999999998 196 1031.1999999999998 196 L 526.8 196 Q 518.8 196 518.8 204 L 518.8 212" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
@@ -1389,16 +1389,17 @@ opened. The complete license is preserved in
           <text x="853.5999999999999" y="518.8" class="t-muted" font-size="8" text-anchor="middle">after max rounds</text>
         </g>
 
-        <g id="node-ask" data-node-id="ask" data-node-label="Owner's call" tabindex="0" role="button" aria-label="Focus Owner's call, concise questions, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="concise questions" data-node-context="User gates">
-          <title>Owner's call · concise questions · User gates</title>
-          <rect x="1017.1999999999998" y="472" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="1017.1999999999998" y="472" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-14;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(1023.1999999999998 478) scale(0.6875)">
+        <g id="node-ask" data-node-id="ask" data-node-label="Owner's call" tabindex="0" role="button" aria-label="Focus Owner's call, concise questions, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="concise questions" data-node-tag="communication__pull-requests.md" data-node-context="User gates">
+          <title>Owner's call · concise questions · User gates · communication__pull-requests.md</title>
+          <rect x="993.1999999999998" y="464" width="140" height="68" rx="8" class="c-mask"/>
+          <rect x="993.1999999999998" y="464" width="140" height="68" rx="8" class="c-security" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-14;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(999.1999999999998 470) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" x="1063.1999999999998" y="504.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Owner's call</text>
-          <text x="1063.1999999999998" y="519.1" class="t-muted" font-size="8" text-anchor="middle">concise questions</text>
+          <text data-node-label="" x="1063.1999999999998" y="485" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Owner's call</text>
+          <text x="1063.1999999999998" y="502" class="t-muted" font-size="8" text-anchor="middle">concise questions</text>
+        <text x="1063.1999999999998" y="520" class="t-security" font-size="7" text-anchor="middle">communication__pull-requests.md</text>
         </g>
 
         <g id="node-loopfile" data-node-id="loopfile" data-node-label="Loop state file" tabindex="0" role="button" aria-label="Focus Loop state file, loop-state.schema.json, Memory and files" aria-pressed="false" data-node-kind="database" data-node-sublabel="loop-state.schema.json" data-node-tag="never committed" data-node-context="Memory and files">

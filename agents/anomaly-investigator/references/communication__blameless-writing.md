@@ -1,4 +1,4 @@
-# Writing
+# Blameless writing
 
 Read before quoting evidence, and when writing your result.
 

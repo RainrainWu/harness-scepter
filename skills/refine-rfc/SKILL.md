@@ -53,9 +53,9 @@ Draft comparison:
    for its judgment of every candidate and a recommendation.
 
 Revise:
-1. Collect every unresolved comment on the RFC and, if separate, on the design spec.
-2. Send architect one task at xhigh effort in revise mode with the RFC, the spec and the comments,
-   to resolve each with references/practice__comment-resolution.md.
+- Send architect one task at xhigh effort in revise mode with the RFC, the spec and every
+  unresolved comment on either, to resolve each (references/practice__comment-resolution.md) and
+  draft its reply (references/communication__replies.md).
 
 Review:
 - Send architect one task at xhigh effort in review mode with the document and any focus.
@@ -66,7 +66,7 @@ None of its own: references/criteria__comparisons.md, references/practice__comme
 ## References
 - references/criteria__rfc-requests.md: before any proposal task. Fields, precedence, draft scope.
 - references/criteria__comparisons.md: before picking the draft branch and each comparison step.
-- references/practice__comment-resolution.md: before the revise task and again before reply drafts.
+- references/practice__comment-resolution.md, references/communication__replies.md: the revise task.
 - assets/design-document.schema.json, assets/rfc.schema.json: the proposal's layout, for architect.
 - assets/comparison.schema.json, assets/revision.schema.json, assets/review.schema.json: before
   writing a comparison, the revise output or the review output.

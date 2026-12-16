@@ -1,4 +1,4 @@
-# Writing
+# Reports
 
 Read before describing a person's work, and when writing your result.
 
