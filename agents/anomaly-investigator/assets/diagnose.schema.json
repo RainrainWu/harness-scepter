@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "anomaly-investigator diagnose result",
+  "description": "What a diagnose-mode task returns.",
+  "type": "object",
+  "required": [
+    "timeline", "hypotheses", "most_likely_cause", "fix_plan", "source_code_gap",
+    "evidence_links", "open_unknowns", "data_gaps"
+  ],
+  "properties": {
+    "timeline": {
+      "title": "Timeline",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "kind", "event", "source"],
+        "properties": {
+          "time": { "title": "Time (UTC)", "type": "string", "format": "date-time" },
+          "kind": {
+            "title": "Kind",
+            "enum": [
+              "last known good", "trigger", "first symptom", "detection", "escalation",
+              "mitigation attempt", "recovery", "all-clear", "other"
+            ]
+          },
+          "event": { "title": "Event", "type": "string" },
+          "source": { "title": "Source", "type": "string" }
+        }
+      }
+    },
+    "detection_delay": { "title": "Detection delay", "type": "string" },
+    "hypotheses": {
+      "title": "Root-cause hypotheses",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis", "state", "confidence", "supports", "contradicts", "how_to_confirm",
+          "touches_running_system"
+        ],
+        "properties": {
+          "hypothesis": { "title": "Hypothesis", "type": "string" },
+          "state": { "title": "State", "enum": ["Confirmed", "Likely", "Possible", "Ruled out"] },
+          "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+          "supports": {
+            "title": "Supporting evidence",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "contradicts": {
+            "title": "Contradicting evidence",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "how_to_confirm": { "title": "How to confirm", "type": "string" },
+          "touches_running_system": { "title": "Confirming touches a running system", "type": "boolean" }
+        }
+      },
+      "description": "Ranked."
+    },
+    "most_likely_cause": {
+      "type": "object",
+      "required": ["trigger", "cause", "symptom", "mechanism"],
+      "properties": {
+        "trigger": { "title": "Trigger", "type": "string" },
+        "cause": { "title": "Cause", "type": "string" },
+        "symptom": { "title": "Symptom", "type": "string" },
+        "mechanism": { "title": "Mechanism", "type": "string" }
+      },
+      "title": "Most likely root cause"
+    },
+    "fix_plan": {
+      "type": "object",
+      "required": ["mitigation", "permanent_fix", "detection"],
+      "properties": {
+        "mitigation": {
+          "title": "Immediate mitigation",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "change_scope", "risk", "approver", "confirm", "undo"],
+            "properties": {
+              "action": { "title": "Action", "type": "string" },
+              "commands": {
+                "title": "Commands for the owner",
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "change_scope": { "title": "Change scope", "type": "string" },
+              "risk": { "title": "Risk", "type": "string" },
+              "approver": { "title": "Who approves", "type": "string" },
+              "confirm": { "title": "How to confirm it worked", "type": "string" },
+              "undo": { "title": "How to undo it", "type": "string" }
+            }
+          }
+        },
+        "permanent_fix": {
+          "title": "Permanent fix",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "change_scope", "risk", "approver", "confirm", "undo"],
+            "properties": {
+              "action": { "title": "Action", "type": "string" },
+              "commands": {
+                "title": "Commands for the owner",
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "change_scope": { "title": "Change scope", "type": "string" },
+              "risk": { "title": "Risk", "type": "string" },
+              "approver": { "title": "Who approves", "type": "string" },
+              "confirm": { "title": "How to confirm it worked", "type": "string" },
+              "undo": { "title": "How to undo it", "type": "string" }
+            }
+          }
+        },
+        "detection": {
+          "type": "object",
+          "required": ["signal", "where", "alert"],
+          "properties": {
+            "signal": { "title": "Assertion, invariant or trace", "type": "string" },
+            "where": { "title": "Where it runs", "type": "string" },
+            "alert": { "title": "Alert that would reach someone", "type": "string" }
+          },
+          "title": "Detection"
+        }
+      },
+      "title": "Fix plan"
+    },
+    "source_code_gap": {
+      "type": "object",
+      "required": ["needed", "note"],
+      "properties": {
+        "needed": { "title": "Needed source code it could not read", "type": "boolean" },
+        "note": { "title": "Note", "type": "string" }
+      },
+      "title": "Source code gap"
+    },
+    "evidence_links": {
+      "title": "Evidence links",
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "Queries and links that rerun."
+    },
+    "open_unknowns": {
+      "title": "Open unknowns",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each source blocked or empty, where you looked, and the command that restores access."
+    }
+  }
+}

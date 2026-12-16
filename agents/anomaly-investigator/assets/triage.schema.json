@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "anomaly-investigator triage result",
+  "description": "What a triage-mode task returns.",
+  "type": "object",
+  "required": ["classification", "evidence_links", "open_unknowns", "data_gaps"],
+  "properties": {
+    "classification": {
+      "type": "object",
+      "required": ["category", "reason"],
+      "properties": {
+        "category": { "title": "Category", "enum": ["real incident", "known pattern", "noise"] },
+        "reason": { "title": "Reason", "type": "string" }
+      },
+      "title": "Classification"
+    },
+    "pattern_match": {
+      "type": "object",
+      "required": ["pattern", "fix_status", "regression"],
+      "properties": {
+        "pattern": { "title": "Pattern", "type": "string" },
+        "fix_status": { "title": "Fix status", "type": "string" },
+        "regression": {
+          "title": "Regression",
+          "type": "boolean",
+          "description": "It recurs after a deployed fix."
+        }
+      },
+      "title": "Known pattern match"
+    },
+    "symptom": {
+      "type": "object",
+      "required": ["exact_error", "first_bad", "last_good", "scope", "still_works"],
+      "properties": {
+        "exact_error": { "title": "Exact error", "type": "string" },
+        "first_bad": { "title": "First bad", "type": "string", "format": "date-time" },
+        "last_good": { "title": "Last good", "type": "string", "format": "date-time" },
+        "scope": { "title": "Affected scope", "type": "string" },
+        "still_works": {
+          "title": "Still works",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "title": "Symptom",
+      "description": "Left out for noise, as are the fields below."
+    },
+    "changes_in_window": {
+      "title": "Changes in the window",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change", "time", "fits", "why"],
+        "properties": {
+          "change": { "title": "Change", "type": "string" },
+          "time": { "title": "Time", "type": "string", "format": "date-time" },
+          "fits": { "title": "Fits the symptom", "type": "boolean" },
+          "why": { "title": "Why", "type": "string" }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "required": ["scope", "since", "trend", "affected_systems", "data_effect", "not_affected"],
+      "properties": {
+        "scope": { "title": "Scope", "type": "string" },
+        "since": { "title": "Since", "type": "string", "format": "date-time" },
+        "trend": { "title": "Trend", "enum": ["growing", "stable", "recovering"] },
+        "affected_systems": {
+          "title": "Affected systems",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "data_effect": { "title": "Data effect", "enum": ["none", "lost", "duplicated", "corrupted", "delayed"] },
+        "repairable": { "title": "Repairable or backfillable", "type": "boolean" },
+        "secondary_effects": {
+          "title": "Secondary effects",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "not_affected": {
+          "title": "Not affected, and why",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "title": "Impact"
+    },
+    "evidence_links": {
+      "title": "Evidence links",
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "Queries and links that rerun."
+    },
+    "open_unknowns": {
+      "title": "Open unknowns",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each source blocked or empty, where you looked, and the command that restores access."
+    }
+  }
+}
