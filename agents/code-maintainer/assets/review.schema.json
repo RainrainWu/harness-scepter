@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "code-maintainer review result",
+  "description": "What a review-mode task returns.",
+  "type": "object",
+  "required": ["verdict", "must_fix", "should_fix", "questions", "checks", "edits_made"],
+  "properties": {
+    "verdict": { "title": "Verdict", "enum": ["pass", "changes required"] },
+    "must_fix": {
+      "title": "Must-fix",
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "should_fix": {
+      "title": "Should-fix",
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "questions": {
+      "title": "Questions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "line", "question"],
+        "properties": {
+          "file": { "title": "File", "type": "string" },
+          "line": { "title": "Line", "type": "integer", "minimum": 1 },
+          "question": { "title": "Question", "type": "string" }
+        }
+      },
+      "description": "Split conventions and choices to ask the author about."
+    },
+    "checks": {
+      "title": "Checks",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "result"],
+        "properties": {
+          "command": { "title": "Command", "type": "string" },
+          "result": { "title": "Result", "enum": ["passed", "failed", "skipped"] },
+          "note": { "title": "Note", "type": "string", "description": "Why it failed or was skipped." }
+        }
+      }
+    },
+    "edits_made": {
+      "title": "Edits made",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Expected to be empty."
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "category", "file", "line", "problem", "impact", "fix", "reach", "likely_copied",
+        "recurring"
+      ],
+      "properties": {
+        "category": {
+          "title": "Category",
+          "enum": [
+            "Consistency", "Security", "Function", "Practice", "Verification", "Interface",
+            "Utility"
+          ]
+        },
+        "file": { "title": "File", "type": "string" },
+        "line": { "title": "Line", "type": "integer", "minimum": 1 },
+        "problem": { "title": "Problem", "type": "string" },
+        "impact": { "title": "Why it matters", "type": "string" },
+        "fix": { "title": "Suggested fix", "type": "string" },
+        "reach": {
+          "title": "Reach",
+          "enum": ["function", "module", "shared interface", "public interface", "stored data"]
+        },
+        "likely_copied": { "title": "Likely copied", "type": "boolean" },
+        "precedent": {
+          "title": "Precedent",
+          "type": "string",
+          "description": "File and line of the convention it departs from."
+        },
+        "exception_considered": { "title": "Exception considered", "type": "string" },
+        "recurring": {
+          "title": "Recurring",
+          "type": "boolean",
+          "description": "Memory records it in this repository before."
+        }
+      }
+    }
+  }
+}

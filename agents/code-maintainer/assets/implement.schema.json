@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "code-maintainer implement result",
+  "description": "What an implement-mode task returns.",
+  "type": "object",
+  "required": [
+    "summary", "files_touched", "tests_added", "checks", "evidence", "searches_and_sweeps",
+    "deviations", "risks", "open_questions"
+  ],
+  "properties": {
+    "summary": { "title": "Summary", "type": "string", "description": "The change and why." },
+    "files_touched": {
+      "title": "Files touched",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tests_added": {
+      "title": "Tests added",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each test and the behavior it pins."
+    },
+    "checks": {
+      "title": "Checks",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "result"],
+        "properties": {
+          "command": { "title": "Command", "type": "string" },
+          "result": { "title": "Result", "enum": ["passed", "failed", "skipped"] },
+          "note": { "title": "Note", "type": "string", "description": "Why it failed or was skipped." }
+        }
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "title": "Evidence",
+      "type": "object",
+      "required": ["ran", "compared_with_main", "not_validated"],
+      "properties": {
+        "ran": {
+          "title": "Ran",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "compared_with_main": {
+          "title": "Compared with the main branch",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "not_validated": {
+          "title": "Not validated",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "searches_and_sweeps": {
+      "title": "Searches and sweeps",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Where it searched before adding something, each sweep of a set's members, and each migration tool with its site count."
+    },
+    "feedback": {
+      "title": "Review feedback",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["comment", "resolution"],
+        "properties": {
+          "comment": { "title": "Comment", "type": "string", "format": "uri" },
+          "resolution": { "title": "Resolution", "enum": ["fixed", "declined"] },
+          "commit": { "title": "Commit", "type": "string" },
+          "reason": { "title": "Reason", "type": "string" }
+        }
+      },
+      "description": "Only when the task brought review feedback."
+    },
+    "deviations": {
+      "title": "Deviations from the plan",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risks": {
+      "title": "Risks",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

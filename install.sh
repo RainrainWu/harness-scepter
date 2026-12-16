@@ -2,7 +2,7 @@
 # Installs this repository into ~/.claude-work.
 # profile/CLAUDE.md and skills are symlinked. Agent definitions are rendered instead: they link their
 # references by absolute path, which depends on this machine's home folder, so the repository writes
-# that path as a placeholder. Each rendered agent links its references back to this repository.
+# that path as a placeholder. Each rendered agent links its references and assets back to this repository.
 # Safe to re-run, and re-run it after pulling a change to an agent definition. Real files and folders
 # are never overwritten; in the agents folder it replaces only the agents it installed itself.
 set -euo pipefail
@@ -93,9 +93,12 @@ render_agent() {
 
   mkdir -p "${target_directory}"
   render_home_placeholder < "${source_directory}/${name}.md" > "${target_directory}/${name}.md"
-  if [[ -d "${source_directory}/references" ]]; then
-    ln -s "${source_directory}/references" "${target_directory}/references"
-  fi
+  local folder
+  for folder in references assets; do
+    if [[ -d "${source_directory}/${folder}" ]]; then
+      ln -s "${source_directory}/${folder}" "${target_directory}/${folder}"
+    fi
+  done
 }
 
 # Copies standard input to standard output with every placeholder replaced by the work configuration

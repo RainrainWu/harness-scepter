@@ -35,5 +35,3 @@ Read when adding or judging tests.
   also puts the current directory on the import path.
 - Include integration and live tests that need cloud credentials when those credentials are
   available in the environment; otherwise list them as skipped, with the reason.
-- For behavior that tests cannot pin down (prompts, ranking, performance), compare against the main
-  branch on the same inputs and report the difference.

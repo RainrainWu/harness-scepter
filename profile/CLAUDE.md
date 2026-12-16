@@ -41,9 +41,9 @@ state) lives in memory, never here.
 - One sentence per takeaway, and each number shown once, so a report stays quick to scan.
 
 ## Output specs
-- A skill's output format is a JSON Schema at `assets/<artifact>.schema.json`. Read it only when
-  writing that output, to keep context small. It holds structure only; the skill's SKILL.md and
-  references hold the rules.
+- A skill's or a sub-agent's output format is a JSON Schema at `assets/<artifact>.schema.json`.
+  Read it only when writing that output, to keep context small. It holds structure only; the
+  SKILL.md or agent definition and its references hold the rules.
 - Fill the fields, honouring `required`, `enum`, `const`, `oneOf`, `minItems`, `maxItems` and each
   field's `description`; an emoji in an enum value is part of the value. `examples` show the shape
   and tone, never content to copy.

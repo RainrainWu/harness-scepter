@@ -61,6 +61,7 @@ All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.
 
 ## References
 - {HOME_PLACEHOLDER}/agents/worker/references/notes.md: when needed.
+- {HOME_PLACEHOLDER}/agents/worker/assets/run.schema.json: when returning.
 """
 
 SOUL_MD = "# Umbrella\n\n## Scope\n## Peer\n## Initiative\n## Delivery\n## Iteration\n"
@@ -79,7 +80,9 @@ def valid_snapshot() -> RepositorySnapshot:
                         {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
                         {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", REPORT_SPEC)})
     agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
-                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")})
+                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")},
+                        {"run.schema.json": TextFile("agents/worker/assets/run.schema.json",
+                                                     REPORT_SPEC.replace("alpha report", "worker run"))})
     bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
     diagram = DiagramFolder("alpha", {"main": TextFile("docs/skills/alpha/main.json", '{"tag": "topic.md"}')}, ("main",))
     readme = TextFile("README.md", "skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
@@ -198,6 +201,23 @@ class SkillRules(unittest.TestCase):
 
 
 class AgentRules(unittest.TestCase):
+    def test_unlinked_misnamed_and_invalid_assets(self):
+        snapshot = valid_snapshot()
+        assets = dict(snapshot.agents[0].assets)
+        assets["notes.json"] = TextFile("agents/worker/assets/notes.json", "{}")
+        assets["bad.schema.json"] = TextFile("agents/worker/assets/bad.schema.json", "{")
+        agent = replace(snapshot.agents[0], assets=assets)
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn(f"not linked from the definition as {HOME_PLACEHOLDER}/agents/worker/assets/notes.json", found)
+        self.assertIn("an output format is a JSON Schema named <mode>.schema.json", found)
+        self.assertTrue(any(message.startswith("not valid JSON") for message in found))
+
+    def test_linking_a_missing_asset(self):
+        snapshot = valid_snapshot()
+        agent = replace(snapshot.agents[0], assets={})
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("links assets/run.schema.json, which does not exist", found)
+
     def test_wrong_effort_and_memory(self):
         snapshot = valid_snapshot()
         text = AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")

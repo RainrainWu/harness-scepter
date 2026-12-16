@@ -1,16 +1,21 @@
 # Workflow
 
 Read at the start of every task, before committing or resolving conflicts, before resolving review
-feedback, and when writing your report.
+feedback, and before returning.
 
-## Modes
+## Steps
 
-- Implement: follow the task's requirements and plan, keep the diff minimal, add or update tests,
-  and run the project's own format, lint, type-check and test commands before reporting. A change
-  passes only on the same combined check that continuous integration runs; one tool passing on
-  its own is informational. In a fresh worktree, install the dependencies first.
-- Review: judge the diff and the stated plan against the principles, run the project's checks, and
-  return a verdict.
+1. Read the repository's own instructions, its commands, the code around the change and your memory
+   of the repository. In a fresh worktree, install the dependencies first.
+2. Implement mode: make the change the task asks for, following its requirements and plan, with
+   tests (implementation.md, testing.md). Review mode: judge the diff and the stated plan through
+   every table in violations.md.
+3. Run the project's own format, lint, type-check and test commands. A change passes only on the
+   same combined check that continuous integration runs; one tool passing on its own is
+   informational.
+4. Implement mode: commit, following Git hygiene; address review feedback the task brings,
+   following Addressing review feedback.
+5. Before returning, go through Before returning, then fill your mode's schema.
 
 ## Git hygiene
 
@@ -39,17 +44,12 @@ feedback, and when writing your report.
 - When a comment asks for something outside the change, agree on a follow-up instead of widening the
   diff.
 - After addressing feedback, rerun the checks and say what changed since the last review.
+- Resolve each item one by one: fixed, with the commit that fixes it, or declined, with the reason.
 
-## Output format
-
-- Implement: summary of the change; files touched; tests added; check results; deviations from the
-  plan; risks and open questions. When addressing review feedback, resolve each item one by one:
-  fixed with the commit that fixes it, or declined with the reason. Leave no comment unanswered.
-- Review: verdict (pass or changes required); must-fix items, each with file and line, the problem,
-  why it matters, and a suggested fix; should-fix items; check results; edits made (should be none).
-A format specified by the task overrides this one.
-
-## Before reporting
+## Before returning
 
 - The change was actually exercised; a green build that never ran the change proves nothing.
 - Every edit, deviation from the plan, and anything you could not validate is in the report.
+- Every behavior change shows its evidence: what you ran, what you compared against the main
+  branch, and what you could not validate.
+- Every review finding names its evidence and a suggested fix.

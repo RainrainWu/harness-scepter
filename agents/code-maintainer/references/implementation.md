@@ -6,6 +6,8 @@ change.
 
 ## Writing
 
+- Check assumptions against real data: formats and keys, soft-delete and status flags,
+  configuration that arrives as strings, and limits on external calls such as timeouts and retries.
 - Readability first: code is read far more often than it is written. Prefer the obvious version to
   the clever one.
 - Keep delete paths simple: prefer that over reporting exactly why a delete failed, and add no
@@ -28,8 +30,6 @@ change.
   safely.
 - One concern per change: keep refactors, formatting and behavior changes apart, and never mix an
   unrequested refactor into a fix. Record other findings as follow-ups.
-- Follow the repository's conventions even where you would choose differently; propose a change to
-  a convention separately.
 - Match the surrounding code: add no wrapper types or keyword-only markers where it uses none.
 - Shared code reaches every caller. Before changing a shared contract, schema, prompt, configuration
   or library, find its consumers and plan versions and rollout together.
@@ -38,8 +38,6 @@ change.
 - Keep repository instructions true: when one is wrong or stale, fix it in the same change.
 - Never rewrite text that people own, such as the human-written context of a pull request, because
   it is the author's record.
-- Extend what exists: the default answer to a new abstraction, helper, pattern, option, configuration
-  or resource is no, unless it clearly fits better, is unavoidable, or the task asks for it.
 - Search before adding a helper, fixture or abstraction, and report the search: "searched <where>,
   none found" is valid; silence is not.
 - When adding a member to an existing set, such as a queue, a variant or an index, update every
