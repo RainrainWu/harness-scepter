@@ -20,6 +20,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install the locked dependencies
+        run: uv sync --locked
+
       - name: Write the deny list from the repository secret
         env:
           TERMS: ${{ secrets.HARNESS_DENY_LIST_TERMS }}
@@ -29,22 +36,22 @@ jobs:
             echo "HARNESS_DENY_LIST=$RUNNER_TEMP/deny-list.txt" >> "$GITHUB_ENV"
           fi
 
-      - name: Test the checks
-        run: python3 -m unittest discover -s scripts/tests -t scripts
+      - name: Test the scripts
+        run: uv run pytest
 
       - name: Type-check the scripts
-        working-directory: scripts
-        run: |
-          python3 -m pip install --quiet mypy==2.3.1
-          python3 -m mypy --strict harness_check check.py install.py
-          python3 -m mypy --check-untyped-defs tests
+        run: uv run mypy
 
+      - name: Install into a scratch folder with plain python3, as a host does
+        run: python3 scripts/install.py --work-home "$RUNNER_TEMP/work-home"
+
+      # --require-deny-list: a missing or empty secret fails the run instead of skipping the scan.
       - name: Check the repository against CLAUDE.md
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: |
           if [ -n "$BASE" ]; then
-            python3 scripts/check.py --base "$BASE"
+            uv run scripts/check.py --require-deny-list --base "$BASE"
           else
-            python3 scripts/check.py
+            uv run scripts/check.py --require-deny-list
           fi

@@ -7,26 +7,13 @@ repository. Real files and folders are never overwritten, and in the agents fold
 earlier install put there are replaced. Every refusal is decided before anything is written.
 """
 
-from typing import List, Protocol, Sequence, Tuple
+from typing import List, Tuple
 
-from harness_check.application.ports import RepositorySource
-from harness_check.domain.installation import InstallPlan, Link, RenderedAgent, WorkHomeState
-from harness_check.domain.model import RepositorySnapshot
-from harness_check.rules.policy import HOME_PLACEHOLDER
-
-AGENTS = "agents"
-MARKER = ".managed-by-install"
-# The shell installer's marker: an install it made is still recognized, and the next install replaces it.
-LEGACY_MARKER = ".managed-by-install-sh"
-
-
-class WorkHomeTarget(Protocol):
-    def inspect(self, paths: Sequence[str], targets: Sequence[str]) -> WorkHomeState:
-        """Read what is at each path in the work configuration folder, the agents an earlier install
-        put there, and which of the targets do not exist."""
-
-    def apply(self, plan: InstallPlan) -> None:
-        """Carry out an allowed plan, leaving the installed agents as they were if rendering fails."""
+from harness.application.ports import RepositorySource, WorkHomeTarget
+from harness.domain.installation import (AGENTS, Folder, InstallPlan, Link, Missing, RegularFile, RenderedAgent,
+                                         Symlink, WorkHomeState)
+from harness.domain.model import RepositorySnapshot
+from harness.domain.policy import HOME_PLACEHOLDER
 
 
 def link_targets(repository_root: str) -> Tuple[Link, ...]:
@@ -34,7 +21,7 @@ def link_targets(repository_root: str) -> Tuple[Link, ...]:
 
 
 def inspected_paths(snapshot: RepositorySnapshot) -> Tuple[str, ...]:
-    paths = ["CLAUDE.md", "skills", AGENTS, f"{AGENTS}/{MARKER}", f"{AGENTS}/{LEGACY_MARKER}"]
+    paths = ["CLAUDE.md", "skills", AGENTS]
     for name in snapshot.agent_names:
         paths += [f"{AGENTS}/{name}", f"{AGENTS}/{name}.md"]
     return tuple(paths)
@@ -47,11 +34,11 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     links = link_targets(repository_root)
     for relative in ("CLAUDE.md", "skills", AGENTS):
         existing = state.entry(relative)
-        if existing.is_symlink and not _inside(existing.symlink_target, repository_root):
+        if isinstance(existing, Symlink) and not _inside(existing.target, repository_root):
             problems.append(f"{state.root}/{relative} links outside this repository, so it is not one this installer "
                             "made; move it aside and re-run")
     for link in links:
-        if state.entry(link.link).is_regular:
+        if isinstance(state.entry(link.link), (RegularFile, Folder)):
             problems.append(f"{state.root}/{link.link} exists and is not a symlink; move it aside and re-run")
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
@@ -67,10 +54,8 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         agents.append(RenderedAgent(agent.name, agent.definition.text.replace(HOME_PLACEHOLDER, state.root), folders))
 
     agents_folder = state.entry(AGENTS)
-    managed = agents_folder.is_regular and agents_folder.is_directory and any(
-        state.entry(f"{AGENTS}/{marker}").is_regular and not state.entry(f"{AGENTS}/{marker}").is_directory
-        for marker in (MARKER, LEGACY_MARKER))
-    if agents_folder.is_regular and not managed:
+    managed = state.agents_managed
+    if isinstance(agents_folder, (RegularFile, Folder)) and not managed:
         problems.append(f"{state.root}/{AGENTS} exists and was not created by this installer; move it aside and re-run")
     elif managed:
         # A user's own agent can share a name with one the repository adds later, as a folder or as the
@@ -79,7 +64,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
             if rendered.name in state.managed_agents:
                 continue
             for path in (f"{AGENTS}/{rendered.name}", f"{AGENTS}/{rendered.name}.md"):
-                if state.entry(path).exists:
+                if not isinstance(state.entry(path), Missing):
                     problems.append(f"{state.root}/{path} was not installed by this installer, and the repository "
                                     f"has an agent named {rendered.name}; move it aside and re-run")
 
@@ -88,7 +73,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         agents=tuple(agents),
         remove_agents=tuple(name for name in state.managed_agents if _is_plain_folder_name(name)) if managed else (),
         # Earlier versions linked the whole agents folder; that link is replaced by a real folder.
-        replace_agents_symlink=agents_folder.is_symlink,
+        replace_agents_symlink=isinstance(agents_folder, Symlink),
         problems=tuple(problems),
         warnings=tuple(warnings),
     )

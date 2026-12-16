@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Callable, Iterable, Iterator, Optional
 
-from harness_check.domain.model import (AgentFolder, BotFolder, DiagramFolder, FolderFiles, RepositorySnapshot,
+from harness.domain.model import (AgentFolder, BotFolder, DiagramFolder, FolderFiles, RepositorySnapshot,
                                         SkillFolder, TextFile)
 
 
@@ -19,10 +19,10 @@ class FilesystemRepository:
             skills=tuple(self._skill(name) for name in self._folders("skills")),
             agents=tuple(self._agent(name) for name in self._folders("agents")),
             bots=tuple(self._bot(name) for name in self._folders("bots")),
-            diagrams={name: self._diagrams(name) for name in self._folders("skills")},
+            diagrams={name: self._diagrams(name) for name in self._folders("docs/skills")},
             readme=self._text("README.md"),
             claude_md=self._text("CLAUDE.md"),
-            top_level_entries=tuple(sorted(p.name for p in self._root.iterdir())),
+            top_level_entries=tuple(sorted(entry.name for entry in self._root.iterdir())),
             tracked_text_files=tuple(self._tracked_text_files()),
         )
 
@@ -35,8 +35,10 @@ class FilesystemRepository:
                     yield file
 
     def _folders(self, directory: str) -> list[str]:
-        return sorted(entry.name for entry in (self._root / directory).iterdir()
-                      if entry.is_dir() and not entry.name.startswith("_"))
+        folder = self._root / directory
+        if not folder.is_dir():
+            return []
+        return sorted(entry.name for entry in folder.iterdir() if entry.is_dir() and not entry.name.startswith("_"))
 
     def _text(self, relative: str) -> TextFile:
         return TextFile(relative, (self._root / relative).read_text(encoding="utf-8"))
@@ -76,8 +78,6 @@ class FilesystemRepository:
     def _diagrams(self, skill: str) -> DiagramFolder:
         base = f"docs/skills/{skill}"
         folder = self._root / base
-        if not folder.is_dir():
-            return DiagramFolder(skill)
         return DiagramFolder(skill,
                              {source.stem: self._text(f"{base}/{source.name}") for source in sorted(folder.glob("*.json"))},
                              tuple(sorted(export.stem for export in folder.glob("*.svg"))))

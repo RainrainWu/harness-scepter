@@ -1,7 +1,7 @@
 """A read-only snapshot of the parts of harness-scepter that the rules look at."""
 
 from dataclasses import dataclass, field
-from typing import Dict, Mapping, Optional, Tuple
+from typing import Dict, Mapping, Optional, Tuple, Union
 
 
 @dataclass(frozen=True)
@@ -90,12 +90,25 @@ class ChangeSet:
 
 
 @dataclass(frozen=True)
-class DenyList:
-    """Work-content terms from outside the repository, or why none could be read."""
+class DenyListNotConfigured:
+    """No deny list is set, so the work-content scan is skipped."""
 
-    terms: Tuple[str, ...] = ()
-    configured: bool = False
-    error: Optional[str] = None
+
+@dataclass(frozen=True)
+class DenyListUnusable:
+    """A deny list is set or required, but cannot be used, and why."""
+
+    reason: str
+
+
+@dataclass(frozen=True)
+class DenyListTerms:
+    """Work-content terms read from outside the repository."""
+
+    terms: Tuple[str, ...]
+
+
+DenyList = Union[DenyListNotConfigured, DenyListUnusable, DenyListTerms]
 
 
 @dataclass(frozen=True)
@@ -109,7 +122,7 @@ class RepositorySnapshot:
     top_level_entries: Tuple[str, ...] = ()
     tracked_text_files: Tuple[TextFile, ...] = ()
     changes: Optional[ChangeSet] = None
-    deny_list: DenyList = DenyList()
+    deny_list: DenyList = DenyListNotConfigured()
 
     @property
     def skill_names(self) -> Tuple[str, ...]:

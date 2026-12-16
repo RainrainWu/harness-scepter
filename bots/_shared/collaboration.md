@@ -54,8 +54,8 @@ from different commits disagree silently; never update one of them on its own.
 
 ### Changes to harness-scepter
 - Before opening a pull request in harness-scepter, run from its root, on the branch,
-  `HARNESS_DENY_LIST=<deny-list file> python3 scripts/check.py --base main` and
-  `python3 -m unittest discover -s scripts/tests -t scripts`; open it only when both pass. Without
-  the deny list the work-content scan is skipped silently; the file's path lives in memory.
+  `HARNESS_DENY_LIST=<deny-list file> uv run scripts/check.py --require-deny-list --base main` and
+  `uv run pytest`; open it only when both pass. The deny list's path lives in memory; without it the
+  check fails, because the work-content scan would be skipped.
 - Commit changes without signing (`git commit --no-gpg-sign`), because signing needs an interactive
   prompt that a scheduled run cannot answer (workaround for git commit signing as of 2026-12).

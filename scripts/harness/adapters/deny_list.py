@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Mapping
 
-from harness_check.domain.model import DenyList
+from harness.domain.model import DenyList, DenyListNotConfigured, DenyListTerms, DenyListUnusable
 
 VARIABLE = "HARNESS_DENY_LIST"
 
@@ -18,12 +18,12 @@ class EnvironmentDenyList:
     def load(self) -> DenyList:
         configured = self._environment.get(VARIABLE)
         if not configured:
-            return DenyList()
+            return DenyListNotConfigured()
         path = Path(configured).expanduser()
         if not path.is_file():
-            return DenyList(configured=True, error=f"{VARIABLE} points to {path}, which is not a file")
+            return DenyListUnusable(f"{VARIABLE} points to {path}, which is not a file")
         if self._root in path.resolve().parents:
-            return DenyList(configured=True, error="the deny list must live outside this repository")
+            return DenyListUnusable("the deny list must live outside this repository")
         terms = tuple(line.strip() for line in path.read_text(encoding="utf-8").split("\n")
                       if line.strip() and not line.strip().startswith("#"))
-        return DenyList(terms=terms, configured=True)
+        return DenyListTerms(terms)

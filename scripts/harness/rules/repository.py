@@ -3,9 +3,9 @@
 import re
 from typing import Iterator
 
-from harness_check.domain.findings import Finding, error, warning
-from harness_check.domain.model import RepositorySnapshot
-from harness_check.rules.policy import HOOK_DIRECTORIES
+from harness.domain.findings import Finding, error, warning
+from harness.domain.model import DenyListTerms, DenyListUnusable, RepositorySnapshot
+from harness.domain.policy import HOOK_DIRECTORIES
 
 
 def check_no_hooks(snapshot: RepositorySnapshot) -> Iterator[Finding]:
@@ -21,11 +21,11 @@ BASE64_DATA = re.compile(r"data:[\w.+/-]+;base64,[A-Za-z0-9+/=]+")
 def check_work_content(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     """Fail on any deny-listed term; the message never repeats the term, so logs stay clean."""
     deny_list = snapshot.deny_list
-    if not deny_list.configured:
-        yield warning("work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository")
+    if isinstance(deny_list, DenyListUnusable):
+        yield error(".", 1, deny_list.reason)
         return
-    if deny_list.error:
-        yield error(".", 1, deny_list.error)
+    if not isinstance(deny_list, DenyListTerms):
+        yield warning("work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository")
         return
     if not deny_list.terms:
         return

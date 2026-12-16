@@ -1,163 +1,162 @@
 """Tests for the installer: the plan on in-memory state, and the work home adapter on a temporary folder."""
 
 import os
-import tempfile
-import unittest
-from unittest import mock
 from dataclasses import replace
 from pathlib import Path
+from typing import Dict, Iterable, Optional
 
-from harness_check.adapters.work_home import FilesystemWorkHome
-from harness_check.application.installation import (LEGACY_MARKER, MARKER, InstallService, inspected_paths,
-                                                    plan_installation)
-from harness_check.domain.installation import Entry, WorkHomeState
-from harness_check.domain.model import AgentFolder, TextFile
-from harness_check.rules.policy import HOME_PLACEHOLDER
-from tests.test_rules import valid_snapshot
+import pytest
+
+from harness.adapters.work_home import LEGACY_MARKER, MARKER, FilesystemWorkHome
+from harness.application.installation import InstallService, inspected_paths, plan_installation
+from harness.domain.installation import Entry, Folder, InstallPlan, Missing, RegularFile, Symlink, WorkHomeState
+from harness.domain.model import AgentFolder
+from harness.domain.policy import HOME_PLACEHOLDER
+from tests.samples import StaticRepository, valid_snapshot
 
 REPOSITORY = "/repository"
 WORK_HOME = "/work & home"
-FOLDER = Entry(exists=True, is_directory=True)
-FILE = Entry(exists=True)
-SYMLINK = Entry(exists=True, is_symlink=True, symlink_target="/repository/agents")
-FOREIGN_SYMLINK = Entry(exists=True, is_symlink=True, symlink_target="/elsewhere/agents")
+OWN_SYMLINK = Symlink("/repository/agents")
+FOREIGN_SYMLINK = Symlink("/elsewhere/agents")
 
 
-def state(entries=None, managed=()):
-    return WorkHomeState(WORK_HOME, entries or {}, tuple(managed))
+def state(entries: Optional[Dict[str, Entry]] = None, managed: Optional[Iterable[str]] = None) -> WorkHomeState:
+    """The work home with these entries; managed lists the agents an earlier install put in its agents folder."""
+    return WorkHomeState(WORK_HOME, entries or {}, agents_managed=managed is not None, managed_agents=tuple(managed or ()))
 
 
-class Plan(unittest.TestCase):
+def plan(work_home: WorkHomeState) -> InstallPlan:
+    return plan_installation(valid_snapshot(), work_home, REPOSITORY)
+
+
+class TestPlan:
     def test_a_fresh_install_links_and_renders(self):
-        plan = plan_installation(valid_snapshot(), state(), REPOSITORY)
-        self.assertTrue(plan.allowed)
-        self.assertEqual([(link.link, link.target) for link in plan.links],
-                         [("CLAUDE.md", "/repository/profile/CLAUDE.md"), ("skills", "/repository/skills")])
-        agent = plan.agents[0]
-        self.assertNotIn(HOME_PLACEHOLDER, agent.definition)
-        self.assertIn(f"{WORK_HOME}/agent-memory/worker/", agent.definition, "a path is copied as written, & included")
-        self.assertEqual([link.target for link in agent.folders],
-                         ["/repository/agents/worker/references", "/repository/agents/worker/assets"])
+        fresh = plan(state())
+        assert fresh.allowed
+        assert [(link.link, link.target) for link in fresh.links] == [
+            ("CLAUDE.md", "/repository/profile/CLAUDE.md"), ("skills", "/repository/skills")]
+        agent = fresh.agents[0]
+        assert HOME_PLACEHOLDER not in agent.definition
+        assert f"{WORK_HOME}/agent-memory/worker/" in agent.definition, "a path is copied as written, & included"
+        assert [link.target for link in agent.folders] == [
+            "/repository/agents/worker/references", "/repository/agents/worker/assets"]
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
-        plan = plan_installation(valid_snapshot(), state({"CLAUDE.md": FILE, "agents": FOLDER}), REPOSITORY)
-        self.assertFalse(plan.allowed)
-        self.assertEqual(len(plan.problems), 2)
+        refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))
+        assert not refused.allowed
+        assert len(refused.problems) == 2
 
     def test_never_replaces_a_users_own_agent_of_the_same_name(self):
-        entries = {"agents": FOLDER, f"agents/{MARKER}": FILE, "agents/worker.md": FILE}
-        plan = plan_installation(valid_snapshot(), state(entries, managed=["other"]), REPOSITORY)
-        self.assertIn("agents/worker.md was not installed by this installer", plan.problems[0])
+        refused = plan(state({"agents": Folder(), "agents/worker.md": RegularFile()}, managed=["other"]))
+        assert "agents/worker.md was not installed by this installer" in refused.problems[0]
 
     def test_replaces_only_the_agents_it_installed(self):
-        entries = {"agents": FOLDER, f"agents/{LEGACY_MARKER}": FILE, "agents/worker": FOLDER}
-        plan = plan_installation(valid_snapshot(), state(entries, managed=["worker", "../escape", ".hidden"]),
-                                 REPOSITORY)
-        self.assertTrue(plan.allowed)
-        self.assertEqual(plan.remove_agents, ("worker",))
+        replaced = plan(state({"agents": Folder(), "agents/worker": Folder()}, managed=["worker", "../escape", ".hidden"]))
+        assert replaced.allowed
+        assert replaced.remove_agents == ("worker",)
 
     def test_replaces_the_agents_symlink_of_earlier_versions(self):
-        plan = plan_installation(valid_snapshot(), state({"agents": SYMLINK}), REPOSITORY)
-        self.assertTrue(plan.allowed and plan.replace_agents_symlink)
+        replaced = plan(state({"agents": OWN_SYMLINK}))
+        assert replaced.allowed and replaced.replace_agents_symlink
 
     def test_refuses_a_symlink_that_leads_outside_the_repository(self):
-        plan = plan_installation(valid_snapshot(), state({"agents": FOREIGN_SYMLINK, "skills": FOREIGN_SYMLINK}),
-                                 REPOSITORY)
-        self.assertEqual(len(plan.problems), 2)
-        self.assertIn("links outside this repository", plan.problems[0])
+        refused = plan(state({"agents": FOREIGN_SYMLINK, "skills": FOREIGN_SYMLINK}))
+        assert len(refused.problems) == 2
+        assert "links outside this repository" in refused.problems[0]
 
     def test_warns_about_a_missing_link_target(self):
-        missing = WorkHomeState(WORK_HOME, missing_targets=("/repository/skills",))
-        plan = plan_installation(valid_snapshot(), missing, REPOSITORY)
-        self.assertTrue(plan.allowed)
-        self.assertEqual(plan.warnings, ("/repository/skills does not exist yet; the link will resolve once it does",))
+        warned = plan(WorkHomeState(WORK_HOME, missing_targets=("/repository/skills",)))
+        assert warned.allowed
+        assert warned.warnings == ("/repository/skills does not exist yet; the link will resolve once it does",)
 
     def test_skips_an_agent_without_a_definition(self):
-        snapshot = valid_snapshot()
-        snapshot = replace(snapshot, agents=(AgentFolder("empty", None),))
-        plan = plan_installation(snapshot, state(), REPOSITORY)
-        self.assertEqual(plan.agents, ())
-        self.assertIn("which has no empty.md", plan.warnings[0])
+        snapshot = replace(valid_snapshot(), agents=(AgentFolder("empty", None),))
+        skipped = plan_installation(snapshot, state(), REPOSITORY)
+        assert skipped.agents == ()
+        assert "which has no empty.md" in skipped.warnings[0]
 
 
-class StaticRepository:
-    def __init__(self, snapshot):
-        self._snapshot = snapshot
+class Disk:
+    """A repository with one agent, and a work home to install it into, on a temporary folder."""
 
-    def snapshot(self):
-        return self._snapshot
-
-
-class WorkHomeOnDisk(unittest.TestCase):
-    def setUp(self):
-        self._temporary = tempfile.TemporaryDirectory()
-        self.base = Path(self._temporary.name)
-        self.repository = self.base / "repository"
+    def __init__(self, base: Path):
+        self.base = base
+        self.repository = base / "repository"
         for folder in ("profile", "skills", "agents/worker/references", "agents/worker/assets"):
             (self.repository / folder).mkdir(parents=True)
-        self.work_home = self.base / "work"
+        self.work_home = base / "work"
+        self.agents = self.work_home / "agents"
 
-    def tearDown(self):
-        self._temporary.cleanup()
-
-    def install(self):
+    def install(self) -> InstallPlan:
         service = InstallService(StaticRepository(valid_snapshot()), FilesystemWorkHome(self.work_home),
                                  str(self.repository))
         return service.run()
 
-    def test_installs_and_reinstalls(self):
+
+@pytest.fixture
+def disk(base: Path) -> Disk:
+    return Disk(base)
+
+
+class TestWorkHomeOnDisk:
+    def test_installs_and_reinstalls(self, disk):
         for _ in range(2):
-            self.assertTrue(self.install().allowed)
-        agents = self.work_home / "agents"
-        self.assertEqual((agents / MARKER).read_text(), "worker\n")
-        self.assertTrue((self.work_home / "skills").is_symlink())
-        self.assertTrue((agents / "worker" / "references").is_symlink())
-        rendered = (agents / "worker" / "worker.md").read_text()
-        self.assertIn(f"{self.work_home}/agent-memory/worker/", rendered)
-        self.assertEqual([p.name for p in self.work_home.iterdir() if p.name.startswith(".")], [],
-                         "no staging folder or temporary link is left behind")
+            assert disk.install().allowed
+        assert (disk.agents / MARKER).read_text() == "worker\n"
+        assert (disk.work_home / "skills").is_symlink()
+        assert (disk.agents / "worker" / "references").is_symlink()
+        assert f"{disk.work_home}/agent-memory/worker/" in (disk.agents / "worker" / "worker.md").read_text()
+        assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".")] == [], \
+            "no staging folder or temporary link is left behind"
 
-    def test_takes_over_a_shell_install_and_keeps_other_agents(self):
-        agents = self.work_home / "agents"
-        (agents / "worker").mkdir(parents=True)
-        (agents / "worker" / "stale.md").write_text("old")
-        (agents / "mine.md").write_text("the user's own agent")
-        (agents / LEGACY_MARKER).write_text("worker\n")
-        self.assertTrue(self.install().allowed)
-        self.assertFalse((agents / "worker" / "stale.md").exists())
-        self.assertTrue((agents / "mine.md").exists())
-        self.assertFalse((agents / LEGACY_MARKER).exists())
-        self.assertEqual((agents / MARKER).read_text(), "worker\n")
+    def test_takes_over_a_shell_install_and_keeps_other_agents(self, disk):
+        (disk.agents / "worker").mkdir(parents=True)
+        (disk.agents / "worker" / "stale.md").write_text("old")
+        (disk.agents / "mine.md").write_text("the user's own agent")
+        (disk.agents / LEGACY_MARKER).write_text("worker\n")
+        assert disk.install().allowed
+        assert not (disk.agents / "worker" / "stale.md").exists()
+        assert (disk.agents / "mine.md").exists()
+        assert not (disk.agents / LEGACY_MARKER).exists()
+        assert (disk.agents / MARKER).read_text() == "worker\n"
 
-    def test_a_refusal_writes_nothing(self):
-        (self.work_home / "agents").mkdir(parents=True)
-        (self.work_home / "agents" / "worker.md").write_text("the user's own agent")
-        self.assertFalse(self.install().allowed)
-        self.assertEqual(sorted(p.name for p in self.work_home.rglob("*")), ["agents", "worker.md"])
+    def test_a_refusal_writes_nothing(self, disk):
+        disk.agents.mkdir(parents=True)
+        (disk.agents / "worker.md").write_text("the user's own agent")
+        assert not disk.install().allowed
+        assert sorted(path.name for path in disk.work_home.rglob("*")) == ["agents", "worker.md"]
 
-    def test_replaces_an_earlier_agents_symlink_and_drops_removed_agents(self):
-        self.work_home.mkdir()
-        (self.work_home / "agents").symlink_to(self.repository / "agents")
-        self.assertTrue(self.install().allowed)
-        agents = self.work_home / "agents"
-        self.assertFalse(agents.is_symlink())
-        (agents / "dropped").mkdir()
-        (agents / MARKER).write_text("worker\ndropped\n")
-        self.assertTrue(self.install().allowed)
-        self.assertFalse((agents / "dropped").exists())
-        self.assertTrue((self.repository / "agents" / "worker").is_dir(), "the repository is never touched")
-
-    def test_refuses_a_symlink_the_user_made(self):
-        mine = self.base / "mine"
+    def test_a_marker_in_a_symlinked_agents_folder_is_not_an_earlier_install(self, disk):
+        mine = disk.base / "mine"
         mine.mkdir()
-        self.work_home.mkdir()
-        (self.work_home / "agents").symlink_to(mine)
-        self.assertFalse(self.install().allowed)
-        self.assertEqual(os.readlink(self.work_home / "agents"), str(mine))
+        (mine / MARKER).write_text("worker\n")
+        disk.work_home.mkdir()
+        disk.agents.symlink_to(mine)
+        inspected = FilesystemWorkHome(disk.work_home).inspect(["agents"], [])
+        assert not inspected.agents_managed and inspected.managed_agents == ()
 
-    def test_a_failed_render_leaves_the_installed_agents_as_they_were(self):
-        self.assertTrue(self.install().allowed)
-        installed = (self.work_home / "agents" / "worker" / "worker.md").read_text()
+    def test_replaces_an_earlier_agents_symlink_and_drops_removed_agents(self, disk):
+        disk.work_home.mkdir()
+        disk.agents.symlink_to(disk.repository / "agents")
+        assert disk.install().allowed
+        assert not disk.agents.is_symlink()
+        (disk.agents / "dropped").mkdir()
+        (disk.agents / MARKER).write_text("worker\ndropped\n")
+        assert disk.install().allowed
+        assert not (disk.agents / "dropped").exists()
+        assert (disk.repository / "agents" / "worker").is_dir(), "the repository is never touched"
+
+    def test_refuses_a_symlink_the_user_made(self, disk):
+        mine = disk.base / "mine"
+        mine.mkdir()
+        disk.work_home.mkdir()
+        disk.agents.symlink_to(mine)
+        assert not disk.install().allowed
+        assert os.readlink(disk.agents) == str(mine)
+
+    def test_a_failed_render_leaves_the_installed_agents_as_they_were(self, disk, monkeypatch):
+        assert disk.install().allowed
+        installed = (disk.agents / "worker" / "worker.md").read_text()
         write_text = Path.write_text
 
         def fail_in_staging(path: Path, *arguments: object, **options: object) -> int:
@@ -165,19 +164,16 @@ class WorkHomeOnDisk(unittest.TestCase):
                 raise OSError("disk full")
             return write_text(path, *arguments, **options)  # type: ignore[arg-type]
 
-        with mock.patch.object(Path, "write_text", fail_in_staging):
-            with self.assertRaisesRegex(OSError, "disk full"):
-                self.install()
-        self.assertEqual((self.work_home / "agents" / "worker" / "worker.md").read_text(), installed)
-        self.assertEqual([p.name for p in self.work_home.iterdir() if p.name.startswith(".agents-staging")], [])
+        monkeypatch.setattr(Path, "write_text", fail_in_staging)
+        with pytest.raises(OSError, match="disk full"):
+            disk.install()
+        monkeypatch.undo()
+        assert (disk.agents / "worker" / "worker.md").read_text() == installed
+        assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".agents-staging")] == []
 
-    def test_inspects_what_the_plan_asks_about(self):
+    def test_inspects_what_the_plan_asks_about(self, disk):
         paths = inspected_paths(valid_snapshot())
-        self.assertIn("agents/worker.md", paths)
-        state_on_disk = FilesystemWorkHome(self.work_home).inspect(paths, [str(self.base / "missing")])
-        self.assertEqual(state_on_disk.missing_targets, (str(self.base / "missing"),))
-        self.assertFalse(state_on_disk.entry("agents").exists)
-
-
-if __name__ == "__main__":
-    unittest.main()
+        assert "agents/worker.md" in paths
+        inspected = FilesystemWorkHome(disk.work_home).inspect(paths, [str(disk.base / "missing")])
+        assert inspected.missing_targets == (str(disk.base / "missing"),)
+        assert inspected.entry("agents") == Missing()
