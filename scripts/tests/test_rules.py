@@ -57,7 +57,21 @@ effort: high
 memory: user
 ---
 
+## Responsibilities
+You are worker.
+- Run: do the task and report.
+
+## Invariants
+- Never push, because the caller decides.
+
+## Heuristics
+- Prefer the newest source, unless it is unverified.
+
+## Memories
 All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.
+
+## Communication
+Lead with the conclusion.
 
 ## References
 - {HOME_PLACEHOLDER}/agents/worker/references/notes.md: when needed.
@@ -232,6 +246,29 @@ class AgentRules(unittest.TestCase):
         agent = replace(snapshot.agents[0], references={"notes.md": notes})
         found = messages(check_agents(replace(snapshot, agents=(agent,))))
         self.assertEqual(len([m for m in found if m.startswith("names ")]), 2)
+
+
+    def test_six_sections_and_rule_forms(self):
+        snapshot = valid_snapshot()
+        def found(text):
+            agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+            return messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("sections must be", " ".join(found(AGENT_MD.replace("## Invariants", "## Boundaries"))))
+        bad = (AGENT_MD.replace("because the caller decides", "the caller decides")
+                       .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source."))
+        self.assertIn('an invariant reads "Never …, because …"', found(bad))
+        self.assertIn('a heuristic reads "Prefer …, unless …"', found(bad))
+
+    def test_one_schema_per_mode(self):
+        snapshot = valid_snapshot()
+        text = AGENT_MD.replace("- Run: do the task and report.", "- Run: do the task.\n- Check: judge it.")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        self.assertIn("mode check needs assets/check.schema.json",
+                      messages(check_agents(replace(snapshot, agents=(agent,)))))
+        text = AGENT_MD.replace("- Run: do the task and report.", "Runs the task.")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        self.assertIn('no mode run: list it in Responsibilities as "- Run: …"',
+                      messages(check_agents(replace(snapshot, agents=(agent,)))))
 
 
 class BotAndRosterRules(unittest.TestCase):

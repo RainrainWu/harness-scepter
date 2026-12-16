@@ -6,6 +6,7 @@ from typing import Iterator
 from harness_check.domain.findings import Finding, error
 from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile
 from harness_check.rules.policy import BODY_LIMIT, EFFORTS, CONTRACT_LABELS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS
+from harness_check.rules.sections import check_rule_forms, split_sections
 from harness_check.rules.specs import check_specs
 from harness_check.rules.text import line_of, list_items, parse_frontmatter
 
@@ -34,31 +35,17 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
     """Every SKILL.md holds the six sections, in order, each in its form."""
     body = parse_frontmatter(skill_md).body
     offset = len(skill_md.lines) - len(body)
-    headings = [(number, line[3:].strip()) for number, line in enumerate(body, 1) if line.startswith("## ")]
-    names = tuple(name for _, name in headings)
-    if names != SKILL_SECTIONS:
-        yield error(skill_md.path, offset + 1, f"sections must be {', '.join(SKILL_SECTIONS)} in that order; "
-                                               f"found {', '.join(names)}")
+    findings = []
+    sections = split_sections(skill_md.path, body, offset, SKILL_SECTIONS, findings)
+    yield from findings
+    if sections is None:
         return
-    bounds = [number for number, _ in headings] + [len(body) + 1]
-    sections = {name: (start, body[start:end - 1]) for (start, name), end in zip(headings, bounds[1:])}
     start, goal = sections["Goal"]
     if sum(1 for line in goal if line.strip()) > GOAL_LIMIT:
         yield error(skill_md.path, offset + start, f"Goal is longer than {GOAL_LIMIT} lines")
-    start, invariants = sections["Invariants"]
-    if not list(list_items(invariants)):
-        yield error(skill_md.path, offset + start, 'Invariants needs at least one "Never …, because …" rule')
-    for number, item in list_items(invariants):
-        if not (item.startswith("- Never ") and " because " in item):
-            yield error(skill_md.path, offset + start + number, "an invariant reads \"Never …, because …\"")
     start, heuristics = sections["Heuristics"]
-    items = list(list_items(heuristics))
-    if len(items) > HEURISTIC_LIMIT:
+    if len(list(list_items(heuristics))) > HEURISTIC_LIMIT:
         yield error(skill_md.path, offset + start, f"at most {HEURISTIC_LIMIT} heuristics; move the rest to references/")
-    prose = " ".join(line.strip() for line in heuristics if line.strip())
-    if not items and not (prose.startswith("None of its own:") and "references/" in prose):
-        yield error(skill_md.path, offset + start,
-                    'with no heuristics, write "None of its own:" and name the reference that holds the judgment')
     start, contract = sections["Contract"]
     labels = [label for label in CONTRACT_LABELS
               for line in contract if line.startswith(label) and line[len(label)] in ",:"]
@@ -66,16 +53,7 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
             "Scope" in labels and labels.index("Scope") != 1):
         yield error(skill_md.path, offset + start,
                     "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order")
-    start, heuristics = sections["Heuristics"]
-    for number, item in items:
-        if not (item.startswith("- Prefer ") and " unless " in item):
-            yield error(skill_md.path, offset + start + number, "a heuristic reads \"Prefer …, unless …\"")
-    for name, (start, lines) in sections.items():
-        if name == "Heuristics":
-            continue
-        for number, item in list_items(lines):
-            if " prefer " in f" {item.lower()}" and " unless " in item:
-                yield error(skill_md.path, offset + start + number, "a \"prefer … unless\" rule belongs under Heuristics")
+    yield from check_rule_forms(skill_md.path, offset, sections)
 
 
 def _check_frontmatter(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
