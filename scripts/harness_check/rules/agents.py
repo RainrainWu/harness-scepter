@@ -1,4 +1,4 @@
-"""Rules for agents/<name>/: frontmatter, length, reference links and isolation."""
+"""Rules for agents/<name>/: frontmatter, length, reference and asset links, output specs and isolation."""
 
 import re
 from typing import Iterator
@@ -6,6 +6,7 @@ from typing import Iterator
 from harness_check.domain.findings import Finding, error
 from harness_check.domain.model import AgentFolder, RepositorySnapshot
 from harness_check.rules.policy import AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, BODY_LIMIT
+from harness_check.rules.specs import check_specs
 from harness_check.rules.text import line_of, parse_frontmatter
 
 
@@ -44,6 +45,17 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
         yield error(definition.path, line_of(definition.text, name), f"links references/{name}, which does not exist")
     for name in sorted(set(agent.references) - linked):
         yield error(f"{agent.path}/references/{name}", 1, f"not linked from the definition as {reference_prefix}{name}")
+
+    asset_prefix = f"{AGENT_LINK_PREFIX}{agent.name}/assets/"
+    linked_assets = set(re.findall(re.escape(asset_prefix) + r"([a-z0-9-]+(?:\.[a-z]+)+)", definition.text))
+    for name in sorted(linked_assets - set(agent.assets)):
+        yield error(definition.path, line_of(definition.text, name), f"links assets/{name}, which does not exist")
+    for name in sorted(set(agent.assets) - linked_assets):
+        yield error(f"{agent.path}/assets/{name}", 1, f"not linked from the definition as {asset_prefix}{name}")
+    for name in sorted(agent.assets):
+        if not re.fullmatch(r"[a-z0-9-]+\.schema\.json", name):
+            yield error(f"{agent.path}/assets/{name}", 1, "an output format is a JSON Schema named <mode>.schema.json")
+    yield from check_specs(agent.assets)
 
     if forbidden_names:
         pattern = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, forbidden_names)) + r")(?![\w-])")

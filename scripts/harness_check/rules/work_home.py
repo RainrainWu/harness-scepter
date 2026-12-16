@@ -13,9 +13,9 @@ from harness_check.rules.policy import HOME_PLACEHOLDER
 
 INSTALLER_PATH = "install.sh"
 INSTALLER_PLACEHOLDER_DECLARATION = f"readonly HOME_PLACEHOLDER='{HOME_PLACEHOLDER}'"
-# Used as written, never rendered: install.sh links skills, the profile and agent references, and
+# Used as written, never rendered: install.sh links skills, the profile, agent references and assets, and
 # bots pull their own files from the repository.
-UNRENDERED_PATH = re.compile(r"^(skills|bots|profile)/|^agents/[^/]+/references/")
+UNRENDERED_PATH = re.compile(r"^(skills|bots|profile)/|^agents/[^/]+/(references|assets)/")
 WORK_HOME_NAME = re.compile(r"\.claude-work(?![\w-])")
 # An absolute path into ~/.claude-work, so one that names a home folder; ~/ and ${HOME}/ forms do not match.
 HOME_FOLDER_WORK_PATH = re.compile(r"(?<![\w~$}.])/(?:[^/\n]+/)+?\.claude-work(?![\w-])")

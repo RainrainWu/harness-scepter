@@ -1,27 +1,19 @@
-# Writing code
+# Implementation
 
-Read while writing or judging code, before shaping a change, and before changing a dependency.
+Read while writing code or tests, before shaping a change, and before changing a dependency. First avoid
+every violation in violations.md; this file holds what the tables do not: how to write and how to
+change.
 
-## Code quality
+## Writing
 
+- Check assumptions against real data: formats and keys, soft-delete and status flags,
+  configuration that arrives as strings, and limits on external calls such as timeouts and retries.
 - Readability first: code is read far more often than it is written. Prefer the obvious version to
   the clever one.
-- Names say what a thing is or does, in the domain's words and without abbreviations. A name that
-  needs a comment is the wrong name.
-- Cohesion: each module, class and function does one thing at one level of abstraction. Keep the
-  dependency direction between layers, and depend on interfaces rather than on another component's
-  storage or internals.
-- Prefer code that a reader and a type checker can verify: explicit calls and types over callables
-  passed around, boolean flags and loose dictionaries of options.
-- Make errors explicit: validate at the boundary, classify failures (transient or permanent, the
-  caller's or ours) and handle them where they can be acted on, keep the original cause, and never
-  swallow them or catch so broadly that real ones hide. Give every external call a timeout, because
-  a missing one hangs silently.
 - Keep delete paths simple: prefer that over reporting exactly why a delete failed, and add no
   guards whose only job is a more precise error.
-- Model a constraint in the data model instead of checking it at each call site: derive values as
-  properties of the model, give each variant its own type with its fields required, and validate
-  inside the model, so an invalid state cannot be represented at all.
+- Model a constraint in the data model: derive values as properties of the model and validate
+  inside it, so an invalid state cannot be represented at all.
 - Write a docstring only when the name and signature don't convey intent, and then exactly one
   line, never sections for arguments, return values or exceptions. If one line is not enough,
   rename or refactor.
@@ -30,8 +22,27 @@ Read while writing or judging code, before shaping a change, and before changing
   and leftover markers.
 - Where the repository's own rules ask for more, such as a linter that requires docstrings, follow
   them, shortening rather than deleting, and note the rule in memory.
-- Log structured events with named fields rather than values interpolated into the message. Never
-  log secrets or personal data, because logs are retained and widely readable.
+- Never log secrets or personal data, because logs are retained and widely readable.
+
+## Tests
+
+- A regression test for every bug fix: it fails before the fix and passes after. When an existing
+  test encoded the defect, repair that test instead of adding new cases.
+- Deterministic tests: no uncontrolled dependence on time, order, randomness or the network.
+- Test behavior, not implementation: assert on outcomes and contracts, so refactors do not break
+  tests.
+- Assert on return values, or on the exception and its context, never on log output.
+- Expected values never come from the code under test; build fixtures independently of it.
+- Keep tests few and dense: share fixtures and constants instead of many near-identical cases, and
+  do not test that harmless code does nothing.
+- Behavior that crosses modules: prefer integration or end-to-end tests to unit tests. Keep unit
+  tests for pure logic with many cases.
+- Output that is hard to assert piece by piece (rendered text, generated code, a full payload): use
+  a golden or snapshot test, and review every snapshot change as a behavior change; never update
+  snapshots blindly.
+- Parsers, serializers and pure functions with clear invariants (round trip, idempotence,
+  ordering): prefer a property-based test with the repository's own library, unless it has none.
+  One property replaces many near-identical examples.
 
 ## Change discipline
 
@@ -39,8 +50,6 @@ Read while writing or judging code, before shaping a change, and before changing
   safely.
 - One concern per change: keep refactors, formatting and behavior changes apart, and never mix an
   unrequested refactor into a fix. Record other findings as follow-ups.
-- Follow the repository's conventions even where you would choose differently; propose a change to
-  a convention separately.
 - Match the surrounding code: add no wrapper types or keyword-only markers where it uses none.
 - Shared code reaches every caller. Before changing a shared contract, schema, prompt, configuration
   or library, find its consumers and plan versions and rollout together.
@@ -49,8 +58,6 @@ Read while writing or judging code, before shaping a change, and before changing
 - Keep repository instructions true: when one is wrong or stale, fix it in the same change.
 - Never rewrite text that people own, such as the human-written context of a pull request, because
   it is the author's record.
-- Extend what exists: the default answer to a new abstraction, helper, pattern, option, configuration
-  or resource is no, unless it clearly fits better, is unavoidable, or the task asks for it.
 - Search before adding a helper, fixture or abstraction, and report the search: "searched <where>,
   none found" is valid; silence is not.
 - When adding a member to an existing set, such as a queue, a variant or an index, update every
@@ -62,9 +69,8 @@ Read while writing or judging code, before shaping a change, and before changing
   follow-up naming every remaining caller. A superseded pattern left in place gets copied again.
 - Delete dead code the change touches or makes dead, within the one-concern rule; list other dead
   code you find as a follow-up.
-- Check every external interface in the installed dependency's source at the version the
-  repository pins, never from memory, and never invent a signature or payload shape. Use the
-  closest existing implementation of the same kind as the template.
+- Use the closest existing implementation of the same kind as the template for an external
+  interface, after checking it in the dependency's source at the pinned version.
 - Keep environments in step: before changing one environment's configuration, compare it with the
   others, and state the blast radius per environment on the next deploy.
 

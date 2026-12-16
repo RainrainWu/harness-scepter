@@ -52,7 +52,9 @@ class FilesystemRepository:
 
     def _agent(self, name: str) -> AgentFolder:
         base = f"agents/{name}"
-        return AgentFolder(name, self._optional_text(f"{base}/{name}.md"), self._markdown_in(f"{base}/references"))
+        assets = {p.name: (self._text(f"{base}/assets/{p.name}") if p.suffix == ".json" else None)
+                  for p in sorted((self._root / base / "assets").glob("*")) if p.is_file()}
+        return AgentFolder(name, self._optional_text(f"{base}/{name}.md"), self._markdown_in(f"{base}/references"), assets)
 
     def _bot(self, name: str) -> BotFolder:
         base = self._root / "bots" / name

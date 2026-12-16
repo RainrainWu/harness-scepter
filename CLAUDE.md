@@ -34,7 +34,8 @@ harness-scepter/
 ├── agents/<agent-name>/
 │   ├── <agent-name>.md            # Responsibilities, boundaries, principles,
 │   │                              # memory, communication style
-│   └── references/                # Topic files; no `name` field
+│   ├── references/                # Topic files; no `name` field
+│   └── assets/                    # Output specs: <mode>.schema.json
 └── bots/
     ├── _shared/collaboration.md   # Shared bot rules, appended to every SOUL.md
     └── <bot-name>/                # SOUL.md, retro-log.md
@@ -70,8 +71,10 @@ harness-scepter/
   Keep it under 100 lines.
 - An agent definition holds only responsibilities, boundaries, operating
   principles, memory management, communication style, and a list of its
-  references, at most 65 lines. Everything else goes in references/, linked
-  from the definition as `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md`.
+  references and assets, at most 65 lines. Everything else goes in references/, and each mode's
+  output format in assets/, linked from the definition as
+  `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md` and
+  `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
   literal home folder: install.sh renders it as this machine's expanded absolute path.
 - Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
@@ -103,7 +106,8 @@ harness-scepter/
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
-  Instructions about it go in SKILL.md or references/. A skill's main report is
+  Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is
+  `assets/<mode>.schema.json`, one per mode. A skill's main report is
   `assets/report.schema.json`; profile/CLAUDE.md says how a session fills and renders a spec.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root

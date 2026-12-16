@@ -1,12 +1,12 @@
 """Rules for skills/<name>/: frontmatter, length, sections, links, file names, output specs, effort, diagram links."""
 
-import json
 import re
 from typing import Iterator
 
 from harness_check.domain.findings import Finding, error
 from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile
-from harness_check.rules.policy import BODY_LIMIT, EFFORTS, CONTRACT_LABELS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS, SPEC_DIALECT
+from harness_check.rules.policy import BODY_LIMIT, EFFORTS, CONTRACT_LABELS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS
+from harness_check.rules.specs import check_specs
 from harness_check.rules.text import line_of, list_items, parse_frontmatter
 
 
@@ -23,7 +23,7 @@ def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
     yield from _check_frontmatter(skill, skill_md)
     yield from _check_links(skill, skill_md)
     yield from _check_names(skill)
-    yield from _check_specs(skill)
+    yield from check_specs(skill.assets)
     for file in (skill_md, *_sorted(skill.references)):
         yield from _check_delegation_effort(file, agents)
     yield from _check_no_own_diagram_link(skill, skill_md)
@@ -112,61 +112,6 @@ def _check_names(skill: SkillFolder) -> Iterator[Finding]:
         if not re.fullmatch(r"[a-z0-9-]+\.schema\.json", name):
             yield error(f"{skill.path}/assets/{name}", 1,
                         "an output format is a JSON Schema named <artifact>.schema.json")
-
-
-def _check_specs(skill: SkillFolder) -> Iterator[Finding]:
-    """Every output spec parses as JSON and declares its schema, title and object type."""
-    for name, file in sorted(skill.assets.items()):
-        if file is None or not name.endswith(".schema.json"):
-            continue
-        try:
-            spec = json.loads(file.text)
-        except json.JSONDecodeError as problem:
-            yield error(file.path, problem.lineno, f"not valid JSON: {problem.msg}")
-            continue
-        if not isinstance(spec, dict):
-            yield error(file.path, 1, "a spec must be a JSON object")
-            continue
-        if spec.get("$schema") != SPEC_DIALECT:
-            yield error(file.path, 1, f"$schema must be {SPEC_DIALECT}")
-        if not spec.get("title"):
-            yield error(file.path, 1, "a spec needs a title")
-        if spec.get("type") != "object":
-            yield error(file.path, 1, "a spec's top level must have type object")
-        if "x-render" in spec and _has_nested_title(spec.get("properties", {})):
-            nested = file.text.find('"title"', file.text.find('"properties"'))
-            yield error(file.path, file.text.count("\n", 0, max(nested, 0)) + 1,
-                        "a spec with x-render renders by its template; drop the unused property titles")
-        for name in sorted(set(_untitled(spec))):
-            yield error(file.path, line_of(file.text, f'"{name}":'),
-                        f"property {name} renders by its title, so it needs one (or the spec needs x-render)")
-
-
-def _untitled(schema) -> Iterator[str]:
-    """Names of properties rendered by default, so by their title, that have none."""
-    if not isinstance(schema, dict) or "x-render" in schema:
-        return
-    branches = schema.get("oneOf", [])
-    if branches and all(isinstance(branch, dict) and "x-render" in branch for branch in branches):
-        return
-    for name, child in schema.get("properties", {}).items():
-        if isinstance(child, dict) and not isinstance(child.get("title"), str):
-            yield name
-        yield from _untitled(child)
-    if isinstance(schema.get("items"), dict):
-        yield from _untitled(schema["items"])
-    for branch in schema.get("oneOf", []) + schema.get("anyOf", []) + schema.get("allOf", []):
-        yield from _untitled(branch)
-
-
-def _has_nested_title(node) -> bool:
-    if isinstance(node, dict):
-        if isinstance(node.get("title"), str):
-            return True
-        return any(_has_nested_title(value) for key, value in node.items() if key not in ("examples", "enum", "const"))
-    if isinstance(node, list):
-        return any(_has_nested_title(item) for item in node)
-    return False
 
 
 def _check_delegation_effort(file: TextFile, agents) -> Iterator[Finding]:

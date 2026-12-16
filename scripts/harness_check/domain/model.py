@@ -37,11 +37,12 @@ class SkillFolder:
 
 @dataclass(frozen=True)
 class AgentFolder:
-    """agents/<name>/: its definition and the Markdown files under references/ by name."""
+    """agents/<name>/: its definition, the Markdown files under references/ and the files under assets/ by name."""
 
     name: str
     definition: Optional[TextFile]
     references: Dict[str, TextFile] = field(default_factory=dict)
+    assets: Dict[str, Optional[TextFile]] = field(default_factory=dict)
 
     @property
     def path(self) -> str:
