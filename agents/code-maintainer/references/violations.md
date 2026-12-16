@@ -27,7 +27,7 @@ dependency, type, helper or module.
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
 | An extra package doing what an installed one already does | The manifest and lockfile diff; installed packages with the same purpose | Must-fix when the two treat the same data differently or the new one enters a public interface; should-fix otherwise | The installed one lacks a needed capability, or is being replaced and the change says so |
-| A break of the design style of the codebase or of neighboring modules | Modules in the same package or layer, and modules doing the same kind of work | Must-fix when it crosses a serialization boundary or reaches stored data; should-fix otherwise | The nearest modules are split (ask instead); the change follows a stated convention |
+| A break of the design style of the codebase or of neighboring modules | Modules in the same package or layer, and modules doing the same kind of work, including the libraries they use for the same job | Must-fix when it crosses a serialization boundary or reaches stored data; should-fix otherwise | The nearest modules are split (ask instead); the change follows a stated convention |
 | Code outside the module or class that owns its concern | Where similar code lives; the imports of neighboring modules; whether the code-owners file routes new paths to the right reviewers | Must-fix when it creates an import cycle or inverts the layers; should-fix otherwise | A temporary placement with a recorded follow-up |
 
 ## Security
@@ -53,7 +53,8 @@ dependency, type, helper or module.
 |---|---|---|---|
 | A departure from the language's best practices | The language's idioms and the repository's linter configuration; query counts, unbounded loops or loads, and missing pagination on hot paths | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
 | A structure unfit for the development that follows | The next changes the ticket, plan or roadmap names; how siblings allow extension | Should-fix | Generality no known next change needs |
-| A misleading name, or a trick that works by accident | Names against what the code does; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise |  |
+| A misleading name, or a trick that works by accident | Names against what the code does; the same concept named differently across the code; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise |  |
+| A value or object not defined with the most fitting and strict type available | Free-form strings, numbers and dictionaries standing for a closed set, a unit, an identifier or a record | Must-fix when the loose type lets an invalid value reach storage or another service; should-fix otherwise |  |
 | A missing or wrong type annotation | Signatures and public interfaces in the diff | Must-fix when wrong; should-fix when missing | Code the repository leaves untyped by convention |
 
 ## Verification
@@ -71,6 +72,7 @@ dependency, type, helper or module.
 | Data not validated at the outermost boundary, as strictly as possible | Entry points: handlers, consumers, readers of files and of external responses; injection into queries, shell, templates and prompts; allowlists rather than denylists | Must-fix when unvalidated data reaches storage or another service; should-fix otherwise | Data from an internal source the repository already validates |
 | Interaction with an external system not routed through its single entry module | Existing clients for that system | Must-fix when retries, timeouts, authentication or metrics are skipped; should-fix otherwise | No entry module exists yet and the change creates it |
 | A wrong function call or argument, or a call to something about to be deprecated | The callee's source at the version the repository pins; deprecation notices | Must-fix when wrong; should-fix when about to be deprecated | A deprecated call with no replacement yet |
+| An internal or third-party model exposed across an external interface without wrapping | Responses, messages and public signatures that return storage models or a vendor's types directly | Must-fix when it exposes stored fields that should stay internal, or ties a public contract to a storage or vendor schema; should-fix otherwise |  |
 
 ## Utility
 
