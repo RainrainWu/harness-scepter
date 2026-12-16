@@ -2,7 +2,6 @@
 
 import subprocess
 from pathlib import Path
-from typing import List, Tuple
 
 from harness.entities.model import ChangeSet
 
@@ -14,10 +13,10 @@ class GitError(Exception):
 class GitRepository:
     """Implements ChangeSource, and lists tracked files for FilesystemRepository."""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path) -> None:
         self._root = root
 
-    def tracked_paths(self) -> Tuple[str, ...]:
+    def tracked_paths(self) -> tuple[str, ...]:
         """Every tracked path, exactly as written: NUL-separated, so spaces and non-ASCII names survive."""
         try:
             return _paths(self._git(["ls-files", "-z"]))
@@ -31,12 +30,17 @@ class GitRepository:
             return ChangeSet(base=base, error=_reason(failure))
         return ChangeSet(base=base, changed_files=_paths(output))
 
-    def _git(self, arguments: List[str]) -> str:
-        return subprocess.run(["git", "-C", str(self._root), "-c", "core.quotePath=false", *arguments],
-                              capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    def _git(self, arguments: list[str]) -> str:
+        return subprocess.run(
+            ["git", "-C", str(self._root), "-c", "core.quotePath=false", *arguments],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        ).stdout
 
 
-def _paths(output: str) -> Tuple[str, ...]:
+def _paths(output: str) -> tuple[str, ...]:
     return tuple(path for path in output.split("\0") if path)
 
 

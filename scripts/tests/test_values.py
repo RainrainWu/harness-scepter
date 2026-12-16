@@ -9,20 +9,20 @@ from harness.entities.model import ChangeSet
 
 def test_a_value_of_the_wrong_type_is_refused_not_converted():
     with pytest.raises(ValidationError):
-        TextFile(path="README.md", text=1)  # type: ignore[arg-type]
+        TextFile(path="README.md", text=1)  # ty: ignore[invalid-argument-type]
     with pytest.raises(ValidationError):
-        ChangeSet(base="main", changed_files=["README.md"])  # type: ignore[arg-type]
+        ChangeSet(base="main", changed_files=["README.md"])  # ty: ignore[invalid-argument-type]
 
 
 def test_a_misspelt_field_is_refused():
     with pytest.raises(ValidationError):
-        TextFile(path="README.md", txt="")  # type: ignore[call-arg]
+        TextFile(path="README.md", txt="")  # ty: ignore[missing-argument, unknown-argument]
 
 
 def test_a_value_cannot_change():
     file = TextFile(path="README.md", text="")
     with pytest.raises(ValidationError):
-        file.path = "CLAUDE.md"  # type: ignore[misc]
+        file.path = "CLAUDE.md"  # ty: ignore[invalid-assignment]
 
 
 def test_replace_validates_the_changed_fields():

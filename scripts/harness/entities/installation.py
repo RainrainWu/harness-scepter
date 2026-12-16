@@ -1,7 +1,5 @@
 """What installing into the work configuration folder looks at, and what it plans to do there."""
 
-from typing import Dict, Tuple, Union
-
 from pydantic import Field
 
 from harness.entities.value import Value
@@ -27,7 +25,7 @@ class Symlink(Value):
     target: str
 
 
-Entry = Union[Missing, RegularFile, Folder, Symlink]
+Entry = Missing | RegularFile | Folder | Symlink
 
 
 class WorkHomeState(Value):
@@ -40,10 +38,10 @@ class WorkHomeState(Value):
     """
 
     root: str
-    entries: Dict[str, Entry] = Field(default_factory=dict)
+    entries: dict[str, Entry] = Field(default_factory=dict)
     agents_managed: bool = False
-    managed_agents: Tuple[str, ...] = ()
-    missing_targets: Tuple[str, ...] = ()
+    managed_agents: tuple[str, ...] = ()
+    missing_targets: tuple[str, ...] = ()
 
     def entry(self, relative: str) -> Entry:
         return self.entries.get(relative, Missing())
@@ -61,7 +59,7 @@ class RenderedAgent(Value):
 
     name: str
     definition: str
-    folders: Tuple[Link, ...] = ()
+    folders: tuple[Link, ...] = ()
 
 
 class InstallPlan(Value):
@@ -70,12 +68,12 @@ class InstallPlan(Value):
     problems are refusals: when there is one, nothing is written. warnings never stop the install.
     """
 
-    links: Tuple[Link, ...] = ()
-    agents: Tuple[RenderedAgent, ...] = ()
-    remove_agents: Tuple[str, ...] = ()
+    links: tuple[Link, ...] = ()
+    agents: tuple[RenderedAgent, ...] = ()
+    remove_agents: tuple[str, ...] = ()
     replace_agents_symlink: bool = False
-    problems: Tuple[str, ...] = ()
-    warnings: Tuple[str, ...] = ()
+    problems: tuple[str, ...] = ()
+    warnings: tuple[str, ...] = ()
 
     @property
     def allowed(self) -> bool:

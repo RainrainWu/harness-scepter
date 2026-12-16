@@ -2,19 +2,23 @@
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Optional, Sequence
 
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.work_home import FilesystemWorkHome
-from harness.use_cases.install import InstallService
 from harness.entities.installation import AGENTS
+from harness.use_cases.install import InstallService
 
 
-def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:
+def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description="Install harness-scepter into the work configuration folder.")
-    parser.add_argument("--work-home", type=Path, default=Path.home() / ".claude-work",
-                        help="the work configuration folder (default: ~/.claude-work)")
+    parser.add_argument(
+        "--work-home",
+        type=Path,
+        default=Path.home() / ".claude-work",
+        help="the work configuration folder (default: ~/.claude-work)",
+    )
     arguments = parser.parse_args(argv)
 
     root = (root or Path(__file__).resolve().parents[3]).resolve()
@@ -33,6 +37,9 @@ def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> i
     for link in plan.links:
         print(f"{work_home / link.link} -> {link.target}")
     for agent in plan.agents:
-        print(f"{work_home / AGENTS / agent.name / agent.name}.md rendered from {root}/agents/{agent.name}/{agent.name}.md")
-    print(f"Start bot sessions with CLAUDE_CONFIG_DIR={work_home}, so agents, skills and agent memory resolve under it.")
+        source = f"{root}/agents/{agent.name}/{agent.name}.md"
+        print(f"{work_home / AGENTS / agent.name / agent.name}.md rendered from {source}")
+    print(
+        f"Start bot sessions with CLAUDE_CONFIG_DIR={work_home}, so agents, skills and agent memory resolve under it."
+    )
     return 0

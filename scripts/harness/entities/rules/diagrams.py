@@ -1,7 +1,7 @@
 """Rules for docs/skills/<skill>/: every skill has diagrams, shown in the README, naming real files."""
 
 import re
-from typing import Iterator
+from collections.abc import Iterator
 
 from harness.entities.findings import Finding, error, warning
 from harness.entities.model import DiagramFolder, RepositorySnapshot
@@ -27,7 +27,9 @@ def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:
                 yield error(readme.path, 1, f"README does not show docs/skills/{skill.name}/{mode}.svg")
             for name in sorted(set(FILE_NAME.findall(source.text))):
                 if name not in skill_files and name not in bot_files:
-                    yield error(source.path, line_of(source.text, name), f"names {name}, which is not in skills/{skill.name}")
+                    yield error(
+                        source.path, line_of(source.text, name), f"names {name}, which is not in skills/{skill.name}"
+                    )
         for mode in sorted(set(folder.exports) - set(folder.sources)):
             yield error(f"docs/skills/{skill.name}/{mode}.svg", 1, "no .json source for this diagram")
         if f"skills/{skill.name}/SKILL.md" not in readme.text:
@@ -46,7 +48,10 @@ def check_diagram_changes(snapshot: RepositorySnapshot) -> Iterator[Finding]:
         return
     for skill in snapshot.skills:
         if f"{skill.path}/SKILL.md" in changes.changed_files and not any(
-                path.startswith(f"docs/skills/{skill.name}/") for path in changes.changed_files):
-            yield warning(f"changed since {changes.base}, but no diagram under docs/skills/{skill.name}/ did; "
-                          f"regenerate it if the process, inputs, gates, agents or outputs changed",
-                          path=f"{skill.path}/SKILL.md")
+            path.startswith(f"docs/skills/{skill.name}/") for path in changes.changed_files
+        ):
+            yield warning(
+                f"changed since {changes.base}, but no diagram under docs/skills/{skill.name}/ did; "
+                f"regenerate it if the process, inputs, gates, agents or outputs changed",
+                path=f"{skill.path}/SKILL.md",
+            )

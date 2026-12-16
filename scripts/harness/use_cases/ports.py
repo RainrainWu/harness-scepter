@@ -1,6 +1,7 @@
 """What the use cases need from the outside world, as interfaces the adapters implement."""
 
-from typing import Protocol, Sequence
+from collections.abc import Sequence
+from typing import Protocol
 
 from harness.entities.files import Document, Spec, TextFile
 from harness.entities.installation import InstallPlan, WorkHomeState

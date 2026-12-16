@@ -1,7 +1,7 @@
 """Repository-wide rules: no git hooks, and no work content."""
 
 import re
-from typing import Iterator
+from collections.abc import Iterator
 
 from harness.entities.findings import Finding, error, warning
 from harness.entities.model import DenyListTerms, DenyListUnusable, RepositorySnapshot

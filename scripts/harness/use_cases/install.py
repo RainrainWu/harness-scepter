@@ -7,21 +7,30 @@ repository. Real files and folders are never overwritten, and in the agents fold
 earlier install put there are replaced. Every refusal is decided before anything is written.
 """
 
-from typing import List, Tuple
-
-from harness.use_cases.ports import RepositorySource, WorkHomeTarget
-from harness.entities.installation import (AGENTS, Folder, InstallPlan, Link, Missing, RegularFile, RenderedAgent,
-                                         Symlink, WorkHomeState)
+from harness.entities.installation import (
+    AGENTS,
+    Folder,
+    InstallPlan,
+    Link,
+    Missing,
+    RegularFile,
+    RenderedAgent,
+    Symlink,
+    WorkHomeState,
+)
 from harness.entities.model import RepositorySnapshot
 from harness.entities.policy import HOME_PLACEHOLDER
+from harness.use_cases.ports import RepositorySource, WorkHomeTarget
 
 
-def link_targets(repository_root: str) -> Tuple[Link, ...]:
-    return (Link(link="CLAUDE.md", target=f"{repository_root}/profile/CLAUDE.md"),
-            Link(link="skills", target=f"{repository_root}/skills"))
+def link_targets(repository_root: str) -> tuple[Link, ...]:
+    return (
+        Link(link="CLAUDE.md", target=f"{repository_root}/profile/CLAUDE.md"),
+        Link(link="skills", target=f"{repository_root}/skills"),
+    )
 
 
-def inspected_paths(snapshot: RepositorySnapshot) -> Tuple[str, ...]:
+def inspected_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
     paths = ["CLAUDE.md", "skills", AGENTS]
     for name in snapshot.agent_names:
         paths += [f"{AGENTS}/{name}", f"{AGENTS}/{name}.md"]
@@ -29,29 +38,34 @@ def inspected_paths(snapshot: RepositorySnapshot) -> Tuple[str, ...]:
 
 
 def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, repository_root: str) -> InstallPlan:
-    problems: List[str] = []
-    warnings: List[str] = []
+    problems: list[str] = []
+    warnings: list[str] = []
 
     links = link_targets(repository_root)
     for relative in ("CLAUDE.md", "skills", AGENTS):
         existing = state.entry(relative)
         if isinstance(existing, Symlink) and not _inside(existing.target, repository_root):
-            problems.append(f"{state.root}/{relative} links outside this repository, so it is not one this installer "
-                            "made; move it aside and re-run")
+            problems.append(
+                f"{state.root}/{relative} links outside this repository, so it is not one this installer "
+                "made; move it aside and re-run"
+            )
     for link in links:
         if isinstance(state.entry(link.link), (RegularFile, Folder)):
             problems.append(f"{state.root}/{link.link} exists and is not a symlink; move it aside and re-run")
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
 
-    agents: List[RenderedAgent] = []
+    agents: list[RenderedAgent] = []
     for agent in snapshot.agents:
         source = f"{repository_root}/{agent.path}"
         if agent.definition is None:
             warnings.append(f"skipping {source}, which has no {agent.name}.md")
             continue
-        folders = tuple(Link(link=folder, target=f"{source}/{folder}")
-                        for folder, files in (("references", agent.references), ("assets", agent.assets)) if files)
+        folders = tuple(
+            Link(link=folder, target=f"{source}/{folder}")
+            for folder, files in (("references", agent.references), ("assets", agent.assets))
+            if files
+        )
         definition = agent.definition.text.replace(HOME_PLACEHOLDER, state.root)
         agents.append(RenderedAgent(name=agent.name, definition=definition, folders=folders))
 
@@ -67,8 +81,10 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
                 continue
             for path in (f"{AGENTS}/{rendered.name}", f"{AGENTS}/{rendered.name}.md"):
                 if not isinstance(state.entry(path), Missing):
-                    problems.append(f"{state.root}/{path} was not installed by this installer, and the repository "
-                                    f"has an agent named {rendered.name}; move it aside and re-run")
+                    problems.append(
+                        f"{state.root}/{path} was not installed by this installer, and the repository "
+                        f"has an agent named {rendered.name}; move it aside and re-run"
+                    )
 
     return InstallPlan(
         links=links,
@@ -90,7 +106,7 @@ def _is_plain_folder_name(name: str) -> bool:
 
 
 class InstallService:
-    def __init__(self, repository: RepositorySource, work_home: WorkHomeTarget, repository_root: str):
+    def __init__(self, repository: RepositorySource, work_home: WorkHomeTarget, repository_root: str) -> None:
         self._repository = repository
         self._work_home = work_home
         self._repository_root = repository_root

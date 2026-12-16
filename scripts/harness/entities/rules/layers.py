@@ -8,7 +8,7 @@ ring's models are built on, and imports are absolute.
 
 import ast
 import sys
-from typing import Iterator, Tuple
+from collections.abc import Iterator
 
 from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot
@@ -37,13 +37,19 @@ def check_layers(snapshot: RepositorySnapshot) -> Iterator[Finding]:
             top, _, rest = module.partition(".")
             target = rest.split(".", 1)[0]
             if top == "harness" and target in LAYERS and LAYERS.index(target) > LAYERS.index(layer):
-                yield error(file.path, line, f"{layer} imports harness.{target}, an outer layer; dependencies point inward")
-            elif (top != "harness" and top not in sys.stdlib_module_names and top not in EVERY_LAYER_PACKAGES
-                  and layer != THIRD_PARTY_LAYER):
+                yield error(
+                    file.path, line, f"{layer} imports harness.{target}, an outer layer; dependencies point inward"
+                )
+            elif (
+                top != "harness"
+                and top not in sys.stdlib_module_names
+                and top not in EVERY_LAYER_PACKAGES
+                and layer != THIRD_PARTY_LAYER
+            ):
                 yield error(file.path, line, f"imports {top}, a third-party package; only {THIRD_PARTY_LAYER}/ may")
 
 
-def _imports(tree: ast.AST) -> Iterator[Tuple[int, str, bool]]:
+def _imports(tree: ast.AST) -> Iterator[tuple[int, str, bool]]:
     """Each import's line, module, and whether it is relative."""
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):

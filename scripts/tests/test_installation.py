@@ -1,16 +1,16 @@
 """Tests for the installer: the plan on in-memory state, and the work home adapter on a temporary folder."""
 
 import os
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Dict, Iterable, Optional
 
 import pytest
 
 from harness.adapters.work_home import LEGACY_MARKER, MARKER, FilesystemWorkHome
-from harness.use_cases.install import InstallService, inspected_paths, plan_installation
 from harness.entities.installation import Entry, Folder, InstallPlan, Missing, RegularFile, Symlink, WorkHomeState
 from harness.entities.model import AgentFolder
 from harness.entities.policy import HOME_PLACEHOLDER
+from harness.use_cases.install import InstallService, inspected_paths, plan_installation
 from tests.samples import StaticRepository, valid_snapshot
 
 REPOSITORY = "/repository"
@@ -19,10 +19,11 @@ OWN_SYMLINK = Symlink(target="/repository/agents")
 FOREIGN_SYMLINK = Symlink(target="/elsewhere/agents")
 
 
-def state(entries: Optional[Dict[str, Entry]] = None, managed: Optional[Iterable[str]] = None) -> WorkHomeState:
+def state(entries: dict[str, Entry] | None = None, managed: Iterable[str] | None = None) -> WorkHomeState:
     """The work home with these entries; managed lists the agents an earlier install put in its agents folder."""
-    return WorkHomeState(root=WORK_HOME, entries=entries or {}, agents_managed=managed is not None,
-                         managed_agents=tuple(managed or ()))
+    return WorkHomeState(
+        root=WORK_HOME, entries=entries or {}, agents_managed=managed is not None, managed_agents=tuple(managed or ())
+    )
 
 
 def plan(work_home: WorkHomeState) -> InstallPlan:
@@ -34,12 +35,16 @@ class TestPlan:
         fresh = plan(state())
         assert fresh.allowed
         assert [(link.link, link.target) for link in fresh.links] == [
-            ("CLAUDE.md", "/repository/profile/CLAUDE.md"), ("skills", "/repository/skills")]
+            ("CLAUDE.md", "/repository/profile/CLAUDE.md"),
+            ("skills", "/repository/skills"),
+        ]
         agent = fresh.agents[0]
         assert HOME_PLACEHOLDER not in agent.definition
         assert f"{WORK_HOME}/agent-memory/worker/" in agent.definition, "a path is copied as written, & included"
         assert [link.target for link in agent.folders] == [
-            "/repository/agents/worker/references", "/repository/agents/worker/assets"]
+            "/repository/agents/worker/references",
+            "/repository/agents/worker/assets",
+        ]
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))
@@ -51,7 +56,9 @@ class TestPlan:
         assert "agents/worker.md was not installed by this installer" in refused.problems[0]
 
     def test_replaces_only_the_agents_it_installed(self):
-        replaced = plan(state({"agents": Folder(), "agents/worker": Folder()}, managed=["worker", "../escape", ".hidden"]))
+        replaced = plan(
+            state({"agents": Folder(), "agents/worker": Folder()}, managed=["worker", "../escape", ".hidden"])
+        )
         assert replaced.allowed
         assert replaced.remove_agents == ("worker",)
 
@@ -88,8 +95,9 @@ class Disk:
         self.agents = self.work_home / "agents"
 
     def install(self) -> InstallPlan:
-        service = InstallService(StaticRepository(valid_snapshot()), FilesystemWorkHome(self.work_home),
-                                 str(self.repository))
+        service = InstallService(
+            StaticRepository(valid_snapshot()), FilesystemWorkHome(self.work_home), str(self.repository)
+        )
         return service.run()
 
 
@@ -106,8 +114,9 @@ class TestWorkHomeOnDisk:
         assert (disk.work_home / "skills").is_symlink()
         assert (disk.agents / "worker" / "references").is_symlink()
         assert f"{disk.work_home}/agent-memory/worker/" in (disk.agents / "worker" / "worker.md").read_text()
-        assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".")] == [], \
+        assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".")] == [], (
             "no staging folder or temporary link is left behind"
+        )
 
     def test_takes_over_a_shell_install_and_keeps_other_agents(self, disk):
         (disk.agents / "worker").mkdir(parents=True)
@@ -159,10 +168,10 @@ class TestWorkHomeOnDisk:
         installed = (disk.agents / "worker" / "worker.md").read_text()
         write_text = Path.write_text
 
-        def fail_in_staging(path: Path, *arguments: object, **options: object) -> int:
+        def fail_in_staging(path, *arguments, **options):
             if ".agents-staging" in str(path):
                 raise OSError("disk full")
-            return write_text(path, *arguments, **options)  # type: ignore[arg-type]
+            return write_text(path, *arguments, **options)
 
         monkeypatch.setattr(Path, "write_text", fail_in_staging)
         with pytest.raises(OSError, match="disk full"):

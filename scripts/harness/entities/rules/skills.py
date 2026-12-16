@@ -1,7 +1,7 @@
 """Rules for skills/<name>/: frontmatter, length, sections, links, file names, output specs, effort, diagram links."""
 
 import re
-from typing import Iterator, Sequence
+from collections.abc import Iterator, Sequence
 
 from harness.entities.files import Document, TextFile, text_files
 from harness.entities.findings import Finding, error
@@ -31,8 +31,13 @@ def _check_skill(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[F
     if document.section_names == SKILL_SECTIONS:
         yield from _check_sections(document)
         yield from check_rule_forms(document)
-    yield from check_links(document, skill.path, set(SKILL_LINK.findall(document.file.text)),
-                           folder_files(skill.references, skill.assets), lambda file: "")
+    yield from check_links(
+        document,
+        skill.path,
+        set(SKILL_LINK.findall(document.file.text)),
+        folder_files(skill.references, skill.assets),
+        lambda file: "",
+    )
     yield from _check_reference_names(skill)
     yield from check_specs(snapshot, skill.path, skill.assets, "artifact")
     for file in (skill.skill_md, *text_files(skill.references)):
@@ -60,19 +65,27 @@ def _check_sections(document: Document) -> Iterator[Finding]:
     if len(heuristics.items) > HEURISTIC_LIMIT:
         yield error(path, heuristics.line, f"at most {HEURISTIC_LIMIT} heuristics; move the rest to references/")
     contract = document.section("Contract")
-    labels = [match.group(1) for match in (CONTRACT_LABEL.match(paragraph.text) for paragraph in contract.paragraphs)
-              if match]
+    labels = [
+        match.group(1) for match in (CONTRACT_LABEL.match(paragraph.text) for paragraph in contract.paragraphs) if match
+    ]
     if [label for label in labels if label != "Scope"] != ["Inputs", "Output", "User gates"] or (
-            "Scope" in labels and labels.index("Scope") != 1):
-        yield error(path, contract.line,
-                    "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order")
+        "Scope" in labels and labels.index("Scope") != 1
+    ):
+        yield error(
+            path,
+            contract.line,
+            "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order",
+        )
 
 
 def _check_reference_names(skill: SkillFolder) -> Iterator[Finding]:
     for name in sorted(skill.references):
         if re.search(r"-(guide|template)\.md$", name):
-            yield error(f"{skill.path}/references/{name}", 1,
-                        "name a reference by its topic, without a -guide or -template suffix")
+            yield error(
+                f"{skill.path}/references/{name}",
+                1,
+                "name a reference by its topic, without a -guide or -template suffix",
+            )
 
 
 def _check_delegation_effort(document: Document, agents: Sequence[str]) -> Iterator[Finding]:
@@ -81,7 +94,8 @@ def _check_delegation_effort(document: Document, agents: Sequence[str]) -> Itera
         return
     names = "|".join(map(re.escape, agents))
     delegation = re.compile(
-        rf"\b(?:[Ss]end ({names}) one task|one ({names}) task|instance of ({names})|[Dd]elegate only to ({names}))\b")
+        rf"\b(?:[Ss]end ({names}) one task|one ({names}) task|instance of ({names})|[Dd]elegate only to ({names}))\b"
+    )
     for item in document.items:
         if delegation.search(item.text) and "effort" not in item.text:
             yield error(document.file.path, item.line, "a step that delegates to a sub-agent must name its effort")

@@ -1,7 +1,7 @@
 """The roster in CLAUDE.md lists exactly the bots, skills and sub-agents in their folders."""
 
 import re
-from typing import Iterator
+from collections.abc import Iterator
 
 from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot
@@ -24,5 +24,8 @@ def check_roster(snapshot: RepositorySnapshot) -> Iterator[Finding]:
         item, match = matches[0]
         listed = sorted(name.strip() for name in match.group(1).split(",") if name.strip())
         if listed != sorted(actual):
-            yield error(claude.path, item.line,
-                        f"{label} roster lists {', '.join(listed)}; the folders hold {', '.join(sorted(actual))}")
+            yield error(
+                claude.path,
+                item.line,
+                f"{label} roster lists {', '.join(listed)}; the folders hold {', '.join(sorted(actual))}",
+            )

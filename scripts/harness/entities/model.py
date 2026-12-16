@@ -1,6 +1,6 @@
 """A read-only snapshot of the parts of harness-scepter that the rules look at."""
 
-from typing import Dict, Iterator, Mapping, Optional, Tuple, Union
+from collections.abc import Iterator, Mapping
 
 from pydantic import Field
 
@@ -12,7 +12,7 @@ class SkillFolder(Value):
     """skills/<name>/: its SKILL.md, and every file under references/ and assets/ by name."""
 
     name: str
-    skill_md: Optional[TextFile]
+    skill_md: TextFile | None
     references: FolderFiles = Field(default_factory=dict)
     assets: FolderFiles = Field(default_factory=dict)
 
@@ -25,7 +25,7 @@ class AgentFolder(Value):
     """agents/<name>/: its definition, and every file under references/ and assets/ by name."""
 
     name: str
-    definition: Optional[TextFile]
+    definition: TextFile | None
     references: FolderFiles = Field(default_factory=dict)
     assets: FolderFiles = Field(default_factory=dict)
 
@@ -38,8 +38,8 @@ class BotFolder(Value):
     """bots/<name>/: its SOUL.md and the names of every file in it."""
 
     name: str
-    soul: Optional[TextFile]
-    file_names: Tuple[str, ...] = ()
+    soul: TextFile | None
+    file_names: tuple[str, ...] = ()
 
     @property
     def path(self) -> str:
@@ -50,16 +50,16 @@ class DiagramFolder(Value):
     """docs/skills/<skill>/: diagram sources by mode, and the modes with an exported SVG."""
 
     skill: str
-    sources: Dict[str, TextFile] = Field(default_factory=dict)
-    exports: Tuple[str, ...] = ()
+    sources: dict[str, TextFile] = Field(default_factory=dict)
+    exports: tuple[str, ...] = ()
 
 
 class ChangeSet(Value):
     """The files changed since a base ref, or the error that stopped the comparison."""
 
     base: str
-    changed_files: Tuple[str, ...] = ()
-    error: Optional[str] = None
+    changed_files: tuple[str, ...] = ()
+    error: str | None = None
 
 
 class DenyListNotConfigured(Value):
@@ -75,22 +75,22 @@ class DenyListUnusable(Value):
 class DenyListTerms(Value):
     """Work-content terms read from outside the repository."""
 
-    terms: Tuple[str, ...]
+    terms: tuple[str, ...]
 
 
-DenyList = Union[DenyListNotConfigured, DenyListUnusable, DenyListTerms]
+DenyList = DenyListNotConfigured | DenyListUnusable | DenyListTerms
 
 
 class RepositorySnapshot(Value):
-    skills: Tuple[SkillFolder, ...]
-    agents: Tuple[AgentFolder, ...]
-    bots: Tuple[BotFolder, ...]
-    diagrams: Dict[str, DiagramFolder]
+    skills: tuple[SkillFolder, ...]
+    agents: tuple[AgentFolder, ...]
+    bots: tuple[BotFolder, ...]
+    diagrams: dict[str, DiagramFolder]
     readme: TextFile
     claude_md: TextFile
-    top_level_entries: Tuple[str, ...] = ()
-    tracked_text_files: Tuple[TextFile, ...] = ()
-    changes: Optional[ChangeSet] = None
+    top_level_entries: tuple[str, ...] = ()
+    tracked_text_files: tuple[TextFile, ...] = ()
+    changes: ChangeSet | None = None
     deny_list: DenyList = DenyListNotConfigured()
     documents: Mapping[str, Document] = Field(default_factory=dict)
     specs: Mapping[str, Spec] = Field(default_factory=dict)
@@ -101,9 +101,13 @@ class RepositorySnapshot(Value):
         That is each SKILL.md, agent definition and SOUL.md, the skills' and agents' references, and CLAUDE.md.
         """
         for skill in self.skills:
-            yield from (skill.skill_md, *text_files(skill.references)) if skill.skill_md else text_files(skill.references)
+            yield from (
+                (skill.skill_md, *text_files(skill.references)) if skill.skill_md else text_files(skill.references)
+            )
         for agent in self.agents:
-            yield from (agent.definition, *text_files(agent.references)) if agent.definition else text_files(agent.references)
+            yield from (
+                (agent.definition, *text_files(agent.references)) if agent.definition else text_files(agent.references)
+            )
         yield from (bot.soul for bot in self.bots if bot.soul)
         yield self.claude_md
 
@@ -121,14 +125,14 @@ class RepositorySnapshot(Value):
         return self.specs[file.path]
 
     @property
-    def skill_names(self) -> Tuple[str, ...]:
+    def skill_names(self) -> tuple[str, ...]:
         return tuple(skill.name for skill in self.skills)
 
     @property
-    def agent_names(self) -> Tuple[str, ...]:
+    def agent_names(self) -> tuple[str, ...]:
         return tuple(agent.name for agent in self.agents)
 
     @property
-    def bot_names(self) -> Tuple[str, ...]:
+    def bot_names(self) -> tuple[str, ...]:
         """Bot names as people write them: Umbrella, not umbrella."""
         return tuple(bot.name.capitalize() for bot in self.bots)

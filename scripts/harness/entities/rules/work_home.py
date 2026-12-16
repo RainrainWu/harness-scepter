@@ -5,7 +5,7 @@ keeps out of logs.
 """
 
 import re
-from typing import Iterator, Tuple
+from collections.abc import Iterator
 
 from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot
@@ -19,7 +19,7 @@ WORK_HOME_NAME = re.compile(r"\.claude-work(?![\w-])")
 HOME_FOLDER_WORK_PATH = re.compile(r"(?<![\w~$}.])/(?:[^/\n]+/)+?\.claude-work(?![\w-])")
 PLACEHOLDER = re.compile(r"\{\{[A-Za-z_]+\}\}")
 
-Line = Tuple[str, int, str]
+Line = tuple[str, int, str]
 
 
 def check_work_home_paths(snapshot: RepositorySnapshot) -> Iterator[Finding]:
@@ -45,13 +45,17 @@ def _check_agent_definitions_use_only_the_home_placeholder(snapshot: RepositoryS
 def _check_unrendered_files_lack_the_placeholder(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for path, number, line in _unrendered_file_lines(snapshot):
         if HOME_PLACEHOLDER in line:
-            yield error(path, number, f"uses {HOME_PLACEHOLDER}, which scripts/install.py renders only in agent definitions")
+            yield error(
+                path, number, f"uses {HOME_PLACEHOLDER}, which scripts/install.py renders only in agent definitions"
+            )
 
 
 def _check_unrendered_files_name_no_home_folder(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for path, number, line in _unrendered_file_lines(snapshot):
         if HOME_FOLDER_WORK_PATH.search(line):
-            yield error(path, number, "names a home folder; name the file instead, such as the work profile's CLAUDE.md")
+            yield error(
+                path, number, "names a home folder; name the file instead, such as the work profile's CLAUDE.md"
+            )
 
 
 def _agent_definition_lines(snapshot: RepositorySnapshot) -> Iterator[Line]:

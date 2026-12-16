@@ -3,8 +3,8 @@
 import argparse
 import os
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Optional, Sequence
 
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
@@ -15,17 +15,25 @@ from harness.entities.findings import Finding, Severity
 from harness.use_cases.check import CheckService
 
 
-def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:
+def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check harness-scepter against its CLAUDE.md rules.")
     parser.add_argument("--base", help="git ref to compare against for diagram-change warnings")
-    parser.add_argument("--require-deny-list", action="store_true",
-                        help="fail, instead of skipping the work-content scan, when no deny list is set or it is empty")
+    parser.add_argument(
+        "--require-deny-list",
+        action="store_true",
+        help="fail, instead of skipping the work-content scan, when no deny list is set or it is empty",
+    )
     arguments = parser.parse_args(argv)
 
     root = root or Path(__file__).resolve().parents[3]
     git = GitRepository(root)
-    service = CheckService(FilesystemRepository(root, git.tracked_paths), git, EnvironmentDenyList(os.environ, root),
-                           MarkdownReader(), JsonSchemaReader())
+    service = CheckService(
+        FilesystemRepository(root, git.tracked_paths),
+        git,
+        EnvironmentDenyList(os.environ, root),
+        MarkdownReader(),
+        JsonSchemaReader(),
+    )
     try:
         result = service.run(arguments.base, require_deny_list=arguments.require_deny_list)
     except GitError as failure:
