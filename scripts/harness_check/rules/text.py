@@ -2,7 +2,7 @@
 
 import re
 from dataclasses import dataclass
-from typing import Dict, Iterator, Tuple
+from typing import Dict, Iterator, List, Tuple
 
 from harness_check.domain.model import TextFile
 
@@ -39,7 +39,8 @@ def line_of(text: str, needle: str) -> int:
 
 def list_items(lines: Tuple[str, ...]) -> Iterator[Tuple[int, str]]:
     """Yield (first line number, text) for each list item, joining its wrapped continuation lines."""
-    start, parts = 0, []
+    start = 0
+    parts: List[str] = []
     for number, line in enumerate(lines, 1):
         if re.match(r"^\s*(\d+\.|-) ", line):
             if parts:

@@ -8,7 +8,7 @@ from typing import Optional, Sequence
 
 from harness_check.adapters.deny_list import EnvironmentDenyList
 from harness_check.adapters.filesystem import FilesystemRepository
-from harness_check.adapters.git import GitRepository
+from harness_check.adapters.git import GitError, GitRepository
 from harness_check.adapters.work_home import FilesystemWorkHome
 from harness_check.application.installation import AGENTS, InstallService
 from harness_check.application.service import CheckService
@@ -17,12 +17,16 @@ from harness_check.application.service import CheckService
 def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:
     parser = argparse.ArgumentParser(description="Check harness-scepter against its CLAUDE.md rules.")
     parser.add_argument("--base", help="git ref to compare against for diagram-change warnings")
-    args = parser.parse_args(argv)
+    arguments = parser.parse_args(argv)
 
     root = root or Path(__file__).resolve().parents[2]
     git = GitRepository(root)
     service = CheckService(FilesystemRepository(root, git.tracked_paths), git, EnvironmentDenyList(os.environ, root))
-    result = service.run(args.base)
+    try:
+        result = service.run(arguments.base)
+    except GitError as failure:
+        print(f"error: {failure}", file=sys.stderr)
+        return 1
 
     for finding in result.warnings:
         print(finding.render())
@@ -39,10 +43,11 @@ def install(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -
     parser = argparse.ArgumentParser(description="Install harness-scepter into the work configuration folder.")
     parser.add_argument("--work-home", type=Path, default=Path.home() / ".claude-work",
                         help="the work configuration folder (default: ~/.claude-work)")
-    args = parser.parse_args(argv)
+    arguments = parser.parse_args(argv)
 
     root = (root or Path(__file__).resolve().parents[2]).resolve()
-    work_home = args.work_home.absolute()
+    # Expanded and resolved, because this exact path is rendered into every agent definition.
+    work_home = arguments.work_home.expanduser().resolve()
     service = InstallService(FilesystemRepository(root, lambda: ()), FilesystemWorkHome(work_home), str(root))
     plan = service.run()
 

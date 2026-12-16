@@ -1,15 +1,15 @@
 """Rules for output specs, the JSON Schemas under a skill's or an agent's assets/."""
 
 import json
-from typing import Dict, Iterator, Optional
+from typing import Iterator
 
 from harness_check.domain.findings import Finding, error
-from harness_check.domain.model import TextFile
+from harness_check.domain.model import FolderFiles
 from harness_check.rules.policy import SPEC_DIALECT
 from harness_check.rules.text import line_of
 
 
-def check_specs(assets: Dict[str, Optional[TextFile]]) -> Iterator[Finding]:
+def check_specs(assets: FolderFiles) -> Iterator[Finding]:
     """Every output spec parses as JSON and declares its schema, title and object type."""
     for name, file in sorted(assets.items()):
         if file is None or not name.endswith(".schema.json"):
@@ -37,7 +37,7 @@ def check_specs(assets: Dict[str, Optional[TextFile]]) -> Iterator[Finding]:
                         f"property {name} renders by its title, so it needs one (or the spec needs x-render)")
 
 
-def _untitled(schema) -> Iterator[str]:
+def _untitled(schema: object) -> Iterator[str]:
     """Names of properties rendered by default, so by their title, that have none."""
     if not isinstance(schema, dict) or "x-render" in schema:
         return
@@ -54,7 +54,7 @@ def _untitled(schema) -> Iterator[str]:
         yield from _untitled(branch)
 
 
-def _has_nested_title(node) -> bool:
+def _has_nested_title(node: object) -> bool:
     if isinstance(node, dict):
         if isinstance(node.get("title"), str):
             return True

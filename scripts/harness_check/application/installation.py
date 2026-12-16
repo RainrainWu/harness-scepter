@@ -45,13 +45,18 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     warnings: List[str] = []
 
     links = link_targets(repository_root)
+    for relative in ("CLAUDE.md", "skills", AGENTS):
+        existing = state.entry(relative)
+        if existing.is_symlink and not _inside(existing.symlink_target, repository_root):
+            problems.append(f"{state.root}/{relative} links outside this repository, so it is not one this installer "
+                            "made; move it aside and re-run")
     for link in links:
         if state.entry(link.link).is_regular:
             problems.append(f"{state.root}/{link.link} exists and is not a symlink; move it aside and re-run")
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
 
-    agents = []
+    agents: List[RenderedAgent] = []
     for agent in snapshot.agents:
         source = f"{repository_root}/{agent.path}"
         if agent.definition is None:
@@ -70,13 +75,13 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     elif managed:
         # A user's own agent can share a name with one the repository adds later, as a folder or as the
         # single <name>.md file that /agents creates; it is never replaced or shadowed.
-        for agent in agents:
-            if agent.name in state.managed_agents:
+        for rendered in agents:
+            if rendered.name in state.managed_agents:
                 continue
-            for entry in (f"{AGENTS}/{agent.name}", f"{AGENTS}/{agent.name}.md"):
-                if state.entry(entry).exists:
-                    problems.append(f"{state.root}/{entry} was not installed by this installer, and the repository "
-                                    f"has an agent named {agent.name}; move it aside and re-run")
+            for path in (f"{AGENTS}/{rendered.name}", f"{AGENTS}/{rendered.name}.md"):
+                if state.entry(path).exists:
+                    problems.append(f"{state.root}/{path} was not installed by this installer, and the repository "
+                                    f"has an agent named {rendered.name}; move it aside and re-run")
 
     return InstallPlan(
         links=links,
@@ -87,6 +92,10 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         problems=tuple(problems),
         warnings=tuple(warnings),
     )
+
+
+def _inside(path: str, folder: str) -> bool:
+    return path == folder or path.startswith(folder.rstrip("/") + "/")
 
 
 def _is_plain_folder_name(name: str) -> bool:
