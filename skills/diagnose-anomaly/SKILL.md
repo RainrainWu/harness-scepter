@@ -45,13 +45,11 @@ User gates: stop and return to the caller when
   is available, note the gap, and recommend rerunning inside that repository.
 
 ## Process
-1. Send anomaly-investigator one task at max effort with the inputs. Ask it to classify the anomaly
-   and assess its impact first, and to hold its memory update until the end unless the anomaly is
-   noise; if the run stops early, tell it then to update its memory with what it found so far.
+1. Send anomaly-investigator one task in triage mode at max effort with the inputs, holding its
+   memory update until the end unless the anomaly is noise; if the run stops early, tell it then to
+   update its memory with what it found so far.
 2. Judge severity and urgency with references/severity.md.
-3. Continue the same instance: ask for the root cause and a fix plan split into immediate
-   mitigation and permanent fix, in its usual output format, naming any confirming check that would
-   touch a running system and whether it needed source code it could not read.
+3. Continue the same instance in diagnose mode, for the root cause and the fix plan.
 4. Write the ticket draft with references/handoff.md, then the report.
 
 ## Heuristics

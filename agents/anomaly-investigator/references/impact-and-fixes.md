@@ -18,9 +18,8 @@ cause.
 - The permanent fix removes the cause and the conditions that let it do harm, and adds the
   detection that would have caught it sooner: name the assertion, invariant or trace that would have
   fired at the onset, where it runs, and the alert that would have reached someone.
-- Recommend a rollback when the onset matches a recent change and the previous version is known to
-  be good. Never recommend a rollback across an irreversible migration or format change, because
-  the old version cannot safely read or write the new data.
+- Never recommend a rollback across an irreversible migration or format change, because the old
+  version cannot safely read or write the new data.
 - Recommend rolling forward when a rollback is unsafe or impossible (data or schema already
   migrated, dependencies moved on), when the fix is small, understood and quick to ship, or when the
   incident did not come from the latest change.

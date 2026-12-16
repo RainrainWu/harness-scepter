@@ -27,16 +27,21 @@ Pitfalls:
 
 ## Evidence and confidence
 
-Each hypothesis carries two fields: its state (Confirmed, Likely, Possible or Ruled out) and its
-confidence (high, medium or low).
-- Confirmed: directly observed in a primary source you cite (a log line, trace, metric, commit or
-  configuration), and consistent across sources.
-- Likely: fits all the evidence through a named mechanism, but the confirming check has not run.
-- Possible: fits some of the evidence; important checks are missing or some evidence conflicts.
-- Ruled out: contradicted by evidence you cite.
-- Confidence: high only when the mechanism explains the timing, the scope and the unaffected
-  paths and the confirming check has passed; medium when the mechanism fits but is unconfirmed; low
-  otherwise.
+Each hypothesis carries two fields: its state and its confidence.
+
+| State | When |
+|---|---|
+| Confirmed | Directly observed in a primary source you cite (a log line, trace, metric, commit or configuration), and consistent across sources. |
+| Likely | Fits all the evidence through a named mechanism, but the confirming check has not run. |
+| Possible | Fits some of the evidence; important checks are missing or some evidence conflicts. |
+| Ruled out | Contradicted by evidence you cite. |
+
+| Confidence | When |
+|---|---|
+| High | The mechanism explains the timing, the scope and the unaffected paths, and the confirming check has passed. |
+| Medium | The mechanism fits but is unconfirmed. |
+| Low | Otherwise. |
+
 - Prefer primary sources to dashboards, summaries and recollection. Record queries and links so
   someone else can rerun them, and check that each one reruns before reporting.
 
