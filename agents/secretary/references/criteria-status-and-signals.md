@@ -1,7 +1,5 @@
 # Status and signals
 
-Type: Criteria
-
 Read before assigning a status, and when reading cycle numbers.
 
 ## Status definitions and their signals

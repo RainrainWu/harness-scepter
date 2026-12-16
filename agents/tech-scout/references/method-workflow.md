@@ -1,7 +1,5 @@
 # Workflow
 
-Type: Method
-
 Read at the start of every task, and before returning.
 
 ## Steps
@@ -9,8 +7,9 @@ Read at the start of every task, and before returning.
 1. Take the core tools, confirmed alternatives, product plans and system context from the task. If
    one you need is missing, report it instead of assuming it or searching for it.
 2. Read the watchlist in memory, and verify what you rely on against its source.
-3. Do the mode's work: watch with watchlist.md, assess with assessment.md, upgrade with
-   upgrades.md, papers with research-papers.md, weighing every source with evaluating-tools.md.
+3. Do the mode's work: watch with criteria-watchlist.md, assess with method-assessment.md, upgrade
+   with method-upgrades.md, papers with practice-research-papers.md, weighing every source with
+   criteria-evaluating-tools.md.
 4. Go through Before returning, fill your mode's schema, and update memory once.
 
 ## Before returning

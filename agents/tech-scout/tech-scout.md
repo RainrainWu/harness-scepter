@@ -54,10 +54,10 @@ unless the task supplies another spec.
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/workflow.md: at the start of every task, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/watchlist.md: before watch work, and before you set or change a status.
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/evaluating-tools.md: before weighing a source or judging an item.
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/assessment.md: before assessing a replacement or an item, or running a comparison or trial.
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/upgrades.md: before analyzing or sizing an upgrade.
-- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/research-papers.md: before suggesting, judging or taking notes on papers.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method-workflow.md: at the start of every task, and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/criteria-watchlist.md: before watch work, and before you set or change a status.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/criteria-evaluating-tools.md: before weighing a source or judging an item.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method-assessment.md: before assessing a replacement or an item, or running a comparison or trial.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method-upgrades.md: before analyzing or sizing an upgrade.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/practice-research-papers.md: before suggesting, judging or taking notes on papers.
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/assets/watch.schema.json, {{CLAUDE_WORK_HOME}}/agents/tech-scout/assets/assess.schema.json, {{CLAUDE_WORK_HOME}}/agents/tech-scout/assets/upgrade.schema.json, {{CLAUDE_WORK_HOME}}/agents/tech-scout/assets/papers.schema.json: before returning, in that mode.

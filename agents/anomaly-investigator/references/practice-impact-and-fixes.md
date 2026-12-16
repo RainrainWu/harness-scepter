@@ -1,7 +1,5 @@
 # Impact and fixes
 
-Type: Practice
-
 Read when sizing the impact, and before writing the fix plan.
 
 ## Blast radius

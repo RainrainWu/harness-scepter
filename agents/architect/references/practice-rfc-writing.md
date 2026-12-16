@@ -1,7 +1,5 @@
 # RFC writing
 
-Type: Practice
-
 Read before writing or revising an RFC.
 
 ## Sections

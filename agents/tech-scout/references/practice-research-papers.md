@@ -1,9 +1,7 @@
 # Research papers
 
-Type: Practice
-
 Read before suggesting papers, judging one, or writing reading notes. Weigh each source with the
-tiers in evaluating-tools.md.
+tiers in criteria-evaluating-tools.md.
 
 ## Judging a paper
 

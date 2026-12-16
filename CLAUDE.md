@@ -34,7 +34,7 @@ harness-scepter/
 ├── agents/<agent-name>/
 │   ├── <agent-name>.md            # Responsibilities, invariants, heuristics,
 │   │                              # memories, communication, references
-│   ├── references/                # Criteria, method or practice; no `name` field
+│   ├── references/                # <type>-<topic>.md; no `name` field
 │   └── assets/                    # Output specs: <mode>.schema.json
 └── bots/
     ├── _shared/collaboration.md   # Shared bot rules, appended to every SOUL.md
@@ -106,10 +106,10 @@ harness-scepter/
     not in the skill's step, and that reference stays whole even where it repeats an invariant.
   - At the line limit, cut detail a reference already holds and fold steps every mode shares,
     never the Goal or the invariants.
-- An agent reference is one type, named on the line under its title as `Type: <type>`: Criteria (a
-  table to judge and rank against, such as description, where to look, severity and exceptions),
-  Method (numbered steps, the check before returning included) or Practice (grouped items, each
-  with its reason). Only Criteria uses tables.
+- An agent reference is one type, named as its prefix (`criteria-violations.md`): criteria (a table
+  to judge and rank against, such as description, where to look, severity and exceptions), method
+  (numbered steps, the check before returning included) or practice (grouped items, each with its
+  reason). Only criteria uses tables.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding

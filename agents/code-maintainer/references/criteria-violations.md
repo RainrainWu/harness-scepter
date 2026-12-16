@@ -1,7 +1,5 @@
 # Violations
 
-Type: Criteria
-
 What to look for in a change, by category. Read before a review verdict, and before adding a
 dependency, type, helper or module.
 

@@ -60,7 +60,7 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
             yield error(f"{agent.path}/assets/{name}", 1, "an output format is a JSON Schema named <mode>.schema.json")
     yield from check_specs(agent.assets)
     for name in sorted(agent.references):
-        yield from _check_reference_type(agent.references[name])
+        yield from _check_reference_type(name, agent.references[name])
 
     if forbidden_names:
         pattern = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, forbidden_names)) + r")(?![\w-])")
@@ -99,20 +99,18 @@ def _check_sections(agent: AgentFolder, definition, body) -> Iterator[Finding]:
                         f'no mode {mode}: list it in Responsibilities as "- {mode.capitalize()}: …"')
 
 
-def _check_reference_type(reference) -> Iterator[Finding]:
-    """A reference names its type under its title; only Criteria uses tables, and Method lists ordered steps."""
-    lines = reference.lines
-    first = next(((number, line) for number, line in enumerate(lines[1:], 2) if line.strip()), (2, ""))
-    match = re.fullmatch(r"Type: (\w+)", first[1].strip())
-    if not match or match.group(1) not in REFERENCE_TYPES:
-        yield error(reference.path, first[0],
-                    f"the line under the title names the type: {', '.join(f'Type: {reference_type}' for reference_type in REFERENCE_TYPES)}")
+def _check_reference_type(name: str, reference) -> Iterator[Finding]:
+    """A reference's name starts with its type; only Criteria uses tables, and Method lists ordered steps."""
+    reference_type = name.split("-", 1)[0].capitalize()
+    if reference_type not in REFERENCE_TYPES or "-" not in name:
+        yield error(reference.path, 1, "name a reference <type>-<topic>.md, where type is "
+                                       + ", ".join(t.lower() for t in REFERENCE_TYPES))
         return
-    reference_type = match.group(1)
+    lines = reference.lines
     tables = [number for number, line in enumerate(lines, 1) if line.lstrip().startswith("|")]
     if reference_type == "Criteria" and not tables:
-        yield error(reference.path, first[0], "a Criteria reference judges with a table")
+        yield error(reference.path, 1, "a Criteria reference judges with a table")
     if reference_type != "Criteria" and tables:
         yield error(reference.path, tables[0], f"only a Criteria reference uses tables; this one is {reference_type}")
     if reference_type == "Method" and not any(re.match(r"\d+\. ", line) for line in lines):
-        yield error(reference.path, first[0], "a Method reference lists ordered steps")
+        yield error(reference.path, 1, "a Method reference lists ordered steps")

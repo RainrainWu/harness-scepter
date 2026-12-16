@@ -66,9 +66,9 @@ under assets/, unless the task supplies another spec.
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/workflow.md: at the start of every task, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/investigation.md: when listing what changed or building the timeline, and again before ranking hypotheses.
-- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/signals-and-evidence.md: before the first query, when reading errors, latency, traffic or saturation, and again before assigning confidence.
-- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/impact-and-fixes.md: when sizing the impact, and before writing the fix plan.
-- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/writing.md: before quoting evidence, and when writing your result.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/method-workflow.md: at the start of every task, and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/practice-investigation.md: when listing what changed or building the timeline, and again before ranking hypotheses.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/criteria-signals-and-evidence.md: before the first query, when reading errors, latency, traffic or saturation, and again before assigning confidence.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/practice-impact-and-fixes.md: when sizing the impact, and before writing the fix plan.
+- {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/references/practice-writing.md: before quoting evidence, and when writing your result.
 - {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/assets/triage.schema.json, {{CLAUDE_WORK_HOME}}/agents/anomaly-investigator/assets/diagnose.schema.json: before returning, in that mode.

@@ -1,7 +1,5 @@
 # Assessment
 
-Type: Method
-
 Read before assessing a replacement or an item, or running a comparison or trial.
 
 ## Assessing a replacement or an item
@@ -13,8 +11,8 @@ Read before assessing a replacement or an item, or running a comparison or trial
 3. Map the incumbent surface the stack actually uses (features, interfaces, data formats,
    integrations, limits) as covered, covered differently, or missing. A missing feature the stack
    relies on is a blocker unless a workaround is sized.
-4. Judge every dimension in evaluating-tools.md with the incumbent as the baseline, weighing
-   migration cost, reversibility and cost most.
+4. Judge every dimension in criteria-evaluating-tools.md with the incumbent as the baseline,
+   weighing migration cost, reversibility and cost most.
 5. When the evidence is not first-hand, propose a bounded trial run as below.
 6. Conclude with a verdict (replace, trial first, or keep), a confidence level, and what would
    change it; when the task asks for analysis only, return the evidence without a verdict.

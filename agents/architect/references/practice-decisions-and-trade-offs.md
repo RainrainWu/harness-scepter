@@ -1,7 +1,5 @@
 # Decisions and trade-offs
 
-Type: Practice
-
 Read before recommending or recording a decision, and when comparing options.
 
 ## Principles

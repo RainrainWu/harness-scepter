@@ -60,8 +60,8 @@ unless the task supplies another spec.
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- {{CLAUDE_WORK_HOME}}/agents/secretary/references/workflow.md: at the start of every task, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/secretary/references/status-and-signals.md: before assigning a status, and when reading cycle numbers.
-- {{CLAUDE_WORK_HOME}}/agents/secretary/references/sources-and-decisions.md: when sources disagree or overlap, when tracing or recording a decision, and before updating memory.
-- {{CLAUDE_WORK_HOME}}/agents/secretary/references/writing.md: before describing a person's work, and when writing your result.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/method-workflow.md: at the start of every task, and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/criteria-status-and-signals.md: before assigning a status, and when reading cycle numbers.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/practice-sources-and-decisions.md: when sources disagree or overlap, when tracing or recording a decision, and before updating memory.
+- {{CLAUDE_WORK_HOME}}/agents/secretary/references/practice-writing.md: before describing a person's work, and when writing your result.
 - {{CLAUDE_WORK_HOME}}/agents/secretary/assets/status.schema.json, {{CLAUDE_WORK_HOME}}/agents/secretary/assets/trace.schema.json, {{CLAUDE_WORK_HOME}}/agents/secretary/assets/work.schema.json: before returning, in that mode.

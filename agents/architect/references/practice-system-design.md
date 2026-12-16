@@ -1,7 +1,5 @@
 # System design
 
-Type: Practice
-
 Read when drawing component and data boundaries, when planning migration, rollout and rollback, and
 when breaking work into tickets.
 
