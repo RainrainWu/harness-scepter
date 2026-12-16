@@ -48,10 +48,10 @@ dependency, type, helper or module.
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
 | A departure from the language's best practices | The language's idioms and the repository's linter configuration; query counts, unbounded loops or loads, and missing pagination on hot paths | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
-| A structure unfit for the development that follows | Extensions reasonably foreseeable from the domain, even with no ticket or TODO naming them; how siblings allow extension | Should-fix |  |
+| A structure unfit for the development that follows | Extensions reasonably foreseeable from the domain, even with no ticket or TODO naming them; how siblings allow extension | Should-fix, only when the finding names a concrete extension and what leaving no room costs later, such as a public interface change or a data migration; otherwise do not report it |  |
 | A misleading name, or a trick that works by accident | Names against what the code does; the same concept named differently across the code; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise |  |
 | A value or object not defined with the most fitting and strict type available | Free-form strings, numbers and dictionaries standing for a closed set, a unit, an identifier or a record | Must-fix when the loose type lets an invalid value reach storage or another service; should-fix otherwise |  |
-| A missing or wrong type annotation | Signatures and public interfaces in the diff, and untyped code the change touches | Must-fix when wrong; should-fix when missing, old code the change touches included |  |
+| A missing or wrong type annotation | Signatures and public interfaces in the diff, and untyped functions the change edits; a wholly untyped file is a separate ticket | Must-fix when wrong; should-fix when missing, in the functions the change edits included |  |
 
 ## Verification
 
