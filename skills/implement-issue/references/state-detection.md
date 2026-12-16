@@ -45,9 +45,10 @@ someone may be mid-work.
     with links;
   - merge conflicts with the base branch;
   - failing checks, with links to their logs.
-- A pull request with nothing left to do: no pending items. Checks that are still running do not
-  count as pending; a later run picks up any failure. A check waiting on an approval is not a
-  failure: list it for the report.
+- A pull request with only checks or the AI review still running on its head, and no pending
+  items: watch it with references/checks-and-ai-review.md.
+- A pull request with nothing left to do: no pending items, and every check and the AI review
+  finished on its head. A check waiting on an approval is not a failure: list it for the report.
 
 Read resolved threads as context only, never as pending items. An unsubmitted review on the pull
 request stops the run: return it to the caller, because its feedback may still change.

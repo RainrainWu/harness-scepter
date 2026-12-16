@@ -3,15 +3,16 @@
   "title": "implement-issue run report",
   "description": "The run report returned to the caller.",
   "type": "object",
-  "required": ["state_and_outcome", "rounds", "pull_requests", "checks", "replies", "writes_read_back",
-               "decisions_made", "decisions_for_a_human", "remaining_risks", "memory"],
+  "required": ["state_and_outcome", "rounds", "pull_requests", "checks", "watch", "replies",
+               "writes_read_back", "decisions_made", "questions_for_the_owner", "remaining_risks", "memory"],
   "properties": {
     "state_and_outcome": {
       "title": "State and outcome",
       "type": "object",
       "required": ["state_detected", "what_was_done"],
       "properties": {
-        "state_detected": { "title": "State detected", "enum": ["no pull request", "pending items", "nothing left to do"] },
+        "state_detected": { "title": "State detected", "enum": ["no pull request", "pending items", "only checks or the AI review running",
+                                                                    "nothing left to do"] },
         "what_was_done": { "title": "What was done", "type": "string", "description": "One or two lines." }
       }
     },
@@ -41,10 +42,37 @@
         "required": ["check", "status", "scope", "run"],
         "properties": {
           "check": { "title": "Check", "type": "string" },
-          "status": { "title": "Status", "enum": ["failing", "fixed", "waiting on an approval"] },
+          "status": { "title": "Status", "enum": ["failing", "fixed", "waiting on an approval", "still running"] },
           "scope": { "title": "Scope", "enum": ["in scope", "out of scope"] },
           "run": { "title": "Run", "type": "string", "format": "uri" }
         }
+      }
+    },
+    "watch": {
+      "title": "Checks and AI review",
+      "type": "object",
+      "required": ["ai_review_label", "cycles", "ai_review_comments", "final_state"],
+      "properties": {
+        "ai_review_label": { "title": "AI review label", "type": "string",
+                             "description": "<the label>: <passed by the caller | found in the repository, to remember | none found>; applied to <the pull requests>" },
+        "cycles": { "title": "Watch cycles", "type": "array",
+                    "items": { "type": "string", "description": "Cycle <number>, <head commit>: <failing checks>; <AI review comments>; <what was pushed>" } },
+        "ai_review_comments": {
+          "title": "AI review comments",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["comment", "handling", "detail"],
+            "properties": {
+              "comment": { "title": "Comment", "type": "string", "format": "uri" },
+              "handling": { "title": "Handling", "enum": ["fixed", "answered", "rejected: put to the owner",
+                                                          "outside the ticket: put to the owner", "question for the owner"] },
+              "detail": { "title": "Detail", "type": "string", "description": "The commit, the evidence or the drafted reply." }
+            }
+          }
+        },
+        "final_state": { "title": "Final state", "enum": ["checks pass and the AI review objects to nothing",
+                                                          "waiting on the owner", "still running", "not converged"] }
       }
     },
     "replies": {
@@ -72,10 +100,10 @@
       "type": "array",
       "items": { "type": "string", "description": "The decision: the alternatives rejected, and the precedent it copies." }
     },
-    "decisions_for_a_human": {
-      "title": "Decisions that need a human call",
+    "questions_for_the_owner": {
+      "title": "Questions for the owner",
       "type": "array",
-      "items": { "type": "string", "description": "The decision, the options, and what it waits on." }
+      "items": { "type": "string", "description": "<one line of context> <the question> Options: <the recommended one first>. <links to the pull request, thread or check>" }
     },
     "remaining_risks": { "title": "Remaining risks", "type": "array", "items": { "type": "string" } },
     "memory": { "title": "Memory", "type": "string",

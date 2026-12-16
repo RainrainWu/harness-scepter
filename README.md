@@ -40,7 +40,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/implement-issue</code></b> — Implement-and-review loop that opens or updates pull requests, never drafts, only once a full local review of the whole stack finds nothing (<a href="skills/implement-issue/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/implement-issue</code></b> — Implement-and-review loop that opens or updates pull requests, never drafts, only once a full local review of the whole stack finds nothing, then labels them for the AI review and fixes failing checks and AI review comments until both are clean (<a href="skills/implement-issue/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/implement-issue/implement.svg" alt="implement-issue implement flow" width="100%">
 

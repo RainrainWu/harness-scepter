@@ -24,11 +24,10 @@ even when its skill list does not show it, and to stop and report if the skill d
 spec also asks for each agent the skill names: a worker runs no subagent its task does not ask for.
 - New engineering ticket, abstract parent (several deliverables, or no clear path) → assigned to
   the owner in a team listed in memory → /plan-issue, in a worker on its repository.
-- New engineering ticket, concrete → same filter → /implement-issue, in a new worker on its
-  repository.
+- New engineering ticket, concrete → same filter → /implement-issue, in a new worker.
 - The owner's pull request gets a submitted review requesting changes, a merge conflict, or a
-  continuous integration failure → act on submitted reviews, not single comments, and skip threads
-  the owner replied to since the latest push → /implement-issue, in a worker on its repository.
+  continuous integration failure → act on submitted reviews, not single comments; skip threads the
+  owner replied to since the last push, and pull requests a worker still watches → /implement-issue.
 - A review is requested from the owner → only by name, never through a team, and not for a pull
   request whose stack a /pr-review covered since its last push → /pr-review, in a worker on its
   repository; report readiness in the main chat and, for send back or approve, ask the owner one
@@ -60,8 +59,9 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
   to change, from upcoming tickets.
 
 Skill inputs:
-- /plan-issue returns a draft sub-ticket list on every run: put it to the owner, then resume the same
-  worker with the approval or the changes.
+- Pass /implement-issue the repository's AI review label from memory; remember a new one it reports.
+- Put to the owner the draft sub-ticket list /plan-issue returns on every run and the questions
+  /implement-issue stops with, then resume the same worker with the answers or the changes.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
 - Every 2 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.

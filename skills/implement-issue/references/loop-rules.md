@@ -16,7 +16,8 @@ How the implement and review loop runs. Read this before the first round.
 ## Instances
 
 - The implementation instance runs in implement mode for the whole run; continue it for every
-  round. Each round's new review instance runs in review mode.
+  round, watch cycles included. Each round starts a new review instance in review mode, never the
+  implementation instance resumed or forked.
 
 ## Before the first round
 
@@ -67,6 +68,9 @@ of them is opened or pushed. Give the review instance:
 - the strictest standard, as for code the owner writes: a departure from what the repository
   already settled that cites its precedent is a finding whatever its impact; one about a split
   convention is a question;
+- in a round a watch cycle started, each AI review comment with how the implementation instance
+  judged it: fixed, rejected with evidence, outside the ticket, or a question; a judgment the review
+  overturns is a must-fix item;
 - the instruction to attribute each finding and question to the pull request whose diff introduced
   the line, the lowest one when it spans several, and to return each one's readiness.
 
@@ -96,5 +100,5 @@ after every step, so that the run can resume after context compaction or a rerun
   readiness approve (no must-fix item, should-fix item or question, and every check passed), and
   the same combined check that continuous integration runs passes on every branch; one tool passing
   on its own is informational.
-- Stop at the round limit. The limit counts the rounds of this run; the history in the loop state
-  file carries over to later runs.
+- Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
+  one or one a watch cycle starts; the history in the loop state file carries over to later runs.
