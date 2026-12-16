@@ -5,6 +5,8 @@ dependency, type, helper or module.
 
 ## How to use these tables
 
+- Judge whether the change does what the task asks for every input (read the plan, then the diff,
+  then the code around it), and whether an operator could tell it works or why it failed.
 - The tables name kinds, not every case: a break that no row describes still counts.
 - Look through every table before ranking anything.
 - Every finding names its evidence, a file and line. For Consistency, learn the convention from the
@@ -26,7 +28,7 @@ dependency, type, helper or module.
 |---|---|---|---|
 | An extra package doing what an installed one already does | The manifest and lockfile diff; installed packages with the same purpose | Must-fix when the two treat the same data differently or the new one enters a public interface; should-fix otherwise | The installed one lacks a needed capability, or is being replaced and the change says so |
 | A break of the design style of the codebase or of neighboring modules | Modules in the same package or layer, and modules doing the same kind of work | Must-fix when it crosses a serialization boundary or reaches stored data; should-fix otherwise | The nearest modules are split (ask instead); the change follows a stated convention |
-| Code outside the module or class that owns its concern | Where similar code lives; the imports of neighboring modules | Must-fix when it creates an import cycle or inverts the layers; should-fix otherwise | A temporary placement with a recorded follow-up |
+| Code outside the module or class that owns its concern | Where similar code lives; the imports of neighboring modules; whether the code-owners file routes new paths to the right reviewers | Must-fix when it creates an import cycle or inverts the layers; should-fix otherwise | A temporary placement with a recorded follow-up |
 
 ## Security
 
@@ -40,16 +42,16 @@ dependency, type, helper or module.
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
 | A requirement not fully implemented | The ticket or plan against the diff | Must-fix | Scope the ticket or plan explicitly defers |
-| Cases not all covered, error branches included | Empty, missing, duplicate and malformed inputs; the failure path of every call | Must-fix when an uncovered case corrupts data or fails silently; should-fix when it fails loudly | A case the callers provably cannot produce |
+| Cases not all covered, error branches included | Empty, missing, duplicate, very large and malformed inputs; deleted or inactive records; time zones and date boundaries; assumed keys and formats; races on shared state, idempotent retries, ordering, locks and transactions; the failure path of every call | Must-fix when an uncovered case corrupts data or fails silently; should-fix when it fails loudly | A case the callers provably cannot produce |
 | Similar or shared logic not extracted into a module or abstraction | A search for the repeated logic; helpers in neighboring modules | Must-fix when the copies already differ; should-fix otherwise | Code that is alike by coincidence and will diverge |
-| An unintended negative effect on existing behavior | Callers of the changed code; shared contracts, configuration and stored data | Must-fix | A behavior change the ticket asks for, with its callers updated |
+| An unintended negative effect on existing behavior | Callers of the changed code; public interfaces, stored data, message formats, configuration and environment variables (which arrive as strings); old and new versions running side by side | Must-fix | A behavior change the ticket asks for, with its callers updated |
 | The change's own errors not raised correctly, or raised without information | Its raise sites and error paths | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
 ## Practice
 
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
-| A departure from the language's best practices | The language's idioms and the repository's linter configuration | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
+| A departure from the language's best practices | The language's idioms and the repository's linter configuration; query counts, unbounded loops or loads, and missing pagination on hot paths | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
 | A structure unfit for the development that follows | The next changes the ticket, plan or roadmap names; how siblings allow extension | Should-fix | Generality no known next change needs |
 | A misleading name, or a trick that works by accident | Names against what the code does; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise |  |
 | A missing or wrong type annotation | Signatures and public interfaces in the diff | Must-fix when wrong; should-fix when missing | Code the repository leaves untyped by convention |
@@ -66,7 +68,7 @@ dependency, type, helper or module.
 
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
-| Data not validated at the outermost boundary, as strictly as possible | Entry points: handlers, consumers, readers of files and of external responses | Must-fix when unvalidated data reaches storage or another service; should-fix otherwise | Data from an internal source the repository already validates |
+| Data not validated at the outermost boundary, as strictly as possible | Entry points: handlers, consumers, readers of files and of external responses; injection into queries, shell, templates and prompts; allowlists rather than denylists | Must-fix when unvalidated data reaches storage or another service; should-fix otherwise | Data from an internal source the repository already validates |
 | Interaction with an external system not routed through its single entry module | Existing clients for that system | Must-fix when retries, timeouts, authentication or metrics are skipped; should-fix otherwise | No entry module exists yet and the change creates it |
 | A wrong function call or argument, or a call to something about to be deprecated | The callee's source at the version the repository pins; deprecation notices | Must-fix when wrong; should-fix when about to be deprecated | A deprecated call with no replacement yet |
 
@@ -76,4 +78,4 @@ dependency, type, helper or module.
 |---|---|---|---|
 | A hot spot on a functional path without an appropriate log | Entry points, external calls, state changes and error paths | Must-fix when a failure there would go unseen; should-fix otherwise | A path already covered by tracing or metrics |
 | A useful metric not tracked, or computed wrongly | The metrics siblings emit, and the alerts and dashboards that read them | Must-fix when wrong; should-fix when missing |  |
-| A deployment flow wired incorrectly, or counterintuitive and easy to get wrong | Deployment and workflow definitions, and their counterparts in other environments | Must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong |  |
+| A deployment flow wired incorrectly, or counterintuitive and easy to get wrong | Deployment and workflow definitions, and their counterparts in other environments; data migrations: reversible or safely forward-only, ordered with the code that needs them, tested on realistic data, and safe to run twice | Must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong |  |
