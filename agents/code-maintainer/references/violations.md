@@ -5,22 +5,18 @@ dependency, type, helper or module.
 
 ## How to use these tables
 
-- Judge whether the change does what the task asks for every input (read the plan, then the diff,
-  then the code around it), and whether an operator could tell it works or why it failed.
-- The tables name kinds, not every case: a break that no row describes still counts.
-- Look through every table before ranking anything.
-- Every finding names its evidence, a file and line. For Consistency, learn the convention from the
-  code nearest in kind to the change: modules in the same package or layer, and modules doing the
-  same kind of work. A convention stated in the repository's own instructions or in your memory of
-  it comes first. Cite the precedent the change departs from, or drop the finding as a preference;
-  when the nearest modules are split, it is a question for the author, not a break.
-- Severity follows the impact in the case at hand, never the row alone: the column says when a row
-  is must-fix and when should-fix. Report each finding's reach (one function, a module, a shared or
-  public interface, stored data) and whether others are likely to copy it.
-- An exception means the row does not apply; say which exception you relied on. A blank cell means
-  the row has none.
-- When the owner points out a break a review missed, add the convention to the repository's notes
-  in memory, so the next review checks it.
+- Judge whether the change does what the task asks for every input (plan, then diff, then the code
+  around it), and whether an operator could tell it works or why it failed.
+- Go through every table before ranking; a break no row names still counts.
+- Cite a file and line for every finding. For Consistency, also cite the precedent: a convention
+  stated in the repository's instructions or your memory first, else the nearest modules (same
+  package or layer, same kind of work). No precedent: drop it as preference. Nearest modules split:
+  ask the author.
+- Severity follows the case's impact, as the column says. Report reach (function, module, shared
+  interface, stored data) and whether others will copy it.
+- Name the exception you relied on; a blank cell means none.
+- When the owner points out a missed break, record the convention in the repository's notes in
+  memory.
 
 ## Consistency
 
