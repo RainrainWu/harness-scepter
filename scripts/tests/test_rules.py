@@ -349,11 +349,6 @@ class WorkHomeRule(unittest.TestCase):
         findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(shared,))))
         self.assertEqual([(f.path, f.line) for f in findings], [("bots/_shared/collaboration.md", 1)])
 
-    def test_installer_that_does_not_render_the_placeholder(self):
-        installer = TextFile("install.sh", "#!/usr/bin/env bash\nreadonly HOME_PLACEHOLDER='{{OTHER_NAME}}'\n")
-        findings = list(check_work_home_paths(replace(valid_snapshot(), tracked_text_files=(installer,))))
-        self.assertEqual([(f.path, f.line) for f in findings], [("install.sh", 2)])
-
     def findings_for_agent_memory_written_as(self, home):
         text = AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory")
         agent = replace(valid_snapshot().agents[0], definition=TextFile("agents/worker/worker.md", text))

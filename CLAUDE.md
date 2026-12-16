@@ -19,13 +19,15 @@ harness-scepter/
 │   ├── architecture-dark.svg      # Architecture diagram, dark theme
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
-├── install.sh                     # Links profile and skills into ~/.claude-work, renders agents
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
+│   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
+│   │                              # renders agents
 │   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
 │   │                              # never import outer ones, rules are pure functions, and
 │   │                              # imports are absolute (harness_check.<layer>.<module>)
-│   └── tests/                     # Unit tests on in-memory snapshots
+│   └── tests/                     # Unit tests on in-memory snapshots; the installer also on a
+│                                  # temporary folder
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
@@ -80,7 +82,7 @@ harness-scepter/
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md` and
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
-  literal home folder: install.sh renders it as this machine's expanded absolute path.
+  literal home folder: scripts/install.py renders it as this machine's expanded absolute path.
 - Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
   `effort` in its frontmatter for its own steps, and every step that delegates to a sub-agent names
   its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of a

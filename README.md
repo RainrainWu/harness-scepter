@@ -6,17 +6,18 @@ state, people) never lives here; it stays in the work profile's memory.
 
 ## Architecture
 
-<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, pull their SOUL.md from this repo daily, and send /skill-name messages to their engineering, business and research skills. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; install.sh creates the ~/.claude-work symlinks. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
+<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, pull their SOUL.md from this repo daily, and send /skill-name messages to their engineering, business and research skills. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; scripts/install.py creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
 
 - **Bots** own trigger conditions, event filtering, judgment, routing and escalation to the owner.
   Each bot pulls its own `SOUL.md` and `bots/_shared/collaboration.md` from this repo.
 - **Skills** are task contracts. Each runs only when a bot sends a message starting with
   `/<skill-name>`.
 - **Sub-agents** hold domain knowledge and their own rules of work only; they do not know their caller.
-- **`install.sh`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`, and renders
-  each agent definition there with this machine's home folder, linking its references back to the
-  repo. Re-run it after pulling a change to an agent definition; it replaces only the agents it
-  installed, so other agents in `~/.claude-work/agents` stay. Start bot sessions with
+- **`python3 scripts/install.py`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`,
+  and renders each agent definition there with this machine's home folder, linking its references
+  and assets back to the repo. Re-run it after pulling a change to an agent definition; it replaces
+  only the agents it installed, so other agents in `~/.claude-work/agents` stay, and when it would
+  overwrite anything else it installs nothing. Start bot sessions with
   `CLAUDE_CONFIG_DIR=~/.claude-work`.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
