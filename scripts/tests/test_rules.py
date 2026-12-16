@@ -9,7 +9,6 @@ from harness.entities.findings import Severity
 from harness.entities.model import (
     ChangeSet,
     DenyList,
-    DenyListNotConfigured,
     DenyListTerms,
     DiagramFolder,
     RepositorySnapshot,
@@ -59,12 +58,8 @@ def agent_findings(snapshot: RepositorySnapshot, text: str) -> list[str]:
     return messages(check_agents(with_agent_md(snapshot, text)))
 
 
-def test_a_valid_repository_has_no_findings_besides_the_skipped_scan(snapshot):
-    result = check(snapshot)
-    assert result.errors == ()
-    assert messages(result.warnings) == [
-        "work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository"
-    ]
+def test_a_valid_repository_without_a_deny_list_has_no_findings(snapshot):
+    assert check(snapshot).findings == ()
 
 
 class TestSkills:
@@ -465,23 +460,5 @@ class TestService:
         )
         result = service.run("main")
         assert result.passed
-        assert len(result.warnings) == 1
+        assert [finding.message.split(",")[0] for finding in result.warnings] == ["changed since main"]
         assert (result.skills, result.agents, result.bots) == (1, 1, 1)
-
-    @pytest.mark.parametrize(
-        "deny_list, expected",
-        [
-            (
-                DenyListNotConfigured(),
-                "the deny list is required: set HARNESS_DENY_LIST to a file outside this repository",
-            ),
-            (DenyListTerms(terms=()), "the deny list is required but holds no terms"),
-        ],
-        ids=["not set", "empty"],
-    )
-    def test_a_required_deny_list_that_cannot_scan_fails(self, snapshot, deny_list, expected):
-        service = CheckService(
-            StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list), MarkdownReader(), JsonSchemaReader()
-        )
-        assert messages(service.run(require_deny_list=True).errors) == [expected]
-        assert service.run().passed

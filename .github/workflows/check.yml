@@ -40,7 +40,7 @@ jobs:
       - name: Install into a scratch folder, as a host does
         run: uv run scripts/install.py --work-home "$RUNNER_TEMP/work-home"
 
-      # No deny list here: the work-content scan runs only where one is set, before a pull request is opened.
+      # No deny list here, which counts as an empty one: the real scan runs before a pull request is opened.
       - name: Check the repository against CLAUDE.md
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}

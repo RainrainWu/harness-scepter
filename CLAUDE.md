@@ -158,8 +158,8 @@ harness-scepter/
   refresh rewrites memory into the current format and deletes what is no longer needed, keeping no
   old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git hooks.
 - CI runs the tests and scripts/check.py on every pull request and on main, as a required check. It
-  sets no deny list, so it skips the work-content scan; that scan runs before a pull request is
-  opened, with the deny list kept outside this repo.
+  sets no deny list, and no deny list counts as an empty one, so its work-content scan finds nothing;
+  the real scan runs before a pull request is opened, with the deny list kept outside this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
 - peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,

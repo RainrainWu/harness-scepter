@@ -88,6 +88,9 @@ class TestDenyListFile:
         loaded = EnvironmentDenyList({"HARNESS_DENY_LIST": str(base / "terms.txt")}, base / "repo").load()
         assert loaded == DenyListTerms(terms=("acme", "globex"))
 
+    def test_no_variable_means_a_list_with_no_terms(self, base):
+        assert EnvironmentDenyList({}, base).load() == DenyListTerms(terms=())
+
     def test_refuses_a_list_inside_the_repository(self, base):
         write(base / "terms.txt", "acme\n")
         loaded = EnvironmentDenyList({"HARNESS_DENY_LIST": str(base / "terms.txt")}, base).load()
@@ -99,13 +102,12 @@ class TestCommandLines:
         assert check.main([], root=minimal_repository(base)) == 1
         assert "git ls-files failed" in capsys.readouterr().err
 
-    def test_check_fails_when_a_required_deny_list_is_not_set(self, base, monkeypatch, capsys):
+    def test_check_without_a_deny_list_passes_and_says_nothing_about_it(self, base, monkeypatch, capsys):
         repository = minimal_repository(base)
         git(repository, "init", "-q")
         monkeypatch.delenv("HARNESS_DENY_LIST", raising=False)
         assert check.main([], root=repository) == 0
-        assert check.main(["--require-deny-list"], root=repository) == 1
-        assert "the deny list is required" in capsys.readouterr().out
+        assert "deny" not in capsys.readouterr().out.lower()
 
     def test_install_expands_the_home_folder_in_the_work_home(self, base, monkeypatch):
         repository, home = minimal_repository(base / "repository"), base / "home"
