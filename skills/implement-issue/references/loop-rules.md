@@ -27,7 +27,9 @@ How the implement and review loop runs. Read this before the first round.
    diff against the base branch. It returns a verdict (pass or changes required) and a list of
    must-fix items.
 3. Decide: only must-fix items start another round. Should-fix items are fixed only in a round that
-   runs anyway; any left when the loop ends go to the report.
+   runs anyway; any left when the loop ends go to the report. A break of a repository convention
+   that cites its precedent counts as must-fix here, whatever its impact, because this change is
+   the owner's own and holds the strictest standard; a question about a split convention does not.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
