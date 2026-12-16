@@ -123,7 +123,7 @@
       "type": "backend",
       "label": "Label + watch",
       "sublabel": "checks-and-ai-review.md",
-      "tag": "checks · AI review"
+      "tag": "re-label each push"
     },
     {
       "id": "out",
@@ -235,7 +235,7 @@
       "from": "pr",
       "to": "watch",
       "variant": "emphasis",
-      "label": "label"
+      "label": "label or re-label"
     },
     {
       "from": "watch",
