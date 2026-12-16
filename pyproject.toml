@@ -1,5 +1,5 @@
-# The checker's dependencies. scripts/install.py uses the standard library only, so a host runs it
-# with plain python3; everything else runs through uv: uv run scripts/check.py, uv run pytest, uv run mypy.
+# The dependencies of both entry points. Everything runs through uv from the repository root:
+# uv run scripts/check.py, uv run scripts/install.py, uv run pytest, uv run mypy.
 [project]
 name = "harness-scepter"
 version = "0"
@@ -7,6 +7,7 @@ requires-python = ">=3.10"
 dependencies = [
     "jsonschema>=4.26",
     "markdown-it-py>=4.3",
+    "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
 ]
 
@@ -28,6 +29,7 @@ addopts = ["--strict-markers"]
 
 [tool.mypy]
 mypy_path = "scripts"
+plugins = ["pydantic.mypy"]
 files = ["scripts"]
 explicit_package_bases = true
 strict = true
@@ -38,3 +40,8 @@ module = "tests.*"
 disallow_untyped_defs = false
 disallow_incomplete_defs = false
 disallow_untyped_calls = false
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true

@@ -4,12 +4,12 @@ The adapters do the parsing; the rules never parse anything themselves. Every li
 file's, counted from 1.
 """
 
-from dataclasses import dataclass
 from typing import Mapping, Optional, Tuple
 
+from harness.entities.value import Value
 
-@dataclass(frozen=True)
-class TextFile:
+
+class TextFile(Value):
     """A file's path, relative to the repository root, and its text."""
 
     path: str
@@ -34,16 +34,14 @@ def text_files(files: FolderFiles) -> Tuple[TextFile, ...]:
     return tuple(file for _, file in sorted(files.items()) if file is not None)
 
 
-@dataclass(frozen=True)
-class Block:
+class Block(Value):
     """A list item or a top-level paragraph: its first line, and its first paragraph's text with wrapped lines joined."""
 
     line: int
     text: str
 
 
-@dataclass(frozen=True)
-class Section:
+class Section(Value):
     """A level-two heading, the lines up to the next one, and the list items and top-level paragraphs in them."""
 
     name: str
@@ -53,8 +51,7 @@ class Section:
     paragraphs: Tuple[Block, ...] = ()
 
 
-@dataclass(frozen=True)
-class Document:
+class Document(Value):
     """A parsed file.
 
     frontmatter is None when the file has none, or it cannot be read, and problem then says why.
@@ -83,8 +80,7 @@ class Document:
         return self.frontmatter or {}
 
 
-@dataclass(frozen=True)
-class Spec:
+class Spec(Value):
     """An output spec as read.
 
     value is the parsed JSON, or None when it is not valid JSON; json_problem then holds the line

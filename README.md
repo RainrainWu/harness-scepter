@@ -15,7 +15,7 @@ state, people) never lives here; it stays in the work profile's memory.
 - **Skills** are task contracts. Each runs only when a bot sends a message starting with
   `/<skill-name>`.
 - **Sub-agents** hold domain knowledge and their own rules of work only; they do not know their caller.
-- **`python3 scripts/install.py`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`,
+- **`uv run scripts/install.py`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`,
   and renders each agent definition there with this machine's home folder, linking its references
   and assets back to the repo. Re-run it after pulling a change to an agent definition; it replaces
   only the agents it installed, so other agents in `~/.claude-work/agents` stay, and when it would

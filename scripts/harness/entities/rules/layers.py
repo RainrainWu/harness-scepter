@@ -2,7 +2,8 @@
 
 entities hold the model and the rules, use_cases run them through ports, adapters implement those
 ports, and entrypoints parse arguments and wire everything together. A layer imports only its own
-ring and the ones inside it; only adapters import third-party packages, and imports are absolute.
+ring and the ones inside it; only adapters import third-party packages, except Pydantic, which every
+ring's models are built on, and imports are absolute.
 """
 
 import ast
@@ -15,6 +16,7 @@ from harness.entities.model import RepositorySnapshot
 PACKAGE = "scripts/harness/"
 LAYERS = ("entities", "use_cases", "adapters", "entrypoints")
 THIRD_PARTY_LAYER = "adapters"
+EVERY_LAYER_PACKAGES = frozenset({"pydantic"})
 
 
 def check_layers(snapshot: RepositorySnapshot) -> Iterator[Finding]:
@@ -36,7 +38,8 @@ def check_layers(snapshot: RepositorySnapshot) -> Iterator[Finding]:
             target = rest.split(".", 1)[0]
             if top == "harness" and target in LAYERS and LAYERS.index(target) > LAYERS.index(layer):
                 yield error(file.path, line, f"{layer} imports harness.{target}, an outer layer; dependencies point inward")
-            elif top != "harness" and top not in sys.stdlib_module_names and layer != THIRD_PARTY_LAYER:
+            elif (top != "harness" and top not in sys.stdlib_module_names and top not in EVERY_LAYER_PACKAGES
+                  and layer != THIRD_PARTY_LAYER):
                 yield error(file.path, line, f"imports {top}, a third-party package; only {THIRD_PARTY_LAYER}/ may")
 
 

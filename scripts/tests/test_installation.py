@@ -1,7 +1,6 @@
 """Tests for the installer: the plan on in-memory state, and the work home adapter on a temporary folder."""
 
 import os
-from dataclasses import replace
 from pathlib import Path
 from typing import Dict, Iterable, Optional
 
@@ -16,13 +15,14 @@ from tests.samples import StaticRepository, valid_snapshot
 
 REPOSITORY = "/repository"
 WORK_HOME = "/work & home"
-OWN_SYMLINK = Symlink("/repository/agents")
-FOREIGN_SYMLINK = Symlink("/elsewhere/agents")
+OWN_SYMLINK = Symlink(target="/repository/agents")
+FOREIGN_SYMLINK = Symlink(target="/elsewhere/agents")
 
 
 def state(entries: Optional[Dict[str, Entry]] = None, managed: Optional[Iterable[str]] = None) -> WorkHomeState:
     """The work home with these entries; managed lists the agents an earlier install put in its agents folder."""
-    return WorkHomeState(WORK_HOME, entries or {}, agents_managed=managed is not None, managed_agents=tuple(managed or ()))
+    return WorkHomeState(root=WORK_HOME, entries=entries or {}, agents_managed=managed is not None,
+                         managed_agents=tuple(managed or ()))
 
 
 def plan(work_home: WorkHomeState) -> InstallPlan:
@@ -65,12 +65,12 @@ class TestPlan:
         assert "links outside this repository" in refused.problems[0]
 
     def test_warns_about_a_missing_link_target(self):
-        warned = plan(WorkHomeState(WORK_HOME, missing_targets=("/repository/skills",)))
+        warned = plan(WorkHomeState(root=WORK_HOME, missing_targets=("/repository/skills",)))
         assert warned.allowed
         assert warned.warnings == ("/repository/skills does not exist yet; the link will resolve once it does",)
 
     def test_skips_an_agent_without_a_definition(self):
-        snapshot = replace(valid_snapshot(), agents=(AgentFolder("empty", None),))
+        snapshot = valid_snapshot().replace(agents=(AgentFolder(name="empty", definition=None),))
         skipped = plan_installation(snapshot, state(), REPOSITORY)
         assert skipped.agents == ()
         assert "which has no empty.md" in skipped.warnings[0]

@@ -1,28 +1,27 @@
 """What installing into the work configuration folder looks at, and what it plans to do there."""
 
-from dataclasses import dataclass, field
 from typing import Dict, Tuple, Union
+
+from pydantic import Field
+
+from harness.entities.value import Value
 
 AGENTS = "agents"
 
 
-@dataclass(frozen=True)
-class Missing:
+class Missing(Value):
     """Nothing is at the path."""
 
 
-@dataclass(frozen=True)
-class RegularFile:
+class RegularFile(Value):
     """A real file, not a symlink."""
 
 
-@dataclass(frozen=True)
-class Folder:
+class Folder(Value):
     """A real folder, not a symlink."""
 
 
-@dataclass(frozen=True)
-class Symlink:
+class Symlink(Value):
     """A symlink, broken or not, and the absolute path it resolves to."""
 
     target: str
@@ -31,8 +30,7 @@ class Symlink:
 Entry = Union[Missing, RegularFile, Folder, Symlink]
 
 
-@dataclass(frozen=True)
-class WorkHomeState:
+class WorkHomeState(Value):
     """The work configuration folder as it is now.
 
     entries holds every path the plan asks about, relative to root; a path left out holds nothing.
@@ -42,7 +40,7 @@ class WorkHomeState:
     """
 
     root: str
-    entries: Dict[str, Entry] = field(default_factory=dict)
+    entries: Dict[str, Entry] = Field(default_factory=dict)
     agents_managed: bool = False
     managed_agents: Tuple[str, ...] = ()
     missing_targets: Tuple[str, ...] = ()
@@ -51,16 +49,14 @@ class WorkHomeState:
         return self.entries.get(relative, Missing())
 
 
-@dataclass(frozen=True)
-class Link:
+class Link(Value):
     """A symlink to create or replace: the link, relative to the work configuration folder, and its absolute target."""
 
     link: str
     target: str
 
 
-@dataclass(frozen=True)
-class RenderedAgent:
+class RenderedAgent(Value):
     """An agent definition with its placeholder replaced, and the repository folders its install links to by name."""
 
     name: str
@@ -68,8 +64,7 @@ class RenderedAgent:
     folders: Tuple[Link, ...] = ()
 
 
-@dataclass(frozen=True)
-class InstallPlan:
+class InstallPlan(Value):
     """Everything an install does, decided before anything is written.
 
     problems are refusals: when there is one, nothing is written. warnings never stop the install.

@@ -10,7 +10,7 @@ Clean Architecture's four rings, inner to outer; each imports only its own ring 
   setting the exit code.
 Code that implements a port is an adapter; code that implements none is an entry point.
 
-Only adapters import third-party packages (PyYAML, markdown-it-py, jsonschema), and the installer's
-adapter imports none, so the installer runs on the standard library alone. entities/rules/layers.py
-checks all of this.
+Every model is a strict, frozen Pydantic model built on entities/value.py, so Pydantic is the one
+package every ring may import; the others (PyYAML, markdown-it-py, jsonschema) only adapters may.
+entities/rules/layers.py checks all of this.
 """

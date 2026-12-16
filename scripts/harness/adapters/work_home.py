@@ -74,7 +74,7 @@ class FilesystemWorkHome:
 
 def _entry(path: Path) -> Entry:
     if path.is_symlink():
-        return Symlink(os.path.realpath(path))
+        return Symlink(target=os.path.realpath(path))
     if path.is_dir():
         return Folder()
     if path.exists():

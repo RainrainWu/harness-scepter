@@ -15,7 +15,7 @@ def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     bot_files = {name for bot in snapshot.bots for name in bot.file_names}
     readme = snapshot.readme
     for skill in snapshot.skills:
-        folder = snapshot.diagrams.get(skill.name, DiagramFolder(skill.name))
+        folder = snapshot.diagrams.get(skill.name, DiagramFolder(skill=skill.name))
         if not folder.sources:
             yield error(f"{skill.path}/SKILL.md", 1, f"no diagram: add docs/skills/{skill.name}/<mode>.json and .svg")
         skill_files = set(skill.references) | set(skill.assets)

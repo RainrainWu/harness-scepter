@@ -31,17 +31,17 @@ def parse(file: TextFile) -> Document:
     def line(token: Token) -> int:
         return body_start + (token.map[0] if token.map else 0) + 1
 
-    items = tuple(Block(line(token), _first_text(tokens, index))
+    items = tuple(Block(line=line(token), text=_first_text(tokens, index))
                   for index, token in enumerate(tokens) if token.type == "list_item_open")
-    paragraphs = tuple(Block(line(token), _first_text(tokens, index))
+    paragraphs = tuple(Block(line=line(token), text=_first_text(tokens, index))
                        for index, token in enumerate(tokens) if token.type == "paragraph_open" and token.level == 0)
     headings = [(line(token), _first_text(tokens, index)) for index, token in enumerate(tokens)
                 if token.type == "heading_open" and token.markup == "##" and token.level == 0]
     ends = [heading_line for heading_line, _ in headings[1:]] + [body_start + len(body) + 1]
     sections = tuple(
-        Section(name, start, file.lines[start:end - 1],
-                tuple(block for block in items if start < block.line < end),
-                tuple(block for block in paragraphs if start < block.line < end))
+        Section(name=name, line=start, lines=file.lines[start:end - 1],
+                items=tuple(block for block in items if start < block.line < end),
+                paragraphs=tuple(block for block in paragraphs if start < block.line < end))
         for (start, name), end in zip(headings, ends))
     return Document(
         file=file,

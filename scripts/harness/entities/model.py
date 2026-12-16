@@ -1,41 +1,40 @@
 """A read-only snapshot of the parts of harness-scepter that the rules look at."""
 
-from dataclasses import dataclass, field
 from typing import Dict, Iterator, Mapping, Optional, Tuple, Union
 
+from pydantic import Field
+
 from harness.entities.files import Document, FolderFiles, Spec, TextFile, text_files
+from harness.entities.value import Value
 
 
-@dataclass(frozen=True)
-class SkillFolder:
+class SkillFolder(Value):
     """skills/<name>/: its SKILL.md, and every file under references/ and assets/ by name."""
 
     name: str
     skill_md: Optional[TextFile]
-    references: FolderFiles = field(default_factory=dict)
-    assets: FolderFiles = field(default_factory=dict)
+    references: FolderFiles = Field(default_factory=dict)
+    assets: FolderFiles = Field(default_factory=dict)
 
     @property
     def path(self) -> str:
         return f"skills/{self.name}"
 
 
-@dataclass(frozen=True)
-class AgentFolder:
+class AgentFolder(Value):
     """agents/<name>/: its definition, and every file under references/ and assets/ by name."""
 
     name: str
     definition: Optional[TextFile]
-    references: FolderFiles = field(default_factory=dict)
-    assets: FolderFiles = field(default_factory=dict)
+    references: FolderFiles = Field(default_factory=dict)
+    assets: FolderFiles = Field(default_factory=dict)
 
     @property
     def path(self) -> str:
         return f"agents/{self.name}"
 
 
-@dataclass(frozen=True)
-class BotFolder:
+class BotFolder(Value):
     """bots/<name>/: its SOUL.md and the names of every file in it."""
 
     name: str
@@ -47,17 +46,15 @@ class BotFolder:
         return f"bots/{self.name}"
 
 
-@dataclass(frozen=True)
-class DiagramFolder:
+class DiagramFolder(Value):
     """docs/skills/<skill>/: diagram sources by mode, and the modes with an exported SVG."""
 
     skill: str
-    sources: Dict[str, TextFile] = field(default_factory=dict)
+    sources: Dict[str, TextFile] = Field(default_factory=dict)
     exports: Tuple[str, ...] = ()
 
 
-@dataclass(frozen=True)
-class ChangeSet:
+class ChangeSet(Value):
     """The files changed since a base ref, or the error that stopped the comparison."""
 
     base: str
@@ -65,20 +62,17 @@ class ChangeSet:
     error: Optional[str] = None
 
 
-@dataclass(frozen=True)
-class DenyListNotConfigured:
+class DenyListNotConfigured(Value):
     """No deny list is set, so the work-content scan is skipped."""
 
 
-@dataclass(frozen=True)
-class DenyListUnusable:
+class DenyListUnusable(Value):
     """A deny list is set or required, but cannot be used, and why."""
 
     reason: str
 
 
-@dataclass(frozen=True)
-class DenyListTerms:
+class DenyListTerms(Value):
     """Work-content terms read from outside the repository."""
 
     terms: Tuple[str, ...]
@@ -87,8 +81,7 @@ class DenyListTerms:
 DenyList = Union[DenyListNotConfigured, DenyListUnusable, DenyListTerms]
 
 
-@dataclass(frozen=True)
-class RepositorySnapshot:
+class RepositorySnapshot(Value):
     skills: Tuple[SkillFolder, ...]
     agents: Tuple[AgentFolder, ...]
     bots: Tuple[BotFolder, ...]
@@ -99,8 +92,8 @@ class RepositorySnapshot:
     tracked_text_files: Tuple[TextFile, ...] = ()
     changes: Optional[ChangeSet] = None
     deny_list: DenyList = DenyListNotConfigured()
-    documents: Mapping[str, Document] = field(default_factory=dict)
-    specs: Mapping[str, Spec] = field(default_factory=dict)
+    documents: Mapping[str, Document] = Field(default_factory=dict)
+    specs: Mapping[str, Spec] = Field(default_factory=dict)
 
     def markdown_files(self) -> Iterator[TextFile]:
         """Every file the rules read as Markdown.

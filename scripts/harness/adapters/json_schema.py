@@ -17,10 +17,10 @@ class JsonSchemaReader:
         except json.JSONDecodeError as problem:
             return Spec(json_problem=(problem.lineno, problem.msg))
         if not isinstance(value, dict):
-            return Spec(value)
+            return Spec(value=value)
         try:
             Draft202012Validator.check_schema(value)
         except SchemaError as failure:
             place = failure.json_path if failure.path else "the top level"
-            return Spec(value, schema_problem=f"not a valid JSON Schema at {place}: {failure.message}")
-        return Spec(value)
+            return Spec(value=value, schema_problem=f"not a valid JSON Schema at {place}: {failure.message}")
+        return Spec(value=value)
