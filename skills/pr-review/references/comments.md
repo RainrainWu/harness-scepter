@@ -16,6 +16,8 @@ before writing the comments and the pending review.
 A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
 
 Label a finding by its impact, never by its kind: the same kind of finding can take any level.
+Self mode is the one exception: references/modes.md makes a convention break with a precedent a
+concern.
 
 | Finding | concern | suggestion | nit |
 |---|---|---|---|

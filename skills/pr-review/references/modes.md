@@ -17,6 +17,9 @@ The caller's own pull request, before asking for reviewers.
 - Whatever a reviewer would ask about, so reviewers can approve without a round trip: every ticket
   requirement covered and nothing unrelated, tests for new behavior and fixes with passing checks,
   readable names and structure, unexplained choices, missing context, leftover debugging code.
+- The strictest standard, as for code the owner writes: a departure from what the repository already
+  settled that cites its precedent is a concern, whatever its impact; one about a split convention
+  stays a question.
 
 ## Peer
 
