@@ -57,9 +57,9 @@ under assets/, unless the task supplies another spec.
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/method-workflow.md: at the start of every task, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice-decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice-system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice-rfc-writing.md: before writing or revising an RFC.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria-review.md: before a review verdict.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__workflow.md: at the start of every task, and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__rfc-writing.md: before writing or revising an RFC.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria__review.md: before a review verdict.
 - {{CLAUDE_WORK_HOME}}/agents/architect/assets/design.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/revise.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/review.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/map.schema.json: before returning, in that mode.

@@ -43,7 +43,7 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
     yield from _check_sections(agent, definition, frontmatter.body)
 
     reference_prefix = f"{AGENT_LINK_PREFIX}{agent.name}/references/"
-    linked = set(re.findall(re.escape(reference_prefix) + r"([a-z0-9-]+\.md)", definition.text))
+    linked = set(re.findall(re.escape(reference_prefix) + r"([a-z0-9_-]+\.md)", definition.text))
     for name in sorted(linked - set(agent.references)):
         yield error(definition.path, line_of(definition.text, name), f"links references/{name}, which does not exist")
     for name in sorted(set(agent.references) - linked):
@@ -101,9 +101,9 @@ def _check_sections(agent: AgentFolder, definition, body) -> Iterator[Finding]:
 
 def _check_reference_type(name: str, reference) -> Iterator[Finding]:
     """A reference's name starts with its type; only Criteria uses tables, and Method lists ordered steps."""
-    reference_type = name.split("-", 1)[0].capitalize()
-    if reference_type not in REFERENCE_TYPES or "-" not in name:
-        yield error(reference.path, 1, "name a reference <type>-<topic>.md, where type is "
+    reference_type = name.split("__", 1)[0].capitalize()
+    if reference_type not in REFERENCE_TYPES or "__" not in name:
+        yield error(reference.path, 1, "name a reference <type>__<topic>.md, where type is "
                                        + ", ".join(t.lower() for t in REFERENCE_TYPES))
         return
     lines = reference.lines

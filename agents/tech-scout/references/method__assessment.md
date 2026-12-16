@@ -11,7 +11,7 @@ Read before assessing a replacement or an item, or running a comparison or trial
 3. Map the incumbent surface the stack actually uses (features, interfaces, data formats,
    integrations, limits) as covered, covered differently, or missing. A missing feature the stack
    relies on is a blocker unless a workaround is sized.
-4. Judge every dimension in criteria-evaluating-tools.md with the incumbent as the baseline,
+4. Judge every dimension in criteria__evaluating-tools.md with the incumbent as the baseline,
    weighing migration cost, reversibility and cost most.
 5. When the evidence is not first-hand, propose a bounded trial run as below.
 6. Conclude with a verdict (replace, trial first, or keep), a confidence level, and what would

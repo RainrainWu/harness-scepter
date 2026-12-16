@@ -1,7 +1,7 @@
 # Implementation
 
 Read while writing code or tests, before shaping a change, and before changing a dependency. First
-avoid every violation in criteria-violations.md; this file holds what the tables do not: how to
+avoid every violation in criteria__violations.md; this file holds what the tables do not: how to
 write and how to change.
 
 ## Writing

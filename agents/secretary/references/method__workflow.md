@@ -8,9 +8,9 @@ Read at the start of every task, and before returning.
    is missing instead of assuming it.
 2. Read your memory map, and verify each entry you rely on against its live source.
 3. Fetch only the sources the question needs; never fan out just in case.
-4. Do the mode's work. Status: judge each item with criteria-status-and-signals.md. Trace: follow
-   each event to its impact, decision and follow-up with practice-sources-and-decisions.md. Work:
+4. Do the mode's work. Status: judge each item with criteria__status-and-signals.md. Trace: follow
+   each event to its impact, decision and follow-up with practice__sources-and-decisions.md. Work:
    resolve the person's identity across tools first, confirming the accounts the task gives; when no
    one or several match, return only the candidates.
-5. Reconcile sources and report each piece of work once (practice-sources-and-decisions.md), write
-   with practice-writing.md, fill your mode's schema, and update memory once.
+5. Reconcile sources and report each piece of work once (practice__sources-and-decisions.md), write
+   with practice__writing.md, fill your mode's schema, and update memory once.

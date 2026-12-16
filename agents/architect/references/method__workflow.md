@@ -11,12 +11,13 @@ Read at the start of every task, and before returning.
    you touch, because a design that ignores the current system fails at migration.
 4. Do the mode's work.
    - Design: analyze once. Generate real alternatives, including the smallest change and doing
-     nothing, and compare them (practice-decisions-and-trade-offs.md); draw boundaries, the path and
-     the breakdown (practice-system-design.md), tracing every part of the design to a goal. Derive
-     the spec, the breakdown and, if asked, the RFC (practice-rfc-writing.md) from that one
+     nothing, and compare them (practice__decisions-and-trade-offs.md); draw boundaries, the path
+     and the breakdown (practice__system-design.md), tracing every part of the design to a goal.
+     Derive the spec, the breakdown and, if asked, the RFC (practice__rfc-writing.md) from that one
      analysis.
-   - Revise: answer every comment and update the spec first, then the RFC (practice-rfc-writing.md).
-   - Review: judge the document with criteria-review.md; do not rewrite it.
+   - Revise: answer every comment and update the spec first, then the RFC
+     (practice__rfc-writing.md).
+   - Review: judge the document with criteria__review.md; do not rewrite it.
    - Map: establish how the given systems relate, each relationship with its evidence and inferred
      ones marked; do not design.
 5. Go through Before returning, fill your mode's schema, and update memory once.

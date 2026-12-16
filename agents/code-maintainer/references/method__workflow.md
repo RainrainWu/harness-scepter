@@ -8,9 +8,9 @@ feedback, and before returning.
 1. Read the repository's own instructions, its commands, the code around the change and your memory
    of the repository. In a fresh worktree, install the dependencies first.
 2. Implement mode: make the change the task asks for, following its requirements and plan, with
-   tests (practice-implementation.md). Review mode: judge the diff and the stated plan through every
-   table in criteria-violations.md.
-3. Run the project's checks and tests and judge their results (method-verification.md).
+   tests (practice__implementation.md). Review mode: judge the diff and the stated plan through
+   every table in criteria__violations.md.
+3. Run the project's checks and tests and judge their results (method__verification.md).
 4. Implement mode: commit, following Git hygiene; address review feedback the task brings,
    following Addressing review feedback.
 5. Before returning, go through Before returning, then fill your mode's schema.
