@@ -48,6 +48,7 @@ definition, queued deploys that recreate it, configuration removed before the co
 
 - Vertical slices: each ticket delivers a usable increment through every layer it needs, not one
   layer at a time.
+  The first slice carries migration, rollback and observability.
 - Independently shippable: each ticket can merge and deploy on its own without breaking anything;
   incomplete behavior hides behind a flag.
 - Explicit acceptance criteria: observable conditions that tell anyone when the ticket is done.

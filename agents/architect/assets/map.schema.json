@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "architect map result",
+  "description": "What a map-mode task returns.",
+  "type": "object",
+  "required": ["systems", "effects", "open_questions"],
+  "properties": {
+    "systems": {
+      "title": "Systems",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "system", "owner", "owner_source", "upstream", "downstream", "interfaces",
+          "shared_risks"
+        ],
+        "properties": {
+          "system": { "title": "System", "type": "string" },
+          "owner": { "title": "Owner", "type": "string" },
+          "owner_source": { "title": "Owner source", "type": "string" },
+          "upstream": {
+            "title": "Upstream",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["system", "evidence", "inferred"],
+              "properties": {
+                "system": { "title": "System", "type": "string" },
+                "evidence": {
+                  "title": "Evidence",
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "minItems": 1,
+                  "description": "Files and lines, or document and ticket links."
+                },
+                "inferred": { "title": "Inferred", "type": "boolean" }
+              }
+            }
+          },
+          "downstream": {
+            "title": "Downstream",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["system", "evidence", "inferred"],
+              "properties": {
+                "system": { "title": "System", "type": "string" },
+                "evidence": {
+                  "title": "Evidence",
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "minItems": 1,
+                  "description": "Files and lines, or document and ticket links."
+                },
+                "inferred": { "title": "Inferred", "type": "boolean" }
+              }
+            }
+          },
+          "interfaces": {
+            "title": "Interfaces and integration points",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "shared_risks": {
+            "title": "Shared risks",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "effects": {
+      "title": "Effects",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "on", "effect", "evidence"],
+        "properties": {
+          "from": { "title": "From", "type": "string" },
+          "on": { "title": "On", "type": "string" },
+          "effect": { "title": "Effect", "type": "string" },
+          "evidence": {
+            "title": "Evidence",
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "Files and lines, or document and ticket links."
+          }
+        }
+      },
+      "description": "How each side's changes affect the other, from the point of view the task names."
+    },
+    "unconnected": {
+      "title": "Systems with no connection",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "blocking"],
+        "properties": {
+          "question": { "title": "Question", "type": "string" },
+          "blocking": { "title": "Blocking", "type": "boolean" },
+          "who_can_answer": { "title": "Who can answer", "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "architect design result",
+  "description": "What a design-mode task returns.",
+  "type": "object",
+  "required": [
+    "goals", "non_goals", "constraints", "options", "recommendation", "spec", "breakdown",
+    "human_calls", "open_questions"
+  ],
+  "properties": {
+    "goals": {
+      "title": "Goals",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "non_goals": {
+      "title": "Non-goals",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "constraints": {
+      "title": "Constraints",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "options": {
+      "title": "Options",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["option", "gives_up", "ratings"],
+        "properties": {
+          "option": { "title": "Option", "type": "string" },
+          "gives_up": { "title": "Gives up", "type": "string" },
+          "ratings": {
+            "title": "Ratings",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["attribute", "rating", "reason"],
+              "properties": {
+                "attribute": { "title": "Attribute", "type": "string" },
+                "rating": { "title": "Rating", "type": "string" },
+                "reason": { "title": "Reason", "type": "string" }
+              }
+            }
+          },
+          "rejected_because": { "title": "Rejected because", "type": "string" }
+        }
+      },
+      "minItems": 2
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["option", "rationale"],
+      "properties": {
+        "option": { "title": "Option", "type": "string" },
+        "rationale": { "title": "Rationale", "type": "string" }
+      },
+      "title": "Recommendation"
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "components", "interfaces", "data_changes", "migration_and_rollout", "observability",
+        "security", "testing"
+      ],
+      "properties": {
+        "components": {
+          "title": "Components",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "interfaces": {
+          "title": "Interfaces",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "data_changes": {
+          "title": "Data changes",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "migration_and_rollout": { "title": "Migration, rollout and rollback", "type": "string" },
+        "observability": { "title": "Observability", "type": "string" },
+        "security": { "title": "Security", "type": "string" },
+        "testing": { "title": "Testing", "type": "string" }
+      },
+      "title": "Design spec"
+    },
+    "breakdown": {
+      "title": "Breakdown",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "scope", "acceptance_criteria", "dependencies", "order", "risk"],
+        "properties": {
+          "title": { "title": "Title", "type": "string" },
+          "scope": { "title": "Scope", "type": "string" },
+          "acceptance_criteria": {
+            "title": "Acceptance criteria",
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "dependencies": {
+            "title": "Dependencies",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "order": { "title": "Order", "type": "integer", "minimum": 1 },
+          "parallel": { "title": "Can run in parallel", "type": "boolean" },
+          "size": { "title": "Size", "enum": ["small", "medium", "large"] },
+          "risk": { "title": "Risk", "enum": ["high", "medium", "low"] },
+          "existing_ticket": { "title": "Existing ticket", "type": "string" }
+        }
+      }
+    },
+    "human_calls": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "why"],
+        "properties": {
+          "decision": { "title": "Decision", "type": "string" },
+          "why": { "title": "Why", "enum": ["value trade-off", "irreversible", "high cost"] },
+          "options": {
+            "title": "Options",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "blocking"],
+        "properties": {
+          "question": { "title": "Question", "type": "string" },
+          "blocking": { "title": "Blocking", "type": "boolean" },
+          "who_can_answer": { "title": "Who can answer", "type": "string" }
+        }
+      }
+    },
+    "relevant_repository": {
+      "title": "Relevant repository",
+      "type": "boolean",
+      "description": "Whether the repository in the working directory is the one the work belongs in."
+    },
+    "rfc": {
+      "title": "RFC",
+      "type": "string",
+      "description": "The draft's path, when an RFC was asked for."
+    }
+  }
+}
