@@ -3,7 +3,7 @@
   "title": "implement-issue run report",
   "description": "The run report returned to the caller.",
   "type": "object",
-  "required": ["state_and_outcome", "rounds", "pull_request", "checks", "replies", "writes_read_back",
+  "required": ["state_and_outcome", "rounds", "pull_requests", "checks", "replies", "writes_read_back",
                "decisions_made", "decisions_for_a_human", "remaining_risks", "memory"],
   "properties": {
     "state_and_outcome": {
@@ -22,15 +22,17 @@
       "properties": {
         "rounds_run": { "title": "Rounds run", "type": "string", "description": "<number> of <maximum>" },
         "per_round": {
-          "title": "Must-fix items per round",
+          "title": "Findings per round",
           "type": "array",
-          "items": { "type": "string", "description": "Round <number>: <must-fix items>" }
+          "items": { "type": "string", "description": "Round <number>: <each pull request's readiness, must-fix items, should-fix items and questions>" }
         },
         "final_check_results": { "title": "Final check results", "enum": ["passed", "failed"],
                                  "description": "The combined check that continuous integration runs." }
       }
     },
-    "pull_request": { "title": "Pull request", "type": "string", "format": "uri" },
+    "pull_requests": { "title": "Pull requests", "type": "array", "minItems": 1,
+                       "description": "Every pull request of the stack, bottom first; one for a single branch.",
+                       "items": { "type": "string", "format": "uri" } },
     "checks": {
       "title": "Checks",
       "type": "array",

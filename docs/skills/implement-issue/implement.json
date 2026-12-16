@@ -69,7 +69,7 @@
       "type": "external",
       "label": "/implement-issue",
       "sublabel": "ticket, max rounds",
-      "tag": "default 3 \u00b7 effort high"
+      "tag": "default 3 · effort high"
     },
     {
       "id": "state",
@@ -78,16 +78,16 @@
       "type": "backend",
       "label": "Detect state",
       "sublabel": "state-detection.md",
-      "tag": "no PR \u00b7 pending \u00b7 done"
+      "tag": "no PR · pending · done"
     },
     {
       "id": "wt",
       "lane": "skill",
       "col": 2,
       "type": "backend",
-      "label": "Worktree + branch",
+      "label": "Worktree + stack",
       "sublabel": "merge base on conflict",
-      "tag": "never rebase"
+      "tag": "whole stack · never rebase"
     },
     {
       "id": "impl",
@@ -95,7 +95,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "implementation instance \u00b7 xhigh",
+      "sublabel": "implementation instance · xhigh",
       "tag": "change, checks, commit"
     },
     {
@@ -104,17 +104,17 @@
       "col": 4,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "new review instance \u00b7 xhigh",
-      "tag": "verdict + must-fix"
+      "sublabel": "full local review · xhigh",
+      "tag": "readiness per PR"
     },
     {
       "id": "pr",
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Draft PR or push",
+      "label": "Open PRs or push",
       "sublabel": "pr-body.schema.json",
-      "tag": "type: title, resolve threads"
+      "tag": "never draft · bottom first"
     },
     {
       "id": "rb",
@@ -214,13 +214,13 @@
       "to": "impl",
       "variant": "dashed",
       "role": "return",
-      "label": "must-fix"
+      "label": "any finding"
     },
     {
       "from": "rev",
       "to": "pr",
       "variant": "emphasis",
-      "label": "pass"
+      "label": "all approve"
     },
     {
       "from": "pr",
