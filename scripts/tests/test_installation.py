@@ -1,7 +1,9 @@
 """Tests for the installer: the plan on in-memory state, and the work home adapter on a temporary folder."""
 
+import os
 import tempfile
 import unittest
+from unittest import mock
 from dataclasses import replace
 from pathlib import Path
 
@@ -17,7 +19,8 @@ REPOSITORY = "/repository"
 WORK_HOME = "/work & home"
 FOLDER = Entry(exists=True, is_directory=True)
 FILE = Entry(exists=True)
-SYMLINK = Entry(exists=True, is_symlink=True)
+SYMLINK = Entry(exists=True, is_symlink=True, symlink_target="/repository/agents")
+FOREIGN_SYMLINK = Entry(exists=True, is_symlink=True, symlink_target="/elsewhere/agents")
 
 
 def state(entries=None, managed=()):
@@ -56,6 +59,18 @@ class Plan(unittest.TestCase):
     def test_replaces_the_agents_symlink_of_earlier_versions(self):
         plan = plan_installation(valid_snapshot(), state({"agents": SYMLINK}), REPOSITORY)
         self.assertTrue(plan.allowed and plan.replace_agents_symlink)
+
+    def test_refuses_a_symlink_that_leads_outside_the_repository(self):
+        plan = plan_installation(valid_snapshot(), state({"agents": FOREIGN_SYMLINK, "skills": FOREIGN_SYMLINK}),
+                                 REPOSITORY)
+        self.assertEqual(len(plan.problems), 2)
+        self.assertIn("links outside this repository", plan.problems[0])
+
+    def test_warns_about_a_missing_link_target(self):
+        missing = WorkHomeState(WORK_HOME, missing_targets=("/repository/skills",))
+        plan = plan_installation(valid_snapshot(), missing, REPOSITORY)
+        self.assertTrue(plan.allowed)
+        self.assertEqual(plan.warnings, ("/repository/skills does not exist yet; the link will resolve once it does",))
 
     def test_skips_an_agent_without_a_definition(self):
         snapshot = valid_snapshot()
@@ -119,6 +134,42 @@ class WorkHomeOnDisk(unittest.TestCase):
         (self.work_home / "agents" / "worker.md").write_text("the user's own agent")
         self.assertFalse(self.install().allowed)
         self.assertEqual(sorted(p.name for p in self.work_home.rglob("*")), ["agents", "worker.md"])
+
+    def test_replaces_an_earlier_agents_symlink_and_drops_removed_agents(self):
+        self.work_home.mkdir()
+        (self.work_home / "agents").symlink_to(self.repository / "agents")
+        self.assertTrue(self.install().allowed)
+        agents = self.work_home / "agents"
+        self.assertFalse(agents.is_symlink())
+        (agents / "dropped").mkdir()
+        (agents / MARKER).write_text("worker\ndropped\n")
+        self.assertTrue(self.install().allowed)
+        self.assertFalse((agents / "dropped").exists())
+        self.assertTrue((self.repository / "agents" / "worker").is_dir(), "the repository is never touched")
+
+    def test_refuses_a_symlink_the_user_made(self):
+        mine = self.base / "mine"
+        mine.mkdir()
+        self.work_home.mkdir()
+        (self.work_home / "agents").symlink_to(mine)
+        self.assertFalse(self.install().allowed)
+        self.assertEqual(os.readlink(self.work_home / "agents"), str(mine))
+
+    def test_a_failed_render_leaves_the_installed_agents_as_they_were(self):
+        self.assertTrue(self.install().allowed)
+        installed = (self.work_home / "agents" / "worker" / "worker.md").read_text()
+        write_text = Path.write_text
+
+        def fail_in_staging(path: Path, *arguments: object, **options: object) -> int:
+            if ".agents-staging" in str(path):
+                raise OSError("disk full")
+            return write_text(path, *arguments, **options)  # type: ignore[arg-type]
+
+        with mock.patch.object(Path, "write_text", fail_in_staging):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                self.install()
+        self.assertEqual((self.work_home / "agents" / "worker" / "worker.md").read_text(), installed)
+        self.assertEqual([p.name for p in self.work_home.iterdir() if p.name.startswith(".agents-staging")], [])
 
     def test_inspects_what_the_plan_asks_about(self):
         paths = inspected_paths(valid_snapshot())

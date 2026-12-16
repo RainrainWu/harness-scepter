@@ -63,7 +63,8 @@ class FilesystemWorkHome:
 
 def _entry(path: Path) -> Entry:
     is_symlink = path.is_symlink()
-    return Entry(exists=is_symlink or path.exists(), is_symlink=is_symlink, is_directory=path.is_dir())
+    return Entry(exists=is_symlink or path.exists(), is_symlink=is_symlink, is_directory=path.is_dir(),
+                 symlink_target=os.path.realpath(path) if is_symlink else "")
 
 
 def _replace_symlink(link: Path, target: str) -> None:

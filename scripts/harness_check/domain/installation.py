@@ -11,6 +11,7 @@ class Entry:
     exists: bool = False
     is_symlink: bool = False
     is_directory: bool = False
+    symlink_target: str = ""  # Where a symlink resolves to, as an absolute path; empty otherwise.
 
     @property
     def is_regular(self) -> bool:

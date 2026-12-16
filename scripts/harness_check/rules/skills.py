@@ -1,13 +1,16 @@
 """Rules for skills/<name>/: frontmatter, length, sections, links, file names, output specs, effort, diagram links."""
 
 import re
-from typing import Iterator
+from typing import Iterator, List, Sequence
 
 from harness_check.domain.findings import Finding, error
-from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile
+from harness_check.domain.model import RepositorySnapshot, SkillFolder, TextFile, text_files
 from harness_check.rules.policy import BODY_LIMIT, EFFORTS, CONTRACT_LABELS, GOAL_LIMIT, HEURISTIC_LIMIT, SKILL_SECTIONS
 from harness_check.rules.sections import check_rule_forms, split_sections
 from harness_check.rules.specs import check_specs
+
+# A Contract paragraph starts with its label, then a comma or colon; labels are matched in the order written.
+CONTRACT_LABEL = re.compile("(" + "|".join(map(re.escape, CONTRACT_LABELS)) + ")[,:]")
 from harness_check.rules.text import line_of, list_items, parse_frontmatter
 
 
@@ -16,7 +19,7 @@ def check_skills(snapshot: RepositorySnapshot) -> Iterator[Finding]:
         yield from _check_skill(skill, snapshot.agent_names)
 
 
-def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
+def _check_skill(skill: SkillFolder, agents: Sequence[str]) -> Iterator[Finding]:
     if skill.skill_md is None:
         yield error(skill.path, 1, "missing SKILL.md")
         return
@@ -25,7 +28,7 @@ def _check_skill(skill: SkillFolder, agents) -> Iterator[Finding]:
     yield from _check_links(skill, skill_md)
     yield from _check_names(skill)
     yield from check_specs(skill.assets)
-    for file in (skill_md, *_sorted(skill.references)):
+    for file in (skill_md, *text_files(skill.references)):
         yield from _check_delegation_effort(file, agents)
     yield from _check_no_own_diagram_link(skill, skill_md)
     yield from _check_sections(skill_md)
@@ -35,7 +38,7 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
     """Every SKILL.md holds the six sections, in order, each in its form."""
     body = parse_frontmatter(skill_md).body
     offset = len(skill_md.lines) - len(body)
-    findings = []
+    findings: List[Finding] = []
     sections = split_sections(skill_md.path, body, offset, SKILL_SECTIONS, findings)
     yield from findings
     if sections is None:
@@ -47,8 +50,7 @@ def _check_sections(skill_md: TextFile) -> Iterator[Finding]:
     if len(list(list_items(heuristics))) > HEURISTIC_LIMIT:
         yield error(skill_md.path, offset + start, f"at most {HEURISTIC_LIMIT} heuristics; move the rest to references/")
     start, contract = sections["Contract"]
-    labels = [label for label in CONTRACT_LABELS
-              for line in contract if line.startswith(label) and line[len(label)] in ",:"]
+    labels = [match.group(1) for match in map(CONTRACT_LABEL.match, contract) if match]
     if [label for label in labels if label != "Scope"] != ["Inputs", "Output", "User gates"] or (
             "Scope" in labels and labels.index("Scope") != 1):
         yield error(skill_md.path, offset + start,
@@ -92,7 +94,7 @@ def _check_names(skill: SkillFolder) -> Iterator[Finding]:
                         "an output format is a JSON Schema named <artifact>.schema.json")
 
 
-def _check_delegation_effort(file: TextFile, agents) -> Iterator[Finding]:
+def _check_delegation_effort(file: TextFile, agents: Sequence[str]) -> Iterator[Finding]:
     """Every step that delegates to a sub-agent names its effort."""
     if not agents:
         return
@@ -106,12 +108,6 @@ def _check_delegation_effort(file: TextFile, agents) -> Iterator[Finding]:
 
 def _check_no_own_diagram_link(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
     own = f"docs/skills/{skill.name}/"
-    markdown = [skill_md, *_sorted(skill.references),
-                *[file for _, file in sorted(skill.assets.items()) if file is not None]]
-    for file in markdown:
+    for file in (skill_md, *text_files(skill.references), *text_files(skill.assets)):
         if own in file.text:
             yield error(file.path, line_of(file.text, own), "skills never link to their diagrams")
-
-
-def _sorted(files):
-    return [files[name] for name in sorted(files)]

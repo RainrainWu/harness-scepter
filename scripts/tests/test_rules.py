@@ -209,6 +209,16 @@ class SkillRules(unittest.TestCase):
         misordered = good.replace("## Invariants", "## Rules")
         self.assertIn("sections must be", " ".join(messages(check_skills(with_skill_md(valid_snapshot(), misordered)))))
 
+    def test_contract_paragraphs_out_of_order(self):
+        misordered = SKILL_MD.replace("Inputs: the link.\n\nOutput: the report.", "Output: the report.\n\nInputs: the link.")
+        self.assertIn("Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order",
+                      messages(check_skills(with_skill_md(valid_snapshot(), misordered))))
+
+    def test_a_bare_contract_label_is_a_finding_not_a_crash(self):
+        bare = SKILL_MD.replace("Output: the report.", "Output")
+        self.assertIn("Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order",
+                      messages(check_skills(with_skill_md(valid_snapshot(), bare))))
+
     def test_link_to_its_own_diagram(self):
         snapshot = with_skill_md(valid_snapshot(), SKILL_MD + "See docs/skills/alpha/main.svg\n")
         self.assertIn("skills never link to their diagrams", messages(check_skills(snapshot)))
@@ -247,6 +257,27 @@ class AgentRules(unittest.TestCase):
         found = messages(check_agents(replace(snapshot, agents=(agent,))))
         self.assertEqual(len([m for m in found if m.startswith("names ")]), 2)
 
+
+    def test_naming_a_bot_in_lowercase_or_in_an_asset(self):
+        snapshot = valid_snapshot()
+        notes = TextFile("agents/worker/references/practice__notes.md", "# notes\n\nAsk umbrella.\n")
+        spec = TextFile("agents/worker/assets/run.schema.json",
+                        REPORT_SPEC.replace('"alpha report"', '"Send it to Umbrella and run alpha"'))
+        agent = replace(snapshot.agents[0], references={"practice__notes.md": notes}, assets={"run.schema.json": spec})
+        found = [m for m in messages(check_agents(replace(snapshot, agents=(agent,)))) if m.startswith("names ")]
+        self.assertEqual(found, ["names umbrella; sub-agent files never name a bot, skill or other agent",
+                                 "names Umbrella; sub-agent files never name a bot, skill or other agent",
+                                 "names alpha; sub-agent files never name a bot, skill or other agent"])
+
+    def test_a_reference_that_is_not_markdown(self):
+        snapshot = valid_snapshot()
+        references = dict(snapshot.agents[0].references)
+        references["notes.txt"] = TextFile("agents/worker/references/notes.txt", "notes\n")
+        references["practice__image.md"] = None
+        agent = replace(snapshot.agents[0], references=references)
+        found = messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("name a reference <type>__<topic>.md, where type is criteria, method, practice", found)
+        self.assertIn("a reference must be UTF-8 text", found)
 
     def test_six_sections_and_rule_forms(self):
         snapshot = valid_snapshot()
@@ -326,6 +357,13 @@ class WorkContentRule(unittest.TestCase):
         findings = list(check_work_content(snapshot))
         self.assertEqual(len(findings), 1)
         self.assertNotIn("acme-internal", findings[0].render())
+
+
+    def test_a_term_in_a_diagram_counts_but_embedded_data_does_not(self):
+        diagram = TextFile("docs/skills/alpha/main.svg",
+                           "<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n")
+        snapshot = replace(valid_snapshot(), tracked_text_files=(diagram,), deny_list=DenyList(("acme",), True))
+        self.assertEqual([(f.path, f.line) for f in check_work_content(snapshot)], [("docs/skills/alpha/main.svg", 2)])
 
 
 class WorkHomeRule(unittest.TestCase):

@@ -26,8 +26,8 @@ harness-scepter/
 │   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
 │   │                              # never import outer ones, rules are pure functions, and
 │   │                              # imports are absolute (harness_check.<layer>.<module>)
-│   └── tests/                     # Unit tests on in-memory snapshots; the installer also on a
-│                                  # temporary folder
+│   └── tests/                     # Unit tests on in-memory snapshots; adapters, command lines
+│                                  # and the installer on temporary folders
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
@@ -132,6 +132,9 @@ harness-scepter/
   outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check as a pure
   function in scripts/harness_check/rules/ with a test in scripts/tests/, never as a separate
   script, and run `python3 -m unittest discover -s scripts/tests -t scripts`. The rules it cannot check still rest on this file.
+- Code under scripts/ passes `mypy --strict harness_check check.py install.py` and
+  `mypy --check-untyped-defs tests`, run from scripts/, as CI does. Every bug fix there comes with a
+  test that fails without it.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.

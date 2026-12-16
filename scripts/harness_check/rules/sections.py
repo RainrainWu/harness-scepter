@@ -1,6 +1,6 @@
 """Shared checks for markdown sections: their order, and the forms of invariants and heuristics."""
 
-from typing import Dict, Iterator, Optional, Tuple
+from typing import Dict, Iterator, List, Optional, Tuple
 
 from harness_check.domain.findings import Finding, error
 from harness_check.rules.text import list_items
@@ -9,7 +9,7 @@ Sections = Dict[str, Tuple[int, Tuple[str, ...]]]
 
 
 def split_sections(path: str, body: Tuple[str, ...], offset: int, expected: Tuple[str, ...],
-                   findings: list) -> Optional[Sections]:
+                   findings: List[Finding]) -> Optional[Sections]:
     """Map each level-two heading to its start line and lines, or record a finding when the order differs."""
     headings = [(number, line[3:].strip()) for number, line in enumerate(body, 1) if line.startswith("## ")]
     names = tuple(name for _, name in headings)

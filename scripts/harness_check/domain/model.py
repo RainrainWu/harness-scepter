@@ -1,7 +1,7 @@
 """A read-only snapshot of the parts of harness-scepter that the rules look at."""
 
 from dataclasses import dataclass, field
-from typing import Dict, Optional, Tuple
+from typing import Dict, Mapping, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -21,14 +21,23 @@ class TextFile:
         return self.path.rsplit("/", 1)[-1]
 
 
+# Every file in a folder by name; None for a file that is not UTF-8 text.
+FolderFiles = Mapping[str, Optional[TextFile]]
+
+
+def text_files(files: FolderFiles) -> Tuple[TextFile, ...]:
+    """The files that are text, in name order."""
+    return tuple(file for _, file in sorted(files.items()) if file is not None)
+
+
 @dataclass(frozen=True)
 class SkillFolder:
-    """skills/<name>/: its SKILL.md, and the files under references/ and assets/ by name."""
+    """skills/<name>/: its SKILL.md, and every file under references/ and assets/ by name."""
 
     name: str
     skill_md: Optional[TextFile]
-    references: Dict[str, TextFile] = field(default_factory=dict)
-    assets: Dict[str, Optional[TextFile]] = field(default_factory=dict)
+    references: FolderFiles = field(default_factory=dict)
+    assets: FolderFiles = field(default_factory=dict)
 
     @property
     def path(self) -> str:
@@ -37,12 +46,12 @@ class SkillFolder:
 
 @dataclass(frozen=True)
 class AgentFolder:
-    """agents/<name>/: its definition, the Markdown files under references/ and the files under assets/ by name."""
+    """agents/<name>/: its definition, and every file under references/ and assets/ by name."""
 
     name: str
     definition: Optional[TextFile]
-    references: Dict[str, TextFile] = field(default_factory=dict)
-    assets: Dict[str, Optional[TextFile]] = field(default_factory=dict)
+    references: FolderFiles = field(default_factory=dict)
+    assets: FolderFiles = field(default_factory=dict)
 
     @property
     def path(self) -> str:

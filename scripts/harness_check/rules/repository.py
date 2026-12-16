@@ -14,6 +14,10 @@ def check_no_hooks(snapshot: RepositorySnapshot) -> Iterator[Finding]:
             yield error(name, 1, "this repository ships no git hooks")
 
 
+# Embedded binary data, such as a font in an exported diagram: random letters that can spell a short term.
+BASE64_DATA = re.compile(r"data:[\w.+/-]+;base64,[A-Za-z0-9+/=]+")
+
+
 def check_work_content(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     """Fail on any deny-listed term; the message never repeats the term, so logs stay clean."""
     deny_list = snapshot.deny_list
@@ -28,5 +32,5 @@ def check_work_content(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     pattern = re.compile("|".join(re.escape(term) for term in deny_list.terms), re.IGNORECASE)
     for file in snapshot.tracked_text_files:
         for number, line in enumerate(file.lines, 1):
-            if pattern.search(line):
+            if pattern.search(BASE64_DATA.sub("data:", line)):
                 yield error(file.path, number, "contains a deny-listed work-content term")
