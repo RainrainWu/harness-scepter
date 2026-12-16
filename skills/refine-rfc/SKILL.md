@@ -47,8 +47,8 @@ Draft proposal:
 
 Draft comparison:
 1. Frame the decision, candidates and criteria with references/comparisons.md.
-2. Send tech-scout one task at high effort with the candidates, checked aspects and constraints, for
-   the shortlist and the evidence the reference assigns it, analysis only.
+2. Send tech-scout one task in assess mode at high effort with the candidates, checked aspects and
+   constraints, for the shortlist and the evidence the reference assigns it, analysis only.
 3. Send architect one task at max effort in design mode with the requirements, framing and evidence,
    for its judgment of every candidate and a recommendation.
 

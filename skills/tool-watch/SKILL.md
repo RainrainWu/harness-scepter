@@ -42,26 +42,26 @@ User gates: stop and return to the caller when
 Each mode ends by writing the report.
 
 Scan:
-1. Send tech-scout tasks at high effort, in batches of 10 tools, with the tools and versions, the
-   window and the focus list: releases, deprecations, security advisories, end-of-life dates and
-   pricing or license changes, as its usual entry per tool plus current → latest version, change
-   type and end-of-support date.
+1. Send tech-scout tasks in watch mode at high effort, in batches of 10 tools, with the tools and
+   versions, the window and the focus list: releases, deprecations, security advisories, end-of-life
+   dates and pricing or license changes, with each tool's version fields filled.
 2. Sort the results and choose each action with references/classification.md.
 3. Inside the repository in the working directory, check the caller's versions against its lock
    files and report any that differ, so the caller can update its records; skip this elsewhere.
 
 Trends:
-- Send tech-scout one task at high effort with the tools, confirmed alternatives and window: each
-  alternative's momentum, core tool status changes, and proposals where none is confirmed.
+- Send tech-scout one task in watch mode at high effort with the tools, confirmed alternatives and
+  window: each alternative's momentum, core tool status changes, and proposals where none is
+  confirmed.
 
 Replace:
-- Send tech-scout one task at max effort with the tool, its version, the alternative and the focus
-  list: a replacement assessment and, when the evidence is not first-hand, a bounded trial plan.
-  No draft change.
+- Send tech-scout one task in assess mode at max effort with the tool, its version, the alternative
+  and the focus list: a replacement assessment and, when the evidence is not first-hand, a bounded
+  trial plan. No draft change.
 
 Size:
-- Send tech-scout one task at xhigh effort with references/size-procedure.md, the tool, its
-  current version and the target version.
+- Send tech-scout one task in upgrade mode at xhigh effort with references/size-procedure.md, the
+  tool, its current version and the target version.
 
 ## Heuristics
 None of its own: update types, categories and actions follow references/classification.md.

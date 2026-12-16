@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tech-scout papers result",
+  "description": "What a papers-mode task returns.",
+  "type": "object",
+  "required": ["open_questions"],
+  "properties": {
+    "shortlist": {
+      "title": "Shortlist",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title", "authors", "venue", "year", "link", "bears_on", "key_claim",
+          "evidence_strength", "code_or_data_released", "length_and_prerequisites",
+          "presentation_angle"
+        ],
+        "properties": {
+          "title": { "title": "Title", "type": "string" },
+          "authors": {
+            "title": "Authors",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "venue": { "title": "Venue or preprint server", "type": "string" },
+          "year": { "title": "Year", "type": "integer" },
+          "link": { "title": "Link", "type": "string", "format": "uri" },
+          "bears_on": { "title": "Bears on", "type": "string", "description": "The plan or system, and why." },
+          "key_claim": { "title": "Key claim", "type": "string" },
+          "evidence_strength": { "title": "Strength of evidence", "type": "string" },
+          "code_or_data_released": { "title": "Code or data released", "type": "boolean" },
+          "length_and_prerequisites": { "title": "Length and prerequisites", "type": "string" },
+          "presentation_angle": { "title": "Presentation angle", "type": "string" }
+        }
+      },
+      "maxItems": 5,
+      "description": "Ranked."
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "object",
+      "required": ["pick", "why"],
+      "properties": {
+        "pick": { "title": "Pick", "type": "string" },
+        "why": { "title": "Why", "type": "string" }
+      }
+    },
+    "reading_notes": {
+      "title": "Reading notes",
+      "type": "object",
+      "required": ["paper", "claims_against_evidence", "must_hold", "cheapest_test"],
+      "properties": {
+        "paper": { "title": "Paper", "type": "string" },
+        "claims_against_evidence": {
+          "title": "Claims against evidence",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "must_hold": {
+          "title": "What must hold for the stack",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "cheapest_test": { "title": "Cheapest test", "type": "string" }
+      },
+      "description": "Only for a chosen paper."
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

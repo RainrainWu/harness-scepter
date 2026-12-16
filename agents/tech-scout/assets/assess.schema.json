@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tech-scout assess result",
+  "description": "What an assess-mode task returns.",
+  "type": "object",
+  "required": [
+    "item", "trigger", "hard_constraints", "surface", "dimensions", "confidence", "evidence",
+    "open_questions"
+  ],
+  "properties": {
+    "item": { "title": "Item", "type": "string" },
+    "incumbent": { "title": "Incumbent", "type": "string" },
+    "trigger": {
+      "title": "Trigger",
+      "type": "string",
+      "description": "The problem, its cost today and the smallest benefit worth switching for."
+    },
+    "hard_constraints": {
+      "title": "Hard constraints",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["constraint", "result"],
+        "properties": {
+          "constraint": { "title": "Constraint", "type": "string" },
+          "result": { "title": "Result", "enum": ["pass", "fail", "unknown"] },
+          "note": { "title": "Note", "type": "string" }
+        }
+      }
+    },
+    "surface": {
+      "title": "Incumbent surface",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature", "coverage"],
+        "properties": {
+          "feature": { "title": "Feature", "type": "string" },
+          "coverage": { "title": "Coverage", "enum": ["covered", "covered differently", "missing"] },
+          "workaround": { "title": "Workaround", "type": "string" }
+        }
+      }
+    },
+    "dimensions": {
+      "title": "Dimensions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "finding"],
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "enum": [
+              "Maturity", "Maintenance health", "License", "Security and supply chain",
+              "Fit with the stack", "Migration cost", "Reversibility", "Team familiarity",
+              "Cost"
+            ]
+          },
+          "finding": { "title": "Finding", "type": "string" }
+        }
+      }
+    },
+    "trial_plan": {
+      "title": "Trial plan",
+      "type": "object",
+      "required": ["decision", "done_means", "stop_conditions", "smallest_benefit", "workload", "bounds"],
+      "properties": {
+        "decision": { "title": "Decision it informs", "type": "string" },
+        "done_means": { "title": "Done means", "type": "string" },
+        "stop_conditions": { "title": "Stop conditions", "type": "string" },
+        "smallest_benefit": { "title": "Smallest benefit worth pursuing", "type": "string" },
+        "workload": { "title": "Workload", "type": "string" },
+        "bounds": {
+          "title": "Bounds",
+          "type": "string",
+          "description": "Time box, idle shutdown and teardown."
+        }
+      },
+      "description": "Only when the evidence is not first-hand."
+    },
+    "verdict": {
+      "title": "Verdict",
+      "enum": ["keep", "trial first", "replace"],
+      "description": "Left out when the task asks for analysis only."
+    },
+    "what_would_change_it": { "title": "What would change it", "type": "string" },
+    "rejected_alternatives": {
+      "title": "Rejected alternatives",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+    "evidence": {
+      "title": "Evidence",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["link", "read_on"],
+        "properties": {
+          "link": { "title": "Link", "type": "string", "format": "uri" },
+          "read_on": { "title": "Read on", "type": "string", "format": "date" }
+        }
+      },
+      "minItems": 1
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

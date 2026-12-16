@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tech-scout watch result",
+  "description": "What a watch-mode task returns: one entry per item.",
+  "type": "object",
+  "required": ["entries", "open_questions"],
+  "properties": {
+    "entries": {
+      "title": "Entries",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "status", "confidence", "evidence", "next_step", "recheck_by"],
+        "properties": {
+          "name": { "title": "Name", "type": "string" },
+          "type": {
+            "title": "Type",
+            "enum": ["core tool", "alternative", "version", "paper", "article", "tool"]
+          },
+          "related_core_tool": { "title": "Related core tool", "type": "string" },
+          "status": {
+            "title": "Status",
+            "enum": [
+              "Keep", "Watch alternatives", "Evaluate replacement", "Replace", "Proposed",
+              "Watching", "Worth a trial", "Not now"
+            ]
+          },
+          "status_change": {
+            "title": "Status change",
+            "type": "string",
+            "description": "The previous status and the new evidence."
+          },
+          "news": {
+            "title": "News",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "current_version": { "title": "Current version", "type": "string" },
+          "latest_version": { "title": "Latest version", "type": "string" },
+          "change_type": { "title": "Change type", "type": "string" },
+          "end_of_support": { "title": "End of support", "type": "string", "format": "date" },
+          "relevance": { "title": "Relevance to the stack", "type": "string" },
+          "why_credible": {
+            "title": "Why credible",
+            "type": "string",
+            "description": "Proposed alternatives only."
+          },
+          "biggest_gap": {
+            "title": "Biggest gap against the incumbent",
+            "type": "string",
+            "description": "Proposed alternatives only."
+          },
+          "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+          "evidence": {
+            "title": "Evidence",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["link", "read_on"],
+              "properties": {
+                "link": { "title": "Link", "type": "string", "format": "uri" },
+                "read_on": { "title": "Read on", "type": "string", "format": "date" }
+              }
+            },
+            "minItems": 1
+          },
+          "affected_systems": {
+            "title": "Affected systems",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "cost_and_risk_of_change": { "title": "Cost and risk of change", "type": "string" },
+          "next_step": {
+            "title": "Next step",
+            "enum": ["keep", "watch", "trial", "assess replacement", "upgrade", "skip"]
+          },
+          "recheck_by": { "title": "Re-check by", "type": "string", "format": "date" }
+        }
+      }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
