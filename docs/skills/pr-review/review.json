@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "link, mode, focus · atlas heatmap",
+      "sublabel": "stack link · mode, focus, heatmap",
       "tag": "effort medium"
     },
     {
@@ -78,9 +78,9 @@
       "lane": "skill",
       "col": 1,
       "type": "backend",
-      "label": "Collect context",
-      "sublabel": "diff, ticket, threads, CI",
-      "tag": "temporary worktree"
+      "label": "Order the stack",
+      "sublabel": "each diff, ticket, threads, CI",
+      "tag": "stacks.md · top branch worktree"
     },
     {
       "id": "review",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "comment.schema.json · emoji per label",
-      "tag": "comments.md · tool for recurring"
+      "tag": "readiness per pull request"
     },
     {
       "id": "draft",
@@ -124,7 +124,7 @@
       "col": 5,
       "type": "external",
       "label": "Review draft",
-      "sublabel": "review.schema.json",
+      "sublabel": "review.schema.json · quality record",
       "tag": "dependency: verdict comment for the owner"
     },
     {
@@ -159,7 +159,7 @@
       "type": "backend",
       "label": "Pending review",
       "sublabel": "peer mode, from comment.schema.json",
-      "tag": "owner submits"
+      "tag": "caller submits on the owner's yes"
     },
     {
       "id": "haspending",
