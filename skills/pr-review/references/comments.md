@@ -24,7 +24,8 @@ Label a finding by its impact, never by its kind: the same kind of finding can t
 | A function in a module that does not own it | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
 
 A departure from the repository's settled way that others will copy is at least a suggestion,
-because a pattern left in place gets copied again. Link its precedent in the comment.
+because a pattern left in place gets copied again. Link its precedent in the comment. When the
+nearest modules do it both ways, ask which to follow instead.
 
 ## Format
 

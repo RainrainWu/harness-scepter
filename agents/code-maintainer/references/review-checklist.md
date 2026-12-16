@@ -20,8 +20,14 @@ especially, because these pass review unnoticed:
 ## Consistency with the repository
 
 These need reasoning rather than a linter, and pass review because each change works on its own.
-Look for every one before ranking. For each, cite the precedent it departs from, a file and line
-where the repository already does it another way; without one it is a preference, so drop it.
+Look for every one before ranking.
+
+Learn the convention from the code nearest in kind to the change: modules in the same package or
+layer, and modules doing the same kind of work (other models, clients, handlers, jobs). Where the
+repository's own instructions or your memory of it state a convention, that comes first; a change
+that follows it is no break, even where neighbors differ. Cite the precedent a finding departs from,
+a file and line; without one it is a preference, so drop it. When the nearest modules are split,
+it is a question for the author, not a break.
 - Duplicate capability: a new dependency, library, helper or abstraction that does what an existing
   one already does.
 - A second way of doing what the repository does one way: modeling data, validating input, handling
@@ -35,3 +41,6 @@ where the repository already does it another way; without one it is a preference
 Rank each by its impact, never by its kind: the same break can be must-fix or should-fix. Report its
 reach (one function, a module, a shared or public interface, stored data) and whether others are
 likely to copy it.
+
+When the owner points out a break a review missed, add the convention to the repository's notes in
+memory, so the next review checks it.
