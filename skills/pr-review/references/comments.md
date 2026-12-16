@@ -86,7 +86,10 @@ action (submit the pending review requesting changes with the drafted body, or a
 pending, or neither.
 
 Each pull request also gets a quality record for the caller's memory: its author, link, date,
-readiness, the number of concerns and their categories, and whether its checks passed.
+readiness, the number of concerns and their categories, and whether its checks passed. A concern's
+category is its finding's category from code-maintainer, one of the seven tables of its violations
+reference; a concern the skill raises itself, such as a change outside the scope, takes the category
+whose row it matches (a missing claimed change is Function).
 
 ## Suggested verdict
 
