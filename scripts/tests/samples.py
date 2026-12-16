@@ -3,9 +3,13 @@
 from dataclasses import replace
 from typing import Iterable, List
 
-from harness.domain.findings import Finding
-from harness.domain.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder, TextFile
-from harness.domain.policy import HOME_PLACEHOLDER
+from harness.adapters.json_schema import JsonSchemaReader
+from harness.adapters.markdown import MarkdownReader
+from harness.entities.files import TextFile
+from harness.entities.findings import Finding
+from harness.entities.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder
+from harness.entities.policy import HOME_PLACEHOLDER
+from harness.use_cases.check import parsed
 
 SKILL_MD = """---
 name: alpha
@@ -93,21 +97,25 @@ def valid_snapshot() -> RepositorySnapshot:
     bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
     diagram = DiagramFolder("alpha", {"main": TextFile("docs/skills/alpha/main.json", '{"tag": "topic.md"}')}, ("main",))
     readme = TextFile("README.md", "skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
-    return RepositorySnapshot((skill,), (agent,), (bot,), {"alpha": diagram}, readme,
-                              TextFile("CLAUDE.md", CLAUDE_MD))
+    return changed(RepositorySnapshot((skill,), (agent,), (bot,), {"alpha": diagram}, readme,
+                                      TextFile("CLAUDE.md", CLAUDE_MD)))
+
+
+def changed(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
+    """The snapshot with these fields replaced, parsed again with the real readers, as the check use case does."""
+    return parsed(replace(snapshot, **changes), MarkdownReader(), JsonSchemaReader())  # type: ignore[arg-type]
 
 
 def with_skill_md(snapshot: RepositorySnapshot, text: str) -> RepositorySnapshot:
-    skill = replace(snapshot.skills[0], skill_md=TextFile("skills/alpha/SKILL.md", text))
-    return replace(snapshot, skills=(skill,))
+    return with_skill(snapshot, skill_md=TextFile("skills/alpha/SKILL.md", text))
 
 
 def with_skill(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
-    return replace(snapshot, skills=(replace(snapshot.skills[0], **changes),))  # type: ignore[arg-type]
+    return changed(snapshot, skills=(replace(snapshot.skills[0], **changes),))  # type: ignore[arg-type]
 
 
 def with_agent(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
-    return replace(snapshot, agents=(replace(snapshot.agents[0], **changes),))  # type: ignore[arg-type]
+    return changed(snapshot, agents=(replace(snapshot.agents[0], **changes),))  # type: ignore[arg-type]
 
 
 def with_agent_md(snapshot: RepositorySnapshot, text: str) -> RepositorySnapshot:

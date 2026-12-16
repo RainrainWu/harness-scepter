@@ -1,12 +1,12 @@
-"""Runs every rule against a snapshot built from the ports."""
+"""The check use case: read the repository through the ports, parse what the rules read, and run every rule."""
 
 from dataclasses import dataclass, replace
 from typing import Callable, Iterable, Optional, Sequence, Tuple
 
-from harness.domain.findings import Finding, Severity
-from harness.application.ports import ChangeSource, DenyListSource, RepositorySource
-from harness.domain.model import DenyList, DenyListTerms, DenyListUnusable, RepositorySnapshot
-from harness.rules import ALL_RULES
+from harness.entities.findings import Finding, Severity
+from harness.entities.model import DenyList, DenyListTerms, DenyListUnusable, RepositorySnapshot
+from harness.entities.rules import ALL_RULES
+from harness.use_cases.ports import ChangeSource, DenyListSource, DocumentReader, RepositorySource, SpecReader
 
 Rule = Callable[[RepositorySnapshot], Iterable[Finding]]
 
@@ -33,18 +33,27 @@ class CheckResult:
 
 class CheckService:
     def __init__(self, repository: RepositorySource, changes: ChangeSource, deny_list: DenyListSource,
-                 rules: Sequence[Rule] = ALL_RULES):
+                 documents: DocumentReader, specs: SpecReader, rules: Sequence[Rule] = ALL_RULES):
         self._repository = repository
         self._changes = changes
         self._deny_list = deny_list
+        self._documents = documents
+        self._specs = specs
         self._rules = rules
 
     def run(self, base: Optional[str] = None, require_deny_list: bool = False) -> CheckResult:
         deny_list = self._deny_list.load()
-        snapshot = replace(self._repository.snapshot(),
+        snapshot = replace(parsed(self._repository.snapshot(), self._documents, self._specs),
                            changes=self._changes.changed_since(base) if base else None,
                            deny_list=_required(deny_list) if require_deny_list else deny_list)
         return check(snapshot, self._rules)
+
+
+def parsed(snapshot: RepositorySnapshot, documents: DocumentReader, specs: SpecReader) -> RepositorySnapshot:
+    """The snapshot with every file the rules read as Markdown or as a spec parsed, replacing any earlier parse."""
+    return replace(snapshot,
+                   documents={file.path: documents.document(file) for file in snapshot.markdown_files()},
+                   specs={file.path: specs.spec(file) for file in snapshot.spec_files()})
 
 
 def _required(deny_list: DenyList) -> DenyList:

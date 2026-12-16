@@ -7,9 +7,9 @@ keeps out of logs.
 import re
 from typing import Iterator, Tuple
 
-from harness.domain.findings import Finding, error
-from harness.domain.model import RepositorySnapshot
-from harness.domain.policy import HOME_PLACEHOLDER
+from harness.entities.findings import Finding, error
+from harness.entities.model import RepositorySnapshot
+from harness.entities.policy import HOME_PLACEHOLDER
 
 # Used as written, never rendered: the installer links skills, the profile, agent references and assets, and
 # bots pull their own files from the repository.

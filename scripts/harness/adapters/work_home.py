@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from typing import Optional, Sequence
 
-from harness.domain.installation import (AGENTS, Entry, Folder, InstallPlan, Missing, RegularFile, Symlink,
+from harness.entities.installation import (AGENTS, Entry, Folder, InstallPlan, Missing, RegularFile, Symlink,
                                          WorkHomeState)
 
 # The agents folder holds this file when an install created it, listing the agents it put there.

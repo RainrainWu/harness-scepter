@@ -1,12 +1,16 @@
 """Checks harness-scepter against every rule in its CLAUDE.md that a tool can decide, and installs it.
 
-Layers, inner to outer; each depends only on the ones before it:
-- domain: the repository model, the policy values, findings and install plans; plain data with no input or output.
-- rules: one pure function per CLAUDE.md rule family, from the model to findings.
-- application: the ports both services need, the check service, and the install planner.
-- adapters: the filesystem, git, deny-list and work home implementations of those ports.
-- cli: one command line per entry point, wiring adapters into a service and setting the exit code.
+Clean Architecture's four rings, inner to outer; each imports only its own ring and the ones inside it:
+- entities: the repository model, the policy values, findings and install plans, and in rules/ one pure
+  function per CLAUDE.md rule family; no input or output.
+- use_cases: the ports, the check use case and the install planner.
+- adapters: the implementations of those ports: the filesystem, git, the deny list, the work home,
+  and the Markdown and JSON Schema readers.
+- entrypoints: one command line per entry point, wiring adapters into a use case, printing and
+  setting the exit code.
+Code that implements a port is an adapter; code that implements none is an entry point.
 
-Only rules uses the third-party packages (PyYAML, markdown-it-py, jsonschema), so the installer runs on
-the standard library alone.
+Only adapters import third-party packages (PyYAML, markdown-it-py, jsonschema), and the installer's
+adapter imports none, so the installer runs on the standard library alone. entities/rules/layers.py
+checks all of this.
 """

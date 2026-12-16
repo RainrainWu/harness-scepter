@@ -3,9 +3,9 @@
 import re
 from typing import Iterator
 
-from harness.domain.findings import Finding, error, warning
-from harness.domain.model import DiagramFolder, RepositorySnapshot
-from harness.rules.text import line_of
+from harness.entities.findings import Finding, error, warning
+from harness.entities.model import DiagramFolder, RepositorySnapshot
+from harness.entities.rules.text import line_of
 
 # A file a diagram names: a whole name, so criteria__severity.md is never read as severity.md.
 FILE_NAME = re.compile(r"(?<![\w.-])[a-z0-9][\w-]*(?:\.schema\.json|\.md)\b")

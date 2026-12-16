@@ -1,4 +1,4 @@
-"""The check command line: parse arguments, wire the adapters into the service, print findings, set the exit code."""
+"""The check entry point: parse arguments, wire the adapters into the use case, print findings, set the exit code."""
 
 import argparse
 import os
@@ -9,7 +9,10 @@ from typing import Optional, Sequence
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
-from harness.application.service import CheckService
+from harness.adapters.json_schema import JsonSchemaReader
+from harness.adapters.markdown import MarkdownReader
+from harness.entities.findings import Finding, Severity
+from harness.use_cases.check import CheckService
 
 
 def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:
@@ -21,7 +24,8 @@ def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> i
 
     root = root or Path(__file__).resolve().parents[3]
     git = GitRepository(root)
-    service = CheckService(FilesystemRepository(root, git.tracked_paths), git, EnvironmentDenyList(os.environ, root))
+    service = CheckService(FilesystemRepository(root, git.tracked_paths), git, EnvironmentDenyList(os.environ, root),
+                           MarkdownReader(), JsonSchemaReader())
     try:
         result = service.run(arguments.base, require_deny_list=arguments.require_deny_list)
     except GitError as failure:
@@ -29,11 +33,18 @@ def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> i
         return 1
 
     for finding in result.warnings:
-        print(finding.render())
+        print(render(finding))
     for finding in result.errors:
-        print(finding.render())
+        print(render(finding))
     if not result.passed:
         print(f"{len(result.errors)} violation(s).", file=sys.stderr)
         return 1
     print(f"OK: {result.skills} skills, {result.agents} agents, {result.bots} bots checked.")
     return 0
+
+
+def render(finding: Finding) -> str:
+    """One line per finding: path:line: message for an error, warning: path: message for a warning."""
+    if finding.severity is Severity.WARNING:
+        return f"warning: {finding.path}: {finding.message}" if finding.path else f"warning: {finding.message}"
+    return f"{finding.path}:{finding.line}: {finding.message}"

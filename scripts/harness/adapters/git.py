@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 from typing import List, Tuple
 
-from harness.domain.model import ChangeSet
+from harness.entities.model import ChangeSet
 
 
 class GitError(Exception):

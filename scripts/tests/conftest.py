@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from harness.domain.model import RepositorySnapshot
+from harness.entities.model import RepositorySnapshot
 from tests.samples import valid_snapshot
 
 

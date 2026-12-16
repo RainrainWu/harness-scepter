@@ -1,74 +1,28 @@
-"""Reads a Markdown file once, the way the rules need it.
+"""Parses Markdown into Documents: the frontmatter as YAML, the body as CommonMark with tables.
 
-The frontmatter is parsed as YAML. The body is parsed as CommonMark with tables, so headings, list
-items and tables inside code blocks are never mistaken for structure. Every line number is the
-file's, counted from 1.
+Headings, list items and tables inside code blocks are therefore never mistaken for structure.
 """
 
-from dataclasses import dataclass
-from functools import lru_cache
 from typing import List, Mapping, Optional, Tuple
 
 import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from harness.domain.model import TextFile
+from harness.entities.files import Block, Document, Section
+from harness.entities.files import TextFile
 
 PARSER = MarkdownIt("commonmark").enable("table")
 FENCE = "---"
 
 
-@dataclass(frozen=True)
-class Block:
-    """A list item or a top-level paragraph: its first line, and its first paragraph's text with wrapped lines joined."""
+class MarkdownReader:
+    """Implements DocumentReader with markdown-it-py and PyYAML."""
 
-    line: int
-    text: str
-
-
-@dataclass(frozen=True)
-class Section:
-    """A level-two heading, the lines up to the next one, and the list items and top-level paragraphs in them."""
-
-    name: str
-    line: int
-    lines: Tuple[str, ...]
-    items: Tuple[Block, ...] = ()
-    paragraphs: Tuple[Block, ...] = ()
+    def document(self, file: TextFile) -> Document:
+        return parse(file)
 
 
-@dataclass(frozen=True)
-class Document:
-    """A parsed file.
-
-    frontmatter is None when the file has none, or it cannot be read, and problem then says why.
-    body is every line after the frontmatter, which spans body_start lines.
-    """
-
-    file: TextFile
-    frontmatter: Optional[Mapping[str, object]]
-    problem: str
-    body_start: int
-    body: Tuple[str, ...]
-    sections: Tuple[Section, ...]
-    items: Tuple[Block, ...]
-    tables: Tuple[int, ...]
-    has_ordered_list: bool
-
-    @property
-    def section_names(self) -> Tuple[str, ...]:
-        return tuple(section.name for section in self.sections)
-
-    def section(self, name: str) -> Section:
-        return next(section for section in self.sections if section.name == name)
-
-    @property
-    def fields(self) -> Mapping[str, object]:
-        return self.frontmatter or {}
-
-
-@lru_cache(maxsize=None)
 def parse(file: TextFile) -> Document:
     frontmatter, problem, body_start = _frontmatter(file.lines)
     body = file.lines[body_start:]

@@ -3,8 +3,8 @@
 from pathlib import Path
 from typing import Callable, Iterable, Iterator, Optional
 
-from harness.domain.model import (AgentFolder, BotFolder, DiagramFolder, FolderFiles, RepositorySnapshot,
-                                        SkillFolder, TextFile)
+from harness.entities.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder
+from harness.entities.files import FolderFiles, TextFile
 
 
 class FilesystemRepository:

@@ -1,33 +1,9 @@
 """A read-only snapshot of the parts of harness-scepter that the rules look at."""
 
 from dataclasses import dataclass, field
-from typing import Dict, Mapping, Optional, Tuple, Union
+from typing import Dict, Iterator, Mapping, Optional, Tuple, Union
 
-
-@dataclass(frozen=True)
-class TextFile:
-    """A file's path, relative to the repository root, and its text."""
-
-    path: str
-    text: str
-
-    @property
-    def lines(self) -> Tuple[str, ...]:
-        lines = self.text.split("\n")
-        return tuple(lines[:-1] if lines and lines[-1] == "" else lines)
-
-    @property
-    def name(self) -> str:
-        return self.path.rsplit("/", 1)[-1]
-
-
-# Every file in a folder by name; None for a file that is not UTF-8 text.
-FolderFiles = Mapping[str, Optional[TextFile]]
-
-
-def text_files(files: FolderFiles) -> Tuple[TextFile, ...]:
-    """The files that are text, in name order."""
-    return tuple(file for _, file in sorted(files.items()) if file is not None)
+from harness.entities.files import Document, FolderFiles, Spec, TextFile, text_files
 
 
 @dataclass(frozen=True)
@@ -123,6 +99,33 @@ class RepositorySnapshot:
     tracked_text_files: Tuple[TextFile, ...] = ()
     changes: Optional[ChangeSet] = None
     deny_list: DenyList = DenyListNotConfigured()
+    documents: Mapping[str, Document] = field(default_factory=dict)
+    specs: Mapping[str, Spec] = field(default_factory=dict)
+
+    def markdown_files(self) -> Iterator[TextFile]:
+        """Every file the rules read as Markdown.
+
+        That is each SKILL.md, agent definition and SOUL.md, the skills' and agents' references, and CLAUDE.md.
+        """
+        for skill in self.skills:
+            yield from (skill.skill_md, *text_files(skill.references)) if skill.skill_md else text_files(skill.references)
+        for agent in self.agents:
+            yield from (agent.definition, *text_files(agent.references)) if agent.definition else text_files(agent.references)
+        yield from (bot.soul for bot in self.bots if bot.soul)
+        yield self.claude_md
+
+    def spec_files(self) -> Iterator[TextFile]:
+        """Every output spec under a skill's or an agent's assets/."""
+        for assets in [skill.assets for skill in self.skills] + [agent.assets for agent in self.agents]:
+            yield from (file for file in text_files(assets) if file.name.endswith(".schema.json"))
+
+    def document(self, file: TextFile) -> Document:
+        """The parsed form of one of markdown_files()."""
+        return self.documents[file.path]
+
+    def spec(self, file: TextFile) -> Spec:
+        """The parsed form of one of spec_files()."""
+        return self.specs[file.path]
 
     @property
     def skill_names(self) -> Tuple[str, ...]:

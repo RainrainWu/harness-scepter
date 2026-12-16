@@ -9,11 +9,11 @@ earlier install put there are replaced. Every refusal is decided before anything
 
 from typing import List, Tuple
 
-from harness.application.ports import RepositorySource, WorkHomeTarget
-from harness.domain.installation import (AGENTS, Folder, InstallPlan, Link, Missing, RegularFile, RenderedAgent,
+from harness.use_cases.ports import RepositorySource, WorkHomeTarget
+from harness.entities.installation import (AGENTS, Folder, InstallPlan, Link, Missing, RegularFile, RenderedAgent,
                                          Symlink, WorkHomeState)
-from harness.domain.model import RepositorySnapshot
-from harness.domain.policy import HOME_PLACEHOLDER
+from harness.entities.model import RepositorySnapshot
+from harness.entities.policy import HOME_PLACEHOLDER
 
 
 def link_targets(repository_root: str) -> Tuple[Link, ...]:

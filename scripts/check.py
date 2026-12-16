@@ -8,13 +8,13 @@ did not. Warnings never fail the run.
 Set HARNESS_DENY_LIST to a file of work-content terms (one per line, # for comments) kept outside
 this repository to scan for them; without it, the scan is skipped with a notice, unless
 --require-deny-list makes a missing or empty list fail the run.
-The rules this script cannot decide still rest on CLAUDE.md. The code lives in harness/,
-layered domain, rules, application, adapters and cli; tests are in scripts/tests/.
+The rules this script cannot decide still rest on CLAUDE.md. The code lives in harness/, in Clean
+Architecture's rings entities, use_cases, adapters and entrypoints; tests are in scripts/tests/.
 """
 
 import sys
 
-from harness.cli.check import main
+from harness.entrypoints.check import main
 
 if __name__ == "__main__":
     sys.exit(main())
