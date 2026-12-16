@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "secretary status result",
+  "description": "What a status-mode task returns.",
+  "type": "object",
+  "required": [
+    "items", "changes", "blockers_and_dependencies", "risks", "decisions_pending",
+    "causal_chains", "data_gaps"
+  ],
+  "properties": {
+    "items": {
+      "title": "Status per item",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "status", "reason", "changed", "links"],
+        "properties": {
+          "item": { "title": "Item", "type": "string" },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "reason": { "title": "Reason", "type": "string" },
+          "changed": { "title": "Changed in the window", "type": "string", "description": "With dates." },
+          "would_change_it": { "title": "What would change the status", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "start_state": {
+      "title": "State at the start of the window",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "status", "links"],
+        "properties": {
+          "item": { "title": "Item", "type": "string" },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      },
+      "description": "Only when the task asks for it."
+    },
+    "changes": {
+      "title": "What changed",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "change", "date", "links"],
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "enum": ["ticket status change", "pull request merged", "incident", "decision", "other"]
+          },
+          "change": { "title": "Change", "type": "string" },
+          "date": { "title": "Date", "type": "string", "format": "date" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "blockers_and_dependencies": {
+      "title": "Blockers and dependencies",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["blocker", "waits_on", "links"],
+        "properties": {
+          "blocker": { "title": "Blocker", "type": "string" },
+          "waits_on": { "title": "Waits on", "type": "string" },
+          "cross_team": { "title": "Cross-team", "type": "boolean" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "risks": {
+      "title": "Risks",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk", "cause", "ask", "delays", "links"],
+        "properties": {
+          "risk": { "title": "Risk", "type": "string" },
+          "cause": { "title": "Cause", "type": "string" },
+          "ask": { "title": "Ask", "type": "string" },
+          "delays": { "title": "Delays", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "decisions_pending": {
+      "title": "Decisions pending",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "waits_on", "since", "links"],
+        "properties": {
+          "decision": { "title": "Decision", "type": "string" },
+          "waits_on": { "title": "Waits on", "type": "string" },
+          "since": { "title": "Since", "type": "string", "format": "date" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "cycle": {
+      "title": "Cycle",
+      "type": "object",
+      "required": ["committed", "added", "completed", "carried_over", "carryover", "scope_changes"],
+      "properties": {
+        "committed": { "title": "Committed", "type": "integer", "minimum": 0 },
+        "added": { "title": "Added", "type": "integer", "minimum": 0 },
+        "completed": { "title": "Completed", "type": "integer", "minimum": 0 },
+        "carried_over": { "title": "Carried over", "type": "integer", "minimum": 0 },
+        "carryover": {
+          "title": "Carryover",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "cause", "links"],
+            "properties": {
+              "item": { "title": "Item", "type": "string" },
+              "cause": {
+                "title": "Cause",
+                "enum": ["hidden scope", "blocker", "interruption", "too large for one cycle"]
+              },
+              "note": { "title": "Note", "type": "string" },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "items": { "type": "string", "format": "uri" },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "scope_changes": {
+          "title": "Scope changes",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "change", "links"],
+            "properties": {
+              "item": { "title": "Item", "type": "string" },
+              "change": { "title": "Change", "enum": ["added", "removed", "re-estimated"] },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "items": { "type": "string", "format": "uri" },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "description": "Only when the scope is a cycle."
+    },
+    "causal_chains": {
+      "title": "Causal chains",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "impact", "links"],
+        "properties": {
+          "event": { "title": "Event", "type": "string" },
+          "impact": { "title": "Impact", "type": "string" },
+          "decision": {
+            "title": "Decision",
+            "type": "string",
+            "description": "Left out while pending; the chain then stops at the impact."
+          },
+          "pending_decision": { "title": "Pending decision", "type": "string" },
+          "follow_up": { "title": "Follow-up", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          },
+          "inferred_links": {
+            "title": "Inferred links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Sources unreachable or incomplete, where you looked, and any limit that cut results off."
+    }
+  }
+}

@@ -82,8 +82,8 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "identity first, then work \u00b7 high",
-      "tag": "public channels only"
+      "sublabel": "work mode \u00b7 high",
+      "tag": "identity first \u00b7 public channels only"
     },
     {
       "id": "arch",
