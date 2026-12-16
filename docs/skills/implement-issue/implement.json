@@ -58,7 +58,7 @@
     "impl",
     "rev",
     "pr",
-    "rb",
+    "watch",
     "out"
   ],
   "nodes": [
@@ -68,7 +68,7 @@
       "col": 0,
       "type": "external",
       "label": "/implement-issue",
-      "sublabel": "ticket, max rounds",
+      "sublabel": "ticket, AI label, max rounds",
       "tag": "default 3 · effort high"
     },
     {
@@ -78,7 +78,7 @@
       "type": "backend",
       "label": "Detect state",
       "sublabel": "state-detection.md",
-      "tag": "no PR · pending · done"
+      "tag": "no PR · pending · running · done"
     },
     {
       "id": "wt",
@@ -113,16 +113,17 @@
       "col": 4,
       "type": "backend",
       "label": "Open PRs or push",
-      "sublabel": "pr-body.schema.json",
-      "tag": "never draft · bottom first"
+      "sublabel": "branch-and-pr-conventions.md",
+      "tag": "never draft · read back"
     },
     {
-      "id": "rb",
+      "id": "watch",
       "lane": "skill",
       "col": 5,
       "type": "backend",
-      "label": "Read back writes",
-      "sublabel": "branch-and-pr-conventions.md"
+      "label": "Label + watch",
+      "sublabel": "checks-and-ai-review.md",
+      "tag": "checks · AI review"
     },
     {
       "id": "out",
@@ -189,6 +190,14 @@
       "label": "Read the ticket",
       "sublabel": "state-detection.md",
       "tag": "repo + change type"
+    },
+    {
+      "id": "ask",
+      "lane": "gates",
+      "col": 5,
+      "type": "security",
+      "label": "Owner's call",
+      "sublabel": "concise questions"
     }
   ],
   "edges": [
@@ -224,12 +233,15 @@
     },
     {
       "from": "pr",
-      "to": "rb"
+      "to": "watch",
+      "variant": "emphasis",
+      "label": "label"
     },
     {
-      "from": "rb",
+      "from": "watch",
       "to": "out",
-      "variant": "emphasis"
+      "variant": "emphasis",
+      "label": "both clean"
     },
     {
       "from": "state",
@@ -239,13 +251,22 @@
       "label": "nothing left"
     },
     {
+      "from": "state",
+      "to": "watch",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "only running",
+      "fromSide": "top",
+      "toSide": "top"
+    },
+    {
       "from": "wt",
       "to": "loopfile",
       "variant": "dashed",
       "role": "async"
     },
     {
-      "from": "rb",
+      "from": "watch",
       "to": "mem",
       "variant": "dashed",
       "role": "async"
@@ -281,6 +302,19 @@
     {
       "from": "read",
       "to": "state"
+    },
+    {
+      "from": "watch",
+      "to": "wt",
+      "variant": "dashed",
+      "role": "return",
+      "label": "failing check or comment"
+    },
+    {
+      "from": "watch",
+      "to": "ask",
+      "variant": "security",
+      "role": "error"
     }
   ]
 }
