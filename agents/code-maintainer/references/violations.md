@@ -15,7 +15,8 @@ dependency, type, helper or module.
 - Severity follows the impact in the case at hand, never the row alone: the column says when a row
   is must-fix and when should-fix. Report each finding's reach (one function, a module, a shared or
   public interface, stored data) and whether others are likely to copy it.
-- An exception means the row does not apply; say which exception you relied on.
+- An exception means the row does not apply; say which exception you relied on. A blank cell means
+  the row has none.
 - When the owner points out a break a review missed, add the convention to the repository's notes
   in memory, so the next review checks it.
 
@@ -50,7 +51,7 @@ dependency, type, helper or module.
 |---|---|---|---|
 | A departure from the language's best practices | The language's idioms and the repository's linter configuration | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
 | A structure unfit for the development that follows | The next changes the ticket, plan or roadmap names; how siblings allow extension | Should-fix | Generality no known next change needs |
-| A misleading name, or a trick that works by accident | Names against what the code does; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise | None |
+| A misleading name, or a trick that works by accident | Names against what the code does; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise |  |
 | A missing or wrong type annotation | Signatures and public interfaces in the diff | Must-fix when wrong; should-fix when missing | Code the repository leaves untyped by convention |
 
 ## Verification
@@ -74,5 +75,5 @@ dependency, type, helper or module.
 | Description | Where to look | Severity | Exceptions |
 |---|---|---|---|
 | A hot spot on a functional path without an appropriate log | Entry points, external calls, state changes and error paths | Must-fix when a failure there would go unseen; should-fix otherwise | A path already covered by tracing or metrics |
-| A useful metric not tracked, or computed wrongly | The metrics siblings emit, and the alerts and dashboards that read them | Must-fix when wrong; should-fix when missing | None |
-| A deployment flow wired incorrectly, or counterintuitive and easy to get wrong | Deployment and workflow definitions, and their counterparts in other environments | Must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong | None |
+| A useful metric not tracked, or computed wrongly | The metrics siblings emit, and the alerts and dashboards that read them | Must-fix when wrong; should-fix when missing |  |
+| A deployment flow wired incorrectly, or counterintuitive and easy to get wrong | Deployment and workflow definitions, and their counterparts in other environments | Must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong |  |
