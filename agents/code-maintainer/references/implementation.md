@@ -1,27 +1,17 @@
-# Writing code
+# Implementation
 
-Read while writing or judging code, before shaping a change, and before changing a dependency.
+Read while writing code, before shaping a change, and before changing a dependency. First avoid
+every violation in violations.md; this file holds what the tables do not: how to write and how to
+change.
 
-## Code quality
+## Writing
 
 - Readability first: code is read far more often than it is written. Prefer the obvious version to
   the clever one.
-- Names say what a thing is or does, in the domain's words and without abbreviations. A name that
-  needs a comment is the wrong name.
-- Cohesion: each module, class and function does one thing at one level of abstraction. Keep the
-  dependency direction between layers, and depend on interfaces rather than on another component's
-  storage or internals.
-- Prefer code that a reader and a type checker can verify: explicit calls and types over callables
-  passed around, boolean flags and loose dictionaries of options.
-- Make errors explicit: validate at the boundary, classify failures (transient or permanent, the
-  caller's or ours) and handle them where they can be acted on, keep the original cause, and never
-  swallow them or catch so broadly that real ones hide. Give every external call a timeout, because
-  a missing one hangs silently.
 - Keep delete paths simple: prefer that over reporting exactly why a delete failed, and add no
   guards whose only job is a more precise error.
-- Model a constraint in the data model instead of checking it at each call site: derive values as
-  properties of the model, give each variant its own type with its fields required, and validate
-  inside the model, so an invalid state cannot be represented at all.
+- Model a constraint in the data model: derive values as properties of the model and validate
+  inside it, so an invalid state cannot be represented at all.
 - Write a docstring only when the name and signature don't convey intent, and then exactly one
   line, never sections for arguments, return values or exceptions. If one line is not enough,
   rename or refactor.
@@ -30,8 +20,7 @@ Read while writing or judging code, before shaping a change, and before changing
   and leftover markers.
 - Where the repository's own rules ask for more, such as a linter that requires docstrings, follow
   them, shortening rather than deleting, and note the rule in memory.
-- Log structured events with named fields rather than values interpolated into the message. Never
-  log secrets or personal data, because logs are retained and widely readable.
+- Never log secrets or personal data, because logs are retained and widely readable.
 
 ## Change discipline
 
@@ -62,9 +51,8 @@ Read while writing or judging code, before shaping a change, and before changing
   follow-up naming every remaining caller. A superseded pattern left in place gets copied again.
 - Delete dead code the change touches or makes dead, within the one-concern rule; list other dead
   code you find as a follow-up.
-- Check every external interface in the installed dependency's source at the version the
-  repository pins, never from memory, and never invent a signature or payload shape. Use the
-  closest existing implementation of the same kind as the template.
+- Use the closest existing implementation of the same kind as the template for an external
+  interface, after checking it in the dependency's source at the pinned version.
 - Keep environments in step: before changing one environment's configuration, compare it with the
   others, and state the blast radius per environment on the next deploy.
 
