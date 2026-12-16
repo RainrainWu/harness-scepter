@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "link, mode, focus · atlas heatmap",
+      "sublabel": "stack link · mode, focus, heatmap",
       "tag": "effort medium"
     },
     {
@@ -78,9 +78,9 @@
       "lane": "skill",
       "col": 1,
       "type": "backend",
-      "label": "Collect context",
-      "sublabel": "diff, ticket, threads, CI",
-      "tag": "temporary worktree"
+      "label": "Order the stack",
+      "sublabel": "each own diff, ticket, CI · scope",
+      "tag": "modes.md · top branch worktree"
     },
     {
       "id": "review",
@@ -89,7 +89,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode · effort from heatmap",
-      "tag": "modes.md focus · marks recurring"
+      "tag": "readiness per pull request"
     },
     {
       "id": "scout",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "comment.schema.json · emoji per label",
-      "tag": "comments.md · tool for recurring"
+      "tag": "comments.md · send-back body"
     },
     {
       "id": "draft",
@@ -124,7 +124,7 @@
       "col": 5,
       "type": "external",
       "label": "Review draft",
-      "sublabel": "review.schema.json",
+      "sublabel": "review.schema.json · quality record",
       "tag": "dependency: verdict comment for the owner"
     },
     {
@@ -158,8 +158,8 @@
       "col": 5,
       "type": "backend",
       "label": "Pending review",
-      "sublabel": "peer mode, from comment.schema.json",
-      "tag": "owner submits"
+      "sublabel": "peer mode, one per pull request",
+      "tag": "caller submits on the owner's yes"
     },
     {
       "id": "haspending",
