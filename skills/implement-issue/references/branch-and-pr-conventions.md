@@ -13,7 +13,7 @@ request or replying to a comment, and again before reading back the writes.
 ## Branches and commits
 
 - Branch names include the ticket identifier, followed by a few words on the change.
-- Create a new branch from the latest default branch.
+- Create a new branch from the latest default branch, or, in a stack, from the branch below it.
 - Commit messages are one line with no body: the change type, then what changed and why,
   referencing the ticket.
 - The change type comes from the ticket's Type of Changes: feature → `feat`, fix → `fix`, docs →
@@ -22,7 +22,8 @@ request or replying to a comment, and again before reading back the writes.
 
 ## Pull requests
 
-- Open every pull request as a draft; the owner marks it ready for review.
+- Open a pull request only after the loop passes for its whole stack, and never as a draft.
+  Open a stack's pull requests from the bottom up, each on the branch below it as its base.
 - The title is the change type, a colon, then the ticket title, such as `feat: Add retries to the
   export upload`.
 - The description follows assets/pr-body.schema.json, including the ticket link; that link is the
