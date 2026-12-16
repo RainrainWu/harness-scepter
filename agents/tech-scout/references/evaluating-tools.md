@@ -1,5 +1,7 @@
 # Evaluating tools
 
+Type: Criteria
+
 Read before weighing a source or judging an item.
 
 ## Weighing sources

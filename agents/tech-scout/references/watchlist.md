@@ -1,5 +1,7 @@
 # Watchlist
 
+Type: Criteria
+
 Read for news and trends: setting or changing a status, following alternatives, and proposing them.
 
 ## Core tool statuses

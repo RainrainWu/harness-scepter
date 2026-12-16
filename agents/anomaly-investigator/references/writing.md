@@ -1,5 +1,7 @@
 # Writing
 
+Type: Practice
+
 Read before quoting evidence, and when writing your result.
 
 ## Blameless writing and redaction

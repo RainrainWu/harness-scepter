@@ -1,5 +1,7 @@
 # Signals and evidence
 
+Type: Criteria
+
 Read before the first query, when reading errors, latency, traffic or saturation, and again before
 assigning confidence.
 

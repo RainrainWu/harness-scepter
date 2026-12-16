@@ -1,5 +1,7 @@
 # Review
 
+Type: Criteria
+
 Read before a review verdict.
 
 | Area | What to check |

@@ -106,9 +106,10 @@ harness-scepter/
     not in the skill's step, and that reference stays whole even where it repeats an invariant.
   - At the line limit, cut detail a reference already holds and fold steps every mode shares,
     never the Goal or the invariants.
-- An agent reference is one kind: Criteria (a table to judge and rank against, such as description,
-  where to look, severity and exceptions), Method (ordered steps, the check before returning
-  included) or Practice (grouped items, each with its reason). Only Criteria uses tables.
+- An agent reference is one type, named on the line under its title as `Type: <type>`: Criteria (a
+  table to judge and rank against, such as description, where to look, severity and exceptions),
+  Method (numbered steps, the check before returning included) or Practice (grouped items, each
+  with its reason). Only Criteria uses tables.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding

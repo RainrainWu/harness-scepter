@@ -1,5 +1,7 @@
 # Upgrades
 
+Type: Method
+
 Read before analyzing or sizing a version change.
 
 1. Read the notes for every version between the current one and the target, not only the latest:

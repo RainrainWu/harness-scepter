@@ -1,5 +1,7 @@
 # Workflow
 
+Type: Method
+
 Read at the start of every task, and before returning.
 
 ## Steps

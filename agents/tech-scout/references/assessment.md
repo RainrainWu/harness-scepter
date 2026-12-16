@@ -1,5 +1,7 @@
 # Assessment
 
+Type: Method
+
 Read before assessing a replacement or an item, or running a comparison or trial.
 
 ## Assessing a replacement or an item

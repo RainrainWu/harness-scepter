@@ -4,6 +4,7 @@ BODY_LIMIT = 65
 SOUL_LIMIT = 100
 SOUL_SECTIONS = ("Scope", "Peer", "Initiative", "Delivery", "Iteration")
 SKILL_SECTIONS = ("Goal", "Invariants", "Contract", "Process", "Heuristics", "References")
+REFERENCE_TYPES = ("Criteria", "Method", "Practice")
 AGENT_SECTIONS = ("Responsibilities", "Invariants", "Heuristics", "Memories", "Communication", "References")
 GOAL_LIMIT = 3
 HEURISTIC_LIMIT = 5

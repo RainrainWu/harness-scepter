@@ -94,7 +94,7 @@ def valid_snapshot() -> RepositorySnapshot:
                         {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
                         {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", REPORT_SPEC)})
     agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
-                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")},
+                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n\nType: Practice\n")},
                         {"run.schema.json": TextFile("agents/worker/assets/run.schema.json",
                                                      REPORT_SPEC.replace("alpha report", "worker run"))})
     bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
@@ -258,6 +258,19 @@ class AgentRules(unittest.TestCase):
                        .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source."))
         self.assertIn('an invariant reads "Never …, because …"', found(bad))
         self.assertIn('a heuristic reads "Prefer …, unless …"', found(bad))
+
+    def test_reference_type(self):
+        snapshot = valid_snapshot()
+        def found(text):
+            notes = TextFile("agents/worker/references/notes.md", text)
+            agent = replace(snapshot.agents[0], references={"notes.md": notes})
+            return messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertTrue(any(m.startswith("the line under the title names the type") for m in found("# notes\n\nRead first.\n")))
+        self.assertIn("a Criteria reference judges with a table", found("# notes\n\nType: Criteria\n\n- an item\n"))
+        self.assertIn("only a Criteria reference uses tables; this one is Practice",
+                      found("# notes\n\nType: Practice\n\n| a | b |\n"))
+        self.assertIn("a Method reference lists ordered steps", found("# notes\n\nType: Method\n\n- a step\n"))
+        self.assertEqual(found("# notes\n\nType: Method\n\n1. A step.\n"), [])
 
     def test_one_schema_per_mode(self):
         snapshot = valid_snapshot()

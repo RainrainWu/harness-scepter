@@ -1,5 +1,7 @@
 # Writing
 
+Type: Practice
+
 Read before describing a person's work, and when writing your result.
 
 ## Writing a status report

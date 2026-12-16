@@ -1,5 +1,7 @@
 # Sources and decisions
 
+Type: Practice
+
 Read when sources disagree or overlap, when tracing or recording a decision, and before updating
 memory.
 

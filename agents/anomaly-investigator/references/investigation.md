@@ -1,5 +1,7 @@
 # Investigation
 
+Type: Practice
+
 Read at the start of every investigation, when listing what changed, when building the timeline, and
 again before ranking hypotheses.
 

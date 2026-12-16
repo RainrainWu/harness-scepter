@@ -1,5 +1,7 @@
 # Verification
 
+Type: Method
+
 Read before running the project's checks and tests, and before judging their results.
 
 ## Steps
