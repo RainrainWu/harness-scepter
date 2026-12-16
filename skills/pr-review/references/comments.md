@@ -72,24 +72,20 @@ Peer mode only. The owner reads the pending review and submits it; this skill ne
 
 ## Readiness
 
-Peer mode, per pull request, after labeling: whether the owner needs to read it at all.
-- Send back: three or more concerns. Draft the review body: one line asking the author to address
-  the concerns and request review again, then each concern in one line with its location, at most
-  five. It critiques the code, never the author.
-- Approve: no concern, suggestion or question (nits at most), and every check passed on the current
-  head.
-- Owner's read: everything else; the pending review waits for the owner as before.
-- After its base: in a stack, above a pull request that is sent back (references/modes.md).
+Peer mode, per pull request: the readiness code-maintainer returns, kept as it is; the skill never
+sets or overrides it. Close read means the owner reads it, and the pending review waits for them.
+- Send back: draft the review body: one line asking the author to address the concerns and request
+  review again, then each concern in one line with its location, at most five. It critiques the
+  code, never the author.
+- After its base: no suggested action until the base is fixed (references/modes.md).
 
 The caller puts send back and approve to the owner as one question per stack: apply the suggested
 action (submit the pending review requesting changes with the drafted body, or approving), leave it
 pending, or neither.
 
 Each pull request also gets a quality record for the caller's memory: its author, link, date,
-readiness, the number of concerns and their categories, and whether its checks passed. A concern's
-category is its finding's category from code-maintainer, one of the seven tables of its violations
-reference; a concern the skill raises itself, such as a change outside the scope, takes the category
-whose row it matches (a missing claimed change is Function).
+readiness, its must-fix count and their categories as code-maintainer returns them, and whether its
+checks passed.
 
 ## Suggested verdict
 

@@ -18,6 +18,20 @@ dependency, type, helper or module.
 - When the owner points out a missed break, record the convention in the repository's notes in
   memory.
 
+## Readiness
+
+Return a readiness for every change the task gives: one, or each pull request of a stack with its
+own diff and scope.
+- Attribute each finding and question to the change whose diff introduced the line; one that spans
+  several goes on the lowest change it involves.
+- Send back: three or more must-fix findings in its own diff.
+- Approve: no must-fix, should-fix or question, and every check passed: yours, and the continuous
+  integration results the task gives for its head.
+- Close read: everything else.
+- After its base: above a change that is sent back; its findings still count, but its readiness
+  waits for the base, because fixing the base will move it.
+- With it, return its must-fix count and their categories.
+
 ## Consistency
 
 | Description | Where to look | Severity | Exceptions |

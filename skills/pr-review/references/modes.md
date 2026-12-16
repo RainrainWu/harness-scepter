@@ -73,13 +73,14 @@ not split across separate reviews.
 - Give the review task every pull request's own diff and scope, and the whole stack's diff against
   the default branch as context only, so changes that only make sense together, or a later pull
   request that undoes an earlier one, are visible.
-- Attribute each finding to the pull request whose diff introduced the line; a finding that spans
-  several goes on the lowest one it involves, and the others mention it in the draft.
+- Give it each pull request's checks, and ask it to attribute each finding and to return each
+  pull request's readiness; a finding that spans several goes on the lowest one it involves, and
+  the others mention it in the draft.
 - Anchor every comment to a line in its own pull request's diff and put it in that pull request's
   own pending review; never anchor one to the whole-stack diff, which no pull request shows.
-- Set readiness per pull request (references/comments.md). A pull request above one that is sent back is
-  "after its base": it gets its own comments, but no suggested action until the base is fixed,
-  because the base's changes will move it.
+- Keep each pull request's readiness as code-maintainer returns it (references/comments.md). One
+  above a sent-back pull request is "after its base": it gets its own comments, but no suggested
+  action until the base is fixed.
 - The suggested verdict, the pending review and the quality record are per pull request; the
   draft lists them in stack order.
 

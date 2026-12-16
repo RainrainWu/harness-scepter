@@ -47,14 +47,14 @@ User gates: stop and return to the caller when
    and checks (references/modes.md).
 2. Send code-maintainer one task in review mode at the effort the atlas heatmap sets for the
    riskiest area touched (xhigh without one; high in dependency mode), with a temporary worktree of
-   the top branch (removed at the end), each diff and scope as the plan, the mode's focus
+   the top branch (removed at the end), each diff, scope and checks, the mode's focus
    (references/modes.md), the areas' and the caller's. One instance per agent per run; ask it to
    mark findings its memory records as recurring and to update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
-4. Merge and label the findings, set each pull request's readiness (references/comments.md) and
-   write the comments; add each to its own pull request's peer pending review and read it back, or
-   draft the dependency verdict comment.
+4. Merge and label the findings, keep each pull request's readiness from code-maintainer
+   (references/comments.md) and write the comments; add each to its own pull request's peer pending
+   review and read it back, or draft the dependency verdict comment.
 5. Write the draft.
 
 ## Heuristics

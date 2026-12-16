@@ -89,7 +89,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode · effort from heatmap",
-      "tag": "modes.md focus · marks recurring"
+      "tag": "readiness per pull request"
     },
     {
       "id": "scout",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "comment.schema.json · emoji per label",
-      "tag": "readiness per pull request"
+      "tag": "comments.md · send-back body"
     },
     {
       "id": "draft",

@@ -1195,8 +1195,8 @@ opened. The complete license is preserved in
         <text x="310" y="268" class="t-backend" font-size="7" text-anchor="middle">modes.md · top branch worktree</text>
         </g>
 
-        <g id="node-merge" data-node-id="merge" data-node-label="Label and write" tabindex="0" role="button" aria-label="Focus Label and write, comment.schema.json · emoji per label, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="comment.schema.json · emoji per label" data-node-tag="readiness per pull request" data-node-context="Skill">
-          <title>Label and write · comment.schema.json · emoji per label · Skill · readiness per pull request</title>
+        <g id="node-merge" data-node-id="merge" data-node-label="Label and write" tabindex="0" role="button" aria-label="Focus Label and write, comment.schema.json · emoji per label, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="comment.schema.json · emoji per label" data-node-tag="comments.md · send-back body" data-node-context="Skill">
+          <title>Label and write · comment.schema.json · emoji per label · Skill · comments.md · send-back body</title>
           <rect x="658" y="212" width="188" height="68" rx="8" class="c-mask"/>
           <rect x="658" y="212" width="188" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(664 218) scale(0.6875)">
@@ -1204,7 +1204,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="752" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Label and write</text>
           <text x="752" y="250" class="t-muted" font-size="8" text-anchor="middle">comment.schema.json · emoji per label</text>
-        <text x="752" y="268" class="t-backend" font-size="7" text-anchor="middle">readiness per pull request</text>
+        <text x="752" y="268" class="t-backend" font-size="7" text-anchor="middle">comments.md · send-back body</text>
         </g>
 
         <g id="node-pending" data-node-id="pending" data-node-label="Pending review" tabindex="0" role="button" aria-label="Focus Pending review, peer mode, one per pull request, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="peer mode, one per pull request" data-node-tag="caller submits on the owner's yes" data-node-context="Skill">
@@ -1219,8 +1219,8 @@ opened. The complete license is preserved in
         <text x="964" y="268" class="t-backend" font-size="7" text-anchor="middle">caller submits on the owner's yes</text>
         </g>
 
-        <g id="node-review" data-node-id="review" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, review mode · effort from heatmap, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="review mode · effort from heatmap" data-node-tag="modes.md focus · marks recurring" data-node-context="Sub-agents">
-          <title>code-maintainer · review mode · effort from heatmap · Sub-agents · modes.md focus · marks recurring</title>
+        <g id="node-review" data-node-id="review" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, review mode · effort from heatmap, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="review mode · effort from heatmap" data-node-tag="readiness per pull request" data-node-context="Sub-agents">
+          <title>code-maintainer · review mode · effort from heatmap · Sub-agents · readiness per pull request</title>
           <rect x="346" y="338" width="168" height="68" rx="8" class="c-mask"/>
           <rect x="346" y="338" width="168" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(352 344) scale(0.6875)">
@@ -1231,7 +1231,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="430" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">code-maintainer</text>
           <text x="430" y="376" class="t-muted" font-size="8" text-anchor="middle">review mode · effort from heatmap</text>
-        <text x="430" y="394" class="t-messagebus" font-size="7" text-anchor="middle">modes.md focus · marks recurring</text>
+        <text x="430" y="394" class="t-messagebus" font-size="7" text-anchor="middle">readiness per pull request</text>
         </g>
 
         <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, upgrade mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="upgrade mode · high" data-node-tag="dependency mode" data-node-context="Sub-agents">
