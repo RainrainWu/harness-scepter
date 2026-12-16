@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 782 660" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" style="--flow-cycle: 5.393s; width: 782px; height: 660px; min-width: 0px;" width="782" height="660" xmlns="http://www.w3.org/2000/svg" data-theme="dark"><style>
+<svg viewBox="0 0 782 660" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" style="--flow-cycle: 5.386s; width: 782px; height: 660px; min-width: 0px;" width="782" height="660" xmlns="http://www.w3.org/2000/svg" data-theme="dark"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -443,98 +443,98 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-ripple { 
   0% { r: 2px; opacity: var(--flow-peak, 0.6); }
-  13.908%, 100% { r: 20px; opacity: 0; }
+  13.926%, 100% { r: 20px; opacity: 0; }
 }
 @keyframes archify-relay-comet-0 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.225% { opacity: var(--flow-peak, 0.9); }
-  27.813% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  30.78%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  2.228% { opacity: var(--flow-peak, 0.9); }
+  27.85% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  30.821%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-0 { 
-  0%, 8.344% { opacity: 0; }
-  27.813% { opacity: var(--flow-peak, 0.3); }
-  44.502%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 8.355% { opacity: 0; }
+  27.85% { opacity: var(--flow-peak, 0.3); }
+  44.561%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-1 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.225% { opacity: var(--flow-peak, 0.9); }
-  27.815% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  30.782%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  2.228% { opacity: var(--flow-peak, 0.9); }
+  27.852% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  30.823%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-1 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  27.815% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  44.504%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  27.852% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  44.563%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-2 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.92% { opacity: var(--flow-peak, 0.9); }
-  9.602% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  12.569%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.923% { opacity: var(--flow-peak, 0.9); }
+  9.615% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.586%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-2 { 
-  0%, 2.881% { opacity: 0; }
-  9.602% { opacity: var(--flow-peak, 0.3); }
-  26.291%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 2.884% { opacity: 0; }
+  9.615% { opacity: var(--flow-peak, 0.3); }
+  26.326%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-3 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.225% { opacity: var(--flow-peak, 0.9); }
-  15.827% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.794%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  2.228% { opacity: var(--flow-peak, 0.9); }
+  15.716% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.686%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-3 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  15.827% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  32.516%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  15.716% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  32.427%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-4 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2% { opacity: var(--flow-peak, 0.9); }
-  9.999% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  12.966%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  2.003% { opacity: var(--flow-peak, 0.9); }
+  10.013% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.983%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-4 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.999% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  26.688%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  10.013% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  26.724%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-node-0 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   0% { filter: var(--ambient-node-base-filter, none); }
-  2.225%, 7.788% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  22.252% { filter: var(--ambient-node-base-filter, none); }
+  2.228%, 7.799% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  22.282% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-1 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  27.813% { filter: var(--ambient-node-base-filter, none); }
-  30.038%, 35.601% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  50.065% { filter: var(--ambient-node-base-filter, none); }
+  27.85% { filter: var(--ambient-node-base-filter, none); }
+  30.078%, 35.649% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  50.132% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-2 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  27.815% { filter: var(--ambient-node-base-filter, none); }
-  30.04%, 35.603% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  50.067% { filter: var(--ambient-node-base-filter, none); }
+  27.852% { filter: var(--ambient-node-base-filter, none); }
+  30.08%, 35.651% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  50.134% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-3 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  39.271% { filter: var(--ambient-node-base-filter, none); }
-  41.497%, 47.06% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  61.523% { filter: var(--ambient-node-base-filter, none); }
+  39.323% { filter: var(--ambient-node-base-filter, none); }
+  41.552%, 47.122% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  61.605% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-4 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  45.497% { filter: var(--ambient-node-base-filter, none); }
-  47.722%, 53.285% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  67.749% { filter: var(--ambient-node-base-filter, none); }
+  45.424% { filter: var(--ambient-node-base-filter, none); }
+  47.652%, 53.223% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  67.706% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-5 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  57.35% { filter: var(--ambient-node-base-filter, none); }
-  59.575%, 65.138% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  79.602% { filter: var(--ambient-node-base-filter, none); }
+  57.294% { filter: var(--ambient-node-base-filter, none); }
+  59.522%, 65.092% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  79.575% { filter: var(--ambient-node-base-filter, none); }
 }
 svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
 :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
@@ -991,7 +991,7 @@ opened. The complete license is preserved in
         <path data-edge-from="invoke" data-edge-to="missing" data-edge-key="0" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="168,120;185,120;185,498;154,498" d="M 168 120 L 177 120 Q 185 120 185 128 L 185 490 Q 185 498 177 498 L 154 498" class="a-security" data-animate="edge" style="--step: 4;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="invoke" data-edge-to="scout" data-edge-label="tools + alternatives" data-edge-key="1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="48,120;32,120;32,36;348,36;348,338" d="M 48 120 L 40 120 Q 32 120 32 112 L 32 44 Q 32 36 40 36 L 340 36 Q 348 36 348 44 L 348 338" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="scout" data-edge-to="confirm" data-edge-label="proposals" data-edge-key="2" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="348,406;348,498;404,498" d="M 348 406 L 348 490 Q 348 498 356 498 L 404 498" class="a-security" data-animate="edge" style="--step: 6;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="scout" data-edge-to="write" data-edge-label="momentum" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="372,338;372,246;522,246" d="M 372 338 L 372 254 Q 372 246 380 246 L 522 246" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="scout" data-edge-to="write" data-edge-label="momentum" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="440,372;588,372;588,280" d="M 440 372 L 580 372 Q 588 372 588 364 L 588 280" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <path data-edge-from="write" data-edge-to="report" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="654,246;708,246;708,146" d="M 654 246 L 700 246 Q 708 246 708 238 L 708 146" class="a-emphasis" data-animate="edge" style="--step: 2;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
@@ -1032,19 +1032,19 @@ opened. The complete license is preserved in
         <text x="588" y="270.9" class="t-backend" font-size="7" text-anchor="middle">status changes per tool</text>
         </g>
 
-        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, momentum of alternatives · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="momentum of alternatives · high" data-node-tag="proposes where none confirmed" data-node-context="Sub-agents">
-          <title>tech-scout · momentum of alternatives · high · Sub-agents · proposes where none confirmed</title>
-          <rect x="268" y="338" width="160" height="68" rx="8" class="c-mask"/>
-          <rect x="268" y="338" width="160" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(274 344) scale(0.6875)">
+        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, watch mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="watch mode · high" data-node-tag="momentum · proposals where none confirmed" data-node-context="Sub-agents">
+          <title>tech-scout · watch mode · high · Sub-agents · momentum · proposals where none confirmed</title>
+          <rect x="256" y="338" width="184" height="68" rx="8" class="c-mask"/>
+          <rect x="256" y="338" width="184" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(262 344) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="348" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tech-scout</text>
-          <text x="348" y="376" class="t-muted" font-size="8" text-anchor="middle">momentum of alternatives · high</text>
-        <text x="348" y="394" class="t-messagebus" font-size="7" text-anchor="middle">proposes where none confirmed</text>
+          <text x="348" y="376" class="t-muted" font-size="8" text-anchor="middle">watch mode · high</text>
+        <text x="348" y="394" class="t-messagebus" font-size="7" text-anchor="middle">momentum · proposals where none confirmed</text>
         </g>
 
         <g id="node-missing" data-node-id="missing" data-node-label="Inputs missing" tabindex="0" role="button" aria-label="Focus Inputs missing, list what is missing, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="list what is missing" data-node-context="User gates">
@@ -1083,8 +1083,8 @@ opened. The complete license is preserved in
           <text x="376" y="488" class="t-edge-security" font-size="8" text-anchor="middle">proposals</text>
         </g>
         <g data-edge-from="scout" data-edge-to="write" data-edge-label="momentum" data-edge-key="3">
-          <rect x="422.8" y="226" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="447" y="236" class="t-muted" font-size="8" text-anchor="middle">momentum</text>
+          <rect x="489.8" y="352" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="514" y="362" class="t-muted" font-size="8" text-anchor="middle">momentum</text>
         </g>
 
 

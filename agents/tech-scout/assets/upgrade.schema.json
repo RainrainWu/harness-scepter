@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tech-scout upgrade result",
+  "description": "What an upgrade-mode task returns.",
+  "type": "object",
+  "required": [
+    "item", "current_version", "target_version", "versions_read", "changelog",
+    "breaking_changes", "deprecations", "advisories", "minimums", "changed_interfaces",
+    "unseen_by_tests", "path", "confidence", "evidence", "open_questions"
+  ],
+  "properties": {
+    "item": { "title": "Item", "type": "string" },
+    "current_version": { "title": "Current version", "type": "string" },
+    "target_version": { "title": "Target version", "type": "string" },
+    "versions_read": {
+      "title": "Versions read",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "changelog": {
+      "title": "Changelog",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The notable changes between the two versions."
+    },
+    "breaking_changes": {
+      "title": "Breaking changes",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deprecations": {
+      "title": "Deprecations",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each with its removal date."
+    },
+    "advisories": {
+      "title": "Security advisories",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Fixed or introduced."
+    },
+    "end_of_support": {
+      "title": "End of support",
+      "type": "string",
+      "description": "Including any long-term-support line."
+    },
+    "minimums": {
+      "title": "Minimums",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Plugins, extensions, transitive dependencies, runtime, platform and tooling."
+    },
+    "changed_interfaces": {
+      "title": "Changed interfaces",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "draft": {
+      "title": "Draft change",
+      "type": "object",
+      "required": ["branch", "files_touched", "resolved_version_confirmed", "broke"],
+      "properties": {
+        "branch": { "title": "Branch", "type": "string" },
+        "files_touched": {
+          "title": "Files touched",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "resolved_version_confirmed": { "title": "Resolved version confirmed", "type": "boolean" },
+        "broke": {
+          "title": "What broke",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "error", "cause", "estimate"],
+            "properties": {
+              "file": { "title": "File", "type": "string" },
+              "error": { "title": "Error", "type": "string" },
+              "cause": { "title": "Cause", "type": "string" },
+              "estimate": { "title": "Estimate to fix", "type": "string" }
+            }
+          }
+        },
+        "estimate": { "title": "Estimate", "enum": ["small", "medium", "large"] },
+        "estimate_basis": { "title": "Estimate basis", "type": "string" }
+      },
+      "description": "Only when the task asks for a draft."
+    },
+    "unseen_by_tests": {
+      "title": "Unseen by tests",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Changed defaults, connection and retry behavior, performance, untested paths."
+    },
+    "path": {
+      "title": "Path",
+      "type": "object",
+      "required": ["steps", "rollback", "watch_after_release"],
+      "properties": {
+        "steps": {
+          "title": "Steps",
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "One step, or each intermediate version."
+        },
+        "rollback": { "title": "Rollback", "type": "string" },
+        "watch_after_release": {
+          "title": "Watch after release",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "confidence": { "title": "Confidence", "enum": ["high", "medium", "low"] },
+    "evidence": {
+      "title": "Evidence",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["link", "read_on"],
+        "properties": {
+          "link": { "title": "Link", "type": "string", "format": "uri" },
+          "read_on": { "title": "Read on", "type": "string", "format": "date" }
+        }
+      },
+      "minItems": 1
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

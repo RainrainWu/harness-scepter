@@ -50,9 +50,9 @@ User gates: stop and return to the caller when
    the diff, the description and ticket as the stated plan, the focus from references/modes.md,
    those areas' review focus and the caller's. One instance per agent per run; ask it to mark
    findings its memory records as recurring and, outside dependency mode, to update memory.
-3. Dependency mode: send tech-scout one task at high effort with the dependency, both versions and
-   the language and runtime, for analysis only: its usual entry plus changelog, breaking changes,
-   advisories and changed interfaces. Continue code-maintainer to find their uses and update memory.
+3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
+   both versions and the language and runtime, analysis only, no draft. Continue code-maintainer
+   to find the uses of the changed interfaces and update memory.
 4. Merge the findings, label each with references/comments.md and write the comments; in
    dependency mode, draft the verdict comment.
 5. Peer mode: add the comments to a pending review and read it back (references/comments.md).

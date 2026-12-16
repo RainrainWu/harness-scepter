@@ -27,9 +27,7 @@ tiers in evaluating-tools.md.
 ## The shortlist
 
 - Return three to five candidates, ranked; never pad the list to reach the number.
-- For each: title, authors, venue or preprint server, year, link; the plan or system it bears on and
-  why, in one or two lines; the key claim and how strong its evidence is; whether code or data is
-  released; length and prerequisite knowledge; and a presentation angle, meaning what the audience
+- For each, fill every field of the papers schema; the presentation angle is what the audience
   would take away for their own work.
 - End with a recommendation of one, and why.
 - When the reader chooses one, record the choice in the papers.md memory file. A later task may

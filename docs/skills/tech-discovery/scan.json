@@ -88,8 +88,8 @@
       "col": 3,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "entry per item \u00b7 high",
-      "tag": "batches of 10"
+      "sublabel": "watch mode \u00b7 high",
+      "tag": "entry per item \u00b7 batches of 10"
     },
     {
       "id": "write",

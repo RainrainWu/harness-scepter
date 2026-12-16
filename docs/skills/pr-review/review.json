@@ -97,7 +97,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "version analysis only · high",
+      "sublabel": "upgrade mode · high",
       "tag": "dependency mode"
     },
     {

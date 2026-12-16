@@ -41,24 +41,25 @@ User gates: stop and return to the caller when
 
 ## Process
 Papers:
-1. Send tech-scout one task at high effort with the plans, the architecture, the stack context, the
-   focus and the window, for a ranked shortlist of three to five papers, each tied to a named plan
-   or system, with a recommended pick.
+1. Send tech-scout one task in papers mode at high effort with the plans, the architecture, the
+   stack context, the focus and the window, for a ranked shortlist of three to five papers, each
+   tied to a named plan or system, with a recommended pick.
 2. Write the digest.
 
 Scan:
 1. Find notable papers, articles and new tools on the topic in the window, reading each source with
    references/source-types.md.
 2. Apply the scope, then filter and rank with references/relevance-criteria.md.
-3. Send tech-scout tasks at high effort, in batches of 10 in rank order, with the stack context:
-   its usual entry for each item, with the type (paper, article or tool), the link, the relevance
-   to the stack and why it matters.
+3. Send tech-scout tasks in watch mode at high effort, in batches of 10 in rank order, with the
+   stack context: its usual entry for each item, with the type (paper, article or tool), the link,
+   the relevance to the stack and why it matters.
 4. Write the digest.
 
 Evaluate:
 1. Apply the scope.
-2. Send tech-scout one task at xhigh effort with the stack context and the item, for a deep
-   evaluation with the scan entry; for a chosen paper, reading notes, and record the choice.
+2. Send tech-scout one task at xhigh effort with the stack context and the item: in assess mode for
+   a deep evaluation with the scan entry, or in papers mode for a chosen paper's reading notes,
+   recording the choice.
 3. Write the digest.
 
 ## Heuristics

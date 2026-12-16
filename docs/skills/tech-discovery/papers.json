@@ -68,8 +68,8 @@
       "col": 1,
       "type": "messagebus",
       "label": "tech-scout",
-      "sublabel": "ranked shortlist of 3\u20135 \u00b7 high",
-      "tag": "each tied to a plan or system"
+      "sublabel": "papers mode \u00b7 high",
+      "tag": "ranked 3\u20135, each tied to a plan"
     },
     {
       "id": "write",
