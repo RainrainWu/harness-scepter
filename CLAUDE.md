@@ -154,8 +154,9 @@ harness-scepter/
   agent memory; then every bot rebuilds its SOUL from that clone and refreshes its own memory. A
   refresh rewrites memory into the current format and deletes what is no longer needed, keeping no
   old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git hooks.
-- CI runs the tests and scripts/check.py on every pull request and on main, as a required check. Its work-content
-  scan reads the HARNESS_DENY_LIST_TERMS repository secret, never a file in this repo.
+- CI runs the tests and scripts/check.py on every pull request and on main, as a required check. It
+  sets no deny list, so it skips the work-content scan; that scan runs before a pull request is
+  opened, with the deny list kept outside this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
 - peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,
