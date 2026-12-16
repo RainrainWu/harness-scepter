@@ -46,9 +46,9 @@ harness-scepter/
 ## Layer responsibilities
 - Bots own trigger conditions, event filtering, judgment, routing,
   bot-to-bot collaboration, and when to escalate to me. Work context
-  (tech stack, project state) lives in bot memory. Each bot pulls its own
-  SOUL.md and _shared/collaboration.md from this repo; this repo ships no
-  sync scripts or git hooks.
+  (tech stack, project state) lives in bot memory. Each bot rebuilds its SOUL.md and
+  _shared/collaboration.md from the local clone Umbrella syncs; this repo ships no sync scripts or
+  git hooks.
 - Skills are task contracts: inputs, steps, output format. Every skill sets
   `disable-model-invocation: true` and runs only when a bot sends a message
   starting with `/<skill-name>`.
@@ -145,7 +145,10 @@ harness-scepter/
 ## Settled decisions
 - Sub-agents keeps area knowledge in its own memory: one topic file per area,
   with MEMORY.md as the index.
-- Bots pull their own SOUL.md; no sync scripts or git hooks in this repo.
+- One sync, one commit: Umbrella fast-forwards the local clone, runs scripts/install.py and refreshes
+  agent memory; then every bot rebuilds its SOUL from that clone and refreshes its own memory. A
+  refresh rewrites memory into the current format and deletes what is no longer needed, keeping no
+  old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git hooks.
 - CI runs the tests and scripts/check.py on every pull request and on main, as a required check. Its work-content
   scan reads the HARNESS_DENY_LIST_TERMS repository secret, never a file in this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
