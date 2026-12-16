@@ -62,23 +62,19 @@ class ChangeSet(Value):
     error: str | None = None
 
 
-class DenyListNotConfigured(Value):
-    """No deny list is set, so the work-content scan is skipped."""
-
-
 class DenyListUnusable(Value):
-    """A deny list is set or required, but cannot be used, and why."""
+    """A deny list is set but cannot be used, and why."""
 
     reason: str
 
 
 class DenyListTerms(Value):
-    """Work-content terms read from outside the repository."""
+    """Work-content terms read from outside the repository; none when no deny list is set."""
 
     terms: tuple[str, ...]
 
 
-DenyList = DenyListNotConfigured | DenyListUnusable | DenyListTerms
+DenyList = DenyListUnusable | DenyListTerms
 
 
 class RepositorySnapshot(Value):
@@ -91,7 +87,7 @@ class RepositorySnapshot(Value):
     top_level_entries: tuple[str, ...] = ()
     tracked_text_files: tuple[TextFile, ...] = ()
     changes: ChangeSet | None = None
-    deny_list: DenyList = DenyListNotConfigured()
+    deny_list: DenyList = DenyListTerms(terms=())
     documents: Mapping[str, Document] = Field(default_factory=dict)
     specs: Mapping[str, Spec] = Field(default_factory=dict)
 

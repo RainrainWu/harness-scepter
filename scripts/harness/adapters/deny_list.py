@@ -1,9 +1,12 @@
-"""Reads the work-content deny list named by an environment variable, kept outside the repository."""
+"""Reads the work-content deny list named by an environment variable, kept outside the repository.
+
+When the variable is not set, there is no deny list, which counts as one with no terms.
+"""
 
 from collections.abc import Mapping
 from pathlib import Path
 
-from harness.entities.model import DenyList, DenyListNotConfigured, DenyListTerms, DenyListUnusable
+from harness.entities.model import DenyList, DenyListTerms, DenyListUnusable
 
 VARIABLE = "HARNESS_DENY_LIST"
 
@@ -18,7 +21,7 @@ class EnvironmentDenyList:
     def load(self) -> DenyList:
         configured = self._environment.get(VARIABLE)
         if not configured:
-            return DenyListNotConfigured()
+            return DenyListTerms(terms=())
         path = Path(configured).expanduser()
         if not path.is_file():
             return DenyListUnusable(reason=f"{VARIABLE} points to {path}, which is not a file")
