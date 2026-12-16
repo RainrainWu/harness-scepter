@@ -16,3 +16,22 @@ especially, because these pass review unnoticed:
 - Data migrations: reversible or safely forward-only, ordered with the code that needs them, tested
   on realistic data, and safe to run twice.
 - Ownership: new code paths have an owner and reach the right reviewers.
+
+## Consistency with the repository
+
+These need reasoning rather than a linter, and pass review because each change works on its own.
+Look for every one before ranking. For each, cite the precedent it departs from, a file and line
+where the repository already does it another way; without one it is a preference, so drop it.
+- Duplicate capability: a new dependency, library, helper or abstraction that does what an existing
+  one already does.
+- A second way of doing what the repository does one way: modeling data, validating input, handling
+  errors, configuration, logging, calling another service.
+- A closed set of values (states, kinds, modes) written as bare literals where the repository names
+  such sets in one place.
+- Misplaced responsibility: code in a module or layer that does not own its concern, or a dependency
+  against the direction the layers point.
+- Bypassing an owning interface: reaching past the module, client or service that owns a concern.
+
+Rank each by its impact, never by its kind: the same break can be must-fix or should-fix. Report its
+reach (one function, a module, a shared or public interface, stored data) and whether others are
+likely to copy it.

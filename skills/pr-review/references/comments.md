@@ -15,6 +15,17 @@ before writing the comments and the pending review.
 
 A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
 
+Label a finding by its impact, never by its kind: the same kind of finding can take any level.
+
+| Finding | concern | suggestion | nit |
+|---|---|---|---|
+| A library that duplicates an existing one | The two serialize the same public payload differently. | Shared code adopts it, and others will copy it. | A one-off script uses it. |
+| Bare literals for a closed set of values | A typo in a stored or public value would pass silently. | A new module compares them where its siblings use the named set. | A local value in a test. |
+| A function in a module that does not own it | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
+
+A departure from the repository's settled way that others will copy is at least a suggestion,
+because a pattern left in place gets copied again. Link its precedent in the comment.
+
 ## Format
 
 Write every comment to its label's shape in assets/comment.schema.json, whose rendering puts the
