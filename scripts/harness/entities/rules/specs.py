@@ -1,10 +1,10 @@
 """Rules for output specs, the JSON Schemas under a skill's or an agent's assets/."""
 
 import re
-from typing import Iterator
+from collections.abc import Iterator
 
-from harness.entities.findings import Finding, error
 from harness.entities.files import FolderFiles
+from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot
 from harness.entities.policy import SPEC_DIALECT
 from harness.entities.rules.text import line_of
@@ -19,7 +19,9 @@ def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, 
     """
     for name in sorted(assets):
         if not SPEC_NAME.fullmatch(name):
-            yield error(f"{folder}/assets/{name}", 1, f"an output format is a JSON Schema named <{named_by}>.schema.json")
+            yield error(
+                f"{folder}/assets/{name}", 1, f"an output format is a JSON Schema named <{named_by}>.schema.json"
+            )
     for name, file in sorted(assets.items()):
         if file is None or not SPEC_NAME.fullmatch(name):
             continue
@@ -42,11 +44,17 @@ def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, 
             yield error(file.path, 1, "a spec's top level must have type object")
         if "x-render" in spec and _has_nested_title(spec.get("properties", {})):
             nested = file.text.find('"title"', file.text.find('"properties"'))
-            yield error(file.path, file.text.count("\n", 0, max(nested, 0)) + 1,
-                        "a spec with x-render renders by its template; drop the unused property titles")
+            yield error(
+                file.path,
+                file.text.count("\n", 0, max(nested, 0)) + 1,
+                "a spec with x-render renders by its template; drop the unused property titles",
+            )
         for name in sorted(set(_untitled(spec))):
-            yield error(file.path, line_of(file.text, f'"{name}":'),
-                        f"property {name} renders by its title, so it needs one (or the spec needs x-render)")
+            yield error(
+                file.path,
+                line_of(file.text, f'"{name}":'),
+                f"property {name} renders by its title, so it needs one (or the spec needs x-render)",
+            )
 
 
 def _untitled(schema: object) -> Iterator[str]:

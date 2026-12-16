@@ -1,14 +1,19 @@
 """Unit tests for the rules and the service, on in-memory snapshots: no files, no git."""
 
-
 import pytest
 
 from harness.adapters.json_schema import JsonSchemaReader
 from harness.adapters.markdown import MarkdownReader
 from harness.entities.files import TextFile
 from harness.entities.findings import Severity
-from harness.entities.model import (ChangeSet, DenyList, DenyListNotConfigured, DenyListTerms, DiagramFolder,
-                                    RepositorySnapshot)
+from harness.entities.model import (
+    ChangeSet,
+    DenyList,
+    DenyListNotConfigured,
+    DenyListTerms,
+    DiagramFolder,
+    RepositorySnapshot,
+)
 from harness.entities.policy import HOME_PLACEHOLDER
 from harness.entities.rules.agents import check_agents
 from harness.entities.rules.bots import check_souls
@@ -20,8 +25,21 @@ from harness.entities.rules.skills import check_skills
 from harness.entities.rules.work_home import check_work_home_paths
 from harness.entrypoints.check import render
 from harness.use_cases.check import CheckService, check
-from tests.samples import (AGENT_MD, CLAUDE_MD, REPORT_SPEC, SKILL_MD, SOUL_MD, StaticRepository, changed, messages,
-                           places, with_agent, with_agent_md, with_skill, with_skill_md)
+from tests.samples import (
+    AGENT_MD,
+    CLAUDE_MD,
+    REPORT_SPEC,
+    SKILL_MD,
+    SOUL_MD,
+    StaticRepository,
+    changed,
+    messages,
+    places,
+    with_agent,
+    with_agent_md,
+    with_skill,
+    with_skill_md,
+)
 
 CONTRACT_ORDER = "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order"
 SPEC_PATH = "skills/alpha/assets/report.schema.json"
@@ -45,7 +63,8 @@ def test_a_valid_repository_has_no_findings_besides_the_skipped_scan(snapshot):
     result = check(snapshot)
     assert result.errors == ()
     assert messages(result.warnings) == [
-        "work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository"]
+        "work-content scan skipped: set HARNESS_DENY_LIST to a deny-list file outside this repository"
+    ]
 
 
 class TestSkills:
@@ -59,7 +78,8 @@ class TestSkills:
 
     def test_delegation_without_effort(self, snapshot):
         assert "a step that delegates to a sub-agent must name its effort" in skill_findings(
-            snapshot, SKILL_MD.replace(" at high effort", ""))
+            snapshot, SKILL_MD.replace(" at high effort", "")
+        )
 
     def test_reference_with_a_guide_suffix(self, snapshot):
         found = messages(check_skills(with_skill(snapshot, references={"topic-guide.md": TextFile(path="x", text="")})))
@@ -82,22 +102,28 @@ class TestSkills:
 
     def test_six_sections(self, snapshot):
         assert skill_findings(snapshot, SKILL_MD) == []
-        bad = (SKILL_MD.replace("because the caller decides", "the caller decides")
-                       .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source.")
-                       .replace("Inputs: the link.", "- Prefer short output, unless asked.\n"))
+        bad = (
+            SKILL_MD.replace("because the caller decides", "the caller decides")
+            .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source.")
+            .replace("Inputs: the link.", "- Prefer short output, unless asked.\n")
+        )
         found = skill_findings(snapshot, bad)
         assert 'an invariant reads "Never …, because …"' in found
         assert 'a heuristic reads "Prefer …, unless …"' in found
         assert 'a "prefer … unless" rule belongs under Heuristics' in found
-        bare = (SKILL_MD.replace("- Never post anything, because the caller decides.\n", "")
-                        .replace("- Prefer the newest source, unless it is unverified.", "Nothing here.")
-                        .replace("Output: the report.\n", "Scope: the repository.\n"))
+        bare = (
+            SKILL_MD.replace("- Never post anything, because the caller decides.\n", "")
+            .replace("- Prefer the newest source, unless it is unverified.", "Nothing here.")
+            .replace("Output: the report.\n", "Scope: the repository.\n")
+        )
         found = skill_findings(snapshot, bare)
         assert 'Invariants needs at least one "Never …, because …" rule' in found
         assert 'with no heuristics, write "None of its own:" and name the reference that holds the judgment' in found
         assert CONTRACT_ORDER in found
-        none = SKILL_MD.replace("- Prefer the newest source, unless it is unverified.",
-                                "None of its own: references/topic.md holds the judgment.")
+        none = SKILL_MD.replace(
+            "- Prefer the newest source, unless it is unverified.",
+            "None of its own: references/topic.md holds the judgment.",
+        )
         assert skill_findings(snapshot, none) == []
         assert "sections must be" in " ".join(skill_findings(snapshot, SKILL_MD.replace("## Invariants", "## Rules")))
 
@@ -110,22 +136,30 @@ class TestSkills:
         assert skill_findings(snapshot, underlined) == []
 
     def test_a_wrapped_rule_is_read_whole(self, snapshot):
-        wrapped = SKILL_MD.replace("- Never post anything, because the caller decides.",
-                                   "- Never post anything,\n  because the caller decides.")
+        wrapped = SKILL_MD.replace(
+            "- Never post anything, because the caller decides.",
+            "- Never post anything,\n  because the caller decides.",
+        )
         assert skill_findings(snapshot, wrapped) == []
 
-    @pytest.mark.parametrize("contract", [
-        "Output: the report.\n\nInputs: the link.\n\nUser gates: stop when the link is missing.",
-        "Inputs: the link.\n\nOutput\nthe report.\n\nUser gates: stop when the link is missing.",
-    ], ids=["out of order", "bare label"])
+    @pytest.mark.parametrize(
+        "contract",
+        [
+            "Output: the report.\n\nInputs: the link.\n\nUser gates: stop when the link is missing.",
+            "Inputs: the link.\n\nOutput\nthe report.\n\nUser gates: stop when the link is missing.",
+        ],
+        ids=["out of order", "bare label"],
+    )
     def test_contract_paragraphs(self, snapshot, contract):
-        text = SKILL_MD.replace("Inputs: the link.\n\nOutput: the report.\n\nUser gates: stop when the link is missing.",
-                                contract)
+        text = SKILL_MD.replace(
+            "Inputs: the link.\n\nOutput: the report.\n\nUser gates: stop when the link is missing.", contract
+        )
         assert CONTRACT_ORDER in skill_findings(snapshot, text)
 
     def test_link_to_its_own_diagram(self, snapshot):
         assert "skills never link to their diagrams" in skill_findings(
-            snapshot, SKILL_MD + "See docs/skills/alpha/main.svg\n")
+            snapshot, SKILL_MD + "See docs/skills/alpha/main.svg\n"
+        )
 
 
 class TestSpecs:
@@ -136,22 +170,30 @@ class TestSpecs:
         assert "a spec's top level must have type object" in found
 
     def test_not_a_valid_json_schema(self, snapshot):
-        found = spec_findings(snapshot, REPORT_SPEC.replace('"properties": {}',
-                                                            '"properties": {"name": {"title": "Name", "type": "strng"}}'))
+        found = spec_findings(
+            snapshot,
+            REPORT_SPEC.replace('"properties": {}', '"properties": {"name": {"title": "Name", "type": "strng"}}'),
+        )
         assert any(message.startswith("not a valid JSON Schema at $.properties.name.type") for message in found)
 
     def test_a_template_and_unused_titles(self, snapshot):
-        text = (f'{{{SCHEMA}, "title": "alpha report", "type": "object", "properties": {{"title": {{"type": "string"}}, '
-                '"summary": {"title": "Summary", "type": "string"}}, "x-render": "{{summary}}"}')
+        text = (
+            f'{{{SCHEMA}, "title": "alpha report", "type": "object", "properties": {{"title": {{"type": "string"}}, '
+            '"summary": {"title": "Summary", "type": "string"}}, "x-render": "{{summary}}"}'
+        )
         assert "a spec with x-render renders by its template; drop the unused property titles" in spec_findings(
-            snapshot, text)
+            snapshot, text
+        )
         assert spec_findings(snapshot, text.replace('"title": "Summary", ', "")) == []
 
     def test_no_template_needs_property_titles(self, snapshot):
-        text = (f'{{{SCHEMA}, "title": "alpha report", "type": "object", "properties": {{"items": {{"title": "Items", '
-                '"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}}}}}}')
+        text = (
+            f'{{{SCHEMA}, "title": "alpha report", "type": "object", "properties": {{"items": {{"title": "Items", '
+            '"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}}}}}}'
+        )
         assert "property name renders by its title, so it needs one (or the spec needs x-render)" in spec_findings(
-            snapshot, text)
+            snapshot, text
+        )
         assert spec_findings(snapshot, text.replace('"name": {', '"name": {"title": "Name", ')) == []
 
 
@@ -167,30 +209,39 @@ class TestAgents:
 
     def test_linking_a_missing_asset(self, snapshot):
         assert "links assets/run.schema.json, which does not exist" in messages(
-            check_agents(with_agent(snapshot, assets={})))
+            check_agents(with_agent(snapshot, assets={}))
+        )
 
     def test_wrong_effort_and_memory(self, snapshot):
-        found = agent_findings(snapshot, AGENT_MD.replace("effort: high", "effort: max")
-                                                  .replace("memory: user", "memory: project"))
+        found = agent_findings(
+            snapshot, AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")
+        )
         assert "frontmatter must set effort: high" in found
         assert "sub-agent memory, when used, is memory: user" in found
 
     def test_naming_a_bot_or_skill(self, snapshot):
-        notes = TextFile(path="agents/worker/references/practice__notes.md",
-                         text="Hand it to Umbrella, then run alpha.\n")
+        notes = TextFile(
+            path="agents/worker/references/practice__notes.md", text="Hand it to Umbrella, then run alpha.\n"
+        )
         found = messages(check_agents(with_agent(snapshot, references={"practice__notes.md": notes})))
         assert len([message for message in found if message.startswith("names ")]) == 2
 
     def test_naming_a_bot_in_lowercase_or_in_an_asset(self, snapshot):
         notes = TextFile(path="agents/worker/references/practice__notes.md", text="# notes\n\nAsk umbrella.\n")
-        spec = TextFile(path="agents/worker/assets/run.schema.json",
-                        text=REPORT_SPEC.replace('"alpha report"', '"Send it to Umbrella and run alpha"'))
-        found = messages(check_agents(with_agent(snapshot, references={"practice__notes.md": notes},
-                                                 assets={"run.schema.json": spec})))
+        spec = TextFile(
+            path="agents/worker/assets/run.schema.json",
+            text=REPORT_SPEC.replace('"alpha report"', '"Send it to Umbrella and run alpha"'),
+        )
+        found = messages(
+            check_agents(
+                with_agent(snapshot, references={"practice__notes.md": notes}, assets={"run.schema.json": spec})
+            )
+        )
         assert [message for message in found if message.startswith("names ")] == [
             "names umbrella; sub-agent files never name a bot, skill or other agent",
             "names Umbrella; sub-agent files never name a bot, skill or other agent",
-            "names alpha; sub-agent files never name a bot, skill or other agent"]
+            "names alpha; sub-agent files never name a bot, skill or other agent",
+        ]
 
     def test_a_reference_that_is_not_markdown(self, snapshot):
         references = dict(snapshot.agents[0].references)
@@ -201,34 +252,57 @@ class TestAgents:
         assert "a reference must be UTF-8 text" in found
 
     def test_six_sections_and_rule_forms(self, snapshot):
-        assert "sections must be" in " ".join(agent_findings(snapshot, AGENT_MD.replace("## Invariants", "## Boundaries")))
-        bad = (AGENT_MD.replace("because the caller decides", "the caller decides")
-                       .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source."))
+        assert "sections must be" in " ".join(
+            agent_findings(snapshot, AGENT_MD.replace("## Invariants", "## Boundaries"))
+        )
+        bad = AGENT_MD.replace("because the caller decides", "the caller decides").replace(
+            "- Prefer the newest source, unless it is unverified.", "- Use the newest source."
+        )
         assert 'an invariant reads "Never …, because …"' in agent_findings(snapshot, bad)
         assert 'a heuristic reads "Prefer …, unless …"' in agent_findings(snapshot, bad)
 
-    @pytest.mark.parametrize("name, text, expected", [
-        ("notes.md", "# notes\n", "name a reference <type>__<topic>.md, where type is criteria, method, practice"),
-        ("criteria__notes.md", "# notes\n\n- an item\n", "a Criteria reference judges with a table"),
-        ("criteria__notes.md", "# notes\n\n```\n| a | b |\n|---|---|\n```\n", "a Criteria reference judges with a table"),
-        ("practice__notes.md", "# notes\n\n| a | b |\n|---|---|\n",
-         "only a Criteria reference uses tables; this one is Practice"),
-        ("method__notes.md", "# notes\n\n- a step\n", "a Method reference lists ordered steps"),
-        ("method__notes.md", "# notes\n\n1. A step.\n", None),
-    ], ids=["no type", "criteria without a table", "table in a code block", "practice with a table",
-            "method without steps", "method with steps"])
+    @pytest.mark.parametrize(
+        "name, text, expected",
+        [
+            ("notes.md", "# notes\n", "name a reference <type>__<topic>.md, where type is criteria, method, practice"),
+            ("criteria__notes.md", "# notes\n\n- an item\n", "a Criteria reference judges with a table"),
+            (
+                "criteria__notes.md",
+                "# notes\n\n```\n| a | b |\n|---|---|\n```\n",
+                "a Criteria reference judges with a table",
+            ),
+            (
+                "practice__notes.md",
+                "# notes\n\n| a | b |\n|---|---|\n",
+                "only a Criteria reference uses tables; this one is Practice",
+            ),
+            ("method__notes.md", "# notes\n\n- a step\n", "a Method reference lists ordered steps"),
+            ("method__notes.md", "# notes\n\n1. A step.\n", None),
+        ],
+        ids=[
+            "no type",
+            "criteria without a table",
+            "table in a code block",
+            "practice with a table",
+            "method without steps",
+            "method with steps",
+        ],
+    )
     def test_reference_type(self, snapshot, name, text, expected):
         notes = TextFile(path=f"agents/worker/references/{name}", text=text)
-        modified = with_agent(with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)),
-                             references={name: notes})
+        modified = with_agent(
+            with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)), references={name: notes}
+        )
         found = messages(check_agents(modified))
         assert (expected in found) if expected else found == []
 
     def test_one_schema_per_mode(self, snapshot):
         assert "mode check needs assets/check.schema.json" in agent_findings(
-            snapshot, AGENT_MD.replace("- Run: do the task and report.", "- Run: do the task.\n- Check: judge it."))
+            snapshot, AGENT_MD.replace("- Run: do the task and report.", "- Run: do the task.\n- Check: judge it.")
+        )
         assert 'no mode run: list it in Responsibilities as "- Run: …"' in agent_findings(
-            snapshot, AGENT_MD.replace("- Run: do the task and report.", "Runs the task."))
+            snapshot, AGENT_MD.replace("- Run: do the task and report.", "Runs the task.")
+        )
 
 
 class TestBotsAndRoster:
@@ -245,20 +319,26 @@ class TestBotsAndRoster:
 
     def test_no_roster_section(self, snapshot):
         assert messages(check_roster(changed(snapshot, claude_md=TextFile(path="CLAUDE.md", text="## Rules\n")))) == [
-            "CLAUDE.md has no Roster section"]
+            "CLAUDE.md has no Roster section"
+        ]
 
 
 class TestDiagrams:
     def test_source_without_an_export(self, snapshot):
         diagrams = {"alpha": snapshot.diagrams["alpha"].replace(exports=())}
         assert "no exported .svg next to this diagram source" in messages(
-            check_diagrams(snapshot.replace(diagrams=diagrams)))
+            check_diagrams(snapshot.replace(diagrams=diagrams))
+        )
 
-    @pytest.mark.parametrize("tag, expected", [
-        ("gone.md", ["names gone.md, which is not in skills/alpha"]),
-        ("criteria__topic.md", ["names criteria__topic.md, which is not in skills/alpha"]),
-        ("references/topic.md", []),
-    ], ids=["missing file", "whole name with underscores", "path to a real file"])
+    @pytest.mark.parametrize(
+        "tag, expected",
+        [
+            ("gone.md", ["names gone.md, which is not in skills/alpha"]),
+            ("criteria__topic.md", ["names criteria__topic.md, which is not in skills/alpha"]),
+            ("references/topic.md", []),
+        ],
+        ids=["missing file", "whole name with underscores", "path to a real file"],
+    )
     def test_names_in_a_diagram(self, snapshot, tag, expected):
         source = TextFile(path="docs/skills/alpha/main.json", text=f'{{"tag": "{tag}"}}')
         diagrams = {"alpha": snapshot.diagrams["alpha"].replace(sources={"main": source})}
@@ -267,7 +347,8 @@ class TestDiagrams:
     def test_a_folder_without_a_skill(self, snapshot):
         diagrams = {**snapshot.diagrams, "gone": DiagramFolder(skill="gone")}
         assert messages(check_diagrams(snapshot.replace(diagrams=diagrams))) == [
-            "no skill named gone; rename or remove this diagram folder"]
+            "no skill named gone; rename or remove this diagram folder"
+        ]
 
     def test_skill_changed_without_its_diagram_warns(self, snapshot):
         changes = ChangeSet(base="main", changed_files=("skills/alpha/SKILL.md",))
@@ -278,14 +359,19 @@ class TestDiagrams:
 class TestWorkContent:
     def test_a_hit_fails_without_printing_the_term(self, snapshot):
         files = (TextFile(path="bots/umbrella/retro-log.md", text="talk to acme-internal\n"),)
-        findings = list(check_work_content(snapshot.replace(tracked_text_files=files,
-                                                   deny_list=DenyListTerms(terms=("acme-internal",)))))
+        findings = list(
+            check_work_content(
+                snapshot.replace(tracked_text_files=files, deny_list=DenyListTerms(terms=("acme-internal",)))
+            )
+        )
         assert len(findings) == 1
         assert "acme-internal" not in render(findings[0])
 
     def test_a_term_in_a_diagram_counts_but_embedded_data_does_not(self, snapshot):
-        diagram = TextFile(path="docs/skills/alpha/main.svg",
-                           text="<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n")
+        diagram = TextFile(
+            path="docs/skills/alpha/main.svg",
+            text="<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n",
+        )
         modified = snapshot.replace(tracked_text_files=(diagram,), deny_list=DenyListTerms(terms=("acme",)))
         assert places(check_work_content(modified)) == [("docs/skills/alpha/main.svg", 2)]
 
@@ -293,19 +379,25 @@ class TestWorkContent:
 class TestWorkHome:
     MEMORY_LINE = AGENT_MD.split("\n").index(f"All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.") + 1
 
-    @pytest.mark.parametrize("home", ["/Users/someone/.claude-work", "{{CLAUDE_WROK_HOME}}"],
-                             ids=["literal home folder", "mistyped placeholder"])
+    @pytest.mark.parametrize(
+        "home",
+        ["/Users/someone/.claude-work", "{{CLAUDE_WROK_HOME}}"],
+        ids=["literal home folder", "mistyped placeholder"],
+    )
     def test_agent_memory_path(self, snapshot, home):
         modified = with_agent_md(snapshot, AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory"))
         assert places(check_work_home_paths(modified)) == [("agents/worker/worker.md", self.MEMORY_LINE)]
 
-    @pytest.mark.parametrize("text", [f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n",
-                                      "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n"],
-                             ids=["placeholder", "home folder"])
+    @pytest.mark.parametrize(
+        "text",
+        [f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n", "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n"],
+        ids=["placeholder", "home folder"],
+    )
     def test_a_file_installed_unrendered(self, snapshot, text):
         shared = TextFile(path="bots/_shared/collaboration.md", text=text)
         assert places(check_work_home_paths(snapshot.replace(tracked_text_files=(shared,)))) == [
-            ("bots/_shared/collaboration.md", 1)]
+            ("bots/_shared/collaboration.md", 1)
+        ]
 
 
 class TestLayers:
@@ -320,11 +412,17 @@ class TestLayers:
     def test_an_import_from_an_outer_layer_is_flagged(self, snapshot):
         text = "import ast\nfrom harness.adapters.markdown import MarkdownReader\n"
         assert self.layer_findings(snapshot, "scripts/harness/entities/rules/agents.py", text) == [
-            ("scripts/harness/entities/rules/agents.py", 2)]
+            ("scripts/harness/entities/rules/agents.py", 2)
+        ]
 
     def test_a_third_party_package_outside_adapters_is_flagged(self, snapshot):
-        findings = check_layers(snapshot.replace(tracked_text_files=(
-            TextFile(path="scripts/harness/entities/rules/specs.py", text="import jsonschema\n"),)))
+        findings = check_layers(
+            snapshot.replace(
+                tracked_text_files=(
+                    TextFile(path="scripts/harness/entities/rules/specs.py", text="import jsonschema\n"),
+                )
+            )
+        )
         assert messages(findings) == ["imports jsonschema, a third-party package; only adapters/ may"]
 
     def test_every_layer_may_import_pydantic(self, snapshot):
@@ -336,7 +434,8 @@ class TestLayers:
 
     def test_a_relative_import_is_flagged(self, snapshot):
         assert self.layer_findings(snapshot, "scripts/harness/adapters/git.py", "from . import filesystem\n") == [
-            ("scripts/harness/adapters/git.py", 1)]
+            ("scripts/harness/adapters/git.py", 1)
+        ]
 
     def test_files_outside_the_layers_are_skipped(self, snapshot):
         assert self.layer_findings(snapshot, "scripts/tests/test_rules.py", "import pytest\n") == []
@@ -357,19 +456,32 @@ class StaticDenyList:
 
 class TestService:
     def test_runs_rules_on_the_snapshot_from_the_ports(self, snapshot):
-        service = CheckService(StaticRepository(snapshot), NoChanges(),
-                               StaticDenyList(DenyListTerms(terms=("absent",))), MarkdownReader(), JsonSchemaReader())
+        service = CheckService(
+            StaticRepository(snapshot),
+            NoChanges(),
+            StaticDenyList(DenyListTerms(terms=("absent",))),
+            MarkdownReader(),
+            JsonSchemaReader(),
+        )
         result = service.run("main")
         assert result.passed
         assert len(result.warnings) == 1
         assert (result.skills, result.agents, result.bots) == (1, 1, 1)
 
-    @pytest.mark.parametrize("deny_list, expected", [
-        (DenyListNotConfigured(), "the deny list is required: set HARNESS_DENY_LIST to a file outside this repository"),
-        (DenyListTerms(terms=()), "the deny list is required but holds no terms"),
-    ], ids=["not set", "empty"])
+    @pytest.mark.parametrize(
+        "deny_list, expected",
+        [
+            (
+                DenyListNotConfigured(),
+                "the deny list is required: set HARNESS_DENY_LIST to a file outside this repository",
+            ),
+            (DenyListTerms(terms=()), "the deny list is required but holds no terms"),
+        ],
+        ids=["not set", "empty"],
+    )
     def test_a_required_deny_list_that_cannot_scan_fails(self, snapshot, deny_list, expected):
-        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list), MarkdownReader(),
-                               JsonSchemaReader())
+        service = CheckService(
+            StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list), MarkdownReader(), JsonSchemaReader()
+        )
         assert messages(service.run(require_deny_list=True).errors) == [expected]
         assert service.run().passed

@@ -8,8 +8,8 @@ import pytest
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
-from harness.entrypoints import check, install
 from harness.entities.model import DenyListTerms, DenyListUnusable
+from harness.entrypoints import check, install
 
 
 def git(root: Path, *arguments: str) -> None:
@@ -58,7 +58,11 @@ class TestFilesystem:
         (base / "image.png").write_bytes(b"\x89PNG\xff\xfe")
         tracked = ["docs/main.svg", ".github/CODEOWNERS", "image.png", "README.md"]
         snapshot = FilesystemRepository(base, lambda: tracked).snapshot()
-        assert [file.path for file in snapshot.tracked_text_files] == ["docs/main.svg", ".github/CODEOWNERS", "README.md"]
+        assert [file.path for file in snapshot.tracked_text_files] == [
+            "docs/main.svg",
+            ".github/CODEOWNERS",
+            "README.md",
+        ]
 
     def test_lists_every_file_in_an_agent_folder(self, base):
         minimal_repository(base)

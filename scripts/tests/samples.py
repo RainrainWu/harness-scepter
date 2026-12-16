@@ -1,6 +1,6 @@
 """A valid repository in memory, and helpers to change one part of it, shared by the tests."""
 
-from typing import Iterable, List
+from collections.abc import Iterable
 
 from harness.adapters.json_schema import JsonSchemaReader
 from harness.adapters.markdown import MarkdownReader
@@ -43,8 +43,10 @@ User gates: stop when the link is missing.
 - assets/report.schema.json: read before writing.
 """
 
-REPORT_SPEC = ('{"$schema": "https://json-schema.org/draft/2020-12/schema", '
-               '"title": "alpha report", "type": "object", "properties": {}}')
+REPORT_SPEC = (
+    '{"$schema": "https://json-schema.org/draft/2020-12/schema", '
+    '"title": "alpha report", "type": "object", "properties": {}}'
+)
 
 AGENT_MD = f"""---
 name: worker
@@ -87,21 +89,44 @@ CLAUDE_MD = """## Roster
 
 def valid_snapshot() -> RepositorySnapshot:
     skill = SkillFolder(
-        name="alpha", skill_md=TextFile(path="skills/alpha/SKILL.md", text=SKILL_MD),
+        name="alpha",
+        skill_md=TextFile(path="skills/alpha/SKILL.md", text=SKILL_MD),
         references={"topic.md": TextFile(path="skills/alpha/references/topic.md", text="# topic\n")},
-        assets={"report.schema.json": TextFile(path="skills/alpha/assets/report.schema.json", text=REPORT_SPEC)})
+        assets={"report.schema.json": TextFile(path="skills/alpha/assets/report.schema.json", text=REPORT_SPEC)},
+    )
     agent = AgentFolder(
-        name="worker", definition=TextFile(path="agents/worker/worker.md", text=AGENT_MD),
-        references={"practice__notes.md": TextFile(path="agents/worker/references/practice__notes.md", text="# notes\n")},
-        assets={"run.schema.json": TextFile(path="agents/worker/assets/run.schema.json",
-                                            text=REPORT_SPEC.replace("alpha report", "worker run"))})
-    bot = BotFolder(name="umbrella", soul=TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD),
-                    file_names=("SOUL.md", "retro-log.md"))
-    diagram = DiagramFolder(skill="alpha", exports=("main",),
-                            sources={"main": TextFile(path="docs/skills/alpha/main.json", text='{"tag": "topic.md"}')})
+        name="worker",
+        definition=TextFile(path="agents/worker/worker.md", text=AGENT_MD),
+        references={
+            "practice__notes.md": TextFile(path="agents/worker/references/practice__notes.md", text="# notes\n")
+        },
+        assets={
+            "run.schema.json": TextFile(
+                path="agents/worker/assets/run.schema.json", text=REPORT_SPEC.replace("alpha report", "worker run")
+            )
+        },
+    )
+    bot = BotFolder(
+        name="umbrella",
+        soul=TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD),
+        file_names=("SOUL.md", "retro-log.md"),
+    )
+    diagram = DiagramFolder(
+        skill="alpha",
+        exports=("main",),
+        sources={"main": TextFile(path="docs/skills/alpha/main.json", text='{"tag": "topic.md"}')},
+    )
     readme = TextFile(path="README.md", text="skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
-    return changed(RepositorySnapshot(skills=(skill,), agents=(agent,), bots=(bot,), diagrams={"alpha": diagram},
-                                      readme=readme, claude_md=TextFile(path="CLAUDE.md", text=CLAUDE_MD)))
+    return changed(
+        RepositorySnapshot(
+            skills=(skill,),
+            agents=(agent,),
+            bots=(bot,),
+            diagrams={"alpha": diagram},
+            readme=readme,
+            claude_md=TextFile(path="CLAUDE.md", text=CLAUDE_MD),
+        )
+    )
 
 
 def changed(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
@@ -125,11 +150,11 @@ def with_agent_md(snapshot: RepositorySnapshot, text: str) -> RepositorySnapshot
     return with_agent(snapshot, definition=TextFile(path="agents/worker/worker.md", text=text))
 
 
-def messages(findings: Iterable[Finding]) -> List[str]:
+def messages(findings: Iterable[Finding]) -> list[str]:
     return [finding.message for finding in findings]
 
 
-def places(findings: Iterable[Finding]) -> List[tuple[str, int]]:
+def places(findings: Iterable[Finding]) -> list[tuple[str, int]]:
     return [(finding.path, finding.line) for finding in findings]
 
 

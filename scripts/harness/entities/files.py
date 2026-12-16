@@ -4,7 +4,7 @@ The adapters do the parsing; the rules never parse anything themselves. Every li
 file's, counted from 1.
 """
 
-from typing import Mapping, Optional, Tuple
+from collections.abc import Mapping
 
 from harness.entities.value import Value
 
@@ -16,7 +16,7 @@ class TextFile(Value):
     text: str
 
     @property
-    def lines(self) -> Tuple[str, ...]:
+    def lines(self) -> tuple[str, ...]:
         lines = self.text.split("\n")
         return tuple(lines[:-1] if lines and lines[-1] == "" else lines)
 
@@ -26,16 +26,16 @@ class TextFile(Value):
 
 
 # Every file in a folder by name; None for a file that is not UTF-8 text.
-FolderFiles = Mapping[str, Optional[TextFile]]
+FolderFiles = Mapping[str, TextFile | None]
 
 
-def text_files(files: FolderFiles) -> Tuple[TextFile, ...]:
+def text_files(files: FolderFiles) -> tuple[TextFile, ...]:
     """The files that are text, in name order."""
     return tuple(file for _, file in sorted(files.items()) if file is not None)
 
 
 class Block(Value):
-    """A list item or a top-level paragraph: its first line, and its first paragraph's text with wrapped lines joined."""
+    """A list item or a top-level paragraph: its first line, and its first paragraph's text, wrapped lines joined."""
 
     line: int
     text: str
@@ -46,9 +46,9 @@ class Section(Value):
 
     name: str
     line: int
-    lines: Tuple[str, ...]
-    items: Tuple[Block, ...] = ()
-    paragraphs: Tuple[Block, ...] = ()
+    lines: tuple[str, ...]
+    items: tuple[Block, ...] = ()
+    paragraphs: tuple[Block, ...] = ()
 
 
 class Document(Value):
@@ -59,17 +59,17 @@ class Document(Value):
     """
 
     file: TextFile
-    frontmatter: Optional[Mapping[str, object]]
+    frontmatter: Mapping[str, object] | None
     problem: str
     body_start: int
-    body: Tuple[str, ...]
-    sections: Tuple[Section, ...]
-    items: Tuple[Block, ...]
-    tables: Tuple[int, ...]
+    body: tuple[str, ...]
+    sections: tuple[Section, ...]
+    items: tuple[Block, ...]
+    tables: tuple[int, ...]
     has_ordered_list: bool
 
     @property
-    def section_names(self) -> Tuple[str, ...]:
+    def section_names(self) -> tuple[str, ...]:
         return tuple(section.name for section in self.sections)
 
     def section(self, name: str) -> Section:
@@ -88,5 +88,5 @@ class Spec(Value):
     """
 
     value: object = None
-    json_problem: Optional[Tuple[int, str]] = None
+    json_problem: tuple[int, str] | None = None
     schema_problem: str = ""

@@ -3,11 +3,19 @@
 import os
 import shutil
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Optional, Sequence
 
-from harness.entities.installation import (AGENTS, Entry, Folder, InstallPlan, Missing, RegularFile, Symlink,
-                                         WorkHomeState)
+from harness.entities.installation import (
+    AGENTS,
+    Entry,
+    Folder,
+    InstallPlan,
+    Missing,
+    RegularFile,
+    Symlink,
+    WorkHomeState,
+)
 
 # The agents folder holds this file when an install created it, listing the agents it put there.
 MARKER = ".managed-by-install"
@@ -18,7 +26,7 @@ LEGACY_MARKER = ".managed-by-install-sh"
 class FilesystemWorkHome:
     """Implements WorkHomeTarget on a folder on disk."""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path) -> None:
         self._root = root
 
     def inspect(self, paths: Sequence[str], targets: Sequence[str]) -> WorkHomeState:
@@ -27,8 +35,9 @@ class FilesystemWorkHome:
             root=str(self._root),
             entries={path: _entry(self._root / path) for path in paths},
             agents_managed=marker is not None,
-            managed_agents=() if marker is None else tuple(
-                line for line in marker.read_text(encoding="utf-8").splitlines() if line),
+            managed_agents=()
+            if marker is None
+            else tuple(line for line in marker.read_text(encoding="utf-8").splitlines() if line),
             missing_targets=tuple(target for target in targets if not Path(target).exists()),
         )
 
@@ -61,7 +70,7 @@ class FilesystemWorkHome:
         finally:
             shutil.rmtree(staging, ignore_errors=True)
 
-    def _marker(self) -> Optional[Path]:
+    def _marker(self) -> Path | None:
         """An earlier install's marker, when the agents folder is a real folder that holds one as a real file."""
         if not isinstance(_entry(self._root / AGENTS), Folder):
             return None

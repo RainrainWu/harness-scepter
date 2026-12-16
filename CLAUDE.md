@@ -134,8 +134,9 @@ harness-scepter/
   outside this repository, so it also scans for work content. Every rule a tool can decide is checked
   there; add a new check as a pure function in scripts/harness/entities/rules/ with a test in scripts/tests/,
   never as a separate script. The rules it cannot check still rest on this file.
-- Code under scripts/ passes `uv run pytest` and `uv run mypy` (strict; tests need no annotations),
-  from the repository root, as CI does. Every bug fix there comes with a test that fails without it.
+- Code under scripts/ passes `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` and
+  `uv run ty check` (every function annotated; tests need no annotations), from the repository root,
+  as CI does. Every bug fix there comes with a test that fails without it.
   Prefer a mainstream package to hand-written parsing; add it with `uv add`, so uv.lock pins it.
   Only adapters/ may import one, except Pydantic, which every layer's models use; the layer check
   enforces it.
