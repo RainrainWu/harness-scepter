@@ -23,7 +23,7 @@ risk is worse than an extra question; a weak concern is worse than none, as it c
 - Never write a secret's value anywhere, because the draft and comments are shared.
 
 ## Contract
-Inputs: the pull request link, any one of a stack (references/stacks.md); optionally the mode and a
+Inputs: the pull request link, any one of a stack (references/modes.md); optionally the mode and a
 focus; the atlas heatmap at ~/.claude-work/codebase-maps/<repository-name>/heatmap.json when it
 exists. Without a mode, infer it from the author: the signed-in account → self; an automated account
 (type Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
@@ -44,7 +44,7 @@ User gates: stop and return to the caller when
 
 ## Process
 1. Order the stack and set each pull request's scope from its own diff, description, ticket, threads
-   and checks (references/stacks.md).
+   and checks (references/modes.md).
 2. Send code-maintainer one task in review mode at the effort the atlas heatmap sets for the
    riskiest area touched (xhigh without one; high in dependency mode), with a temporary worktree of
    the top branch (removed at the end), each diff and scope as the plan, the mode's focus
@@ -65,8 +65,7 @@ User gates: stop and return to the caller when
 - Prefer proposing a lint rule, type or test for a recurring finding, unless no tool can catch it.
 
 ## References
-- references/modes.md: before the review task. Focus per mode, infrastructure, large pull requests.
-- references/stacks.md: first. Detecting a stack, each pull request's scope, attributing findings.
+- references/modes.md: first. Stacks and each pull request's scope; focus per mode, infrastructure.
 - references/comments.md: before labeling and before the pending review. Levels, tone, readiness.
 - assets/comment.schema.json, assets/verdict-comment.schema.json, assets/review.schema.json: before
   each comment, the verdict comment and the draft.

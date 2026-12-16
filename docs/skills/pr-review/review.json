@@ -80,7 +80,7 @@
       "type": "backend",
       "label": "Order the stack",
       "sublabel": "each own diff, ticket, CI · scope",
-      "tag": "stacks.md · top branch worktree"
+      "tag": "modes.md · top branch worktree"
     },
     {
       "id": "review",

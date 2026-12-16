@@ -79,7 +79,7 @@ Peer mode, per pull request, after labeling: whether the owner needs to read it 
 - Approve: no concern, suggestion or question (nits at most), and every check passed on the current
   head.
 - Owner's read: everything else; the pending review waits for the owner as before.
-- After its base: in a stack, above a pull request that is sent back (stacks.md).
+- After its base: in a stack, above a pull request that is sent back (references/modes.md).
 
 The caller puts send back and approve to the owner as one question per stack: apply the suggested
 action (submit the pending review requesting changes with the drafted body, or approving), leave it
