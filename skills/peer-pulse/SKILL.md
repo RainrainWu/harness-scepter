@@ -44,13 +44,9 @@ User gates: stop and return to the caller when
 
 ## Process
 1. Read the caller's note about the person, if one exists and has not expired, and start from it.
-2. Send secretary one task at high effort, limited to work artifacts and public channels, with the
-   person, the window as start and end dates, the focus, and the note's accounts and open
-   questions. Ask it to resolve the person's identity across tools first, confirming those
-   accounts, and to return only the candidates when no one or several match; otherwise the window's
-   work: projects and status, deliveries, pull requests authored and reviewed, blockers and
-   dependencies, the account matched in each tool and the repositories and systems touched, each
-   with links.
+2. Send secretary one task in work mode at high effort, limited to work artifacts and public
+   channels, with the person, the window as start and end dates, the focus, and the note's accounts
+   and open questions.
 3. With the caller's systems, send architect one task at medium effort in map mode with the
    systems from secretary's results and the caller's, asking for the mapping in
    references/relationship-mapping.md.

@@ -46,16 +46,16 @@ User gates: stop and return to the caller when
 
 ## Process
 Refresh:
-1. Send secretary one task at high effort with the scope, the time since the last refresh and
-   references/causal-chains.md: collect the window's changes and trace their causal and decision
-   chains, reporting every conflict with both links. With no current brief, ask instead for the
-   current state of every initiative in scope, and say "first brief".
+1. Send secretary one task in trace mode at high effort with the scope, the time since the last
+   refresh and references/causal-chains.md: collect the window's changes and trace their causal and
+   decision chains, reporting every conflict with both links. With no current brief, ask instead for
+   the current state of every initiative in scope, and say "first brief".
 2. Rank the initiatives with references/prioritization-framework.md.
 3. Write the brief, marking each initiative that moved: "(new)", or "(was <previous position>)".
 4. Save the key points.
 
 Event:
-1. Send secretary one task at medium effort with the scope, the single change and
+1. Send secretary one task in trace mode at medium effort with the scope, the single change and
    references/causal-chains.md, to trace it.
 2. Write the change note.
 

@@ -34,7 +34,7 @@ Record each decision with:
 A decision is pending until someone with the authority to make it has made and recorded it where
 people will find it; opinions in a conversation are not decisions. Report what it waits on and
 since when. When an outside event changes the plan, write the chain in full: event, impact,
-decision, follow-up, with a link at each step. A chain whose decision is still pending stops at the
+decision, follow-up, with a link at each step, marking the links you inferred. A chain whose decision is still pending stops at the
 impact, with the pending decision named.
 
 ## Keeping the workspace map

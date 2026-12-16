@@ -73,7 +73,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "changes and their chains \u00b7 high",
+      "sublabel": "trace mode \u00b7 high",
       "tag": "first run: current state"
     },
     {

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "secretary trace result",
+  "description": "What a trace-mode task returns.",
+  "type": "object",
+  "required": ["changes", "chains", "decisions", "decisions_pending", "conflicts", "data_gaps"],
+  "properties": {
+    "current_state": {
+      "title": "Current state",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["initiative", "status", "links"],
+        "properties": {
+          "initiative": { "title": "Initiative", "type": "string" },
+          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      },
+      "description": "Only when the task asks for the first brief."
+    },
+    "changes": {
+      "title": "Changes",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change", "date", "links"],
+        "properties": {
+          "change": { "title": "Change", "type": "string" },
+          "date": { "title": "Date", "type": "string", "format": "date" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "chains": {
+      "title": "Chains",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "impact", "links"],
+        "properties": {
+          "event": { "title": "Event", "type": "string" },
+          "impact": { "title": "Impact", "type": "string" },
+          "decision": {
+            "title": "Decision",
+            "type": "string",
+            "description": "Left out while pending; the chain then stops at the impact."
+          },
+          "pending_decision": { "title": "Pending decision", "type": "string" },
+          "follow_up": { "title": "Follow-up", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          },
+          "inferred_links": {
+            "title": "Inferred links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "title": "Decisions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "context", "options", "decision", "by_whom", "when", "rationale", "consequences",
+          "links"
+        ],
+        "properties": {
+          "context": { "title": "Context", "type": "string" },
+          "options": {
+            "title": "Options considered",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "decision": { "title": "Decision", "type": "string" },
+          "by_whom": {
+            "title": "By whom",
+            "type": "string",
+            "description": "A role, or a name as the task or the source gives it."
+          },
+          "when": { "title": "When", "type": "string", "format": "date" },
+          "rationale": { "title": "Rationale", "type": "string" },
+          "consequences": { "title": "Consequences", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "decisions_pending": {
+      "title": "Decisions pending",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "waits_on", "since", "links"],
+        "properties": {
+          "decision": { "title": "Decision", "type": "string" },
+          "waits_on": { "title": "Waits on", "type": "string" },
+          "since": { "title": "Since", "type": "string", "format": "date" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "title": "Conflicts",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "links"],
+        "properties": {
+          "claim": { "title": "Claim", "type": "string" },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Sources unreachable or incomplete, where you looked, and any limit that cut results off."
+    }
+  }
+}

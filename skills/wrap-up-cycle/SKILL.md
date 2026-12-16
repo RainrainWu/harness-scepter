@@ -44,10 +44,8 @@ User gates: stop and return to the caller when
   line and list why under the reviewer notes.
 
 ## Process
-1. Send secretary one task at high effort with the scope, the window and the previous key points.
-   Ask for its usual output, each item's status against the cycle commitment and each carryover's
-   cause, plus the window's activity with links: tickets and status changes, pull requests merged,
-   incidents, decisions made or pending, carryover and scope changes. With no previous update or
+1. Send secretary one task in status mode at high effort with the scope, the window and the
+   previous key points, judging each item against the cycle commitment. With no previous update or
    key points, also ask for the state at the start of the window.
 2. Decide what goes in with references/inclusion-criteria.md.
 3. Mark each entry that changed against the previous update, else the saved key points, else the

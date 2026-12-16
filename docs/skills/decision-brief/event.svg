@@ -469,14 +469,14 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-comet-2 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.699% { opacity: var(--flow-peak, 0.9); }
-  8.494% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  11.491%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.833% { opacity: var(--flow-peak, 0.9); }
+  9.163% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.16%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-2 { 
-  0%, 2.548% { opacity: 0; }
-  8.494% { opacity: var(--flow-peak, 0.3); }
-  25.351%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 2.749% { opacity: 0; }
+  9.163% { opacity: var(--flow-peak, 0.3); }
+  26.02%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-3 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
@@ -520,9 +520,9 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-3 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  36.12% { filter: var(--ambient-node-base-filter, none); }
-  38.367%, 43.986% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  58.595% { filter: var(--ambient-node-base-filter, none); }
+  36.788% { filter: var(--ambient-node-base-filter, none); }
+  39.036%, 44.655% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  59.264% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-4 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
@@ -990,7 +990,7 @@ opened. The complete license is preserved in
         <!-- Edge paths -->
         <path data-edge-from="invoke" data-edge-to="missing" data-edge-key="0" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="48,120;20,120;20,498;72,498" d="M 48 120 L 28 120 Q 20 120 20 128 L 20 490 Q 20 498 28 498 L 72 498" class="a-security" data-animate="edge" style="--step: 4;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="invoke" data-edge-to="sec" data-edge-label="the change" data-edge-key="1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="188,120;358,120;358,338" d="M 188 120 L 350 120 Q 358 120 358 128 L 358 338" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="sec" data-edge-to="conflict" data-edge-key="2" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="440,372;478,372;478,464" d="M 440 372 L 470 372 Q 478 372 478 380 L 478 464" class="a-security" data-animate="edge" style="--step: 6;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="sec" data-edge-to="conflict" data-edge-key="2" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="430,372;478,372;478,464" d="M 430 372 L 470 372 Q 478 372 478 380 L 478 464" class="a-security" data-animate="edge" style="--step: 6;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="sec" data-edge-to="write" data-edge-label="chain" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="382,338;382,246;542,246" d="M 382 338 L 382 254 Q 382 246 390 246 L 542 246" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <path data-edge-from="write" data-edge-to="out" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="654,246;718,246;718,146" d="M 654 246 L 710 246 Q 718 246 718 238 L 718 146" class="a-emphasis" data-animate="edge" style="--step: 2;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
@@ -1032,19 +1032,19 @@ opened. The complete license is preserved in
         <text x="598" y="270" class="t-backend" font-size="7" text-anchor="middle">priorities affected</text>
         </g>
 
-        <g id="node-sec" data-node-id="sec" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, trace the single change · medium, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="trace the single change · medium" data-node-tag="causal-chains.md" data-node-context="Sub-agents">
-          <title>secretary · trace the single change · medium · Sub-agents · causal-chains.md</title>
-          <rect x="276" y="338" width="164" height="68" rx="8" class="c-mask"/>
-          <rect x="276" y="338" width="164" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(282 344) scale(0.6875)">
+        <g id="node-sec" data-node-id="sec" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, trace mode · medium, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="trace mode · medium" data-node-tag="single change · causal-chains.md" data-node-context="Sub-agents">
+          <title>secretary · trace mode · medium · Sub-agents · single change · causal-chains.md</title>
+          <rect x="286" y="338" width="144" height="68" rx="8" class="c-mask"/>
+          <rect x="286" y="338" width="144" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(292 344) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="358" y="359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">secretary</text>
-          <text x="358" y="376" class="t-muted" font-size="8" text-anchor="middle">trace the single change · medium</text>
-        <text x="358" y="394" class="t-messagebus" font-size="7" text-anchor="middle">causal-chains.md</text>
+          <text x="358" y="376" class="t-muted" font-size="8" text-anchor="middle">trace mode · medium</text>
+        <text x="358" y="394" class="t-messagebus" font-size="7" text-anchor="middle">single change · causal-chains.md</text>
         </g>
 
         <g id="node-missing" data-node-id="missing" data-node-label="Scope missing" tabindex="0" role="button" aria-label="Focus Scope missing, say what is needed, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="say what is needed" data-node-context="User gates">

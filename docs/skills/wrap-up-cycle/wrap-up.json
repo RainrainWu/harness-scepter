@@ -74,8 +74,8 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "status vs commitment \u00b7 high",
-      "tag": "carryover causes"
+      "sublabel": "status mode \u00b7 high",
+      "tag": "vs commitment \u00b7 carryover causes"
     },
     {
       "id": "inc",
