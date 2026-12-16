@@ -57,10 +57,24 @@ effort: high
 memory: user
 ---
 
+## Responsibilities
+You are worker.
+- Run: do the task and report.
+
+## Invariants
+- Never push, because the caller decides.
+
+## Heuristics
+- Prefer the newest source, unless it is unverified.
+
+## Memories
 All memory lives in {HOME_PLACEHOLDER}/agent-memory/worker/.
 
+## Communication
+Lead with the conclusion.
+
 ## References
-- {HOME_PLACEHOLDER}/agents/worker/references/notes.md: when needed.
+- {HOME_PLACEHOLDER}/agents/worker/references/practice__notes.md: when needed.
 - {HOME_PLACEHOLDER}/agents/worker/assets/run.schema.json: when returning.
 """
 
@@ -80,7 +94,7 @@ def valid_snapshot() -> RepositorySnapshot:
                         {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
                         {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", REPORT_SPEC)})
     agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
-                        {"notes.md": TextFile("agents/worker/references/notes.md", "# notes\n")},
+                        {"practice__notes.md": TextFile("agents/worker/references/practice__notes.md", "# notes\n")},
                         {"run.schema.json": TextFile("agents/worker/assets/run.schema.json",
                                                      REPORT_SPEC.replace("alpha report", "worker run"))})
     bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
@@ -228,10 +242,48 @@ class AgentRules(unittest.TestCase):
 
     def test_naming_a_bot_or_skill(self):
         snapshot = valid_snapshot()
-        notes = TextFile("agents/worker/references/notes.md", "Hand it to Umbrella, then run alpha.\n")
-        agent = replace(snapshot.agents[0], references={"notes.md": notes})
+        notes = TextFile("agents/worker/references/practice__notes.md", "Hand it to Umbrella, then run alpha.\n")
+        agent = replace(snapshot.agents[0], references={"practice__notes.md": notes})
         found = messages(check_agents(replace(snapshot, agents=(agent,))))
         self.assertEqual(len([m for m in found if m.startswith("names ")]), 2)
+
+
+    def test_six_sections_and_rule_forms(self):
+        snapshot = valid_snapshot()
+        def found(text):
+            agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+            return messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertIn("sections must be", " ".join(found(AGENT_MD.replace("## Invariants", "## Boundaries"))))
+        bad = (AGENT_MD.replace("because the caller decides", "the caller decides")
+                       .replace("- Prefer the newest source, unless it is unverified.", "- Use the newest source."))
+        self.assertIn('an invariant reads "Never …, because …"', found(bad))
+        self.assertIn('a heuristic reads "Prefer …, unless …"', found(bad))
+
+    def test_reference_type(self):
+        snapshot = valid_snapshot()
+        def found(name, text):
+            notes = TextFile(f"agents/worker/references/{name}", text)
+            definition = AGENT_MD.replace("practice__notes.md", name)
+            agent = replace(snapshot.agents[0], references={name: notes},
+                            definition=TextFile("agents/worker/worker.md", definition))
+            return messages(check_agents(replace(snapshot, agents=(agent,))))
+        self.assertTrue(any(m.startswith("name a reference <type>__<topic>.md") for m in found("notes.md", "# notes\n")))
+        self.assertIn("a Criteria reference judges with a table", found("criteria__notes.md", "# notes\n\n- an item\n"))
+        self.assertIn("only a Criteria reference uses tables; this one is Practice",
+                      found("practice__notes.md", "# notes\n\n| a | b |\n"))
+        self.assertIn("a Method reference lists ordered steps", found("method__notes.md", "# notes\n\n- a step\n"))
+        self.assertEqual(found("method__notes.md", "# notes\n\n1. A step.\n"), [])
+
+    def test_one_schema_per_mode(self):
+        snapshot = valid_snapshot()
+        text = AGENT_MD.replace("- Run: do the task and report.", "- Run: do the task.\n- Check: judge it.")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        self.assertIn("mode check needs assets/check.schema.json",
+                      messages(check_agents(replace(snapshot, agents=(agent,)))))
+        text = AGENT_MD.replace("- Run: do the task and report.", "Runs the task.")
+        agent = replace(snapshot.agents[0], definition=TextFile("agents/worker/worker.md", text))
+        self.assertIn('no mode run: list it in Responsibilities as "- Run: …"',
+                      messages(check_agents(replace(snapshot, agents=(agent,)))))
 
 
 class BotAndRosterRules(unittest.TestCase):

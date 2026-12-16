@@ -12,7 +12,7 @@ state, people) never lives here; it stays in the work profile's memory.
   Each bot pulls its own `SOUL.md` and `bots/_shared/collaboration.md` from this repo.
 - **Skills** are task contracts. Each runs only when a bot sends a message starting with
   `/<skill-name>`.
-- **Sub-agents** hold domain knowledge and operating principles only; they do not know their caller.
+- **Sub-agents** hold domain knowledge and their own rules of work only; they do not know their caller.
 - **`install.sh`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`, and renders
   each agent definition there with this machine's home folder, linking its references back to the
   repo. Re-run it after pulling a change to an agent definition; it replaces only the agents it

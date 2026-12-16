@@ -32,9 +32,9 @@ harness-scepter/
 │   ├── references/                # Criteria, procedures, documentation
 │   └── assets/                    # Output specs: <artifact>.schema.json
 ├── agents/<agent-name>/
-│   ├── <agent-name>.md            # Responsibilities, boundaries, principles,
-│   │                              # memory, communication style
-│   ├── references/                # Topic files; no `name` field
+│   ├── <agent-name>.md            # Responsibilities, invariants, heuristics,
+│   │                              # memories, communication, references
+│   ├── references/                # <type>__<topic>.md; no `name` field
 │   └── assets/                    # Output specs: <mode>.schema.json
 └── bots/
     ├── _shared/collaboration.md   # Shared bot rules, appended to every SOUL.md
@@ -50,7 +50,7 @@ harness-scepter/
 - Skills are task contracts: inputs, steps, output format. Every skill sets
   `disable-model-invocation: true` and runs only when a bot sends a message
   starting with `/<skill-name>`.
-- Sub-agents hold domain knowledge and operating principles only. They do not
+- Sub-agents hold domain knowledge and their own rules of work only. They do not
   know who calls them or where their results go. Never mention any bot, skill,
   or other agent by name in sub-agent files.
 
@@ -69,10 +69,14 @@ harness-scepter/
   ~/.claude-work/agent-memory/, never in this repo.
 - SOUL.md has five sections: Scope, Peer, Initiative, Delivery, Iteration.
   Keep it under 100 lines.
-- An agent definition holds only responsibilities, boundaries, operating
-  principles, memory management, communication style, and a list of its
-  references and assets, at most 65 lines. Everything else goes in references/, and each mode's
-  output format in assets/, linked from the definition as
+- An agent definition holds, in this order: `## Responsibilities` (the role, then one
+  "- <Mode>: …" item per mode), `## Invariants` ("Never …, because …"), `## Heuristics`
+  ("Prefer …, unless …", or "None of its own:" naming the reference), `## Memories` (where, the
+  index, topic files, when to read and write, what never to store), `## Communication` (ending with
+  returning the result in its mode's schema) and `## References` (each file with when to read it),
+  at most 65 lines. Invariants and heuristics pass the same tests as a skill's. Everything else
+  goes in references/, and each mode's output in assets/<mode>.schema.json, one per mode, linked
+  from the definition as
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md` and
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
@@ -102,6 +106,10 @@ harness-scepter/
     not in the skill's step, and that reference stays whole even where it repeats an invariant.
   - At the line limit, cut detail a reference already holds and fold steps every mode shares,
     never the Goal or the invariants.
+- An agent reference is one type, named as its prefix before a double underscore
+  (`criteria__signals-and-evidence.md`): criteria (a table to judge and rank against, such as
+  description, where to look, severity and exceptions), method (numbered steps, the check before
+  returning included) or practice (grouped items, each with its reason). Only criteria uses tables.
 - Name a reference by its topic (`severity.md`, `ticket-writing.md`), never with a `-guide` or
   `-template` suffix. Fold a short file read at the same moment as another into it.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding

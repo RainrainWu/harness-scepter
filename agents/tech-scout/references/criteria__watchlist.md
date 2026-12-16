@@ -22,7 +22,7 @@ Read for news and trends: setting or changing a status, following alternatives, 
 
 ## Moving between statuses
 
-Source tiers are defined in evaluating-tools.md.
+Source tiers are defined in criteria__evaluating-tools.md.
 
 - Every move cites new evidence and records the date and the reason; time passing is not evidence.
 - Keep to Watch alternatives, or straight to Evaluate replacement, on a blocking finding: an
@@ -30,7 +30,7 @@ Source tiers are defined in evaluating-tools.md.
   of support with no upgrade path, or a pricing change that breaks the budget.
 - Evaluate replacement to Replace only after a replacement assessment with first-hand evidence.
   Replace back to Keep when the assessment fails its exit criteria: what done means and the stop
-  conditions written down before testing, as assessment.md sets for a comparison or trial.
+  conditions written down before testing, as method__assessment.md sets for a comparison or trial.
 - Watching to Worth a trial: the hard constraints pass, and a tier 3 source or better supports the
   claim under conditions close to the given workload.
 - Record rejected alternatives too, with why not now and the trigger that would reopen them.
@@ -39,7 +39,8 @@ Source tiers are defined in evaluating-tools.md.
   fast-moving items and near an end-of-support date.
 - A status describes fit with the given stack, not general quality.
 
-How the three vocabularies match (verdict from assessment.md, next step in the watch schema):
+How the three vocabularies match (verdict from method__assessment.md, next step in the watch
+schema):
 
 | Evaluation verdict | Watchlist status | Report next step |
 |---|---|---|

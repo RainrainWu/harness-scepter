@@ -1,11 +1,12 @@
-"""Rules for agents/<name>/: frontmatter, length, reference and asset links, output specs and isolation."""
+"""Rules for agents/<name>/: frontmatter, length, sections, modes, reference and asset links, output specs and isolation."""
 
 import re
 from typing import Iterator
 
 from harness_check.domain.findings import Finding, error
 from harness_check.domain.model import AgentFolder, RepositorySnapshot
-from harness_check.rules.policy import AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, BODY_LIMIT
+from harness_check.rules.policy import AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_SECTIONS, REFERENCE_TYPES, AGENT_MEMORY, AGENT_MODEL, BODY_LIMIT
+from harness_check.rules.sections import check_rule_forms, split_sections
 from harness_check.rules.specs import check_specs
 from harness_check.rules.text import line_of, parse_frontmatter
 
@@ -39,8 +40,10 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
         yield error(definition.path, frontmatter.line_count + BODY_LIMIT + 1,
                     f"agent definition body is {len(frontmatter.body)} lines; the limit is {BODY_LIMIT}")
 
+    yield from _check_sections(agent, definition, frontmatter.body)
+
     reference_prefix = f"{AGENT_LINK_PREFIX}{agent.name}/references/"
-    linked = set(re.findall(re.escape(reference_prefix) + r"([a-z0-9-]+\.md)", definition.text))
+    linked = set(re.findall(re.escape(reference_prefix) + r"([a-z0-9_-]+\.md)", definition.text))
     for name in sorted(linked - set(agent.references)):
         yield error(definition.path, line_of(definition.text, name), f"links references/{name}, which does not exist")
     for name in sorted(set(agent.references) - linked):
@@ -56,6 +59,8 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
         if not re.fullmatch(r"[a-z0-9-]+\.schema\.json", name):
             yield error(f"{agent.path}/assets/{name}", 1, "an output format is a JSON Schema named <mode>.schema.json")
     yield from check_specs(agent.assets)
+    for name in sorted(agent.references):
+        yield from _check_reference_type(name, agent.references[name])
 
     if forbidden_names:
         pattern = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, forbidden_names)) + r")(?![\w-])")
@@ -64,3 +69,48 @@ def _check_agent(agent: AgentFolder, forbidden_names) -> Iterator[Finding]:
                 for match in pattern.finditer(line):
                     yield error(file.path, number,
                                 f"names {match.group(1)}; sub-agent files never name a bot, skill or other agent")
+
+
+MODE_ITEM = re.compile(r"- ([A-Z][a-z]+(?: [a-z]+)*): ")
+
+
+def _check_sections(agent: AgentFolder, definition, body) -> Iterator[Finding]:
+    """The six sections in order, rules in their forms, and one <mode>.schema.json per mode in Responsibilities."""
+    offset = len(definition.lines) - len(body)
+    findings = []
+    sections = split_sections(definition.path, body, offset, AGENT_SECTIONS, findings)
+    yield from findings
+    if sections is None:
+        return
+    yield from check_rule_forms(definition.path, offset, sections)
+    start, responsibilities = sections["Responsibilities"]
+    modes = {}
+    for number, line in enumerate(responsibilities, 1):
+        match = MODE_ITEM.match(line)
+        if match:
+            modes[match.group(1).lower().replace(" ", "-")] = offset + start + number
+    for mode, line in modes.items():
+        if f"{mode}.schema.json" not in agent.assets:
+            yield error(definition.path, line, f"mode {mode} needs assets/{mode}.schema.json")
+    for name in sorted(agent.assets):
+        mode = name[:-len(".schema.json")] if name.endswith(".schema.json") else None
+        if mode and mode not in modes:
+            yield error(f"{agent.path}/assets/{name}", 1,
+                        f'no mode {mode}: list it in Responsibilities as "- {mode.capitalize()}: …"')
+
+
+def _check_reference_type(name: str, reference) -> Iterator[Finding]:
+    """A reference's name starts with its type; only Criteria uses tables, and Method lists ordered steps."""
+    reference_type = name.split("__", 1)[0].capitalize()
+    if reference_type not in REFERENCE_TYPES or "__" not in name:
+        yield error(reference.path, 1, "name a reference <type>__<topic>.md, where type is "
+                                       + ", ".join(t.lower() for t in REFERENCE_TYPES))
+        return
+    lines = reference.lines
+    tables = [number for number, line in enumerate(lines, 1) if line.lstrip().startswith("|")]
+    if reference_type == "Criteria" and not tables:
+        yield error(reference.path, 1, "a Criteria reference judges with a table")
+    if reference_type != "Criteria" and tables:
+        yield error(reference.path, tables[0], f"only a Criteria reference uses tables; this one is {reference_type}")
+    if reference_type == "Method" and not any(re.match(r"\d+\. ", line) for line in lines):
+        yield error(reference.path, 1, "a Method reference lists ordered steps")

@@ -3,7 +3,7 @@
 Read at the start of every investigation, when listing what changed, when building the timeline, and
 again before ranking hypotheses.
 
-## Method
+## Approach
 
 - Record the symptom exactly as reported and as measured (the error text, the first bad and last
   good timestamps, the affected scope, what still works) and the question you are answering.
