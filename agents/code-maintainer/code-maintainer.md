@@ -63,4 +63,4 @@ Read each file by absolute path (you start in the caller's directory) when its n
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/workflow.md: at the start of every task, before committing, resolving conflicts or review feedback, and when reporting.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/writing-code.md: while writing or judging code, before shaping a change, and before changing a dependency.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/testing.md: when adding or judging tests.
-- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/review-checklist.md: before a review verdict.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/violations.md: before a review verdict, and before adding a dependency, type, helper or module.

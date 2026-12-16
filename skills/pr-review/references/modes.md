@@ -8,6 +8,8 @@ mode along with it.
 - The repository's own instructions, such as its CLAUDE.md files and contributing guide, are review
   criteria: check the change against them.
 - Skip style that a configured linter or formatter already enforces.
+- Ask for every departure from what the repository already settled, each with its precedent; the
+  label comes afterwards, from its impact (references/comments.md).
 
 ## Self
 
@@ -18,11 +20,12 @@ The caller's own pull request, before asking for reviewers.
 
 ## Peer
 
-Someone else's pull request. code-maintainer applies its own review checklist; the focus is:
+Someone else's pull request. code-maintainer applies its own violation tables; the focus is:
 - Correctness against what the description and ticket say, and the risks that block a merge:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
-  written it. Skip nits unless they matter.
+  written it. A departure from what the repository already settled is not their approach: report
+  it, labeled by its impact. Skip nits unless they matter.
 
 ## Dependency
 
