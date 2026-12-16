@@ -17,7 +17,7 @@ especially, because these pass review unnoticed:
   on realistic data, and safe to run twice.
 - Ownership: new code paths have an owner and reach the right reviewers.
 
-## Consistency with the repository
+## Violations
 
-Breaks of what the repository already settled pass review because each change works on its own. Go
-through every table in violations.md, following its rules on conventions, evidence and impact.
+Go through every table in violations.md (Consistency, Security, Function, Practice, Verification,
+Interface, Utility), following its rules on evidence, severity and exceptions.

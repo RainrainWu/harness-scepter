@@ -19,9 +19,9 @@ Label a finding by its impact, never by its kind: the same kind of finding can t
 
 | Finding | concern | suggestion | nit |
 |---|---|---|---|
-| A library that duplicates an existing one | The two serialize the same public payload differently. | Shared code adopts it, and others will copy it. | A one-off script uses it. |
-| Bare literals for a closed set of values | A typo in a stored or public value would pass silently. | A new module compares them where its siblings use the named set. | A local value in a test. |
-| A function in a module that does not own it | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
+| An extra package doing what an installed one does | The two treat the same public payload differently. | Shared code adopts it, and others will copy it. | A one-off script uses it. |
+| Code outside the module that owns its concern | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
+| A missing or wrong type annotation | A wrong annotation on a public interface misleads its callers. | A new public function has none where its siblings do. | A local helper inside a test. |
 
 A departure from the repository's settled way that others will copy is at least a suggestion,
 because a pattern left in place gets copied again. Link its precedent in the comment. When the

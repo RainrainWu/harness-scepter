@@ -1,94 +1,78 @@
 # Violations
 
-Breaks of what a repository has already settled. They need reasoning rather than a linter, and
-they pass review because each change works on its own. Read before a review verdict, and before
-adding a dependency, type, helper or module.
+What to look for in a change, by category. Read before a review verdict, and before adding a
+dependency, type, helper or module.
 
 ## How to use these tables
 
-- The tables name kinds, not every case. A break of a settled convention counts even when no row
-  describes it.
-- Look for every kind before ranking anything.
-- Learn the convention from the code nearest in kind to the change: modules in the same package or
-  layer, and modules doing the same kind of work (other models, clients, handlers, jobs). A
-  convention stated in the repository's own instructions or in your memory of it comes first; a
-  change that follows it is no break, even where neighbors differ.
-- Cite the precedent a finding departs from, a file and line. Without one it is a preference: drop
-  it. When the nearest modules do it both ways, it is a question for the author, not a break.
-- Rank each finding by its impact, never by its kind: the same row can be must-fix or should-fix.
-  The last column lists what raises it. Report its reach (one function, a module, a shared or
+- The tables name kinds, not every case: a break that no row describes still counts.
+- Look through every table before ranking anything.
+- Every finding names its evidence, a file and line. For Consistency, learn the convention from the
+  code nearest in kind to the change: modules in the same package or layer, and modules doing the
+  same kind of work. A convention stated in the repository's own instructions or in your memory of
+  it comes first. Cite the precedent the change departs from, or drop the finding as a preference;
+  when the nearest modules are split, it is a question for the author, not a break.
+- Severity follows the impact in the case at hand, never the row alone: the column says when a row
+  is must-fix and when should-fix. Report each finding's reach (one function, a module, a shared or
   public interface, stored data) and whether others are likely to copy it.
+- An exception means the row does not apply; say which exception you relied on.
 - When the owner points out a break a review missed, add the convention to the repository's notes
   in memory, so the next review checks it.
 
-## Duplicate capability
+## Consistency
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| A new dependency doing what an installed one does | The manifest and lockfile diff; installed packages with the same purpose | It enters shared code or a public interface, or the two give different results for the same input |
-| A new helper repeating an existing one | Utility modules and a search for the operation | The copy differs in edge cases such as time zones, rounding or encoding |
-| A new abstraction (base, wrapper, client) beside an existing one | Sibling modules of the same kind | Others will build on it |
-| A copied block instead of a call | A search for its distinctive lines | One copy gets a fix the other misses |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| An extra package doing what an installed one already does | The manifest and lockfile diff; installed packages with the same purpose | Must-fix when the two treat the same data differently or the new one enters a public interface; should-fix otherwise | The installed one lacks a needed capability, or is being replaced and the change says so |
+| A break of the design style of the codebase or of neighboring modules | Modules in the same package or layer, and modules doing the same kind of work | Must-fix when it crosses a serialization boundary or reaches stored data; should-fix otherwise | The nearest modules are split (ask instead); the change follows a stated convention |
+| Code outside the module or class that owns its concern | Where similar code lives; the imports of neighboring modules | Must-fix when it creates an import cycle or inverts the layers; should-fix otherwise | A temporary placement with a recorded follow-up |
 
-## A second way of doing a settled thing
+## Security
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| Data modeled on a different base or mechanism than its siblings | Other models in the package | It crosses a serialization boundary or is stored |
-| Input validated in another place or by another mechanism | How neighboring entry points validate | Unchecked input reaches storage or another service |
-| Errors handled in another style: new error types, swallowed errors, codes where siblings raise | Neighboring handlers | Failures become invisible to callers or monitoring |
-| Configuration read another way than through the repository's own path | How other modules get configuration | Defaults drift between environments |
-| Logs or metrics in another form | Neighboring logging and metrics | Alerts or dashboards depend on the fields |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| A leaked secret, such as a key, password or token, in code, logs, tests or output | The diff, test fixtures, log statements and configuration | Must-fix, always; report it as exposed so it is rotated | A value that is clearly fake and marked as such in a test |
+| An obvious hole in authorization: a path without a check, a check on the wrong subject, or trust in an identity the client supplies | Every new or changed entry point, and the checks its siblings run | Must-fix, always | An entry point public by design, as the ticket or the code states |
 
-## Weak types
+## Function
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| A closed set of values (states, kinds, modes) as bare literals | Where siblings name such sets | The value is stored, sent, or compared in several places |
-| A domain concept as a primitive: an identifier, money, a duration, a timestamp | How the repository represents it elsewhere | Units, precision or time zones can mix |
-| An untyped mapping across a module or service boundary | The typed structure neighbors use for the same data | Its shape is consumed elsewhere |
-| A broad type where a precise one exists | The precise type's other uses | Callers have to guess what it holds |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| A requirement not fully implemented | The ticket or plan against the diff | Must-fix | Scope the ticket or plan explicitly defers |
+| Cases not all covered, error branches included | Empty, missing, duplicate and malformed inputs; the failure path of every call | Must-fix when an uncovered case corrupts data or fails silently; should-fix when it fails loudly | A case the callers provably cannot produce |
+| Similar or shared logic not extracted into a module or abstraction | A search for the repeated logic; helpers in neighboring modules | Must-fix when the copies already differ; should-fix otherwise | Code that is alike by coincidence and will diverge |
+| An unintended negative effect on existing behavior | Callers of the changed code; shared contracts, configuration and stored data | Must-fix | A behavior change the ticket asks for, with its callers updated |
+| The change's own errors not raised correctly, or raised without information | Its raise sites and error paths | Must-fix when a failure is swallowed or misreported; should-fix when only the message lacks context | Errors the repository deliberately converts at one boundary |
 
-## Misplaced responsibility
+## Practice
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| Code in a module that does not own its concern | Where similar code lives | The next change will look elsewhere and duplicate it |
-| A dependency against the direction the layers point | The imports of neighboring modules | It creates a cycle or ties an inner layer to an outer one |
-| Business logic in a transport or presentation layer (handlers, views, commands) | Where siblings keep that logic | A second entry point will need the same logic |
-| A module taking on an unrelated concern | Its existing responsibilities | Unrelated callers start importing it |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| A departure from the language's best practices | The language's idioms and the repository's linter configuration | Must-fix when it causes a correctness or resource bug; should-fix otherwise | A deliberate departure the code explains |
+| A structure unfit for the development that follows | The next changes the ticket, plan or roadmap names; how siblings allow extension | Should-fix | Generality no known next change needs |
+| A misleading name, or a trick that works by accident | Names against what the code does; shortcuts that rely on side effects | Must-fix when the name hides a side effect or the wrong unit; should-fix otherwise | None |
+| A missing or wrong type annotation | Signatures and public interfaces in the diff | Must-fix when wrong; should-fix when missing | Code the repository leaves untyped by convention |
 
-## Bypassed ownership
+## Verification
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| Reaching into another module's internals: private members, its tables, its files | The owner's public interface | The owner changes those internals |
-| Calling an external service directly where a client exists | Existing clients for that service | Retries, timeouts, authentication or metrics are skipped |
-| Reading storage directly where an owning layer exists | How siblings read that data | Access checks or caching are skipped |
-| Repeating a check the owner already performs | The owner's own validation | The two copies drift |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| A piece of logic or a branch without a test | New branches against the tests in the diff | Must-fix for new behavior and fixes; should-fix for trivial paths | Code with no logic: wiring and declarations |
+| A similar test resource built again instead of reused | Fixtures, factories and helpers in the test tree | Should-fix | Reusing it would need changes that break its other users |
+| A redundant test with little return, such as a true-negative path | What each test can catch that no other test does | Should-fix: remove it | A negative path that guards a past bug |
 
-## Leaky boundaries
+## Interface
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| Internal types in a public interface or payload | The public schema and its consumers | Outside consumers come to depend on them |
-| Configuration or the environment read deep inside logic | Where siblings read it | Tests and environments can no longer inject it |
-| Framework or vendor types spreading into domain code | How neighbors isolate them | Replacing the framework or vendor would touch many modules |
-| A side effect inside something named as a query | Names and behavior of siblings | Callers repeat or cache it |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| Data not validated at the outermost boundary, as strictly as possible | Entry points: handlers, consumers, readers of files and of external responses | Must-fix when unvalidated data reaches storage or another service; should-fix otherwise | Data from an internal source the repository already validates |
+| Interaction with an external system not routed through its single entry module | Existing clients for that system | Must-fix when retries, timeouts, authentication or metrics are skipped; should-fix otherwise | No entry module exists yet and the change creates it |
+| A wrong function call or argument, or a call to something about to be deprecated | The callee's source at the version the repository pins; deprecation notices | Must-fix when wrong; should-fix when about to be deprecated | A deprecated call with no replacement yet |
 
-## Vocabulary drift
+## Utility
 
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| A new name for an existing concept | Names in neighbors, schemas and interfaces | The name reaches a public interface or stored data |
-| An existing name for a different concept | Where the name is already used | Readers or tools confuse the two |
-| A naming pattern of siblings broken: files, functions, tests | Sibling names | Tools or people find the code by its name |
-
-## Old and new side by side
-
-| Violation | Look at | Higher impact when |
-|---|---|---|
-| A new pattern added while the old one stays, with no follow-up | Remaining callers of the old pattern | The old one is still what others copy |
-| A deprecated interface used in new code | Deprecation markers and changelogs | Its removal is scheduled |
-| A flag or compatibility shim with no removal plan | Its definition and readers | It gates behavior people rely on |
-| Code the change leaves unreachable | Its remaining callers | It still looks like the way to do it |
+| Description | Where to look | Severity | Exceptions |
+|---|---|---|---|
+| A hot spot on a functional path without an appropriate log | Entry points, external calls, state changes and error paths | Must-fix when a failure there would go unseen; should-fix otherwise | A path already covered by tracing or metrics |
+| A useful metric not tracked, or computed wrongly | The metrics siblings emit, and the alerts and dashboards that read them | Must-fix when wrong; should-fix when missing | None |
+| A deployment flow wired incorrectly, or counterintuitive and easy to get wrong | Deployment and workflow definitions, and their counterparts in other environments | Must-fix when it would deploy wrongly; should-fix when it is only easy to get wrong | None |
