@@ -1,4 +1,4 @@
-# tech-discovery relevance criteria
+# tech-discovery relevance
 
 How to decide which discovered items go to tech-scout, and in what order. Read this before
 filtering.
@@ -25,11 +25,12 @@ criterion on evidence in the source, not on its claims alone.
 
 ## Ranking
 
-Rank the remaining items, highest first, and break ties with the next criterion:
-1. Relevance: an item that solves a problem the technology stack context names comes before one
-   that only fits the stack.
-2. Evidence, by source tier: peer-reviewed papers, preprints, official documentation and
-   changelogs, vendor blogs, then community discussion. Independent replication raises an item; a
-   vendor benchmarking its own product lowers it.
-3. Maturity: stable and maintained before experimental.
-4. Cost of trying: the item that is cheaper to evaluate comes first.
+Rank the remaining items, highest first, by the first criterion; each later criterion only breaks
+ties left by the ones above it.
+
+| Criterion | Comes first |
+|---|---|
+| Relevance | An item that solves a problem the technology stack context names, before one that only fits the stack |
+| Evidence, by source tier | Peer-reviewed papers, preprints, official documentation and changelogs, vendor blogs, then community discussion. Independent replication raises an item; a vendor benchmarking its own product lowers it |
+| Maturity | Stable and maintained, before experimental |
+| Cost of trying | The item that is cheaper to evaluate |

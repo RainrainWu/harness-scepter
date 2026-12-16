@@ -1,8 +1,8 @@
-# implement-issue branch and pull request conventions
+# implement-issue pull requests
 
-How to name branches and worktrees, write commits and pull requests, reply to review comments, and
-read back writes. Read this before creating a branch or worktree, committing, opening a pull
-request or replying to a comment, and again before reading back the writes.
+How to set up worktrees and branches, open pull requests, reply to review comments, and read back
+writes. Read this before creating a worktree or branch, opening a pull request or replying to a
+comment, and again before reading back the writes.
 
 ## Worktrees
 
@@ -10,25 +10,15 @@ request or replying to a comment, and again before reading back the writes.
   identifier>` next to the repository, so the caller's own checkout never changes.
 - Reuse the ticket's worktree on every rerun, and remove it once its pull request has merged.
 
-## Branches and commits
+## Branches
 
 - Branch names include the ticket identifier, followed by a few words on the change.
 - Create a new branch from the latest default branch, or, in a stack, from the branch below it.
-- Commit messages are one line with no body: the change type, then what changed and why,
-  referencing the ticket.
-- The change type comes from the ticket's Type of Changes: feature → `feat`, fix → `fix`, docs →
-  `docs`, style → `style`, refactor → `refactor`, test → `test`, build → `build`, others → `chore`.
-- Where the repository's own conventions are stricter, follow them.
 
 ## Pull requests
 
 - Open a pull request only after the loop passes for its whole stack, and never as a draft.
   Open a stack's pull requests from the bottom up, each on the branch below it as its base.
-- The title is the change type, a colon, then the ticket title, such as `feat: Add retries to the
-  export upload`.
-- The description follows assets/pr-body.schema.json, including the ticket link; that link is the
-  only connection the ticket needs. It holds the disclosure line, then exactly its two sections and
-  nothing else: context that does not fit belongs in the commit messages or the review threads.
 
 ## Replies to review comments
 

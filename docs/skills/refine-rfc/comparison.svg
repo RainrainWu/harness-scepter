@@ -1074,16 +1074,16 @@ opened. The complete license is preserved in
           <text x="776.4" y="132" class="t-muted" font-size="8" text-anchor="middle">verdict · table · pros &amp; cons</text>
         </g>
 
-        <g id="node-frame" data-node-id="frame" data-node-label="Frame the decision" tabindex="0" role="button" aria-label="Focus Frame the decision, candidates · checked aspects, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="candidates · checked aspects" data-node-tag="comparisons.md · baseline" data-node-context="Skill">
-          <title>Frame the decision · candidates · checked aspects · Skill · comparisons.md · baseline</title>
-          <rect x="192" y="212" width="120" height="68" rx="8" class="c-mask"/>
-          <rect x="192" y="212" width="120" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(198 218) scale(0.6875)">
+        <g id="node-frame" data-node-id="frame" data-node-label="Frame the decision" tabindex="0" role="button" aria-label="Focus Frame the decision, candidates · checked aspects, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="candidates · checked aspects" data-node-tag="criteria__comparisons.md · baseline" data-node-context="Skill">
+          <title>Frame the decision · candidates · checked aspects · Skill · criteria__comparisons.md · baseline</title>
+          <rect x="174" y="212" width="156" height="68" rx="8" class="c-mask"/>
+          <rect x="174" y="212" width="156" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(180 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="252" y="243.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Frame the decision</text>
-          <text x="252" y="256.5" class="t-muted" font-size="6.6" text-anchor="middle">candidates · checked aspects</text>
-        <text x="252" y="268.9" class="t-backend" font-size="7" text-anchor="middle">comparisons.md · baseline</text>
+          <text data-node-label="" x="252.4" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Frame the decision</text>
+          <text x="252" y="250" class="t-muted" font-size="8" text-anchor="middle">candidates · checked aspects</text>
+        <text x="252" y="268" class="t-backend" font-size="7" text-anchor="middle">criteria__comparisons.md · baseline</text>
         </g>
 
         <g id="node-write" data-node-id="write" data-node-label="Write the comparison" tabindex="0" role="button" aria-label="Focus Write the comparison, comparison.schema.json, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="comparison.schema.json" data-node-tag="comparison template headings" data-node-context="Skill">

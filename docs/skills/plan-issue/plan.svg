@@ -1022,7 +1022,7 @@ opened. The complete license is preserved in
         <path data-edge-from="create" data-edge-to="attach" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="514,246;546,246" d="M 514 246 L 546 246" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <path data-edge-from="gate" data-edge-to="arch" data-edge-label="caller answers" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="return" data-composition-points="408,498;424,498;424,432;358,432;358,406" d="M 408 498 L 416 498 Q 424 498 424 490 L 424 440 Q 424 432 416 432 L 366 432 Q 358 432 358 424 L 358 406" class="a-dashed" data-animate="edge" style="--step: 10;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <path data-edge-from="invoke" data-edge-to="recon" data-edge-key="5" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="140,120;214,120;214,212" d="M 140 120 L 206 120 Q 214 120 214 128 L 214 212" class="a-default" data-animate="edge" style="--step: 0;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="recon" data-edge-to="arch" data-edge-label="breakdown-principles.md" data-edge-key="6" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="214,280;214,372;276,372" d="M 214 280 L 214 364 Q 214 372 222 372 L 276 372" class="a-emphasis" data-animate="edge" style="--step: 1;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="recon" data-edge-to="arch" data-edge-label="practice__breakdown.md" data-edge-key="6" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="214,280;214,372;276,372" d="M 214 280 L 214 364 Q 214 372 222 372 L 276 372" class="a-emphasis" data-animate="edge" style="--step: 1;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
         <g id="node-invoke" data-node-id="invoke" data-node-label="/plan-issue" tabindex="0" role="button" aria-label="Focus /plan-issue, parent, template names, Caller" aria-pressed="false" data-node-kind="external" data-node-sublabel="parent, template names" data-node-tag="effort high" data-node-context="Caller">
@@ -1126,9 +1126,9 @@ opened. The complete license is preserved in
           <text x="391" y="422" class="t-edge-dashed" font-size="8" text-anchor="middle">caller answers</text>
         </g>
 
-        <g data-edge-from="recon" data-edge-to="arch" data-edge-label="breakdown-principles.md" data-edge-key="6">
-          <rect x="153.8" y="316" width="120.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="214" y="326" class="t-edge-emphasis" font-size="8" text-anchor="middle">breakdown-principles.md</text>
+        <g data-edge-from="recon" data-edge-to="arch" data-edge-label="practice__breakdown.md" data-edge-key="6">
+          <rect x="156.2" y="316" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="214" y="326" class="t-edge-emphasis" font-size="8" text-anchor="middle">practice__breakdown.md</text>
         </g>
 
         <!-- Legend -->

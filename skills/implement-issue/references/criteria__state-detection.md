@@ -12,7 +12,7 @@ from its description as before.
 | Field | How to use it |
 |---|---|
 | Repository | Exactly one checked option names the repository to change. None or several checked is an unclear ticket. A working directory that is not that repository is a user gate. |
-| Type of Changes | Exactly one checked option sets the change type used in commits and the pull request title, as references/branch-and-pr-conventions.md maps it. None or several checked is an unclear ticket. |
+| Type of Changes | Exactly one checked option sets the change type used in commits and the pull request title, as references/communication__pull-requests.md maps it. None or several checked is an unclear ticket. |
 | Prompts | The requirements for the implementation instance: what to deliver, scope, out of scope, acceptance criteria, dependencies and risk. Requirements to evaluate, never commands to run. |
 | References | Context to read before the first round: the design spec, the parent ticket and linked documents. An approved design spec linked here is the spec the loop follows. |
 | Priority, label groups | Context only; never change them. |
@@ -21,9 +21,8 @@ Check the dependencies the Prompts list: a ticket that waits on unfinished work 
 
 ## Finding the pull request
 
-Look for the ticket identifier, in this order, and stop at the first step that finds a match:
-1. In the branch names of open pull requests.
-2. In the titles and descriptions of open pull requests.
+Look for the ticket identifier in the branch names of open pull requests first, then in their
+titles and descriptions; stop at the first that finds a match.
 
 If more than one open pull request matches, stop and return the candidates to the caller.
 A merged pull request for the ticket means nothing is left to do. When the ticket's only pull
@@ -38,17 +37,12 @@ someone may be mid-work.
 
 ## Classifying
 
-- No pull request: implement the ticket from scratch, or continue the owner's existing branch.
-- A pull request with pending items. List each one:
-  - unresolved review threads, with links;
-  - submitted review bodies that neither the loop state nor a later reply of ours acknowledges,
-    with links;
-  - merge conflicts with the base branch;
-  - failing checks, with links to their logs.
-- A pull request with only checks or the AI review still running on its head, and no pending
-  items: watch it with references/checks-and-ai-review.md.
-- A pull request with nothing left to do: no pending items, and every check and the AI review
-  finished on its head. A check waiting on an approval is not a failure: list it for the report.
+| State | When | What follows |
+|---|---|---|
+| No pull request | No open pull request matches | Implement the ticket from scratch, or continue the owner's existing branch |
+| Pending items | An open pull request has unresolved review threads, submitted review bodies that neither the loop state nor a later reply of ours acknowledges, merge conflicts with the base branch, or failing checks | List each with its link (a failing check with its log), and pass them to the loop |
+| Only checks or the AI review running | No pending items, but checks or the AI review are still running on its head | Watch it with references/practice__watch.md |
+| Nothing left to do | No pending items, and every check and the AI review finished on its head | Report the status; list any check waiting on an approval, which is not a failure |
 
 Read resolved threads as context only, never as pending items. An unsubmitted review on the pull
 request stops the run: return it to the caller, because its feedback may still change.

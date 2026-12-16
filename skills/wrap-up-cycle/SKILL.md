@@ -47,16 +47,16 @@ User gates: stop and return to the caller when
 1. Send secretary one task in status mode at high effort with the scope, the window and the
    previous key points, judging each item against the cycle commitment. With no previous update or
    key points, also ask for the state at the start of the window.
-2. Decide what goes in with references/inclusion-criteria.md.
+2. Decide what goes in with references/practice__inclusion.md.
 3. Mark each entry that changed against the previous update, else the saved key points, else the
    state at the start of the window: "(new)", or "(was <what the previous update said>)".
-4. Write the draft with references/audience.md, then save the key points.
+4. Write the draft with references/communication__audience.md, then save the key points.
 
 ## Heuristics
 - Prefer leaving out small fixes, ticket housekeeping and long threads, unless one changes a
   status, a risk or a decision.
 
 ## References
-- references/inclusion-criteria.md: before deciding what goes in. What counts as progress and risk.
-- references/audience.md: before writing the draft. Tone and depth per audience.
+- references/practice__inclusion.md: before deciding what goes in. What counts as progress and risk.
+- references/communication__audience.md: before writing the draft. Tone and depth per audience.
 - assets/weekly-update.schema.json: before writing the draft. The output format.

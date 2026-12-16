@@ -1,6 +1,8 @@
-# implement-issue loop rules
+# implement-issue loop practice
 
-How the implement and review loop runs. Read this before the first round.
+The rules the implement and review loop follows: the stack, the instances, the full local review,
+failing checks and the loop state file. Read this with references/method__loop.md, before the first
+round.
 
 ## The stack
 
@@ -10,45 +12,12 @@ How the implement and review loop runs. Read this before the first round.
 - The loop runs on the whole stack, and nothing in it is opened or pushed until every pull request
   in it passes. Never open a lower pull request early, such as to give the next one a base: the next
   branch is based on the lower branch itself.
-- After a round changes a lower branch, merge it into each branch above it, never rebasing, before
-  the review.
 
 ## Instances
 
 - The implementation instance runs in implement mode for the whole run; continue it for every
   round, watch cycles included. Each round starts a new review instance in review mode, never the
   implementation instance resumed or forked.
-
-## Before the first round
-
-- Read the loop state file if it exists, and continue from it.
-- When the pull request has merge conflicts, merge the base branch into the pull request branch
-  yourself, never rebasing, and give the conflicts to the implementation instance as pending items.
-- With no approved design spec, first ask the implementation instance, before it changes anything,
-  to name the one to three decisions the change rests on, each with the alternatives it rejected
-  and why, and the existing code it copies the pattern from. A decision with no precedent in the
-  repository that is costly to reverse is a user gate; record the others in the loop state and the
-  report.
-
-## Each round
-
-1. Implement: the implementation instance makes the change, or fixes the must-fix items from the
-   last review together with its should-fix items. It runs the project's checks, including the
-   combined check that continuous integration runs, and commits its work. Tell it never to push.
-2. Review: start a new review instance for the full local review below. It returns a verdict and
-   each pull request's readiness, with its must-fix items, should-fix items and questions.
-3. Decide: every must-fix item, should-fix item and question starts another round; the
-   implementation instance fixes them all and answers each question from the ticket, the design
-   spec or the repository, in the code or the commit message. A question none of them answers is a
-   key trade-off with no clear winner: a user gate. A break of a repository convention that cites
-   its precedent counts as must-fix here, whatever its impact, because this change is the owner's
-   own and holds the strictest standard.
-4. If the review instance edited anything, the round does not count: restore to the last commit
-   every path `git status` shows changed since it, not only the files the review lists, because
-   unlisted edits otherwise survive silently; then start a new review instance.
-
-Record every round in the loop state file: the round number, each pull request's readiness and
-findings, the check results, the attempts on each failing check, and the decisions made.
 
 ## The full local review
 
@@ -93,12 +62,3 @@ Keep it at `.implement-issue/<ticket identifier>.md` in the root of the ticket's
 `.implement-issue/` to the repository's `.git/info/exclude`, which its worktrees share, before
 writing it, so it is never committed. Write it to assets/loop-state.schema.json, and update it
 after every step, so that the run can resume after context compaction or a rerun.
-
-## Stopping
-
-- The loop passes only when the review finds nothing: every pull request of the stack has the
-  readiness approve (no must-fix item, should-fix item or question, and every check passed), and
-  the same combined check that continuous integration runs passes on every branch; one tool passing
-  on its own is informational.
-- Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
-  one or one a watch cycle starts; the history in the loop state file carries over to later runs.

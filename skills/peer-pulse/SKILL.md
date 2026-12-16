@@ -32,8 +32,8 @@ Inputs, from the caller: the person; a time window (default: the last four weeks
 focus; the caller's own systems or projects, for the relationship mapping.
 
 Output: the report in assets/report.schema.json, returned only to the caller; a dated work-context
-note in the caller's memory, kept by references/person-notes.md and updated when the caller's
-follow-up answers add or correct facts.
+note in the caller's memory, kept by references/practice__person-notes.md and updated when the
+caller's follow-up answers add or correct facts.
 
 User gates: stop and return to the caller when
 - the person cannot be identified, or more than one person matches: list the candidates;
@@ -49,16 +49,19 @@ User gates: stop and return to the caller when
    and open questions.
 3. With the caller's systems, send architect one task at medium effort in map mode with the
    systems from secretary's results and the caller's, asking for the mapping in
-   references/relationship-mapping.md.
-4. Apply references/fair-description.md to everything returned, then write the report, highlighting
-   what changed since the last note.
+   references/practice__relationship-mapping.md.
+4. Apply references/communication__fair-description.md to everything returned, then write the
+   report, highlighting what changed since the last note.
 5. Save the note and apply its expiry rule, then invite follow-up questions.
 
 ## Heuristics
-None of its own: how to describe work fairly is fixed in references/fair-description.md.
+None of its own: references/communication__fair-description.md fixes how to describe work fairly.
 
 ## References
-- references/person-notes.md: before reading, saving or updating a note. Layout, content, expiry.
-- references/relationship-mapping.md: before the architect task. What to establish and present.
-- references/fair-description.md: before writing the report. Progress, numbers, interpretation.
+- references/practice__person-notes.md: before reading, saving or updating a note. Layout, content,
+  expiry.
+- references/practice__relationship-mapping.md: before the architect task. What to establish and
+  present.
+- references/communication__fair-description.md: before writing the report. Progress, numbers,
+  interpretation.
 - assets/report.schema.json: before writing the report. The output format.

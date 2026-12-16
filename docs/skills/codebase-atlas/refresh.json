@@ -93,7 +93,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "signals per area · high",
-      "tag": "signals.md"
+      "tag": "practice__signals.md"
     },
     {
       "id": "score",
@@ -102,7 +102,7 @@
       "type": "backend",
       "label": "Score areas",
       "sublabel": "risk · trend · review effort",
-      "tag": "heatmap.md"
+      "tag": "criteria__heatmap.md"
     },
     {
       "id": "write",

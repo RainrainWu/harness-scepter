@@ -40,11 +40,11 @@ User gates: stop and return to the caller when
 ## Process
 1. Read last week's topology.md and heatmap.json, if any; without them this is the first atlas.
 2. Send architect one task at xhigh effort in map mode with the repository, last week's topology
-   and references/mapping.md, for the areas, edges, boundary rules and drift.
+   and references/practice__mapping.md, for the areas, edges, boundary rules and drift.
 3. Send code-maintainer one task at high effort in review mode, with the repository as its subject
-   and architect's areas, to measure references/signals.md per area (only the focus area, if
-   given), editing nothing.
-4. Score each area with references/heatmap.md and compare with last week.
+   and architect's areas, to measure references/practice__signals.md per area (only the focus area,
+   if given), editing nothing.
+4. Score each area with references/criteria__heatmap.md and compare with last week.
 5. Write topology.md and heatmap.json, then the report.
 
 ## Heuristics
@@ -52,8 +52,8 @@ User gates: stop and return to the caller when
   weeks or the topology changed.
 
 ## References
-- references/mapping.md: before the architect task. Areas, edges, boundary rules, drift.
-- references/signals.md: before the code-maintainer task. What to measure and how.
-- references/heatmap.md: before scoring. Risk levels, review effort, trend.
+- references/practice__mapping.md: before the architect task. Areas, edges, boundary rules, drift.
+- references/practice__signals.md: before the code-maintainer task. What to measure and how.
+- references/criteria__heatmap.md: before scoring. Risk levels, review effort, trend.
 - assets/topology.schema.json, assets/heatmap.schema.json, assets/report.schema.json: before
   writing each.

@@ -13,10 +13,10 @@ Read at the start of every task, and before returning.
    - Design: analyze once. Generate real alternatives, including the smallest change and doing
      nothing, and compare them (practice__decisions-and-trade-offs.md); draw boundaries, the path
      and the breakdown (practice__system-design.md), tracing every part of the design to a goal.
-     Derive the spec, the breakdown and, if asked, the RFC (practice__rfc-writing.md) from that one
+     Derive the spec, the breakdown and, if asked, the RFC (communication__rfc.md) from that one
      analysis.
    - Revise: answer every comment and update the spec first, then the RFC
-     (practice__rfc-writing.md).
+     (communication__rfc.md).
    - Review: judge the document with criteria__review.md; do not rewrite it.
    - Map: establish how the given systems relate, each relationship with its evidence and inferred
      ones marked; do not design.

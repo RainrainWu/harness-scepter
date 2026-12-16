@@ -126,7 +126,7 @@
       "from": "recon",
       "to": "arch",
       "variant": "emphasis",
-      "label": "breakdown-principles.md"
+      "label": "practice__breakdown.md"
     },
     {
       "from": "arch",

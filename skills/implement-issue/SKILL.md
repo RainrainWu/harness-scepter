@@ -36,8 +36,8 @@ never committed and survives context compaction; the report (assets/report.schem
 
 User gates: stop and return the report, opening with "Stopped: <the gate>" and its questions, when
 - the working directory is not the ticket's repository, or the pull request branch won't check out;
-- references/state-detection.md stops the run: someone else's branch, several or closed pull
-  requests, an unsubmitted review, or a ticket that is unclear or waits on open work;
+- references/criteria__state-detection.md stops the run: someone else's branch, several or closed
+  pull requests, an unsubmitted review, or a ticket that is unclear or waits on open work;
 - the ticket needs a direct infrastructure change or a deployment outside continuous integration:
   return the exact commands for the owner;
 - a key trade-off has no clear winner, the work would deviate from the approved design spec, or,
@@ -47,26 +47,26 @@ User gates: stop and return the report, opening with "Stopped: <the gate>" and i
 - the loop or the watch has not converged in the maximum rounds: return what remains.
 
 ## Process
-1. Read the ticket and detect the state with references/state-detection.md: no pull request, one
-   with pending items, one with only checks or the AI review still running, or nothing left.
+1. Read the ticket and detect the state with references/criteria__state-detection.md: no pull
+   request, one with pending items, one with only checks or the AI review running, or nothing left.
 2. Nothing left: report and stop, removing the worktree once merged. Only running: go to step 5.
-3. Otherwise check out the right branch in the ticket's own worktree and run the loop in
-   references/loop-rules.md on the whole stack (one branch is a stack of one) with the ticket (and
-   its approved design spec, if linked) or the pending items, delegating only to code-maintainer,
-   each implementation and review instance at xhigh effort.
+3. Otherwise check out the right branch in the ticket's worktree and run references/method__loop.md
+   on the whole stack (one branch is a stack of one) with the ticket (and its approved design spec,
+   if linked) or the pending items, delegating only to code-maintainer at xhigh effort per instance.
 4. When the whole stack passes with nothing left, open its missing pull requests bottom first or
-   push; handle threads and read back writes with references/branch-and-pr-conventions.md.
-5. Label each pull request it opened, or remove and re-add its label after a push, then watch each
-   head with references/checks-and-ai-review.md; failing checks and comments go back to step 3.
+   push; handle threads and read back writes with references/practice__pull-requests.md.
+5. Label each pull request it opened, then run the watch cycles in references/method__loop.md:
+   failing checks and AI review comments go back through the loop, and each push re-adds the label.
 6. Have the final implementation instance update code-maintainer's memory once; write the report.
 
 ## Heuristics
-None of its own: references/loop-rules.md and references/checks-and-ai-review.md hold them.
+None of its own: references/practice__loop.md and references/practice__watch.md hold them.
 
 ## References
-- references/state-detection.md: first, before checking anything out. Ticket fields, state.
-- references/loop-rules.md: before the first round. Stack, review, rounds, loop state, checks.
-- references/branch-and-pr-conventions.md: before a worktree, branch, commit, pull request or reply.
-- references/checks-and-ai-review.md: after opening or pushing. Label, watch, comments, questions.
+- references/criteria__state-detection.md: first, before checking anything out. Fields, states.
+- references/method__loop.md, references/practice__loop.md: before the first round. Steps, rules.
+- references/practice__pull-requests.md: before a worktree, branch, pull request or reply.
+- references/communication__pull-requests.md: before a commit, pull request or question.
+- references/practice__watch.md: after opening or pushing. Label, watching, AI comments, questions.
 - assets/pr-body.schema.json, assets/loop-state.schema.json, assets/report.schema.json: before
   writing the pull request description, the loop state file and the report.

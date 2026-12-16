@@ -1,8 +1,8 @@
 # pr-review comments
 
-How to label and write review comments, propose tools for recurring findings, leave the comments
-in a pending review, and choose the suggested verdict. Read this before labeling findings, and again
-before writing the comments and the pending review.
+How to label review comments, propose tools for recurring findings, leave the comments in a
+pending review, and choose the suggested verdict. Read this before labeling findings, and again
+before the pending review.
 
 ## Levels
 
@@ -16,8 +16,8 @@ before writing the comments and the pending review.
 A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
 
 Label a finding by its impact, never by its kind: the same kind of finding can take any level.
-Self mode is the one exception: references/modes.md makes a convention break with a precedent a
-concern.
+Self mode is the one exception: references/practice__modes.md makes a convention break with a
+precedent a concern.
 
 | Finding | concern | suggestion | nit |
 |---|---|---|---|
@@ -28,27 +28,6 @@ concern.
 A departure from the repository's settled way that others will copy is at least a suggestion,
 because a pattern left in place gets copied again. Link its precedent in the comment. When the
 nearest modules do it both ways, ask which to follow instead.
-
-## Format
-
-Write every comment to its label's shape in assets/comment.schema.json, whose rendering puts the
-emoji first, so the author can scan the review by weight. Its examples show the tone, not a script.
-The lengths above still apply. Comments are scanned by people, so keep them skimmable: one idea per
-part with a blank line between parts, two or more items in a list, code, names and paths in
-backticks (a short code block for a change of a few lines), no greeting, sign-off or summary, and
-one point per comment. Drop an optional part that has nothing in it; never leave a placeholder.
-
-## Tone and limits
-
-- Sound like a teammate in chat, not a report: plain words, short sentences, and hedged claims
-  ("it looks like", "could", not "must"), because the author may know something you do not.
-- Critique the code, never the author: "this function", not "you".
-- Never list several examples or quote long excerpts; evidence beyond the reference links goes in
-  the draft for the owner.
-- Comment on the change itself. Findings about the description's wording, the rollout timing or
-  the ticket's scope go in the draft for the owner, never in a comment.
-- At most five comments that are not concerns, the ones that matter most. Report how many minor
-  findings were dropped, without listing them.
 
 ## Recurring findings
 
@@ -77,7 +56,7 @@ sets or overrides it. Close read means the owner reads it, and the pending revie
 - Send back: draft the review body: one line asking the author to address the concerns and request
   review again, then each concern in one line with its location, at most five. It critiques the
   code, never the author.
-- After its base: no suggested action until the base is fixed (references/modes.md).
+- After its base: no suggested action until the base is fixed (references/practice__modes.md).
 
 The caller puts send back and approve to the owner as one question per stack: apply the suggested
 action (submit the pending review requesting changes with the drafted body, or approving), leave it

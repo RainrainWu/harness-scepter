@@ -48,8 +48,8 @@ Papers:
 
 Scan:
 1. Find notable papers, articles and new tools on the topic in the window, reading each source with
-   references/source-types.md.
-2. Apply the scope, then filter and rank with references/relevance-criteria.md.
+   references/practice__source-types.md.
+2. Apply the scope, then filter and rank with references/criteria__relevance.md.
 3. Send tech-scout tasks in watch mode at high effort, in batches of 10 in rank order, with the
    stack context: its usual entry for each item, with the type (paper, article or tool), the link,
    the relevance to the stack and why it matters.
@@ -63,9 +63,10 @@ Evaluate:
 3. Write the digest.
 
 ## Heuristics
-None of its own: screening follows references/source-types.md, ranking references/relevance-criteria.md.
+None of its own: screening follows references/practice__source-types.md, ranking
+references/criteria__relevance.md.
 
 ## References
-- references/source-types.md: before reading sources. Papers, articles and tool announcements.
-- references/relevance-criteria.md: before filtering scan results. What to evaluate, skip, rank.
+- references/practice__source-types.md: before reading sources. Papers, articles, announcements.
+- references/criteria__relevance.md: before filtering scan results. What to evaluate, skip, rank.
 - assets/report.schema.json: before writing any digest. The output format.

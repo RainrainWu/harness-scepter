@@ -1,7 +1,8 @@
-# plan-issue ticket writing
+# plan-issue ticket templates
 
-How to read the parent and write each sub-ticket in the team's Linear templates. Read this before
-sending the design task, and again before creating or updating the sub-tickets.
+The fields of the team's Linear templates: what to read from the parent, and what goes in each
+sub-ticket field. Read this before sending the design task, and again before creating or updating
+the sub-tickets.
 
 ## Linear templates
 
@@ -31,18 +32,3 @@ A parent written without the template is read from its description as before.
 | References | no | The design spec section, the parent, and the documents the ticket needs. |
 | Priority | on some teams | Set the issue's priority field; default Medium. |
 | Label groups | no | Team-specific. Set one only when the breakdown clearly calls for it. |
-
-Write the description in the template's own layout (bold field names, one checked box under
-Repository and under Type of Changes) and fill the fields, rather than applying the template as a
-form, which would leave its answers empty. When the team has no issue template, use the same
-layout without the Repository options it would list.
-
-## Writing a sub-ticket
-
-- Under Repository and under Type of Changes, list every option the team's template lists and check
-  exactly one box.
-- Write the Prompts part for the agent that will implement it: requirements and constraints, never
-  commands to run.
-- Write each ticket so that it can be implemented without reading the others: include the context
-  it needs, and link to the design spec for the rest.
-- Point each dependency to the ticket it waits on, by link.

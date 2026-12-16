@@ -69,7 +69,7 @@
       "type": "messagebus",
       "label": "secretary",
       "sublabel": "trace mode \u00b7 medium",
-      "tag": "single change \u00b7 causal-chains.md"
+      "tag": "single change \u00b7 practice__causal-chains.md"
     },
     {
       "id": "write",

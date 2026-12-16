@@ -49,24 +49,24 @@ User gates: before creating or editing any ticket, stop and return to the caller
 
 ## Process
 1. Send architect one task at max effort in design mode with the parent's existing sub-tickets to
-   reuse and references/breakdown-principles.md: read the parent (its Prompt and References, per
-   references/ticket-writing.md), its linked documents and conversations, and the code; return the
-   design spec, the breakdown with each sub-ticket's size and risk, the decisions that need a human
-   call, the open questions marked blocking or not, and whether this is the relevant repository.
+   reuse and references/practice__breakdown.md: read the parent (its Prompt and References, per
+   references/criteria__ticket-templates.md), its linked documents and conversations, and the code;
+   return the design spec, the breakdown with each sub-ticket's size and risk, the decisions that
+   need a human call, the open questions marked blocking or not, and whether this is the relevant
+   repository.
 2. Check every gate and return. Once the caller approves the list and answers the rest, continue the
    same instance with any changes, and check every other gate again.
-3. Fetch the team's issue template, then create the missing sub-tickets and update the existing
-   ones with references/ticket-writing.md, set their dependency links and attach the design spec.
+3. Fetch the team's issue template; create missing sub-tickets and update existing ones with
+   references/communication__sub-tickets.md, set dependency links and attach the design spec.
 4. Read back every ticket, dependency link and the attachment, recording pass or fail for each;
    when a write fails or times out, read back before retrying.
 5. Write the report.
 
 ## Heuristics
-None of its own: splitting and rating follow references/breakdown-principles.md, which architect
-applies, and each field follows references/ticket-writing.md.
+None of its own: references/practice__breakdown.md, references/criteria__ticket-templates.md.
 
 ## References
-- references/breakdown-principles.md: before the design task, sent with it. Splitting, size, risk.
-- references/ticket-writing.md: before the design task and before writing tickets. Template fields.
-- assets/sub-ticket.schema.json: before creating or updating sub-tickets. Each one's body.
-- assets/report.schema.json: before writing the report. The output format.
+- references/practice__breakdown.md: before the design task, sent with it. Splitting, size, risk.
+- references/criteria__ticket-templates.md: before the design task and writing tickets. Fields.
+- references/communication__sub-tickets.md: before writing sub-tickets. Layout and wording.
+- assets/sub-ticket.schema.json, assets/report.schema.json: before writing sub-tickets, the report.

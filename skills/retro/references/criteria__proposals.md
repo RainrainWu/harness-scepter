@@ -1,4 +1,4 @@
-# retro proposal rules
+# retro proposals
 
 Allowed targets, priority and category, and what every proposal needs. Read this before writing
 any proposal.
@@ -28,8 +28,8 @@ of three.
 
 ## Category
 
-The category is the layer from references/layer-attribution.md, spelled exactly as the schema's
-enum, emoji included.
+The category is the layer from references/practice__layer-attribution.md, spelled exactly as the
+schema's enum, emoji included.
 
 ## Every proposal
 

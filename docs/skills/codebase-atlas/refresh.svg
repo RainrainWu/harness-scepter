@@ -1126,8 +1126,8 @@ opened. The complete license is preserved in
         <text x="244" y="270.7" class="t-backend" font-size="7" text-anchor="middle">none: first atlas</text>
         </g>
 
-        <g id="node-score" data-node-id="score" data-node-label="Score areas" tabindex="0" role="button" aria-label="Focus Score areas, risk · trend · review effort, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="risk · trend · review effort" data-node-tag="heatmap.md" data-node-context="Skill">
-          <title>Score areas · risk · trend · review effort · Skill · heatmap.md</title>
+        <g id="node-score" data-node-id="score" data-node-label="Score areas" tabindex="0" role="button" aria-label="Focus Score areas, risk · trend · review effort, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="risk · trend · review effort" data-node-tag="criteria__heatmap.md" data-node-context="Skill">
+          <title>Score areas · risk · trend · review effort · Skill · criteria__heatmap.md</title>
           <rect x="552" y="212" width="144" height="68" rx="8" class="c-mask"/>
           <rect x="552" y="212" width="144" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(558 218) scale(0.6875)">
@@ -1135,7 +1135,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="624" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Score areas</text>
           <text x="624" y="250" class="t-muted" font-size="8" text-anchor="middle">risk · trend · review effort</text>
-        <text x="624" y="268" class="t-backend" font-size="7" text-anchor="middle">heatmap.md</text>
+        <text x="624" y="268" class="t-backend" font-size="7" text-anchor="middle">criteria__heatmap.md</text>
         </g>
 
         <g id="node-ar" data-node-id="ar" data-node-label="architect" tabindex="0" role="button" aria-label="Focus architect, map mode · xhigh, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="map mode · xhigh" data-node-tag="areas · edges · drift" data-node-context="Sub-agents">
@@ -1153,8 +1153,8 @@ opened. The complete license is preserved in
         <text x="364" y="394" class="t-messagebus" font-size="6.6" text-anchor="middle">areas · edges · drift</text>
         </g>
 
-        <g id="node-cm" data-node-id="cm" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, signals per area · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="signals per area · high" data-node-tag="signals.md" data-node-context="Sub-agents">
-          <title>code-maintainer · signals per area · high · Sub-agents · signals.md</title>
+        <g id="node-cm" data-node-id="cm" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, signals per area · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="signals per area · high" data-node-tag="practice__signals.md" data-node-context="Sub-agents">
+          <title>code-maintainer · signals per area · high · Sub-agents · practice__signals.md</title>
           <rect x="452" y="338" width="96" height="68" rx="8" class="c-mask"/>
           <rect x="452" y="338" width="96" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(458 344) scale(0.6875)">
@@ -1165,7 +1165,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="500" y="368.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">code-maintainer</text>
           <text x="500" y="381.2" class="t-muted" font-size="6.3" text-anchor="middle">signals per area · high</text>
-        <text x="500" y="394" class="t-messagebus" font-size="7" text-anchor="middle">signals.md</text>
+        <text x="500" y="394" class="t-messagebus" font-size="7" text-anchor="middle">practice__signals.md</text>
         </g>
 
         <g id="node-norepo" data-node-id="norepo" data-node-label="Not a repository" tabindex="0" role="button" aria-label="Focus Not a repository, must run inside it, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="must run inside it" data-node-context="User gates">

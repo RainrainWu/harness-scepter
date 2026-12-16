@@ -1,4 +1,4 @@
-# plan-issue breakdown principles
+# plan-issue breakdown
 
 The rules this skill adds to architect's own decomposition principles (vertical slices, no big-bang
 changes, dependency order). Read this before sending the design task, and pass these rules to
