@@ -43,18 +43,18 @@ User gates: stop and return to the caller when
 - peer mode finds the owner's own pending review already there: create none; return the draft.
 
 ## Process
-1. Order the stack (references/stacks.md); collect each pull request's diff, description, ticket,
-   threads and checks; check out the top branch into a temporary worktree, removed at the end.
+1. Order the stack and set each pull request's scope from its own diff, description, ticket, threads
+   and checks (references/stacks.md).
 2. Send code-maintainer one task in review mode at the effort the atlas heatmap sets for the
-   riskiest area touched (xhigh without one; high in dependency mode), with the worktree, each diff,
-   the descriptions and tickets as the plan, the focus from references/modes.md, the areas' review
-   focus and the caller's. One instance per agent per run; ask it to mark findings its memory
-   records as recurring, and to update memory once, in its last task.
+   riskiest area touched (xhigh without one; high in dependency mode), with a temporary worktree of
+   the top branch (removed at the end), each diff and scope as the plan, the mode's focus
+   (references/modes.md), the areas' and the caller's. One instance per agent per run; ask it to
+   mark findings its memory records as recurring and to update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
 4. Merge and label the findings, set each pull request's readiness (references/comments.md) and
-   write the comments; add them to each peer pending review and read it back, or draft the
-   dependency verdict comment.
+   write the comments; add each to its own pull request's peer pending review and read it back, or
+   draft the dependency verdict comment.
 5. Write the draft.
 
 ## Heuristics
@@ -66,7 +66,7 @@ User gates: stop and return to the caller when
 
 ## References
 - references/modes.md: before the review task. Focus per mode, infrastructure, large pull requests.
-- references/stacks.md: first. Detecting a stack, its order, and attributing findings.
+- references/stacks.md: first. Detecting a stack, each pull request's scope, attributing findings.
 - references/comments.md: before labeling and before the pending review. Levels, tone, readiness.
 - assets/comment.schema.json, assets/verdict-comment.schema.json, assets/review.schema.json: before
   each comment, the verdict comment and the draft.
