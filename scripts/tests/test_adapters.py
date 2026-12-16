@@ -9,8 +9,8 @@ import pytest
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
-from harness.cli import check, install
-from harness.domain.model import DenyListTerms, DenyListUnusable
+from harness.entrypoints import check, install
+from harness.entities.model import DenyListTerms, DenyListUnusable
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 
@@ -120,7 +120,7 @@ class TestCommandLines:
 
     def test_install_imports_only_the_standard_library(self):
         """A host runs install.py with plain python3, so it must not need the checker's dependencies."""
-        probe = ("import sys, harness.cli.install; "
+        probe = ("import sys, harness.entrypoints.install; "
                  "print(sorted(name for name in ('yaml', 'markdown_it', 'jsonschema') if name in sys.modules))")
         output = subprocess.run([sys.executable, "-c", probe], cwd=SCRIPTS, capture_output=True, text=True, check=True)
         assert output.stdout.strip() == "[]"

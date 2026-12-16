@@ -3,14 +3,13 @@
 import re
 from typing import Iterator
 
-from harness.domain.findings import Finding, error
-from harness.domain.model import RepositorySnapshot
-from harness.rules.markdown import parse
+from harness.entities.findings import Finding, error
+from harness.entities.model import RepositorySnapshot
 
 
 def check_roster(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     claude = snapshot.claude_md
-    document = parse(claude)
+    document = snapshot.document(claude)
     if "Roster" not in document.section_names:
         yield error(claude.path, 1, "CLAUDE.md has no Roster section")
         return

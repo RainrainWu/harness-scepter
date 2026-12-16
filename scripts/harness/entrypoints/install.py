@@ -11,8 +11,8 @@ from typing import Optional, Sequence
 
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.work_home import FilesystemWorkHome
-from harness.application.installation import InstallService
-from harness.domain.installation import AGENTS
+from harness.use_cases.install import InstallService
+from harness.entities.installation import AGENTS
 
 
 def main(argv: Optional[Sequence[str]] = None, root: Optional[Path] = None) -> int:

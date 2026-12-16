@@ -8,10 +8,10 @@ from typing import Dict, Iterable, Optional
 import pytest
 
 from harness.adapters.work_home import LEGACY_MARKER, MARKER, FilesystemWorkHome
-from harness.application.installation import InstallService, inspected_paths, plan_installation
-from harness.domain.installation import Entry, Folder, InstallPlan, Missing, RegularFile, Symlink, WorkHomeState
-from harness.domain.model import AgentFolder
-from harness.domain.policy import HOME_PLACEHOLDER
+from harness.use_cases.install import InstallService, inspected_paths, plan_installation
+from harness.entities.installation import Entry, Folder, InstallPlan, Missing, RegularFile, Symlink, WorkHomeState
+from harness.entities.model import AgentFolder
+from harness.entities.policy import HOME_PLACEHOLDER
 from tests.samples import StaticRepository, valid_snapshot
 
 REPOSITORY = "/repository"

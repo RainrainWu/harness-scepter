@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Mapping
 
-from harness.domain.model import DenyList, DenyListNotConfigured, DenyListTerms, DenyListUnusable
+from harness.entities.model import DenyList, DenyListNotConfigured, DenyListTerms, DenyListUnusable
 
 VARIABLE = "HARNESS_DENY_LIST"
 

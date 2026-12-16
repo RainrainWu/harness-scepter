@@ -2,11 +2,10 @@
 
 from typing import AbstractSet, Callable, Iterator, Tuple
 
-from harness.domain.findings import Finding, error
-from harness.domain.model import FolderFiles
-from harness.domain.policy import BODY_LIMIT
-from harness.rules.markdown import Document
-from harness.rules.text import line_of
+from harness.entities.files import Document, FolderFiles
+from harness.entities.findings import Finding, error
+from harness.entities.policy import BODY_LIMIT
+from harness.entities.rules.text import line_of
 
 
 def check_body(document: Document, label: str, expected_sections: Tuple[str, ...]) -> Iterator[Finding]:

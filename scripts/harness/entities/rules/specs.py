@@ -1,21 +1,18 @@
 """Rules for output specs, the JSON Schemas under a skill's or an agent's assets/."""
 
-import json
 import re
 from typing import Iterator
 
-from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError
-
-from harness.domain.findings import Finding, error
-from harness.domain.model import FolderFiles
-from harness.domain.policy import SPEC_DIALECT
-from harness.rules.text import line_of
+from harness.entities.findings import Finding, error
+from harness.entities.files import FolderFiles
+from harness.entities.model import RepositorySnapshot
+from harness.entities.policy import SPEC_DIALECT
+from harness.entities.rules.text import line_of
 
 SPEC_NAME = re.compile(r"[a-z0-9-]+\.schema\.json")
 
 
-def check_specs(folder: str, assets: FolderFiles, named_by: str) -> Iterator[Finding]:
+def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, named_by: str) -> Iterator[Finding]:
     """Every asset is an output spec named <named_by>.schema.json, and a valid JSON Schema.
 
     Each spec also declares its dialect, title and object type, and titles what it renders.
@@ -26,21 +23,19 @@ def check_specs(folder: str, assets: FolderFiles, named_by: str) -> Iterator[Fin
     for name, file in sorted(assets.items()):
         if file is None or not SPEC_NAME.fullmatch(name):
             continue
-        try:
-            spec = json.loads(file.text)
-        except json.JSONDecodeError as problem:
-            yield error(file.path, problem.lineno, f"not valid JSON: {problem.msg}")
+        read = snapshot.spec(file)
+        if read.json_problem is not None:
+            line, reason = read.json_problem
+            yield error(file.path, line, f"not valid JSON: {reason}")
             continue
+        spec = read.value
         if not isinstance(spec, dict):
             yield error(file.path, 1, "a spec must be a JSON object")
             continue
         if spec.get("$schema") != SPEC_DIALECT:
             yield error(file.path, 1, f"$schema must be {SPEC_DIALECT}")
-        try:
-            Draft202012Validator.check_schema(spec)
-        except SchemaError as failure:
-            place = failure.json_path if failure.path else "the top level"
-            yield error(file.path, 1, f"not a valid JSON Schema at {place}: {failure.message}")
+        if read.schema_problem:
+            yield error(file.path, 1, read.schema_problem)
         if not spec.get("title"):
             yield error(file.path, 1, "a spec needs a title")
         if spec.get("type") != "object":

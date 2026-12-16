@@ -4,20 +4,25 @@ from dataclasses import replace
 
 import pytest
 
-from harness.application.service import CheckService, check
-from harness.domain.findings import Severity
-from harness.domain.model import (ChangeSet, DenyList, DenyListNotConfigured, DenyListTerms, DiagramFolder,
-                                  RepositorySnapshot, TextFile)
-from harness.domain.policy import HOME_PLACEHOLDER
-from harness.rules.agents import check_agents
-from harness.rules.bots import check_souls
-from harness.rules.diagrams import check_diagram_changes, check_diagrams
-from harness.rules.repository import check_work_content
-from harness.rules.roster import check_roster
-from harness.rules.skills import check_skills
-from harness.rules.work_home import check_work_home_paths
-from tests.samples import (AGENT_MD, CLAUDE_MD, REPORT_SPEC, SKILL_MD, SOUL_MD, StaticRepository, messages, places,
-                           with_agent, with_agent_md, with_skill, with_skill_md)
+from harness.adapters.json_schema import JsonSchemaReader
+from harness.adapters.markdown import MarkdownReader
+from harness.entities.files import TextFile
+from harness.entities.findings import Severity
+from harness.entities.model import (ChangeSet, DenyList, DenyListNotConfigured, DenyListTerms, DiagramFolder,
+                                    RepositorySnapshot)
+from harness.entities.policy import HOME_PLACEHOLDER
+from harness.entities.rules.agents import check_agents
+from harness.entities.rules.bots import check_souls
+from harness.entities.rules.diagrams import check_diagram_changes, check_diagrams
+from harness.entities.rules.layers import check_layers
+from harness.entities.rules.repository import check_work_content
+from harness.entities.rules.roster import check_roster
+from harness.entities.rules.skills import check_skills
+from harness.entities.rules.work_home import check_work_home_paths
+from harness.entrypoints.check import render
+from harness.use_cases.check import CheckService, check
+from tests.samples import (AGENT_MD, CLAUDE_MD, REPORT_SPEC, SKILL_MD, SOUL_MD, StaticRepository, changed, messages,
+                           places, with_agent, with_agent_md, with_skill, with_skill_md)
 
 CONTRACT_ORDER = "Contract has paragraphs Inputs, an optional Scope, Output and User gates, in that order"
 SPEC_PATH = "skills/alpha/assets/report.schema.json"
@@ -213,9 +218,9 @@ class TestAgents:
             "method without steps", "method with steps"])
     def test_reference_type(self, snapshot, name, text, expected):
         notes = TextFile(f"agents/worker/references/{name}", text)
-        changed = with_agent(with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)),
+        modified = with_agent(with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)),
                              references={name: notes})
-        found = messages(check_agents(changed))
+        found = messages(check_agents(modified))
         assert (expected in found) if expected else found == []
 
     def test_one_schema_per_mode(self, snapshot):
@@ -228,18 +233,17 @@ class TestAgents:
 class TestBotsAndRoster:
     def test_sections_out_of_order(self, snapshot):
         soul = TextFile("bots/umbrella/SOUL.md", SOUL_MD.replace("## Peer\n", "## Peers\n"))
-        found = messages(check_souls(replace(snapshot, bots=(replace(snapshot.bots[0], soul=soul),))))
+        found = messages(check_souls(changed(snapshot, bots=(replace(snapshot.bots[0], soul=soul),))))
         assert found and found[0].startswith("sections must be")
 
     def test_roster_does_not_match_the_folders(self, snapshot):
-        changed = replace(snapshot, claude_md=TextFile("CLAUDE.md", CLAUDE_MD.replace("alpha", "alpha, ghost")))
-        findings = list(check_roster(changed))
+        findings = list(check_roster(changed(snapshot, claude_md=TextFile("CLAUDE.md", CLAUDE_MD.replace("alpha", "alpha, ghost")))))
         assert messages(findings)[0].startswith("Skills roster lists")
         assert places(findings) == [("CLAUDE.md", 3)]
 
     def test_no_roster_section(self, snapshot):
-        changed = replace(snapshot, claude_md=TextFile("CLAUDE.md", "## Rules\n"))
-        assert messages(check_roster(changed)) == ["CLAUDE.md has no Roster section"]
+        assert messages(check_roster(changed(snapshot, claude_md=TextFile("CLAUDE.md", "## Rules\n")))) == [
+            "CLAUDE.md has no Roster section"]
 
 
 class TestDiagrams:
@@ -274,13 +278,13 @@ class TestWorkContent:
         findings = list(check_work_content(replace(snapshot, tracked_text_files=files,
                                                    deny_list=DenyListTerms(("acme-internal",)))))
         assert len(findings) == 1
-        assert "acme-internal" not in findings[0].render()
+        assert "acme-internal" not in render(findings[0])
 
     def test_a_term_in_a_diagram_counts_but_embedded_data_does_not(self, snapshot):
         diagram = TextFile("docs/skills/alpha/main.svg",
                            "<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n")
-        changed = replace(snapshot, tracked_text_files=(diagram,), deny_list=DenyListTerms(("acme",)))
-        assert places(check_work_content(changed)) == [("docs/skills/alpha/main.svg", 2)]
+        modified = replace(snapshot, tracked_text_files=(diagram,), deny_list=DenyListTerms(("acme",)))
+        assert places(check_work_content(modified)) == [("docs/skills/alpha/main.svg", 2)]
 
 
 class TestWorkHome:
@@ -289,8 +293,8 @@ class TestWorkHome:
     @pytest.mark.parametrize("home", ["/Users/someone/.claude-work", "{{CLAUDE_WROK_HOME}}"],
                              ids=["literal home folder", "mistyped placeholder"])
     def test_agent_memory_path(self, snapshot, home):
-        changed = with_agent_md(snapshot, AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory"))
-        assert places(check_work_home_paths(changed)) == [("agents/worker/worker.md", self.MEMORY_LINE)]
+        modified = with_agent_md(snapshot, AGENT_MD.replace(f"{HOME_PLACEHOLDER}/agent-memory", f"{home}/agent-memory"))
+        assert places(check_work_home_paths(modified)) == [("agents/worker/worker.md", self.MEMORY_LINE)]
 
     @pytest.mark.parametrize("text", [f"See {HOME_PLACEHOLDER}/CLAUDE.md.\n",
                                       "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n"],
@@ -299,6 +303,36 @@ class TestWorkHome:
         shared = TextFile("bots/_shared/collaboration.md", text)
         assert places(check_work_home_paths(replace(snapshot, tracked_text_files=(shared,)))) == [
             ("bots/_shared/collaboration.md", 1)]
+
+
+class TestLayers:
+    @staticmethod
+    def layer_findings(snapshot, path, text):
+        return places(check_layers(replace(snapshot, tracked_text_files=(TextFile(path, text),))))
+
+    def test_inner_imports_and_the_standard_library_pass(self, snapshot):
+        text = "import ast\nfrom harness.entities.model import RepositorySnapshot\n"
+        assert self.layer_findings(snapshot, "scripts/harness/use_cases/check.py", text) == []
+
+    def test_an_import_from_an_outer_layer_is_flagged(self, snapshot):
+        text = "import ast\nfrom harness.adapters.markdown import MarkdownReader\n"
+        assert self.layer_findings(snapshot, "scripts/harness/entities/rules/agents.py", text) == [
+            ("scripts/harness/entities/rules/agents.py", 2)]
+
+    def test_a_third_party_package_outside_adapters_is_flagged(self, snapshot):
+        findings = check_layers(replace(snapshot, tracked_text_files=(
+            TextFile("scripts/harness/entities/rules/specs.py", "import jsonschema\n"),)))
+        assert messages(findings) == ["imports jsonschema, a third-party package; only adapters/ may"]
+
+    def test_adapters_may_import_a_third_party_package(self, snapshot):
+        assert self.layer_findings(snapshot, "scripts/harness/adapters/markdown.py", "import yaml\n") == []
+
+    def test_a_relative_import_is_flagged(self, snapshot):
+        assert self.layer_findings(snapshot, "scripts/harness/adapters/git.py", "from . import filesystem\n") == [
+            ("scripts/harness/adapters/git.py", 1)]
+
+    def test_files_outside_the_layers_are_skipped(self, snapshot):
+        assert self.layer_findings(snapshot, "scripts/tests/test_rules.py", "import pytest\n") == []
 
 
 class NoChanges:
@@ -316,7 +350,8 @@ class StaticDenyList:
 
 class TestService:
     def test_runs_rules_on_the_snapshot_from_the_ports(self, snapshot):
-        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(DenyListTerms(("absent",))))
+        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(DenyListTerms(("absent",))),
+                               MarkdownReader(), JsonSchemaReader())
         result = service.run("main")
         assert result.passed
         assert len(result.warnings) == 1
@@ -327,6 +362,7 @@ class TestService:
         (DenyListTerms(()), "the deny list is required but holds no terms"),
     ], ids=["not set", "empty"])
     def test_a_required_deny_list_that_cannot_scan_fails(self, snapshot, deny_list, expected):
-        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list))
+        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list), MarkdownReader(),
+                               JsonSchemaReader())
         assert messages(service.run(require_deny_list=True).errors) == [expected]
         assert service.run().passed

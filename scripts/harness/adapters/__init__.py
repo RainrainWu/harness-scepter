@@ -1,1 +1,1 @@
-"""Filesystem, git and deny-list implementations of the application's ports."""
+"""Implementations of the use cases' ports; the only ring that may import a third-party package."""

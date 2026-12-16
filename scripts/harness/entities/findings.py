@@ -23,11 +23,6 @@ class Finding:
     line: int = 0
     severity: Severity = Severity.ERROR
 
-    def render(self) -> str:
-        if self.severity is Severity.WARNING:
-            return f"warning: {self.path}: {self.message}" if self.path else f"warning: {self.message}"
-        return f"{self.path}:{self.line}: {self.message}"
-
 
 def error(path: str, line: int, message: str) -> Finding:
     return Finding(message=message, path=path, line=line, severity=Severity.ERROR)

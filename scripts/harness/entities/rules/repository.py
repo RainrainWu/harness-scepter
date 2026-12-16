@@ -3,9 +3,9 @@
 import re
 from typing import Iterator
 
-from harness.domain.findings import Finding, error, warning
-from harness.domain.model import DenyListTerms, DenyListUnusable, RepositorySnapshot
-from harness.domain.policy import HOOK_DIRECTORIES
+from harness.entities.findings import Finding, error, warning
+from harness.entities.model import DenyListTerms, DenyListUnusable, RepositorySnapshot
+from harness.entities.policy import HOOK_DIRECTORIES
 
 
 def check_no_hooks(snapshot: RepositorySnapshot) -> Iterator[Finding]:

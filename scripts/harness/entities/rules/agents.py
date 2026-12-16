@@ -3,19 +3,19 @@
 import re
 from typing import Dict, Iterator, Optional, Pattern, Sequence
 
-from harness.domain.findings import Finding, error
-from harness.domain.model import AgentFolder, RepositorySnapshot, TextFile, text_files
-from harness.domain.policy import (AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, AGENT_SECTIONS,
+from harness.entities.files import Document, text_files
+from harness.entities.findings import Finding, error
+from harness.entities.model import AgentFolder, RepositorySnapshot
+from harness.entities.policy import (AGENT_EFFORT, AGENT_LINK_PREFIX, AGENT_MEMORY, AGENT_MODEL, AGENT_SECTIONS,
                                    REFERENCE_TYPES)
-from harness.rules.markdown import Document, parse
-from harness.rules.sections import check_body, check_links, check_rule_forms, folder_files
-from harness.rules.specs import check_specs
+from harness.entities.rules.sections import check_body, check_links, check_rule_forms, folder_files
+from harness.entities.rules.specs import check_specs
 
 
 def check_agents(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for agent in snapshot.agents:
         others = [name for name in snapshot.agent_names if name != agent.name]
-        yield from _check_agent(agent, _forbidden_names(others + list(snapshot.skill_names), snapshot.bot_names))
+        yield from _check_agent(snapshot, agent, _forbidden_names(others + list(snapshot.skill_names), snapshot.bot_names))
 
 
 def _forbidden_names(lowercase_names: Sequence[str], bot_names: Sequence[str]) -> Optional[Pattern[str]]:
@@ -27,12 +27,13 @@ def _forbidden_names(lowercase_names: Sequence[str], bot_names: Sequence[str]) -
     return re.compile(r"(?<![\w-])(" + "|".join(alternatives) + r")(?![\w-])")
 
 
-def _check_agent(agent: AgentFolder, forbidden_names: Optional[Pattern[str]]) -> Iterator[Finding]:
+def _check_agent(snapshot: RepositorySnapshot, agent: AgentFolder,
+                 forbidden_names: Optional[Pattern[str]]) -> Iterator[Finding]:
     if agent.definition is None:
         yield error(agent.path, 1, f"missing {agent.name}.md")
         return
     definition = agent.definition
-    document = parse(definition)
+    document = snapshot.document(definition)
     yield from _check_frontmatter(agent, document)
     yield from check_body(document, "agent definition", AGENT_SECTIONS)
     if document.section_names == AGENT_SECTIONS:
@@ -45,9 +46,11 @@ def _check_agent(agent: AgentFolder, forbidden_names: Optional[Pattern[str]]) ->
                                                        definition.text)}
     yield from check_links(document, agent.path, linked, folder_files(agent.references, agent.assets),
                            lambda file: f" as {prefix}{file}")
-    yield from check_specs(agent.path, agent.assets, "mode")
+    yield from check_specs(snapshot, agent.path, agent.assets, "mode")
     for name in sorted(agent.references):
-        yield from _check_reference_type(f"{agent.path}/references/{name}", name, agent.references[name])
+        reference = agent.references[name]
+        yield from _check_reference_type(f"{agent.path}/references/{name}", name,
+                                         None if reference is None else snapshot.document(reference))
 
     if forbidden_names is not None:
         for file in (definition, *text_files(agent.references), *text_files(agent.assets)):
@@ -94,18 +97,17 @@ def _check_modes(agent: AgentFolder, document: Document) -> Iterator[Finding]:
                         f'no mode {asset_mode}: list it in Responsibilities as "- {asset_mode.capitalize()}: …"')
 
 
-def _check_reference_type(path: str, name: str, reference: Optional[TextFile]) -> Iterator[Finding]:
+def _check_reference_type(path: str, name: str, document: Optional[Document]) -> Iterator[Finding]:
     """A reference's name starts with its type; only Criteria uses tables, and Method lists ordered steps."""
     match = REFERENCE_NAME.fullmatch(name)
     if match is None:
         yield error(path, 1, "name a reference <type>__<topic>.md, where type is "
                              + ", ".join(reference_type.lower() for reference_type in REFERENCE_TYPES))
         return
-    if reference is None:
+    if document is None:
         yield error(path, 1, "a reference must be UTF-8 text")
         return
     reference_type = match.group(1).capitalize()
-    document = parse(reference)
     if reference_type == "Criteria" and not document.tables:
         yield error(path, 1, "a Criteria reference judges with a table")
     if reference_type != "Criteria" and document.tables:
