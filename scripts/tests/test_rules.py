@@ -9,8 +9,13 @@ from harness.domain.findings import Severity
 from harness.domain.model import (ChangeSet, DenyList, DenyListNotConfigured, DenyListTerms, DiagramFolder,
                                   RepositorySnapshot, TextFile)
 from harness.domain.policy import HOME_PLACEHOLDER
-from harness.rules import (check_agents, check_diagram_changes, check_diagrams, check_roster, check_skills,
-                           check_souls, check_work_content, check_work_home_paths)
+from harness.rules.agents import check_agents
+from harness.rules.bots import check_souls
+from harness.rules.diagrams import check_diagram_changes, check_diagrams
+from harness.rules.repository import check_work_content
+from harness.rules.roster import check_roster
+from harness.rules.skills import check_skills
+from harness.rules.work_home import check_work_home_paths
 from tests.samples import (AGENT_MD, CLAUDE_MD, REPORT_SPEC, SKILL_MD, SOUL_MD, StaticRepository, messages, places,
                            with_agent, with_agent_md, with_skill, with_skill_md)
 

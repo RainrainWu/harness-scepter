@@ -19,16 +19,3 @@ ALL_RULES = (
     check_work_content,
     check_work_home_paths,
 )
-
-__all__ = [
-    "ALL_RULES",
-    "check_agents",
-    "check_diagram_changes",
-    "check_diagrams",
-    "check_no_hooks",
-    "check_roster",
-    "check_skills",
-    "check_souls",
-    "check_work_content",
-    "check_work_home_paths",
-]

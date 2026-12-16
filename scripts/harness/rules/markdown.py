@@ -7,7 +7,7 @@ file's, counted from 1.
 
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Dict, List, Mapping, Optional, Tuple
+from typing import List, Mapping, Optional, Tuple
 
 import yaml
 from markdown_it import MarkdownIt
@@ -112,28 +112,16 @@ def _frontmatter(lines: Tuple[str, ...]) -> Tuple[Optional[Mapping[str, object]]
     try:
         fields = yaml.safe_load("\n".join(lines[1:end]))
     except yaml.YAMLError as failure:
-        return None, f"frontmatter is not valid YAML: {_first_line(failure)}", end + 1
+        return None, f"frontmatter is not valid YAML: {str(failure).strip().splitlines()[0]}", end + 1
     if not isinstance(fields, dict):
         return None, "frontmatter must be a mapping of fields", end + 1
-    named: Dict[str, object] = {str(name): value for name, value in fields.items()}
-    return named, "", end + 1
+    return fields, "", end + 1
 
 
 def _first_text(tokens: List[Token], start: int) -> str:
-    """The text of the first inline token after start, before the block that start opens is closed."""
-    closing = tokens[start].type.replace("_open", "_close")
-    depth = 0
-    for token in tokens[start + 1:]:
-        if token.type == tokens[start].type:
-            depth += 1
-        elif token.type == closing:
-            if depth == 0:
-                return ""
-            depth -= 1
-        elif token.type == "inline":
-            return " ".join(part.strip() for part in token.content.split("\n"))
-    return ""
+    """The text of the block opened at start: a heading's or paragraph's, or a list item's own first paragraph.
 
-
-def _first_line(failure: yaml.YAMLError) -> str:
-    return str(failure).strip().split("\n", 1)[0]
+    markdown-it puts that text in the token right after the opening one, or one further for a list item.
+    """
+    inline = next((token for token in tokens[start + 1:start + 3] if token.type == "inline"), None)
+    return " ".join(part.strip() for part in inline.content.split("\n")) if inline else ""
