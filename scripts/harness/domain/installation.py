@@ -1,22 +1,34 @@
 """What installing into the work configuration folder looks at, and what it plans to do there."""
 
 from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from typing import Dict, Tuple, Union
+
+AGENTS = "agents"
 
 
 @dataclass(frozen=True)
-class Entry:
-    """What is at one path: anything at all (a broken symlink included), and whether it is a symlink or a folder."""
+class Missing:
+    """Nothing is at the path."""
 
-    exists: bool = False
-    is_symlink: bool = False
-    is_directory: bool = False
-    symlink_target: str = ""  # Where a symlink resolves to, as an absolute path; empty otherwise.
 
-    @property
-    def is_regular(self) -> bool:
-        """A real file or folder, not a symlink."""
-        return self.exists and not self.is_symlink
+@dataclass(frozen=True)
+class RegularFile:
+    """A real file, not a symlink."""
+
+
+@dataclass(frozen=True)
+class Folder:
+    """A real folder, not a symlink."""
+
+
+@dataclass(frozen=True)
+class Symlink:
+    """A symlink, broken or not, and the absolute path it resolves to."""
+
+    target: str
+
+
+Entry = Union[Missing, RegularFile, Folder, Symlink]
 
 
 @dataclass(frozen=True)
@@ -24,17 +36,19 @@ class WorkHomeState:
     """The work configuration folder as it is now.
 
     entries holds every path the plan asks about, relative to root; a path left out holds nothing.
-    managed_agents lists the agents an earlier install put there, read from its marker file.
+    agents_managed says the agents folder is a real folder an earlier install created, and
+    managed_agents lists the agents that install put there.
     missing_targets lists the link targets in the repository that do not exist yet.
     """
 
     root: str
     entries: Dict[str, Entry] = field(default_factory=dict)
+    agents_managed: bool = False
     managed_agents: Tuple[str, ...] = ()
     missing_targets: Tuple[str, ...] = ()
 
     def entry(self, relative: str) -> Entry:
-        return self.entries.get(relative, Entry())
+        return self.entries.get(relative, Missing())
 
 
 @dataclass(frozen=True)

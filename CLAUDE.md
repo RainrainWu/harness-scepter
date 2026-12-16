@@ -15,6 +15,7 @@ harness-scepter/
 │   └── workflows/check.yml        # Runs scripts/check.py on every pull request and on main
 ├── CLAUDE.md                      # This file; applies only to sessions in this repo
 ├── README.md                      # Overview, architecture diagram, skill flowcharts
+├── pyproject.toml, uv.lock        # The checker's dependencies and tool settings, locked for uv
 ├── docs/
 │   ├── architecture-dark.svg      # Architecture diagram, dark theme
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
@@ -22,12 +23,12 @@ harness-scepter/
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
-│   │                              # renders agents
-│   ├── harness_check/             # domain, rules, application, adapters, cli; inner layers
+│   │                              # renders agents; standard library only, run with python3
+│   ├── harness/                   # domain, rules, application, adapters, cli; inner layers
 │   │                              # never import outer ones, rules are pure functions, and
-│   │                              # imports are absolute (harness_check.<layer>.<module>)
-│   └── tests/                     # Unit tests on in-memory snapshots; adapters, command lines
-│                                  # and the installer on temporary folders
+│   │                              # imports are absolute (harness.<layer>.<module>)
+│   └── tests/                     # pytest: rules on in-memory snapshots; adapters, command
+│                                  # lines and the installer on temporary folders
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
@@ -127,14 +128,15 @@ harness-scepter/
 - Outside skills, reference other files by expanded absolute paths, never one that names a home
   folder: agent definitions use `{{CLAUDE_WORK_HOME}}`, and files installed unrendered (SOUL.md,
   collaboration.md) name the file instead, such as the work profile's CLAUDE.md.
-- Run `python3 scripts/check.py --base main` from the repository root before opening a pull
+- Run `uv run scripts/check.py --base main` from the repository root before opening a pull
   request, and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept
-  outside this repository, so it also scans for work content. Every rule a tool can decide is checked there; add a new check as a pure
-  function in scripts/harness_check/rules/ with a test in scripts/tests/, never as a separate
-  script, and run `python3 -m unittest discover -s scripts/tests -t scripts`. The rules it cannot check still rest on this file.
-- Code under scripts/ passes `mypy --strict harness_check check.py install.py` and
-  `mypy --check-untyped-defs tests`, run from scripts/, as CI does. Every bug fix there comes with a
-  test that fails without it.
+  outside this repository, so it also scans for work content. Every rule a tool can decide is checked
+  there; add a new check as a pure function in scripts/harness/rules/ with a test in scripts/tests/,
+  never as a separate script. The rules it cannot check still rest on this file.
+- Code under scripts/ passes `uv run pytest` and `uv run mypy` (strict; tests need no annotations),
+  from the repository root, as CI does. Every bug fix there comes with a test that fails without it.
+  Prefer a mainstream package to hand-written parsing; add it with `uv add`, so uv.lock pins it.
+  Only rules/ may import one: install.py runs on the standard library, and a test enforces it.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.
@@ -152,8 +154,9 @@ harness-scepter/
   agent memory; then every bot rebuilds its SOUL from that clone and refreshes its own memory. A
   refresh rewrites memory into the current format and deletes what is no longer needed, keeping no
   old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git hooks.
-- CI runs the tests and scripts/check.py on every pull request and on main, as a required check. Its work-content
-  scan reads the HARNESS_DENY_LIST_TERMS repository secret, never a file in this repo.
+- CI runs the tests and scripts/check.py on every pull request and on main, as a required check. It
+  sets no deny list, so it skips the work-content scan; that scan runs before a pull request is
+  opened, with the deny list kept outside this repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
 - peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,

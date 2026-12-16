@@ -4,10 +4,15 @@ import os
 import shutil
 import tempfile
 from pathlib import Path
-from typing import Sequence, Tuple
+from typing import Optional, Sequence
 
-from harness_check.application.installation import AGENTS, LEGACY_MARKER, MARKER
-from harness_check.domain.installation import Entry, InstallPlan, WorkHomeState
+from harness.domain.installation import (AGENTS, Entry, Folder, InstallPlan, Missing, RegularFile, Symlink,
+                                         WorkHomeState)
+
+# The agents folder holds this file when an install created it, listing the agents it put there.
+MARKER = ".managed-by-install"
+# The shell installer's marker: an install it made is still recognized, and the next install replaces it.
+LEGACY_MARKER = ".managed-by-install-sh"
 
 
 class FilesystemWorkHome:
@@ -17,10 +22,13 @@ class FilesystemWorkHome:
         self._root = root
 
     def inspect(self, paths: Sequence[str], targets: Sequence[str]) -> WorkHomeState:
+        marker = self._marker()
         return WorkHomeState(
             root=str(self._root),
             entries={path: _entry(self._root / path) for path in paths},
-            managed_agents=self._managed_agents(),
+            agents_managed=marker is not None,
+            managed_agents=() if marker is None else tuple(
+                line for line in marker.read_text(encoding="utf-8").splitlines() if line),
             missing_targets=tuple(target for target in targets if not Path(target).exists()),
         )
 
@@ -53,18 +61,25 @@ class FilesystemWorkHome:
         finally:
             shutil.rmtree(staging, ignore_errors=True)
 
-    def _managed_agents(self) -> Tuple[str, ...]:
+    def _marker(self) -> Optional[Path]:
+        """An earlier install's marker, when the agents folder is a real folder that holds one as a real file."""
+        if not isinstance(_entry(self._root / AGENTS), Folder):
+            return None
         for name in (MARKER, LEGACY_MARKER):
             marker = self._root / AGENTS / name
-            if marker.is_file() and not marker.is_symlink():
-                return tuple(line for line in marker.read_text(encoding="utf-8").splitlines() if line)
-        return ()
+            if isinstance(_entry(marker), RegularFile):
+                return marker
+        return None
 
 
 def _entry(path: Path) -> Entry:
-    is_symlink = path.is_symlink()
-    return Entry(exists=is_symlink or path.exists(), is_symlink=is_symlink, is_directory=path.is_dir(),
-                 symlink_target=os.path.realpath(path) if is_symlink else "")
+    if path.is_symlink():
+        return Symlink(os.path.realpath(path))
+    if path.is_dir():
+        return Folder()
+    if path.exists():
+        return RegularFile()
+    return Missing()
 
 
 def _replace_symlink(link: Path, target: str) -> None:

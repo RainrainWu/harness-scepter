@@ -3,9 +3,12 @@
 import re
 from typing import Iterator
 
-from harness_check.domain.findings import Finding, error, warning
-from harness_check.domain.model import DiagramFolder, RepositorySnapshot
-from harness_check.rules.text import line_of
+from harness.domain.findings import Finding, error, warning
+from harness.domain.model import DiagramFolder, RepositorySnapshot
+from harness.rules.text import line_of
+
+# A file a diagram names: a whole name, so criteria__severity.md is never read as severity.md.
+FILE_NAME = re.compile(r"(?<![\w.-])[a-z0-9][\w-]*(?:\.schema\.json|\.md)\b")
 
 
 def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:
@@ -22,13 +25,15 @@ def check_diagrams(snapshot: RepositorySnapshot) -> Iterator[Finding]:
                 yield error(source.path, 1, "no exported .svg next to this diagram source")
             if f"docs/skills/{skill.name}/{mode}.svg" not in readme.text:
                 yield error(readme.path, 1, f"README does not show docs/skills/{skill.name}/{mode}.svg")
-            for name in sorted(set(re.findall(r"[a-z0-9][a-z0-9-]*(?:\.schema\.json|\.md)\b", source.text))):
+            for name in sorted(set(FILE_NAME.findall(source.text))):
                 if name not in skill_files and name not in bot_files:
                     yield error(source.path, line_of(source.text, name), f"names {name}, which is not in skills/{skill.name}")
         for mode in sorted(set(folder.exports) - set(folder.sources)):
             yield error(f"docs/skills/{skill.name}/{mode}.svg", 1, "no .json source for this diagram")
         if f"skills/{skill.name}/SKILL.md" not in readme.text:
             yield error(readme.path, 1, f"README's Skills section has no entry for {skill.name}")
+    for name in sorted(set(snapshot.diagrams) - set(snapshot.skill_names)):
+        yield error(f"docs/skills/{name}", 1, f"no skill named {name}; rename or remove this diagram folder")
 
 
 def check_diagram_changes(snapshot: RepositorySnapshot) -> Iterator[Finding]:
