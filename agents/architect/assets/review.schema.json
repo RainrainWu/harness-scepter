@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "architect review result",
+  "description": "What a review-mode task returns.",
+  "type": "object",
+  "required": ["verdict", "concerns", "missing_sections", "questions"],
+  "properties": {
+    "verdict": { "title": "Verdict", "enum": ["approve", "approve with changes", "rework"] },
+    "concerns": {
+      "title": "Concerns",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "area", "concern", "rationale", "suggested_change", "evidence"],
+        "properties": {
+          "rank": { "title": "Rank", "enum": ["blocking", "major", "minor"] },
+          "area": {
+            "title": "Area",
+            "enum": [
+              "Problem", "Options", "Fit", "Quality attributes and verification", "Path",
+              "Breakdown", "Decisions"
+            ]
+          },
+          "concern": { "title": "Concern", "type": "string" },
+          "rationale": { "title": "Rationale", "type": "string" },
+          "suggested_change": { "title": "Suggested change", "type": "string" },
+          "evidence": {
+            "title": "Evidence",
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "Files and lines, or document and ticket links."
+          }
+        }
+      }
+    },
+    "missing_sections": {
+      "title": "Missing sections",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "questions": {
+      "title": "Questions",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

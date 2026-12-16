@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "architect revise result",
+  "description": "What a revise-mode task returns.",
+  "type": "object",
+  "required": ["comments", "spec_changes", "open_questions"],
+  "properties": {
+    "comments": {
+      "title": "Comments",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["comment", "resolution"],
+        "properties": {
+          "comment": { "title": "Comment", "type": "string" },
+          "resolution": { "title": "Resolution", "enum": ["changed", "declined", "needs a decision"] },
+          "reason": { "title": "Reason", "type": "string" },
+          "where": { "title": "Where it changed", "type": "string" }
+        }
+      }
+    },
+    "spec_changes": {
+      "title": "What changed in the spec",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "human_calls": {
+      "title": "Decisions that need a human call",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "why"],
+        "properties": {
+          "decision": { "title": "Decision", "type": "string" },
+          "why": { "title": "Why", "enum": ["value trade-off", "irreversible", "high cost"] },
+          "options": {
+            "title": "Options",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "title": "Open questions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "blocking"],
+        "properties": {
+          "question": { "title": "Question", "type": "string" },
+          "blocking": { "title": "Blocking", "type": "boolean" },
+          "who_can_answer": { "title": "Who can answer", "type": "string" }
+        }
+      }
+    }
+  }
+}
