@@ -31,12 +31,26 @@ Shared rules for every bot, appended to each bot's SOUL.
   chat (workaround for Orca as of 2026-12).
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
 
-### SOUL sync
-- Daily, behind a precheck that starts a run only when the rebuilt SOUL would differ from the
-  local SOUL.md: fetch bots/<bot-name>/SOUL.md and bots/_shared/collaboration.md from
-  harness-scepter, append the second to the first, and replace the local SOUL.md. Changes take
-  effect from the next chat. When it changed, compare each automation and the Look around setting
-  with the changed rows, and put any that no longer match to the owner on an item.
+### Harness sync
+The SOUL, the skills and the agents always come from one commit of harness-scepter, because pieces
+from different commits disagree silently; never update one of them on its own.
+- Umbrella runs the sync daily, behind a precheck that starts a run only when harness-scepter's main
+  differs from the commit memory records as synced:
+  1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
+     local changes or cannot fast-forward, stop and put it to the owner on an item.
+  2. Run `python3 scripts/install.py` from the clone. When it refuses, stop and put its reasons to
+     the owner on an item.
+  3. Refresh the memory of every agent whose folder changed in the synced range
+     (`git diff --name-only <synced>..<new>`), as below.
+  4. Record the new commit as synced, then @mention Breeze and Shizuku with it.
+- Every bot, Umbrella included, on that mention or when its own daily precheck finds the clone at a
+  commit other than the one its SOUL was built from: rebuild the SOUL from the clone
+  (bots/<bot-name>/SOUL.md with bots/_shared/collaboration.md appended), replace the local SOUL.md,
+  and refresh its own memory against the new SOUL and the skills it runs. Changes take effect from
+  the next chat. When the SOUL changed, compare each automation and the Look around setting with
+  the changed rows, and put any that no longer match to the owner on an item.
+- Refreshing a memory rewrites it into the layout and format the current files describe, and
+  deletes what nothing in them needs any more. Keep no old format, copy or history of it.
 
 ### Changes to harness-scepter
 - Before opening a pull request in harness-scepter, run from its root, on the branch,
