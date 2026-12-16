@@ -17,7 +17,8 @@ from harness.entities.policy import HOME_PLACEHOLDER
 
 
 def link_targets(repository_root: str) -> Tuple[Link, ...]:
-    return (Link("CLAUDE.md", f"{repository_root}/profile/CLAUDE.md"), Link("skills", f"{repository_root}/skills"))
+    return (Link(link="CLAUDE.md", target=f"{repository_root}/profile/CLAUDE.md"),
+            Link(link="skills", target=f"{repository_root}/skills"))
 
 
 def inspected_paths(snapshot: RepositorySnapshot) -> Tuple[str, ...]:
@@ -49,9 +50,10 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         if agent.definition is None:
             warnings.append(f"skipping {source}, which has no {agent.name}.md")
             continue
-        folders = tuple(Link(folder, f"{source}/{folder}")
+        folders = tuple(Link(link=folder, target=f"{source}/{folder}")
                         for folder, files in (("references", agent.references), ("assets", agent.assets)) if files)
-        agents.append(RenderedAgent(agent.name, agent.definition.text.replace(HOME_PLACEHOLDER, state.root), folders))
+        definition = agent.definition.text.replace(HOME_PLACEHOLDER, state.root)
+        agents.append(RenderedAgent(name=agent.name, definition=definition, folders=folders))
 
     agents_folder = state.entry(AGENTS)
     managed = state.agents_managed

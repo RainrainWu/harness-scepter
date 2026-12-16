@@ -1,6 +1,5 @@
 """Unit tests for the rules and the service, on in-memory snapshots: no files, no git."""
 
-from dataclasses import replace
 
 import pytest
 
@@ -34,7 +33,8 @@ def skill_findings(snapshot: RepositorySnapshot, text: str) -> list[str]:
 
 
 def spec_findings(snapshot: RepositorySnapshot, text: str) -> list[str]:
-    return messages(check_skills(with_skill(snapshot, assets={"report.schema.json": TextFile(SPEC_PATH, text)})))
+    spec = TextFile(path=SPEC_PATH, text=text)
+    return messages(check_skills(with_skill(snapshot, assets={"report.schema.json": spec})))
 
 
 def agent_findings(snapshot: RepositorySnapshot, text: str) -> list[str]:
@@ -62,11 +62,11 @@ class TestSkills:
             snapshot, SKILL_MD.replace(" at high effort", ""))
 
     def test_reference_with_a_guide_suffix(self, snapshot):
-        found = messages(check_skills(with_skill(snapshot, references={"topic-guide.md": TextFile("x", "")})))
+        found = messages(check_skills(with_skill(snapshot, references={"topic-guide.md": TextFile(path="x", text="")})))
         assert "name a reference by its topic, without a -guide or -template suffix" in found
 
     def test_markdown_template_asset(self, snapshot):
-        assets = {"report-template.md": TextFile("skills/alpha/assets/report-template.md", "# report\n")}
+        assets = {"report-template.md": TextFile(path="skills/alpha/assets/report-template.md", text="# report\n")}
         found = messages(check_skills(with_skill(snapshot, assets=assets)))
         assert "an output format is a JSON Schema named <artifact>.schema.json" in found
 
@@ -158,8 +158,8 @@ class TestSpecs:
 class TestAgents:
     def test_unlinked_misnamed_and_invalid_assets(self, snapshot):
         assets = dict(snapshot.agents[0].assets)
-        assets["notes.json"] = TextFile("agents/worker/assets/notes.json", "{}")
-        assets["bad.schema.json"] = TextFile("agents/worker/assets/bad.schema.json", "{")
+        assets["notes.json"] = TextFile(path="agents/worker/assets/notes.json", text="{}")
+        assets["bad.schema.json"] = TextFile(path="agents/worker/assets/bad.schema.json", text="{")
         found = messages(check_agents(with_agent(snapshot, assets=assets)))
         assert f"not linked from worker.md as {HOME_PLACEHOLDER}/agents/worker/assets/notes.json" in found
         assert "an output format is a JSON Schema named <mode>.schema.json" in found
@@ -176,14 +176,15 @@ class TestAgents:
         assert "sub-agent memory, when used, is memory: user" in found
 
     def test_naming_a_bot_or_skill(self, snapshot):
-        notes = TextFile("agents/worker/references/practice__notes.md", "Hand it to Umbrella, then run alpha.\n")
+        notes = TextFile(path="agents/worker/references/practice__notes.md",
+                         text="Hand it to Umbrella, then run alpha.\n")
         found = messages(check_agents(with_agent(snapshot, references={"practice__notes.md": notes})))
         assert len([message for message in found if message.startswith("names ")]) == 2
 
     def test_naming_a_bot_in_lowercase_or_in_an_asset(self, snapshot):
-        notes = TextFile("agents/worker/references/practice__notes.md", "# notes\n\nAsk umbrella.\n")
-        spec = TextFile("agents/worker/assets/run.schema.json",
-                        REPORT_SPEC.replace('"alpha report"', '"Send it to Umbrella and run alpha"'))
+        notes = TextFile(path="agents/worker/references/practice__notes.md", text="# notes\n\nAsk umbrella.\n")
+        spec = TextFile(path="agents/worker/assets/run.schema.json",
+                        text=REPORT_SPEC.replace('"alpha report"', '"Send it to Umbrella and run alpha"'))
         found = messages(check_agents(with_agent(snapshot, references={"practice__notes.md": notes},
                                                  assets={"run.schema.json": spec})))
         assert [message for message in found if message.startswith("names ")] == [
@@ -193,7 +194,7 @@ class TestAgents:
 
     def test_a_reference_that_is_not_markdown(self, snapshot):
         references = dict(snapshot.agents[0].references)
-        references["notes.txt"] = TextFile("agents/worker/references/notes.txt", "notes\n")
+        references["notes.txt"] = TextFile(path="agents/worker/references/notes.txt", text="notes\n")
         references["practice__image.md"] = None
         found = messages(check_agents(with_agent(snapshot, references=references)))
         assert "name a reference <type>__<topic>.md, where type is criteria, method, practice" in found
@@ -217,7 +218,7 @@ class TestAgents:
     ], ids=["no type", "criteria without a table", "table in a code block", "practice with a table",
             "method without steps", "method with steps"])
     def test_reference_type(self, snapshot, name, text, expected):
-        notes = TextFile(f"agents/worker/references/{name}", text)
+        notes = TextFile(path=f"agents/worker/references/{name}", text=text)
         modified = with_agent(with_agent_md(snapshot, AGENT_MD.replace("practice__notes.md", name)),
                              references={name: notes})
         found = messages(check_agents(modified))
@@ -232,25 +233,26 @@ class TestAgents:
 
 class TestBotsAndRoster:
     def test_sections_out_of_order(self, snapshot):
-        soul = TextFile("bots/umbrella/SOUL.md", SOUL_MD.replace("## Peer\n", "## Peers\n"))
-        found = messages(check_souls(changed(snapshot, bots=(replace(snapshot.bots[0], soul=soul),))))
+        soul = TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD.replace("## Peer\n", "## Peers\n"))
+        found = messages(check_souls(changed(snapshot, bots=(snapshot.bots[0].replace(soul=soul),))))
         assert found and found[0].startswith("sections must be")
 
     def test_roster_does_not_match_the_folders(self, snapshot):
-        findings = list(check_roster(changed(snapshot, claude_md=TextFile("CLAUDE.md", CLAUDE_MD.replace("alpha", "alpha, ghost")))))
+        claude = TextFile(path="CLAUDE.md", text=CLAUDE_MD.replace("alpha", "alpha, ghost"))
+        findings = list(check_roster(changed(snapshot, claude_md=claude)))
         assert messages(findings)[0].startswith("Skills roster lists")
         assert places(findings) == [("CLAUDE.md", 3)]
 
     def test_no_roster_section(self, snapshot):
-        assert messages(check_roster(changed(snapshot, claude_md=TextFile("CLAUDE.md", "## Rules\n")))) == [
+        assert messages(check_roster(changed(snapshot, claude_md=TextFile(path="CLAUDE.md", text="## Rules\n")))) == [
             "CLAUDE.md has no Roster section"]
 
 
 class TestDiagrams:
     def test_source_without_an_export(self, snapshot):
-        diagrams = {"alpha": replace(snapshot.diagrams["alpha"], exports=())}
+        diagrams = {"alpha": snapshot.diagrams["alpha"].replace(exports=())}
         assert "no exported .svg next to this diagram source" in messages(
-            check_diagrams(replace(snapshot, diagrams=diagrams)))
+            check_diagrams(snapshot.replace(diagrams=diagrams)))
 
     @pytest.mark.parametrize("tag, expected", [
         ("gone.md", ["names gone.md, which is not in skills/alpha"]),
@@ -258,32 +260,33 @@ class TestDiagrams:
         ("references/topic.md", []),
     ], ids=["missing file", "whole name with underscores", "path to a real file"])
     def test_names_in_a_diagram(self, snapshot, tag, expected):
-        source = TextFile("docs/skills/alpha/main.json", f'{{"tag": "{tag}"}}')
-        diagrams = {"alpha": replace(snapshot.diagrams["alpha"], sources={"main": source})}
-        assert messages(check_diagrams(replace(snapshot, diagrams=diagrams))) == expected
+        source = TextFile(path="docs/skills/alpha/main.json", text=f'{{"tag": "{tag}"}}')
+        diagrams = {"alpha": snapshot.diagrams["alpha"].replace(sources={"main": source})}
+        assert messages(check_diagrams(snapshot.replace(diagrams=diagrams))) == expected
 
     def test_a_folder_without_a_skill(self, snapshot):
-        diagrams = {**snapshot.diagrams, "gone": DiagramFolder("gone")}
-        assert messages(check_diagrams(replace(snapshot, diagrams=diagrams))) == [
+        diagrams = {**snapshot.diagrams, "gone": DiagramFolder(skill="gone")}
+        assert messages(check_diagrams(snapshot.replace(diagrams=diagrams))) == [
             "no skill named gone; rename or remove this diagram folder"]
 
     def test_skill_changed_without_its_diagram_warns(self, snapshot):
-        findings = list(check_diagram_changes(replace(snapshot, changes=ChangeSet("main", ("skills/alpha/SKILL.md",)))))
+        changes = ChangeSet(base="main", changed_files=("skills/alpha/SKILL.md",))
+        findings = list(check_diagram_changes(snapshot.replace(changes=changes)))
         assert [finding.severity for finding in findings] == [Severity.WARNING]
 
 
 class TestWorkContent:
     def test_a_hit_fails_without_printing_the_term(self, snapshot):
-        files = (TextFile("bots/umbrella/retro-log.md", "talk to acme-internal\n"),)
-        findings = list(check_work_content(replace(snapshot, tracked_text_files=files,
-                                                   deny_list=DenyListTerms(("acme-internal",)))))
+        files = (TextFile(path="bots/umbrella/retro-log.md", text="talk to acme-internal\n"),)
+        findings = list(check_work_content(snapshot.replace(tracked_text_files=files,
+                                                   deny_list=DenyListTerms(terms=("acme-internal",)))))
         assert len(findings) == 1
         assert "acme-internal" not in render(findings[0])
 
     def test_a_term_in_a_diagram_counts_but_embedded_data_does_not(self, snapshot):
-        diagram = TextFile("docs/skills/alpha/main.svg",
-                           "<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n")
-        modified = replace(snapshot, tracked_text_files=(diagram,), deny_list=DenyListTerms(("acme",)))
+        diagram = TextFile(path="docs/skills/alpha/main.svg",
+                           text="<style>src: url(data:font/woff2;base64,xxACMEyy==)</style>\n<text>Acme</text>\n")
+        modified = snapshot.replace(tracked_text_files=(diagram,), deny_list=DenyListTerms(terms=("acme",)))
         assert places(check_work_content(modified)) == [("docs/skills/alpha/main.svg", 2)]
 
 
@@ -300,15 +303,15 @@ class TestWorkHome:
                                       "Run with CLAUDE_CONFIG_DIR=/Users/First Last/.claude-work\n"],
                              ids=["placeholder", "home folder"])
     def test_a_file_installed_unrendered(self, snapshot, text):
-        shared = TextFile("bots/_shared/collaboration.md", text)
-        assert places(check_work_home_paths(replace(snapshot, tracked_text_files=(shared,)))) == [
+        shared = TextFile(path="bots/_shared/collaboration.md", text=text)
+        assert places(check_work_home_paths(snapshot.replace(tracked_text_files=(shared,)))) == [
             ("bots/_shared/collaboration.md", 1)]
 
 
 class TestLayers:
     @staticmethod
     def layer_findings(snapshot, path, text):
-        return places(check_layers(replace(snapshot, tracked_text_files=(TextFile(path, text),))))
+        return places(check_layers(snapshot.replace(tracked_text_files=(TextFile(path=path, text=text),))))
 
     def test_inner_imports_and_the_standard_library_pass(self, snapshot):
         text = "import ast\nfrom harness.entities.model import RepositorySnapshot\n"
@@ -320,9 +323,13 @@ class TestLayers:
             ("scripts/harness/entities/rules/agents.py", 2)]
 
     def test_a_third_party_package_outside_adapters_is_flagged(self, snapshot):
-        findings = check_layers(replace(snapshot, tracked_text_files=(
-            TextFile("scripts/harness/entities/rules/specs.py", "import jsonschema\n"),)))
+        findings = check_layers(snapshot.replace(tracked_text_files=(
+            TextFile(path="scripts/harness/entities/rules/specs.py", text="import jsonschema\n"),)))
         assert messages(findings) == ["imports jsonschema, a third-party package; only adapters/ may"]
+
+    def test_every_layer_may_import_pydantic(self, snapshot):
+        text = "from pydantic import Field\n"
+        assert self.layer_findings(snapshot, "scripts/harness/entities/model.py", text) == []
 
     def test_adapters_may_import_a_third_party_package(self, snapshot):
         assert self.layer_findings(snapshot, "scripts/harness/adapters/markdown.py", "import yaml\n") == []
@@ -337,7 +344,7 @@ class TestLayers:
 
 class NoChanges:
     def changed_since(self, base: str) -> ChangeSet:
-        return ChangeSet(base, ("skills/alpha/SKILL.md",))
+        return ChangeSet(base=base, changed_files=("skills/alpha/SKILL.md",))
 
 
 class StaticDenyList:
@@ -350,8 +357,8 @@ class StaticDenyList:
 
 class TestService:
     def test_runs_rules_on_the_snapshot_from_the_ports(self, snapshot):
-        service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(DenyListTerms(("absent",))),
-                               MarkdownReader(), JsonSchemaReader())
+        service = CheckService(StaticRepository(snapshot), NoChanges(),
+                               StaticDenyList(DenyListTerms(terms=("absent",))), MarkdownReader(), JsonSchemaReader())
         result = service.run("main")
         assert result.passed
         assert len(result.warnings) == 1
@@ -359,7 +366,7 @@ class TestService:
 
     @pytest.mark.parametrize("deny_list, expected", [
         (DenyListNotConfigured(), "the deny list is required: set HARNESS_DENY_LIST to a file outside this repository"),
-        (DenyListTerms(()), "the deny list is required but holds no terms"),
+        (DenyListTerms(terms=()), "the deny list is required but holds no terms"),
     ], ids=["not set", "empty"])
     def test_a_required_deny_list_that_cannot_scan_fails(self, snapshot, deny_list, expected):
         service = CheckService(StaticRepository(snapshot), NoChanges(), StaticDenyList(deny_list), MarkdownReader(),

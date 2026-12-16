@@ -21,9 +21,9 @@ class EnvironmentDenyList:
             return DenyListNotConfigured()
         path = Path(configured).expanduser()
         if not path.is_file():
-            return DenyListUnusable(f"{VARIABLE} points to {path}, which is not a file")
+            return DenyListUnusable(reason=f"{VARIABLE} points to {path}, which is not a file")
         if self._root in path.resolve().parents:
-            return DenyListUnusable("the deny list must live outside this repository")
+            return DenyListUnusable(reason="the deny list must live outside this repository")
         terms = tuple(line.strip() for line in path.read_text(encoding="utf-8").split("\n")
                       if line.strip() and not line.strip().startswith("#"))
-        return DenyListTerms(terms)
+        return DenyListTerms(terms=terms)

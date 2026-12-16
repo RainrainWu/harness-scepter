@@ -1,18 +1,17 @@
 """The check use case: read the repository through the ports, parse what the rules read, and run every rule."""
 
-from dataclasses import dataclass, replace
 from typing import Callable, Iterable, Optional, Sequence, Tuple
 
 from harness.entities.findings import Finding, Severity
 from harness.entities.model import DenyList, DenyListTerms, DenyListUnusable, RepositorySnapshot
 from harness.entities.rules import ALL_RULES
+from harness.entities.value import Value
 from harness.use_cases.ports import ChangeSource, DenyListSource, DocumentReader, RepositorySource, SpecReader
 
 Rule = Callable[[RepositorySnapshot], Iterable[Finding]]
 
 
-@dataclass(frozen=True)
-class CheckResult:
+class CheckResult(Value):
     findings: Tuple[Finding, ...]
     skills: int
     agents: int
@@ -43,28 +42,29 @@ class CheckService:
 
     def run(self, base: Optional[str] = None, require_deny_list: bool = False) -> CheckResult:
         deny_list = self._deny_list.load()
-        snapshot = replace(parsed(self._repository.snapshot(), self._documents, self._specs),
-                           changes=self._changes.changed_since(base) if base else None,
-                           deny_list=_required(deny_list) if require_deny_list else deny_list)
+        snapshot = parsed(self._repository.snapshot(), self._documents, self._specs).replace(
+            changes=self._changes.changed_since(base) if base else None,
+            deny_list=_required(deny_list) if require_deny_list else deny_list)
         return check(snapshot, self._rules)
 
 
 def parsed(snapshot: RepositorySnapshot, documents: DocumentReader, specs: SpecReader) -> RepositorySnapshot:
     """The snapshot with every file the rules read as Markdown or as a spec parsed, replacing any earlier parse."""
-    return replace(snapshot,
-                   documents={file.path: documents.document(file) for file in snapshot.markdown_files()},
-                   specs={file.path: specs.spec(file) for file in snapshot.spec_files()})
+    return snapshot.replace(documents={file.path: documents.document(file) for file in snapshot.markdown_files()},
+                            specs={file.path: specs.spec(file) for file in snapshot.spec_files()})
 
 
 def _required(deny_list: DenyList) -> DenyList:
     """A required deny list that is not set, or holds no terms, cannot be used: the scan would pass on nothing."""
     if isinstance(deny_list, DenyListTerms) and not deny_list.terms:
-        return DenyListUnusable("the deny list is required but holds no terms")
+        return DenyListUnusable(reason="the deny list is required but holds no terms")
     if not isinstance(deny_list, (DenyListTerms, DenyListUnusable)):
-        return DenyListUnusable("the deny list is required: set HARNESS_DENY_LIST to a file outside this repository")
+        return DenyListUnusable(
+            reason="the deny list is required: set HARNESS_DENY_LIST to a file outside this repository")
     return deny_list
 
 
 def check(snapshot: RepositorySnapshot, rules: Sequence[Rule] = ALL_RULES) -> CheckResult:
     findings = tuple(finding for rule in rules for finding in rule(snapshot))
-    return CheckResult(findings, len(snapshot.skills), len(snapshot.agents), len(snapshot.bots))
+    return CheckResult(findings=findings, skills=len(snapshot.skills), agents=len(snapshot.agents),
+                       bots=len(snapshot.bots))

@@ -1,6 +1,5 @@
 """A valid repository in memory, and helpers to change one part of it, shared by the tests."""
 
-from dataclasses import replace
 from typing import Iterable, List
 
 from harness.adapters.json_schema import JsonSchemaReader
@@ -87,39 +86,43 @@ CLAUDE_MD = """## Roster
 
 
 def valid_snapshot() -> RepositorySnapshot:
-    skill = SkillFolder("alpha", TextFile("skills/alpha/SKILL.md", SKILL_MD),
-                        {"topic.md": TextFile("skills/alpha/references/topic.md", "# topic\n")},
-                        {"report.schema.json": TextFile("skills/alpha/assets/report.schema.json", REPORT_SPEC)})
-    agent = AgentFolder("worker", TextFile("agents/worker/worker.md", AGENT_MD),
-                        {"practice__notes.md": TextFile("agents/worker/references/practice__notes.md", "# notes\n")},
-                        {"run.schema.json": TextFile("agents/worker/assets/run.schema.json",
-                                                     REPORT_SPEC.replace("alpha report", "worker run"))})
-    bot = BotFolder("umbrella", TextFile("bots/umbrella/SOUL.md", SOUL_MD), ("SOUL.md", "retro-log.md"))
-    diagram = DiagramFolder("alpha", {"main": TextFile("docs/skills/alpha/main.json", '{"tag": "topic.md"}')}, ("main",))
-    readme = TextFile("README.md", "skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
-    return changed(RepositorySnapshot((skill,), (agent,), (bot,), {"alpha": diagram}, readme,
-                                      TextFile("CLAUDE.md", CLAUDE_MD)))
+    skill = SkillFolder(
+        name="alpha", skill_md=TextFile(path="skills/alpha/SKILL.md", text=SKILL_MD),
+        references={"topic.md": TextFile(path="skills/alpha/references/topic.md", text="# topic\n")},
+        assets={"report.schema.json": TextFile(path="skills/alpha/assets/report.schema.json", text=REPORT_SPEC)})
+    agent = AgentFolder(
+        name="worker", definition=TextFile(path="agents/worker/worker.md", text=AGENT_MD),
+        references={"practice__notes.md": TextFile(path="agents/worker/references/practice__notes.md", text="# notes\n")},
+        assets={"run.schema.json": TextFile(path="agents/worker/assets/run.schema.json",
+                                            text=REPORT_SPEC.replace("alpha report", "worker run"))})
+    bot = BotFolder(name="umbrella", soul=TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD),
+                    file_names=("SOUL.md", "retro-log.md"))
+    diagram = DiagramFolder(skill="alpha", exports=("main",),
+                            sources={"main": TextFile(path="docs/skills/alpha/main.json", text='{"tag": "topic.md"}')})
+    readme = TextFile(path="README.md", text="skills/alpha/SKILL.md docs/skills/alpha/main.svg\n")
+    return changed(RepositorySnapshot(skills=(skill,), agents=(agent,), bots=(bot,), diagrams={"alpha": diagram},
+                                      readme=readme, claude_md=TextFile(path="CLAUDE.md", text=CLAUDE_MD)))
 
 
 def changed(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
     """The snapshot with these fields replaced, parsed again with the real readers, as the check use case does."""
-    return parsed(replace(snapshot, **changes), MarkdownReader(), JsonSchemaReader())  # type: ignore[arg-type]
+    return parsed(snapshot.replace(**changes), MarkdownReader(), JsonSchemaReader())
 
 
 def with_skill_md(snapshot: RepositorySnapshot, text: str) -> RepositorySnapshot:
-    return with_skill(snapshot, skill_md=TextFile("skills/alpha/SKILL.md", text))
+    return with_skill(snapshot, skill_md=TextFile(path="skills/alpha/SKILL.md", text=text))
 
 
 def with_skill(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
-    return changed(snapshot, skills=(replace(snapshot.skills[0], **changes),))  # type: ignore[arg-type]
+    return changed(snapshot, skills=(snapshot.skills[0].replace(**changes),))
 
 
 def with_agent(snapshot: RepositorySnapshot, **changes: object) -> RepositorySnapshot:
-    return changed(snapshot, agents=(replace(snapshot.agents[0], **changes),))  # type: ignore[arg-type]
+    return changed(snapshot, agents=(snapshot.agents[0].replace(**changes),))
 
 
 def with_agent_md(snapshot: RepositorySnapshot, text: str) -> RepositorySnapshot:
-    return with_agent(snapshot, definition=TextFile("agents/worker/worker.md", text))
+    return with_agent(snapshot, definition=TextFile(path="agents/worker/worker.md", text=text))
 
 
 def messages(findings: Iterable[Finding]) -> List[str]:

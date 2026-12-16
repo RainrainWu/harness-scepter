@@ -1,7 +1,8 @@
 """What a rule reports."""
 
-from dataclasses import dataclass
 from enum import Enum
+
+from harness.entities.value import Value
 
 
 class Severity(Enum):
@@ -9,8 +10,7 @@ class Severity(Enum):
     WARNING = "warning"
 
 
-@dataclass(frozen=True)
-class Finding:
+class Finding(Value):
     """One problem: a path relative to the repository root, a line, and a message.
 
     An error fails the run; a warning is printed and never fails it. A finding about the

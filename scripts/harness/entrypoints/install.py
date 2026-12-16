@@ -1,8 +1,4 @@
-"""The install command line.
-
-It imports only the standard library and the layers the installer needs, so a host runs it with
-plain python3, without the checker's dependencies.
-"""
+"""The install command line: parse arguments, wire the adapters into the install use case, print, set the exit code."""
 
 import argparse
 import sys

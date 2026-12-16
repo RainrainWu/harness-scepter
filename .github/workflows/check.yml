@@ -32,8 +32,8 @@ jobs:
       - name: Type-check the scripts
         run: uv run mypy
 
-      - name: Install into a scratch folder with plain python3, as a host does
-        run: python3 scripts/install.py --work-home "$RUNNER_TEMP/work-home"
+      - name: Install into a scratch folder, as a host does
+        run: uv run scripts/install.py --work-home "$RUNNER_TEMP/work-home"
 
       # No deny list here: the work-content scan runs only where one is set, before a pull request is opened.
       - name: Check the repository against CLAUDE.md

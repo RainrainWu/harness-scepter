@@ -28,8 +28,8 @@ class GitRepository:
         try:
             output = self._git(["diff", "--name-only", "-z", "--end-of-options", base])
         except (OSError, subprocess.CalledProcessError) as failure:
-            return ChangeSet(base, error=_reason(failure))
-        return ChangeSet(base, _paths(output))
+            return ChangeSet(base=base, error=_reason(failure))
+        return ChangeSet(base=base, changed_files=_paths(output))
 
     def _git(self, arguments: List[str]) -> str:
         return subprocess.run(["git", "-C", str(self._root), "-c", "core.quotePath=false", *arguments],

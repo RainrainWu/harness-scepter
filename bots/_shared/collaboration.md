@@ -38,7 +38,7 @@ from different commits disagree silently; never update one of them on its own.
   differs from the commit memory records as synced:
   1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
      local changes or cannot fast-forward, stop and put it to the owner on an item.
-  2. Run `python3 scripts/install.py` from the clone. When it refuses, stop and put its reasons to
+  2. Run `uv run scripts/install.py` from the clone. When it refuses, stop and put its reasons to
      the owner on an item.
   3. Refresh the memory of every agent whose folder changed in the synced range
      (`git diff --name-only <synced>..<new>`), as below.

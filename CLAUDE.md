@@ -23,10 +23,11 @@ harness-scepter/
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
-│   │                              # renders agents; standard library only, run with python3
+│   │                              # renders agents; run with uv from the repository root
 │   ├── harness/                   # Clean Architecture's rings: entities (rules/ holds pure
 │   │                              # functions), use_cases, adapters, entrypoints; imports point
-│   │                              # inward and are absolute (harness.<layer>.<module>)
+│   │                              # inward and are absolute (harness.<layer>.<module>); every
+│   │                              # model is a strict, frozen Pydantic model
 │   └── tests/                     # pytest: rules on in-memory snapshots; adapters, command
 │                                  # lines and the installer on temporary folders
 ├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
@@ -136,7 +137,8 @@ harness-scepter/
 - Code under scripts/ passes `uv run pytest` and `uv run mypy` (strict; tests need no annotations),
   from the repository root, as CI does. Every bug fix there comes with a test that fails without it.
   Prefer a mainstream package to hand-written parsing; add it with `uv add`, so uv.lock pins it.
-  Only adapters/ may import one: install.py runs on the standard library, and a test enforces it.
+  Only adapters/ may import one, except Pydantic, which every layer's models use; the layer check
+  enforces it.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.
