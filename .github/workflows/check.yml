@@ -20,12 +20,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: true
-
-      - name: Install the locked dependencies
-        run: uv sync --locked
+      # uv comes from PyPI, pinned, so the workflow uses only GitHub's own actions.
+      - name: Install uv and the locked dependencies
+        run: |
+          python3 -m pip install --quiet uv==0.13.16
+          uv sync --locked
 
       - name: Write the deny list from the repository secret
         env:
