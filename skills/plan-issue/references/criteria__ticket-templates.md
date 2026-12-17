@@ -32,3 +32,4 @@ A parent written without the template is read from its description as before.
 | References | no | The design spec section, the parent, and the documents the ticket needs. |
 | Priority | on some teams | Set the issue's priority field; default Medium. |
 | Label groups | no | Team-specific. Set one only when the breakdown clearly calls for it. |
+| Assignee | yes | The owner, the account the issue tracker is signed in as, on every sub-ticket this skill creates. Leave an existing sub-ticket's assignee as it is. |

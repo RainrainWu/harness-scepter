@@ -1062,16 +1062,16 @@ opened. The complete license is preserved in
         <text x="214" y="268" class="t-backend" font-size="6.3" text-anchor="middle">reuse, never duplicate</text>
         </g>
 
-        <g id="node-create" data-node-id="create" data-node-label="Create sub-tickets" tabindex="0" role="button" aria-label="Focus Create sub-tickets, issue template layout, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="issue template layout" data-node-tag="one repo, one change type" data-node-context="Skill">
-          <title>Create sub-tickets · issue template layout · Skill · one repo, one change type</title>
+        <g id="node-create" data-node-id="create" data-node-label="Create sub-tickets" tabindex="0" role="button" aria-label="Focus Create sub-tickets, issue template · owner assigned, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="issue template · owner assigned" data-node-tag="one repo, one change type" data-node-context="Skill">
+          <title>Create sub-tickets · issue template · owner assigned · Skill · one repo, one change type</title>
           <rect x="394" y="212" width="120" height="68" rx="8" class="c-mask"/>
           <rect x="394" y="212" width="120" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(400 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="454" y="243.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Create sub-tickets</text>
-          <text x="454" y="258.1" class="t-muted" font-size="8" text-anchor="middle">issue template layout</text>
-        <text x="454" y="270.9" class="t-backend" font-size="7" text-anchor="middle">one repo, one change type</text>
+          <text x="454" y="255.7" class="t-muted" font-size="6" text-anchor="middle">issue template · owner assigned</text>
+        <text x="454" y="268" class="t-backend" font-size="7" text-anchor="middle">one repo, one change type</text>
         </g>
 
         <g id="node-attach" data-node-id="attach" data-node-label="Attach spec, read back" tabindex="0" role="button" aria-label="Focus Attach spec, read back, pass or fail per write, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="pass or fail per write" data-node-context="Skill">

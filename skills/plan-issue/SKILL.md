@@ -58,8 +58,8 @@ User gates: before creating or editing any ticket, stop and return to the caller
    same instance with any changes, and check every other gate again.
 3. Fetch the team's issue template; create missing sub-tickets and update existing ones with
    references/communication__sub-tickets.md, set dependency links and attach the design spec.
-4. Read back every ticket, dependency link and the attachment, recording pass or fail for each;
-   when a write fails or times out, read back before retrying.
+4. Read back every ticket with its assignee, each dependency link and the attachment, recording pass
+   or fail for each; when a write fails or times out, read back before retrying.
 5. Write the report.
 
 ## Heuristics

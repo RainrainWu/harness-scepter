@@ -114,7 +114,7 @@
       "type": "backend",
       "label": "Open PRs or push",
       "sublabel": "pr-title.schema.json",
-      "tag": "never draft · read back"
+      "tag": "owner assigned · never draft"
     },
     {
       "id": "watch",

@@ -30,10 +30,10 @@ maximum number of rounds (default: 3), which also limits the watch cycles.
 
 Scope: the ticket from any state, through the checks and the AI review of each head it pushes.
 
-Output: new non-draft pull requests (assets/pr-title.schema.json, assets/pr-body.schema.json),
-labeled for the AI review, or pushes to existing ones, each fully addressed thread resolved and
-review body acknowledged; the report (assets/report.schema.json); the loop state in a file excluded
-through .git/info/exclude, never committed, surviving compaction (assets/loop-state.schema.json).
+Output: non-draft pull requests (assets/pr-title.schema.json, assets/pr-body.schema.json) assigned
+to the owner and labeled for the AI review, or pushes to existing ones, fully addressed threads
+resolved and review bodies acknowledged; the report (assets/report.schema.json); the loop state file
+(assets/loop-state.schema.json), excluded through .git/info/exclude, surviving compaction.
 
 User gates: stop and return the report, opening with "Stopped: <the gate>" and its questions, when
 - the working directory is not the ticket's repository, or the pull request branch won't check out;
@@ -67,6 +67,6 @@ None of its own: references/practice__loop.md and references/practice__watch.md 
 - references/method__loop.md, references/practice__loop.md: before the first round. Steps, rules.
 - references/practice__pull-requests.md: before a worktree, branch, pull request or reply.
 - references/communication__pull-requests.md: before a commit, pull request or question.
-- references/practice__watch.md: after opening or pushing. Label, watching, AI comments, questions.
+- references/practice__watch.md: after opening or pushing. Label, watching, AI comments.
 - assets/pr-title.schema.json, assets/pr-body.schema.json, assets/loop-state.schema.json,
   assets/report.schema.json: before writing each.
