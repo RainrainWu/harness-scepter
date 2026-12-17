@@ -113,7 +113,7 @@
       "col": 4,
       "type": "backend",
       "label": "Open PRs or push",
-      "sublabel": "practice__pull-requests.md",
+      "sublabel": "pr-title.schema.json",
       "tag": "never draft · read back"
     },
     {

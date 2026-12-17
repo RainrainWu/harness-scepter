@@ -13,8 +13,11 @@ opening a pull request or asking the owner.
 
 ## Pull requests
 
-- The title starts with a capital letter: the change type capitalized, a colon, then the ticket
-  title with its first letter capitalized, such as `Feat: Add retries to the export upload`.
+- The title follows assets/pr-title.schema.json, such as
+  `feat(ENG-142): Add Retries to the Export Upload`. Keep the ticket title's words and change only
+  their case: capitalize every word except articles, conjunctions and prepositions of up to three
+  letters (a, an, the, and, but, or, nor, as, at, by, for, in, of, on, per, to, via), which stay
+  lowercase unless they come first or last.
 - The description follows assets/pr-body.schema.json, including the ticket link; that link is the
   only connection the ticket needs. It holds the disclosure line, then exactly its two sections and
   nothing else: context that does not fit belongs in the commit messages or the review threads.
