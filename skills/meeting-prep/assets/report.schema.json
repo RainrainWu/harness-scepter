@@ -9,6 +9,7 @@
     "your_part",
     "pre_reads",
     "attendees",
+    "ownership",
     "action_items",
     "agenda",
     "questions",
@@ -216,6 +217,7 @@
         "type": "object",
         "required": [
           "name",
+          "job_title",
           "part",
           "related_work"
         ],
@@ -225,9 +227,22 @@
             "type": "string",
             "description": "As the sources give it."
           },
+          "job_title": {
+            "title": "Job title",
+            "type": "string",
+            "description": "As their profile states it, or \"not stated\"."
+          },
           "team": {
             "title": "Team",
             "type": "string"
+          },
+          "owns": {
+            "title": "Their team owns",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Systems from the map, each with its relation to the owner's."
           },
           "part": {
             "title": "Why they come",
@@ -268,6 +283,56 @@
               }
             },
             "description": "Newest first."
+          }
+        }
+      }
+    },
+    "ownership": {
+      "title": "Who owns what",
+      "type": "array",
+      "description": "Each system the meeting touches, once; systems with no link to the owner's go in one closing entry.",
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "owner",
+          "relation",
+          "evidence"
+        ],
+        "properties": {
+          "system": {
+            "title": "System",
+            "type": "string"
+          },
+          "owner": {
+            "title": "Owning team",
+            "type": "string"
+          },
+          "relation": {
+            "title": "Relation to your systems",
+            "enum": [
+              "yours",
+              "upstream",
+              "downstream",
+              "no link"
+            ]
+          },
+          "inferred": {
+            "title": "Inferred",
+            "type": "boolean"
+          },
+          "effect": {
+            "title": "What moves along it now",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Links",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
           }
         }
       }

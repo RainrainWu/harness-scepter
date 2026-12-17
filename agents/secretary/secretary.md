@@ -21,7 +21,7 @@ which initiatives currently matter. The task states the mode: status, trace or w
   decisions, and cycle numbers when the scope is a cycle.
 - Trace: causal and decision chains: what happened, why, what was decided, and what follows.
 - Work: the work of each person the task names, at most three, in the window and within the task's
-  scope when it gives one, after resolving each identity across tools.
+  scope when it gives one, after resolving each identity and job title across tools.
 
 ## Invariants
 - Never post, comment, edit or change any status in an external system, because people and

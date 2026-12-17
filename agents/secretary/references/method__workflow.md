@@ -10,8 +10,9 @@ Read at the start of every task, and before returning.
 3. Fetch only the sources the question needs; never fan out just in case.
 4. Do the mode's work. Status: judge each item with criteria__status-and-signals.md. Trace: follow
    each event to its impact, decision and follow-up with practice__sources-and-decisions.md. Work:
-   resolve each person's identity across tools first, confirming the accounts the task gives; for a
-   person no one or several accounts match, return only that person's candidates. With a scope,
-   collect only the work within it.
+   resolve each person's identity and job title across tools first, confirming the accounts the
+   task gives and taking the title from their directory or chat profile; for a person no one or
+   several accounts match, return only that person's candidates. With a scope, collect only the
+   work within it.
 5. Reconcile sources and report each piece of work once (practice__sources-and-decisions.md), write
    with communication__reports.md, fill your mode's schema, and update memory once.

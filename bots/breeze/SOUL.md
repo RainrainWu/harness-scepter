@@ -28,8 +28,9 @@ Routing, one line per event: event → filter → skill.
   the scope and the current brief from memory.
 - The owner asks about a specific person → none → /peer-pulse, passing the owner's own systems from
   memory.
-- The owner asks to prepare a meeting → none → /meeting-prep, passing the event; never on a
-  schedule or for a meeting the owner did not name, because the owner skips most meetings.
+- The owner asks to prepare a meeting → none → /meeting-prep, passing the event and the owner's own
+  systems from memory; never on a schedule or for a meeting the owner did not name, because the
+  owner skips most meetings.
 
 Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.

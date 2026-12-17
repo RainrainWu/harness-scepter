@@ -20,7 +20,8 @@ occurrence's notes or the series' key points, with the source of each.
 ## Topics by attending team
 
 In a project progress sync, the teams in the room decide what else to raise: look up each team's
-relation to the project, from secretary's dependencies or the project's own links.
+relation to the project, from architect's map, else secretary's dependencies or the project's
+links.
 
 | An attending team that is | Topics to raise |
 |---|---|

@@ -7,9 +7,9 @@ before writing the brief.
 
 - The summary says, in three lines at most, the owner's part and the one change that matters most,
   because it may be the only part read.
-- Lead with the owner's part, the pre-reads and the attendees, then the action items and the agenda
-  in its order, because those three are what the owner needs before walking in; with no agenda,
-  order the rest by the owner's needs, then risks, then changes.
+- Lead with the owner's part, the pre-reads and the attendees, then who owns what, the action items
+  and the agenda in its order, because those three are what the owner needs before walking in; with
+  no agenda, order the rest by the owner's needs, then risks, then changes.
 - One line per point, the fact first and the links last, because the owner skims between meetings.
 - Dates instead of "soon" or "recently", and numbers with their base ("3 of 8 items"), because a
   vague word reads as either good or bad news.
@@ -30,10 +30,19 @@ before writing the brief.
 - For each pre-read, say in one line what in it matters for this meeting and about how long it
   takes, because the owner reads it in the minutes before.
 - Name each attendee as the sources do, never with a gendered pronoun, because a guess can be wrong.
-- Give each attendee's part in one line, then at most three pieces of related work as their effects,
-  newest first, with links, because the owner needs what they will bring up, not their history.
+- Give each attendee's job title as their profile states it, and the systems their team owns, so
+  the owner knows what they answer for; then their part in one line, then at most three pieces of
+  related work as their effects, newest first, with links, because the owner needs what they will
+  bring up, not their history.
 - Describe the work, never the person (no adjectives about them, their pace or their motives),
   because a judgment about a person harms them.
+
+## Who owns what
+
+- One line per system: the system, its owning team and its relation to the owner's systems (theirs,
+  upstream, downstream), with evidence, because the owner needs to know who answers for each part.
+- Mark an inferred dependency "(inferred)" and leave unlinked systems in one closing line, because a
+  guessed link said in the room becomes a fact.
 
 ## What changed since last time
 

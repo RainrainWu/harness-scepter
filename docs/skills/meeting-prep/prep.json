@@ -54,6 +54,7 @@
     "invoke",
     "read",
     "sec",
+    "arch",
     "pick",
     "work",
     "write",
@@ -66,7 +67,7 @@
       "col": 0,
       "type": "external",
       "label": "/meeting-prep",
-      "sublabel": "event, scope",
+      "sublabel": "event, your systems, scope",
       "tag": "three kinds \u00b7 effort high"
     },
     {
@@ -88,9 +89,18 @@
       "tag": "since the previous occurrence"
     },
     {
+      "id": "arch",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "map mode \u00b7 medium",
+      "tag": "practice__system-map.md"
+    },
+    {
       "id": "pick",
       "lane": "skill",
-      "col": 3,
+      "col": 4,
       "type": "backend",
       "label": "Pick the top three",
       "sublabel": "criteria__attendees-and-pre-reads.md",
@@ -103,7 +113,7 @@
       "type": "messagebus",
       "label": "secretary",
       "sublabel": "work mode \u00b7 high",
-      "tag": "attendees' related work"
+      "tag": "titles \u00b7 related work"
     },
     {
       "id": "write",
@@ -183,8 +193,13 @@
     },
     {
       "from": "sec",
-      "to": "pick",
+      "to": "arch",
       "label": "changes + status"
+    },
+    {
+      "from": "arch",
+      "to": "pick",
+      "label": "owners + dependencies"
     },
     {
       "from": "pick",

@@ -77,6 +77,11 @@
               }
             }
           },
+          "job_title": {
+            "title": "Job title",
+            "type": "string",
+            "description": "As the person's directory or chat profile states it; left out when none does."
+          },
           "projects": {
             "title": "Projects",
             "type": "array",

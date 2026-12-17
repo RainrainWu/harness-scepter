@@ -1,17 +1,19 @@
 # meeting-prep attendees and pre-reads
 
 How to pick the three attendees and the three documents the brief leads with. Read this after the
-first secretary task, before picking them.
+architect task, before picking them.
 
 ## Attendees
 
 Pick by each attendee's part in this meeting, going down the table, because the brief helps the
-owner work with them, never ranks them. Seniority, title and anything about the person never count.
+owner work with them, never ranks them. A job title counts for the part it shows (the product
+manager who decides scope, the engineering manager who owns a downstream team's dates); seniority
+alone never counts, and nothing about the person beyond their work does.
 
 | Part in the meeting | Where it shows |
 |---|---|
-| Decides the main question, or expects something of the owner (the organizer who asked for it, a person who asked the owner a question on the agenda) | The event, the agenda, the decision document |
-| Owns work the owner's team waits on, or waits on the owner's team's work | secretary's dependencies and blockers |
+| Decides the main question, or expects something of the owner (the organizer who asked for it, a person who asked the owner a question on the agenda) | The event, the agenda, the decision document, their job title |
+| Owns work the owner's team waits on, or waits on the owner's team's work | architect's map, secretary's dependencies and blockers |
 | Owns an agenda item that is at risk, blocked or changed since the previous occurrence | The agenda, secretary's items and changes |
 | Owns an open action item from the previous occurrence, or asked for an item on the agenda | The running notes, the series' key points |
 
