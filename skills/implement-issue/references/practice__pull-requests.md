@@ -19,6 +19,9 @@ comment, and again before reading back the writes.
 
 - Open a pull request only after the loop passes for its whole stack, and never as a draft.
   Open a stack's pull requests from the bottom up, each on the branch below it as its base.
+- Assign each pull request it opens to the owner, the account the code host is signed in as, and
+  to no one else, so it shows in the owner's own list. Leave the assignees of an existing pull
+  request as they are.
 
 ## Replies to review comments
 
@@ -32,6 +35,6 @@ comment, and again before reading back the writes.
 
 ## Reading back writes
 
-After each write (the pull request, its description, a reply, a resolved thread, the ticket link),
-read it back and record pass or fail in the report, without silently fixing a mismatch. When a
-write fails or times out, read back before retrying, because it may have landed.
+After each write (the pull request, its assignee, its description, a reply, a resolved thread, the
+ticket link), read it back and record pass or fail in the report, without silently fixing a
+mismatch. When a write fails or times out, read back before retrying, because it may have landed.

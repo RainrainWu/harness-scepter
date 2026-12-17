@@ -88,7 +88,7 @@
       "col": 3,
       "type": "backend",
       "label": "Create sub-tickets",
-      "sublabel": "issue template layout",
+      "sublabel": "issue template · owner assigned",
       "tag": "one repo, one change type"
     },
     {
