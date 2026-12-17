@@ -13,11 +13,21 @@ opening a pull request or asking the owner.
 
 ## Pull requests
 
-- The title is the change type, a colon, then the ticket title, such as `feat: Add retries to the
-  export upload`.
+- The title follows assets/pr-title.schema.json, such as
+  `feat(ENG-142): Add Retries to the Export Upload`. Keep the ticket title's words and change only
+  their case: capitalize every word except articles, conjunctions and prepositions of up to three
+  letters (a, an, the, and, but, or, nor, as, at, by, for, in, of, on, per, to, via), which stay
+  lowercase unless they come first or last.
 - The description follows assets/pr-body.schema.json, including the ticket link; that link is the
-  only connection the ticket needs. It holds the disclosure line, then exactly its two sections and
-  nothing else: context that does not fit belongs in the commit messages or the review threads.
+  only connection the ticket needs. It holds the disclosure line, then its sections and nothing
+  else: context that does not fit belongs in the commit messages or the review threads.
+- Keep each item to three lines at most (about 250 characters), so the description reads in one
+  skim; split a longer point, or move its detail to a commit message or a review thread.
+- Caveats hold what the people who review, merge and deploy need beyond the code change: the merge
+  order of a stack or of pull requests in other repositories, the deployment order, a flag to
+  switch, a migration or manual step after merging, and where a new secret or key is stored (the
+  store and the key's name, never its value). Take them from the ticket, the design spec and the
+  change; leave the section out when there is none, and never repeat the Summary in it.
 
 ## Questions for the owner
 

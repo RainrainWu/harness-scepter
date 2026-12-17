@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "implement-issue pull request title",
+  "description": "The change type, the ticket identifier as its scope, then the ticket title.",
+  "type": "object",
+  "required": ["type", "ticket", "subject"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "enum": ["feat", "fix", "docs", "style", "refactor", "test", "build", "chore"],
+      "description": "From the ticket's Type of Changes."
+    },
+    "ticket": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$", "description": "The ticket identifier." },
+    "subject": { "type": "string", "pattern": "^[A-Z0-9]", "description": "The ticket title in title case." }
+  },
+  "examples": [{ "type": "feat", "ticket": "ENG-142", "subject": "Add Retries to the Export Upload" }],
+  "x-render": "{{type}}({{ticket}}): {{subject}}"
+}
