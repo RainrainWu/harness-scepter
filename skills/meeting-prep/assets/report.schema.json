@@ -3,18 +3,40 @@
   "title": "meeting-prep brief",
   "description": "The brief for one meeting, returned only to the caller.",
   "type": "object",
-  "required": ["meeting", "summary", "needs_you", "action_items", "agenda", "questions",
-               "pre_reads", "data_gaps"],
+  "required": [
+    "meeting",
+    "summary",
+    "your_part",
+    "pre_reads",
+    "attendees",
+    "action_items",
+    "agenda",
+    "questions",
+    "data_gaps"
+  ],
   "properties": {
     "meeting": {
       "title": "Meeting",
       "type": "object",
-      "required": ["title", "kind", "starts_at", "event_link", "previous_occurrence"],
+      "required": [
+        "title",
+        "kind",
+        "starts_at",
+        "event_link",
+        "previous_occurrence"
+      ],
       "properties": {
-        "title": { "title": "Title", "type": "string" },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
         "kind": {
           "title": "Kind",
-          "enum": ["project progress sync", "decision meeting", "team weekly"]
+          "enum": [
+            "project progress sync",
+            "decision meeting",
+            "team weekly"
+          ]
         },
         "teams": {
           "title": "Teams attending",
@@ -22,20 +44,49 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["team", "relation"],
+            "required": [
+              "team",
+              "relation"
+            ],
             "properties": {
-              "team": { "title": "Team", "type": "string" },
-              "relation": { "title": "Relation to the project", "enum": ["own", "upstream", "downstream", "stakeholder"] }
+              "team": {
+                "title": "Team",
+                "type": "string"
+              },
+              "relation": {
+                "title": "Relation to the project",
+                "enum": [
+                  "own",
+                  "upstream",
+                  "downstream",
+                  "stakeholder"
+                ]
+              }
             }
           }
         },
-        "starts_at": { "title": "Starts at", "type": "string", "format": "date-time" },
-        "event_link": { "title": "Event", "type": "string", "format": "uri" },
+        "starts_at": {
+          "title": "Starts at",
+          "type": "string",
+          "format": "date-time"
+        },
+        "event_link": {
+          "title": "Event",
+          "type": "string",
+          "format": "uri"
+        },
         "previous_occurrence": {
           "title": "Compared with",
           "oneOf": [
-            { "const": "first occurrence", "description": "No earlier occurrence or saved key points." },
-            { "type": "string", "format": "date", "description": "The previous occurrence's date." }
+            {
+              "const": "first occurrence",
+              "description": "No earlier occurrence or saved key points."
+            },
+            {
+              "type": "string",
+              "format": "date",
+              "description": "The previous occurrence's date."
+            }
           ]
         }
       }
@@ -43,35 +94,230 @@
     "summary": {
       "title": "Summary",
       "type": "string",
-      "description": "What the meeting needs from the owner and the change that matters most, in three lines or fewer."
+      "description": "The owner's part and the change that matters most, in three lines or fewer."
     },
-    "needs_you": {
-      "title": "What the meeting needs from you",
+    "your_part": {
+      "title": "Your part",
+      "type": "object",
+      "required": [
+        "expected",
+        "suggested"
+      ],
+      "properties": {
+        "expected": {
+          "title": "Expected of you",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "who_expects",
+              "links"
+            ],
+            "properties": {
+              "what": {
+                "title": "What",
+                "type": "string",
+                "description": "To decide, answer, bring, present or follow up, and by when."
+              },
+              "who_expects": {
+                "title": "Who expects it",
+                "type": "string",
+                "description": "As the source names them, and where: the invite, the agenda, a thread, an action item."
+              },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        },
+        "suggested": {
+          "title": "Suggested for you",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "why",
+              "links"
+            ],
+            "properties": {
+              "what": {
+                "title": "What",
+                "type": "string"
+              },
+              "why": {
+                "title": "Why",
+                "type": "string",
+                "description": "The reason, from the sources."
+              },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pre_reads": {
+      "title": "Read first",
       "type": "array",
+      "maxItems": 3,
+      "description": "Most important first.",
       "items": {
         "type": "object",
-        "required": ["need", "item", "links"],
+        "required": [
+          "document",
+          "what_matters",
+          "minutes",
+          "link"
+        ],
         "properties": {
-          "need": { "title": "Need", "enum": ["decide", "answer", "bring", "ask"] },
-          "item": { "title": "Item", "type": "string", "description": "What, from or for whom, and by when." },
-          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "what_matters": {
+            "title": "What matters here",
+            "type": "string",
+            "description": "The part to read and why, for this meeting."
+          },
+          "minutes": {
+            "title": "Minutes to read",
+            "type": "integer",
+            "minimum": 1
+          },
+          "link": {
+            "title": "Link",
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "attendees": {
+      "title": "Attendees who matter most",
+      "type": "array",
+      "maxItems": 3,
+      "description": "Picked by their part in the meeting, in the order they were picked.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "part",
+          "related_work"
+        ],
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "As the sources give it."
+          },
+          "team": {
+            "title": "Team",
+            "type": "string"
+          },
+          "part": {
+            "title": "Why they come",
+            "type": "string",
+            "description": "Their part in this meeting, as the sources show it."
+          },
+          "related_work": {
+            "title": "Related recent work",
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "work",
+                "date",
+                "links"
+              ],
+              "properties": {
+                "work": {
+                  "title": "Work",
+                  "type": "string",
+                  "description": "Its effect, in one line."
+                },
+                "date": {
+                  "title": "Date",
+                  "type": "string",
+                  "format": "date"
+                },
+                "links": {
+                  "title": "Links",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            },
+            "description": "Newest first."
+          }
         }
       }
     },
     "action_items": {
       "title": "Action items from last time",
       "oneOf": [
-        { "const": "first occurrence", "description": "No earlier notes or saved key points." },
+        {
+          "const": "first occurrence",
+          "description": "No earlier notes or saved key points."
+        },
         {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["item", "owner", "state", "links"],
+            "required": [
+              "item",
+              "owner",
+              "state",
+              "links"
+            ],
             "properties": {
-              "item": { "title": "Item", "type": "string" },
-              "owner": { "title": "Owner", "type": "string", "description": "As the source names them." },
-              "state": { "title": "State", "enum": ["overdue", "not started", "in progress", "done", "unknown"] },
-              "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+              "item": {
+                "title": "Item",
+                "type": "string"
+              },
+              "owner": {
+                "title": "Owner",
+                "type": "string",
+                "description": "As the source names them."
+              },
+              "state": {
+                "title": "State",
+                "enum": [
+                  "overdue",
+                  "not started",
+                  "in progress",
+                  "done",
+                  "unknown"
+                ]
+              },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
             }
           }
         }
@@ -82,9 +328,16 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["topic", "points"],
+        "required": [
+          "topic",
+          "points"
+        ],
         "properties": {
-          "topic": { "title": "Topic", "type": "string", "description": "As the agenda names it." },
+          "topic": {
+            "title": "Topic",
+            "type": "string",
+            "description": "As the agenda names it."
+          },
           "points": {
             "title": "Points",
             "type": "array",
@@ -100,22 +353,63 @@
       "title": "The decision",
       "description": "Only for a decision meeting.",
       "type": "object",
-      "required": ["question", "decides", "options", "unknowns", "links"],
+      "required": [
+        "question",
+        "decides",
+        "options",
+        "unknowns",
+        "links"
+      ],
       "properties": {
-        "question": { "title": "Question", "type": "string", "description": "As the decision document states it." },
-        "decides": { "title": "Who decides, and by when", "type": "string" },
+        "question": {
+          "title": "Question",
+          "type": "string",
+          "description": "As the decision document states it."
+        },
+        "decides": {
+          "title": "Who decides, and by when",
+          "type": "string"
+        },
         "options": {
           "title": "Options",
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["option", "for", "against", "links"],
+            "required": [
+              "option",
+              "for",
+              "against",
+              "links"
+            ],
             "properties": {
-              "option": { "title": "Option", "type": "string" },
-              "for": { "title": "Evidence for", "type": "array", "items": { "type": "string" } },
-              "against": { "title": "Evidence against", "type": "array", "items": { "type": "string" } },
-              "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+              "option": {
+                "title": "Option",
+                "type": "string"
+              },
+              "for": {
+                "title": "Evidence for",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "against": {
+                "title": "Evidence against",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "links": {
+                "title": "Links",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
             }
           },
           "description": "In the decision document's order, never ranked."
@@ -123,9 +417,20 @@
         "unknowns": {
           "title": "Still unknown",
           "type": "array",
-          "items": { "type": "string", "description": "A question the meeting can answer." }
+          "items": {
+            "type": "string",
+            "description": "A question the meeting can answer."
+          }
         },
-        "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        "links": {
+          "title": "Links",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
       }
     },
     "questions": {
@@ -133,24 +438,28 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["question", "unblocks", "links"],
+        "required": [
+          "question",
+          "unblocks",
+          "links"
+        ],
         "properties": {
-          "question": { "title": "Question", "type": "string" },
-          "unblocks": { "title": "What the answer unblocks", "type": "string" },
-          "links": { "title": "Links", "type": "array", "items": { "type": "string", "format": "uri" } }
-        }
-      }
-    },
-    "pre_reads": {
-      "title": "Read before the meeting",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["document", "why", "link"],
-        "properties": {
-          "document": { "title": "Document", "type": "string" },
-          "why": { "title": "Why", "type": "string", "description": "What in it matters for this meeting." },
-          "link": { "title": "Link", "type": "string", "format": "uri" }
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "unblocks": {
+            "title": "What the answer unblocks",
+            "type": "string"
+          },
+          "links": {
+            "title": "Links",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
         }
       }
     },

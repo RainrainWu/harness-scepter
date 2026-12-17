@@ -54,6 +54,8 @@
     "invoke",
     "read",
     "sec",
+    "pick",
+    "work",
     "write",
     "out"
   ],
@@ -86,9 +88,27 @@
       "tag": "since the previous occurrence"
     },
     {
-      "id": "write",
+      "id": "pick",
       "lane": "skill",
       "col": 3,
+      "type": "backend",
+      "label": "Pick the top three",
+      "sublabel": "criteria__attendees-and-pre-reads.md",
+      "tag": "attendees \u00b7 pre-reads"
+    },
+    {
+      "id": "work",
+      "lane": "agents",
+      "col": 4,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "work mode \u00b7 high",
+      "tag": "attendees' related work"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 5,
       "type": "backend",
       "label": "Write brief",
       "sublabel": "report.schema.json",
@@ -97,7 +117,7 @@
     {
       "id": "out",
       "lane": "caller",
-      "col": 4,
+      "col": 5,
       "type": "external",
       "label": "Meeting brief",
       "sublabel": "returned to the caller only",
@@ -114,7 +134,7 @@
     {
       "id": "save",
       "lane": "memory",
-      "col": 4,
+      "col": 5,
       "type": "database",
       "label": "Caller memory",
       "sublabel": "replace key points"
@@ -163,8 +183,17 @@
     },
     {
       "from": "sec",
-      "to": "write",
+      "to": "pick",
       "label": "changes + status"
+    },
+    {
+      "from": "pick",
+      "to": "work",
+      "label": "three attendees"
+    },
+    {
+      "from": "work",
+      "to": "write"
     },
     {
       "from": "write",

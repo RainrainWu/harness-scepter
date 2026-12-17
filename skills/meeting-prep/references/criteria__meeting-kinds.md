@@ -11,6 +11,9 @@ this before classifying the meeting and before the secretary task.
 | Decision meeting | The title or agenda names a decision, or the event links a proposal, RFC or decision document | Trace: how the question arose, related decisions already made, conflicts between sources, what each option depends on | Since the decision document was created, at most 90 days | The question, who decides, each option with its evidence, what is still unknown |
 | Team weekly | The owner's own team, recurring every week | Status: the team's committed work, blockers, risks, pending decisions | Last 7 days | Blockers and risks to raise, then what changed |
 
+The window runs from the previous occurrence; for a first occurrence, use the row's window. Leave
+out anything outside the agenda and the scope.
+
 Every kind also asks secretary for the state of each open action item from the previous
 occurrence's notes or the series' key points, with the source of each.
 

@@ -5,13 +5,35 @@ before writing the brief.
 
 ## Reading it in three minutes
 
-- The summary says, in three lines at most, what the meeting needs from the owner and the one
-  change that matters most, because it may be the only part read.
+- The summary says, in three lines at most, the owner's part and the one change that matters most,
+  because it may be the only part read.
+- Lead with the owner's part, the pre-reads and the attendees, then the action items and the agenda
+  in its order, because those three are what the owner needs before walking in; with no agenda,
+  order the rest by the owner's needs, then risks, then changes.
 - One line per point, the fact first and the links last, because the owner skims between meetings.
 - Dates instead of "soon" or "recently", and numbers with their base ("3 of 8 items"), because a
   vague word reads as either good or bad news.
-- Follow the agenda's order, so the brief can be read along with the meeting; with no agenda, put
-  the owner's needs first, then risks, then changes.
+
+## The owner's part
+
+- Keep what others expect of the owner apart from what the brief suggests, because one is a
+  commitment and the other advice.
+- Each expectation names who expects it and where (the invite, the agenda, a question in a thread,
+  an action item), with its link.
+- Each suggestion gives its reason from the sources (an overdue item owed to the owner's team, a
+  risk no one has raised, a date to pin down), and never a side in a decision on the agenda.
+- Write an ask as a request to a team or to the item's named owner, with the date needed, so it
+  can be said as written.
+
+## Pre-reads and attendees
+
+- For each pre-read, say in one line what in it matters for this meeting and about how long it
+  takes, because the owner reads it in the minutes before.
+- Name each attendee as the sources do, never with a gendered pronoun, because a guess can be wrong.
+- Give each attendee's part in one line, then at most three pieces of related work as their effects,
+  newest first, with links, because the owner needs what they will bring up, not their history.
+- Describe the work, never the person (no adjectives about them, their pace or their motives),
+  because a judgment about a person harms them.
 
 ## What changed since last time
 
@@ -31,16 +53,12 @@ before writing the brief.
 - Write what is still unknown as questions the meeting can answer, because an unknown left as a
   remark is never resolved.
 
-## Questions and asks
+## Questions and what stays out
 
 - Ask only what the sources leave open, and say what each answer unblocks, because a question a link
   already answers wastes the room's time.
-- Write the owner's asks as requests to a team or a named owner of the item, with the date needed.
-
-## People and what stays out
-
-- Name a person only by their part in an item ("owns the rollout", "waits on the schema change"),
-  and prefer the team's name when several teams attend, because the brief is about the work.
+- Outside the attendees section, name a person only by their part in an item, and prefer the team's
+  name when several teams attend, because the brief is about the work.
 - Describe a message in your own words and link it; never quote it, because it was written for its
   own audience.
 - Leave out secrets, sensitive personal data and anything outside the agenda and the scope, however
