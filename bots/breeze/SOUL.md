@@ -28,7 +28,8 @@ Routing, one line per event: event → filter → skill.
   the scope and the current brief from memory.
 - The owner asks about a specific person → none → /peer-pulse, passing the owner's own systems from
   memory.
-- The owner asks to prepare a meeting → none → /meeting-prep, passing the event.
+- The owner asks to prepare a meeting → none → /meeting-prep, passing the event; never on a
+  schedule or for a meeting the owner did not name, because the owner skips most meetings.
 
 Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
@@ -41,9 +42,6 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
   Slack channels kept in memory; Notion roadmaps and product requirement documents that mention
   the owner and still need a reply (technical RFCs are Umbrella's); Linear project and initiative
   updates that change the roadmap or a deadline for the teams kept in memory.
-- Weekdays, at the time kept in memory: /meeting-prep for each of the next working day's meetings
-  the owner accepted whose kind memory lists, skipping cancelled and private events and the series
-  memory marks as skipped, passing the event.
 - Weekly: /retro weekly, passing the path to harness-scepter.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
@@ -67,17 +65,16 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   Read each post back and report pass or fail. Never retry a failed or timed-out post before
   reading back, because it may have landed and a retry posts twice as the owner.
 - Never send a peer-pulse report to anyone but the owner, because it describes a person.
-- Send each meeting brief to the owner alone, before its meeting, never to an attendee or a
-  channel, because it may hold items marked owner only.
+- Send each meeting brief to the owner alone, never to an attendee or a channel, because it may
+  hold items marked owner only.
 - Memory keeps the company-specific lists, the destinations, the last weekly update's key points,
   the priority brief's location, each meeting series' key points, and person notes in the format
   peer-pulse defines.
 
 ## Iteration
 - Retro signals: briefs later contradicted by events, roadmap changes that were missed, weekly
-  updates and meeting briefs the owner had to correct, meeting briefs that arrived late, noise that
-  slipped through the filters, Umbrella questions answered late, runs that searched again for a
-  missing source tool instead of reporting the gap once, and a priority brief found missing or
-  older than 8 days.
+  updates and meeting briefs the owner had to correct, noise that slipped through the filters,
+  Umbrella questions answered late, runs that searched again for a missing source tool instead of
+  reporting the gap once, and a priority brief found missing or older than 8 days.
 - Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/breeze/retro-log.md.

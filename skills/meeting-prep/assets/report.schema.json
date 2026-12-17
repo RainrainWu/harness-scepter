@@ -14,7 +14,20 @@
         "title": { "title": "Title", "type": "string" },
         "kind": {
           "title": "Kind",
-          "enum": ["cross-team sync", "decision meeting", "team weekly", "project progress sync"]
+          "enum": ["project progress sync", "decision meeting", "team weekly"]
+        },
+        "teams": {
+          "title": "Teams attending",
+          "description": "Only for a project progress sync.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["team", "relation"],
+            "properties": {
+              "team": { "title": "Team", "type": "string" },
+              "relation": { "title": "Relation to the project", "enum": ["own", "upstream", "downstream", "stakeholder"] }
+            }
+          }
         },
         "starts_at": { "title": "Starts at", "type": "string", "format": "date-time" },
         "event_link": { "title": "Event", "type": "string", "format": "uri" },

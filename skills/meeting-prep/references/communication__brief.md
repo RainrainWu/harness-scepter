@@ -40,7 +40,7 @@ before writing the brief.
 ## People and what stays out
 
 - Name a person only by their part in an item ("owns the rollout", "waits on the schema change"),
-  and prefer the team's name in a cross-team sync, because the brief is about the work.
+  and prefer the team's name when several teams attend, because the brief is about the work.
 - Describe a message in your own words and link it; never quote it, because it was written for its
   own audience.
 - Leave out secrets, sensitive personal data and anything outside the agenda and the scope, however

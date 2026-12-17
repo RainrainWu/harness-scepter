@@ -65,7 +65,7 @@
       "type": "external",
       "label": "/meeting-prep",
       "sublabel": "event, scope",
-      "tag": "four kinds \u00b7 effort high"
+      "tag": "three kinds \u00b7 effort high"
     },
     {
       "id": "read",
@@ -159,7 +159,7 @@
     {
       "from": "read",
       "to": "sec",
-      "label": "kind, window, open items"
+      "label": "kind, teams, open items"
     },
     {
       "from": "sec",
