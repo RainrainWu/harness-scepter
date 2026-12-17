@@ -152,8 +152,9 @@ harness-scepter/
 
 ## Roster
 - Bots (created): Umbrella, Breeze, Shizuku
-- Skills (created): tool-watch, tech-discovery, peer-pulse, wrap-up-cycle, diagnose-anomaly,
-  pr-review, refine-rfc, plan-issue, implement-issue, codebase-atlas, decision-brief, retro
+- Skills (created): tool-watch, tech-discovery, peer-pulse, wrap-up-cycle, meeting-prep,
+  diagnose-anomaly, pr-review, refine-rfc, plan-issue, implement-issue, codebase-atlas,
+  decision-brief, retro
 - Sub-agents (created): secretary, code-maintainer, architect, anomaly-investigator, tech-scout
 
 ## Settled decisions

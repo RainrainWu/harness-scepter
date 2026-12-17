@@ -1,0 +1,199 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "meeting-prep",
+    "output": ".archify/skills/meeting-prep-prep.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "read",
+    "sec",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/meeting-prep",
+      "sublabel": "event, scope",
+      "tag": "four kinds \u00b7 effort high"
+    },
+    {
+      "id": "read",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Read event and links",
+      "sublabel": "criteria__meeting-kinds.md",
+      "tag": "classify the kind"
+    },
+    {
+      "id": "sec",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "trace or status mode \u00b7 high",
+      "tag": "since the previous occurrence"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Write brief",
+      "sublabel": "report.schema.json",
+      "tag": "communication__brief.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 4,
+      "type": "external",
+      "label": "Meeting brief",
+      "sublabel": "returned to the caller only",
+      "tag": "never sent to attendees"
+    },
+    {
+      "id": "prev",
+      "lane": "memory",
+      "col": 1,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "series key points"
+    },
+    {
+      "id": "save",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "replace key points"
+    },
+    {
+      "id": "g_event",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Event unreadable",
+      "sublabel": "list the candidates"
+    },
+    {
+      "id": "g_kind",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Kind or scope unclear",
+      "sublabel": "say which kind \u00b7 ask for scope"
+    },
+    {
+      "id": "g_gap",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Main source unreachable",
+      "sublabel": "no partial brief"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "read",
+      "variant": "emphasis"
+    },
+    {
+      "from": "prev",
+      "to": "read",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "read",
+      "to": "sec",
+      "label": "kind, window, open items"
+    },
+    {
+      "from": "sec",
+      "to": "write",
+      "label": "changes + status"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "save",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "g_event",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "read",
+      "to": "g_kind",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "sec",
+      "to": "g_gap",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

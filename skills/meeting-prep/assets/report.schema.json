@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meeting-prep brief",
+  "description": "The brief for one meeting, returned only to the caller.",
+  "type": "object",
+  "required": ["meeting", "summary", "needs_you", "action_items", "agenda", "questions",
+               "pre_reads", "data_gaps"],
+  "properties": {
+    "meeting": {
+      "title": "Meeting",
+      "type": "object",
+      "required": ["title", "kind", "starts_at", "event_link", "previous_occurrence"],
+      "properties": {
+        "title": { "title": "Title", "type": "string" },
+        "kind": {
+          "title": "Kind",
+          "enum": ["cross-team sync", "decision meeting", "team weekly", "project progress sync"]
+        },
+        "starts_at": { "title": "Starts at", "type": "string", "format": "date-time" },
+        "event_link": { "title": "Event", "type": "string", "format": "uri" },
+        "previous_occurrence": {
+          "title": "Compared with",
+          "oneOf": [
+            { "const": "first occurrence", "description": "No earlier occurrence or saved key points." },
+            { "type": "string", "format": "date", "description": "The previous occurrence's date." }
+          ]
+        }
+      }
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string",
+      "description": "What the meeting needs from the owner and the change that matters most, in three lines or fewer."
+    },
+    "needs_you": {
+      "title": "What the meeting needs from you",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["need", "item", "links"],
+        "properties": {
+          "need": { "title": "Need", "enum": ["decide", "answer", "bring", "ask"] },
+          "item": { "title": "Item", "type": "string", "description": "What, from or for whom, and by when." },
+          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "action_items": {
+      "title": "Action items from last time",
+      "oneOf": [
+        { "const": "first occurrence", "description": "No earlier notes or saved key points." },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "owner", "state", "links"],
+            "properties": {
+              "item": { "title": "Item", "type": "string" },
+              "owner": { "title": "Owner", "type": "string", "description": "As the source names them." },
+              "state": { "title": "State", "enum": ["overdue", "not started", "in progress", "done", "unknown"] },
+              "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+            }
+          }
+        }
+      ]
+    },
+    "agenda": {
+      "title": "Agenda",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "points"],
+        "properties": {
+          "topic": { "title": "Topic", "type": "string", "description": "As the agenda names it." },
+          "points": {
+            "title": "Points",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "<fact or change>, (new) or (was <what it was>) when it changed; <links>"
+            }
+          }
+        }
+      }
+    },
+    "decision": {
+      "title": "The decision",
+      "description": "Only for a decision meeting.",
+      "type": "object",
+      "required": ["question", "decides", "options", "unknowns", "links"],
+      "properties": {
+        "question": { "title": "Question", "type": "string", "description": "As the decision document states it." },
+        "decides": { "title": "Who decides, and by when", "type": "string" },
+        "options": {
+          "title": "Options",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["option", "for", "against", "links"],
+            "properties": {
+              "option": { "title": "Option", "type": "string" },
+              "for": { "title": "Evidence for", "type": "array", "items": { "type": "string" } },
+              "against": { "title": "Evidence against", "type": "array", "items": { "type": "string" } },
+              "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+            }
+          },
+          "description": "In the decision document's order, never ranked."
+        },
+        "unknowns": {
+          "title": "Still unknown",
+          "type": "array",
+          "items": { "type": "string", "description": "A question the meeting can answer." }
+        },
+        "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+      }
+    },
+    "questions": {
+      "title": "Questions to ask",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "unblocks", "links"],
+        "properties": {
+          "question": { "title": "Question", "type": "string" },
+          "unblocks": { "title": "What the answer unblocks", "type": "string" },
+          "links": { "title": "Links", "type": "array", "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "pre_reads": {
+      "title": "Read before the meeting",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["document", "why", "link"],
+        "properties": {
+          "document": { "title": "Document", "type": "string" },
+          "why": { "title": "Why", "type": "string", "description": "What in it matters for this meeting." },
+          "link": { "title": "Link", "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "data_gaps": {
+      "title": "Data gaps",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "A source unreachable or incomplete, or a second kind the meeting could be, and what it affects."
+      }
+    }
+  }
+}
