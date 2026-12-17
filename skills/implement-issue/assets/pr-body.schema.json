@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "implement-issue pull request body",
-  "description": "The pull request description: the disclosure line, then exactly two sections.",
+  "description": "The disclosure line, Summary, Caveats when there are any, then References.",
   "type": "object",
   "required": ["owner", "written_at", "time_zone", "summary", "references"],
   "properties": {
@@ -14,6 +14,19 @@
       "maxItems": 3,
       "items": { "type": "string", "description": "The intent of the change, not its code." }
     },
+    "caveats": {
+      "type": "object",
+      "required": ["items"],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "description": "Something to know beyond the code change." }
+        }
+      },
+      "description": "Left out when there is none."
+    },
     "references": {
       "type": "array",
       "minItems": 1,
@@ -22,5 +35,5 @@
       "description": "The ticket link first, then the design spec link if the ticket links one."
     }
   },
-  "x-render": "> 🤖 Written by {{owner}}'s agent at {{written_at}} {{time_zone}}.\n\n## Summary\n{{#summary}}- {{.}}\n{{/summary}}\n## References\n{{#references}}- {{.}}\n{{/references}}"
+  "x-render": "> 🤖 Written by {{owner}}'s agent at {{written_at}} {{time_zone}}.\n\n## Summary\n{{#summary}}\n- {{.}}\n{{/summary}}\n\n{{#caveats}}\n## Caveats\n{{#items}}\n- {{.}}\n{{/items}}\n\n{{/caveats}}\n## References\n{{#references}}\n- {{.}}\n{{/references}}\n"
 }
