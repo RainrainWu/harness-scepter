@@ -1282,8 +1282,8 @@ opened. The complete license is preserved in
           <text x="452" y="518.3" class="t-muted" font-size="8" text-anchor="middle">the period's tickets</text>
         </g>
 
-        <g id="node-g_art" data-node-id="g_art" data-node-label="No Artifact tool" tabindex="0" role="button" aria-label="Focus No Artifact tool, return the file path, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="return the file path" data-node-context="User gates">
-          <title>No Artifact tool · return the file path · User gates</title>
+        <g id="node-g_art" data-node-id="g_art" data-node-label="No Artifact tool" tabindex="0" role="button" aria-label="Focus No Artifact tool, summary only, no page, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="summary only, no page" data-node-context="User gates">
+          <title>No Artifact tool · summary only, no page · User gates</title>
           <rect x="884" y="472" width="104" height="52" rx="8" class="c-mask"/>
           <rect x="884" y="472" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-11;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(890 478) scale(0.6875)">
@@ -1291,7 +1291,7 @@ opened. The complete license is preserved in
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
           <text data-node-label="" x="936" y="503" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">No Artifact tool</text>
-          <text x="936" y="517.6" class="t-muted" font-size="8" text-anchor="middle">return the file path</text>
+          <text x="936" y="517.2" class="t-muted" font-size="7.6" text-anchor="middle">summary only, no page</text>
         </g>
 
         <g id="node-prev" data-node-id="prev" data-node-label="Caller memory" tabindex="0" role="button" aria-label="Focus Caller memory, series key points, Memory and files" aria-pressed="false" data-node-kind="database" data-node-sublabel="series key points" data-node-context="Memory and files">

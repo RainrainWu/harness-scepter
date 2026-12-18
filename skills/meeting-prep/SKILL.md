@@ -44,7 +44,7 @@ User gates: stop and return to the caller when
 - the meeting is none of the kinds: say which it looks like;
 - the scope cannot be told from the event, its documents or memory: ask for the teams or projects;
 - a main source (the decision document, the running notes, the period's tickets) is unreachable;
-- the Artifact tool is unavailable: return the page's file path instead of a link.
+- the Artifact tool is unavailable or publishing fails: return the summary only, with no page.
 
 ## Process
 1. Read the event, its agenda and linked documents, the previous occurrence's date and the series'

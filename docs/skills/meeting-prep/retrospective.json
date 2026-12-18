@@ -179,7 +179,7 @@
       "col": 5,
       "type": "security",
       "label": "No Artifact tool",
-      "sublabel": "return the file path"
+      "sublabel": "summary only, no page"
     }
   ],
   "edges": [
