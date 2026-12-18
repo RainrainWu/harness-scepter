@@ -48,6 +48,17 @@ before writing the brief.
 - When secretary reports a conflict between sources, give both claims with their links rather than
   picking one, because someone in the room owns the answer.
 
+## Retrospective
+
+- Give each stuck item what it cost (days late, items displaced, hours of an incident) and its cause
+  as a chain of events from the trace, because the room can change a step, not a past choice.
+- Mark a problem the previous retrospective raised as returning, because it means the last action
+  did not work.
+- Give each item that went well the evidence it worked and what made it work, so the team can keep
+  doing it.
+- Write each suggestion in the owner's part as a change to try next period, tied to a stuck item,
+  with how the team will tell it worked, because an action with no check is never closed.
+
 ## Agenda, decisions and questions
 
 - Keep the agenda's own topics and order, so the brief can be read along with the meeting; with no
