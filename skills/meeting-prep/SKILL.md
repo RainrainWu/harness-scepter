@@ -1,6 +1,6 @@
 ---
 name: meeting-prep
-description: Prepares a brief for one meeting (a project progress sync within one team or across several, a decision meeting, the team's weekly meeting or a retrospective), leading with what the owner is expected to do and should do there and the three documents to read first; in prep mode, also the three attendees who matter most, with their job titles, their related recent work and why they come, after secretary collects what changed since the previous occurrence, architect maps who owns each system the meeting touches and how those systems depend on each other, and secretary collects those attendees' related work; in retrospective mode, what went well and what got stuck in the period, after secretary collects the period's status and traces the causes of the items that slipped most; returns the brief as a fixed-layout HTML page, with the open action items and the questions to ask, to the caller alone, without ever touching the calendar or contacting an attendee.
+description: Prepares a brief for one meeting (a project progress sync within one team or across several, a decision meeting, the team's weekly meeting or a retrospective), leading with what the owner is expected to do and should do there and the three documents to read first; in prep mode, also the three attendees who matter most, with their job titles, their related recent work and why they come, after secretary collects what changed since the previous occurrence, architect maps who owns each system the meeting touches and how those systems depend on each other, and secretary collects those attendees' related work; in retrospective mode, the points worth raising, what to change and what to keep, each with examples from the period, after secretary collects the period's status and traces the causes of the items that slipped most; returns the brief as a fixed-layout HTML page, with the open action items and the questions to ask, to the caller alone, without ever touching the calendar or contacting an attendee.
 disable-model-invocation: true
 effort: high
 argument-hint: "<event link | title and start time> [scope]"
@@ -10,8 +10,8 @@ argument-hint: "<event link | title and start time> [scope]"
 
 ## Goal
 A brief the owner reads before one meeting: their part, the three documents to read first and the
-three attendees who matter, or in a retrospective what went well and what got stuck. A judgment
-about a person or a side taken is worse than a gap, a missed expectation worse than a long brief.
+three attendees who matter, or in a retrospective the points worth raising, with examples. Judging
+a person or taking a side is worse than a gap, a missed expectation worse than a long brief.
 
 ## Invariants
 - Never respond to, edit or create an event, or message anyone, because each acts as the owner.
@@ -37,7 +37,7 @@ Scope: the kinds and windows in references/criteria__meeting-kinds.md; nothing b
 Output: the page assets/report.schema.json renders, saved in the caller's working directory as
 meeting-briefs/<date>-<meeting-title>.html, its path and summary returned only to the caller; the
 series' key points in the caller's memory, replacing the previous ones: the meeting date, each
-action item and its state, the pending decisions and the owner's asks, never an attendee's work.
+action item and its state, pending decisions, the owner's asks and points, never anyone's work.
 
 User gates: stop and return to the caller when
 - the event cannot be read, or more than one event matches: list the candidates;
@@ -56,7 +56,7 @@ User gates: stop and return to the caller when
 4. In retrospective mode:
    - Pick at most three items to trace with references/criteria__retrospective.md, and send them
      to secretary in one task at high effort in trace mode.
-   - Sort what went well and what got stuck, and pick three pre-reads, with that reference.
+   - Pick the points worth raising, with their examples, and three pre-reads, with that reference.
 5. Write the brief with references/communication__brief.md, marking each entry that changed since
    the previous occurrence: "(new)", or "(was <what it was>)"; save the page and the key points.
 
@@ -68,5 +68,5 @@ User gates: stop and return to the caller when
 - references/criteria__meeting-kinds.md: before classifying and the first task. Per kind and team.
 - references/practice__system-map.md: before the architect task, passed with it. What to map, show.
 - references/criteria__attendees-and-pre-reads.md: before picking them. What counts, in what order.
-- references/criteria__retrospective.md: before a retrospective's trace task. What to trace, sort.
+- references/criteria__retrospective.md: before a retrospective's trace task. What to trace, raise.
 - references/communication__brief.md, assets/report.schema.json: before writing the brief.

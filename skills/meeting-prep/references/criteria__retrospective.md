@@ -1,7 +1,7 @@
 # meeting-prep retrospective
 
-What to trace, how to sort the period into what went well and what got stuck, and which documents
-to read first, in retrospective mode. Read this after the status task, before the trace task.
+What to trace, which points are worth raising and with what examples, and which documents to read
+first, in retrospective mode. Read this after the status task, before the trace task.
 
 ## What to trace
 
@@ -18,18 +18,24 @@ Pick at most three items, going down the table, because a retrospective has time
 - Within a row, pick the item that cost the most days.
 - Pick fewer than three when fewer cost the period; never add one to reach three.
 
-## Went well and got stuck
+## Points worth raising
 
-Sort each item once, using the status secretary gave it, never a status of your own.
+A point is an opinion the owner can say in the room, backed by examples from the period. Pick at
+most five, changes before keeps, because the room has time for a few and a change costs the most
+to miss.
 
-| Sort as | Signals | Where it shows |
+| Kind | Worth raising when | Examples come from |
 |---|---|---|
-| Got stuck | Carried over; blocked or at risk for part of the period; delivered after its date; an incident; scope added after the period started; a previous action item not done | The status items, changes, blockers and carryover causes, the trace |
-| Went well | Delivered by its date; a blocker cleared or a risk closed within the period; an incident caught by an alert before users reported it; a previous action item done and its effect visible | The status items and changes, the previous notes |
+| Change | The previous retrospective raised it and it came back; or it slowed two or more items, or one item by two or more working days; and the team can change it (a step, a handoff, a habit, a tool), not only another team | The traced items, the carryover causes, the blockers and at-risk items secretary reported, incidents, scope added after the period started, a previous action item not done |
+| Keep | A practice that saved time, caught a problem early or closed a previous action item, and could stop without anyone deciding to | Items delivered by their date, blockers cleared or risks closed within the period, an incident caught by an alert before users reported it, a previous action item done with its effect visible |
 
-- An item late but delivered is stuck, with its delivery date, because the delay is what the room
-  can change.
-- Leave out an item neither signal fits, because the brief is read in minutes.
+- Rank within a kind by what it cost or saved, in days, items or hours.
+- Give each point one to three examples, the costliest first; an example is one item or event with
+  its date and source, never a person's work.
+- A problem owned only by another team is a question to ask, not a point, because the room cannot
+  change it.
+- Use the status secretary gave an item, never one of your own.
+- Raise fewer than five when fewer meet the table; never add one without an example.
 
 ## Pre-reads
 

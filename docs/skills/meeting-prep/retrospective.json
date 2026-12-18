@@ -111,9 +111,9 @@
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Sort the period",
+      "label": "Pick points to raise",
       "sublabel": "criteria__retrospective.md",
-      "tag": "went well \u00b7 got stuck \u00b7 pre-reads"
+      "tag": "change \u00b7 keep \u00b7 examples"
     },
     {
       "id": "write",

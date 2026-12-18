@@ -26,7 +26,16 @@
   "then": {
     "required": [
       "retrospective"
-    ]
+    ],
+    "properties": {
+      "your_part": {
+        "properties": {
+          "suggested": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
   },
   "else": {
     "required": [
@@ -474,8 +483,7 @@
       "type": "object",
       "required": [
         "period",
-        "went_well",
-        "got_stuck"
+        "points"
       ],
       "properties": {
         "period": {
@@ -510,66 +518,70 @@
             }
           }
         },
-        "got_stuck": {
+        "points": {
           "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
           "items": {
             "type": "object",
             "required": [
-              "what",
-              "cost",
-              "cause",
-              "links"
+              "point",
+              "kind",
+              "examples"
             ],
             "properties": {
-              "what": {
+              "point": {
                 "type": "string"
               },
-              "cost": {
-                "type": "string"
-              },
-              "cause": {
-                "type": "string"
+              "kind": {
+                "enum": [
+                  "change",
+                  "keep"
+                ]
               },
               "again": {
                 "type": "boolean",
                 "description": "Raised at the previous retrospective."
               },
-              "links": {
+              "examples": {
                 "type": "array",
                 "minItems": 1,
+                "maxItems": 3,
                 "items": {
-                  "type": "string",
-                  "format": "uri",
-                  "pattern": "^https?://"
+                  "type": "object",
+                  "required": [
+                    "example",
+                    "date",
+                    "cost",
+                    "links"
+                  ],
+                  "properties": {
+                    "example": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "cost": {
+                      "type": "string",
+                      "description": "What it cost or saved: days, items, hours."
+                    },
+                    "links": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://"
+                      }
+                    }
+                  }
                 }
-              }
-            }
-          }
-        },
-        "went_well": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "what",
-              "evidence",
-              "links"
-            ],
-            "properties": {
-              "what": {
-                "type": "string"
               },
-              "evidence": {
-                "type": "string"
-              },
-              "links": {
-                "type": "array",
-                "minItems": 1,
-                "items": {
-                  "type": "string",
-                  "format": "uri",
-                  "pattern": "^https?://"
-                }
+              "try_next": {
+                "type": "string",
+                "description": "Only for a change: what to try next period, and how to tell it worked."
               }
             }
           }
@@ -610,5 +622,5 @@
       }
     }
   },
-  "x-render": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n{{#meeting}}<title>{{title}} · meeting brief</title>{{/meeting}}\n<style>\n:root{--bg:#f6f5f3;--card:#fff;--ink:#1c1917;--muted:#62594f;--line:#e4e0db;--accent:#0f766e;--warn:#a16207;--bad:#b91c1c;--good:#15803d}\n@media (prefers-color-scheme:dark){:root{--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--accent:#2dd4bf;--warn:#facc15;--bad:#f87171;--good:#4ade80}}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nmain{max-width:1180px;margin:0 auto;padding:24px 16px 56px}\na{color:var(--accent)}\nheader{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}\nh1{font-size:24px;line-height:1.25;margin:0;flex:1 1 100%}\n.meta{color:var(--muted);font-size:13px}\n.tag{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:4px;color:var(--muted)}\n.summary{margin:16px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:16px;white-space:pre-line}\n.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}\n@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}\nsection{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:16px;min-width:0}\n.top section{margin-top:0}\nh2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}\nh3{font-size:14px;margin:14px 0 6px}\nh3:first-of-type{margin-top:0}\nul,ol{margin:0;padding-left:20px}\nli{margin:6px 0}\n.person{padding:8px 0;border-top:1px solid var(--line)}\n.person:first-of-type{border-top:0;padding-top:0}\n.person b{font-size:15px}\n.table{overflow-x:auto}\ntable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}\nth,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}\nth{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}\n.src a{text-decoration:none;margin-left:4px}\n.ev{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}\n.none{color:var(--muted);font-style:italic;margin:0}\n[data-state=\"overdue\"]{color:var(--bad)}\n[data-state=\"not started\"],[data-state=\"unknown\"]{color:var(--warn)}\n[data-state=\"done\"]{color:var(--good)}\n.tag.again{color:var(--warn);border-color:var(--warn)}\n.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}\n.nums b{display:block;font-size:22px;line-height:1.2}\n@media print{body{background:#fff;color:#000}.top{grid-template-columns:minmax(0,1fr)}section{break-inside:avoid}}\n</style>\n</head>\n<body>\n<main>\n{{#meeting}}\n<header>\n<h1>{{title}}</h1>\n<span class=\"meta\">{{kind}} · {{when}} · compared with {{previous_occurrence}} · prepared {{prepared_at}} · <a href=\"{{event_link}}\">event</a></span>\n<span>{{#teams}}<span class=\"tag\">{{team}}: {{relation}}</span>{{/teams}}</span>\n</header>\n{{/meeting}}\n<p class=\"summary\">{{summary}}</p>\n<div class=\"top\">\n<section>\n<h2>Your part</h2>\n{{#your_part}}\n<h3>Expected of you</h3>\n<ul>{{#expected}}<li>{{what}} <span class=\"meta\">— {{who_expects}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/expected}}</ul>\n{{^expected}}<p class=\"none\">none</p>{{/expected}}\n<h3>Suggested</h3>\n<ul>{{#suggested}}<li>{{what}} <span class=\"meta\">— {{why}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/suggested}}</ul>\n{{^suggested}}<p class=\"none\">none</p>{{/suggested}}\n{{/your_part}}\n</section>\n<section>\n<h2>Read first</h2>\n<ol>{{#pre_reads}}<li><a href=\"{{link}}\">{{document}}</a> <span class=\"tag\">{{minutes}} min</span><br><span class=\"meta\">{{what_matters}}</span></li>{{/pre_reads}}</ol>\n{{^pre_reads}}<p class=\"none\">none</p>{{/pre_reads}}\n</section>\n{{^retrospective}}\n<section>\n<h2>Who matters most</h2>\n{{#attendees}}<div class=\"person\"><b>{{name}}</b> <span class=\"meta\">{{job_title}}{{#team}} · {{team}}{{/team}}</span><div>{{part}}</div><div>{{#owns}}<span class=\"tag\">{{.}}</span>{{/owns}}</div><ul>{{#related_work}}<li><span class=\"meta\">{{date}}</span> {{work}}<span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/related_work}}</ul></div>{{/attendees}}\n{{^attendees}}<p class=\"none\">none</p>{{/attendees}}\n</section>\n{{/retrospective}}\n{{#retrospective}}\n<section>\n<h2>The period</h2>\n<p>{{period}}</p>\n{{#numbers}}<div class=\"nums\"><span><b>{{committed}}</b><span class=\"meta\">committed</span></span><span><b>{{added}}</b><span class=\"meta\">added</span></span><span><b>{{completed}}</b><span class=\"meta\">completed</span></span><span><b>{{carried_over}}</b><span class=\"meta\">carried over</span></span></div>{{/numbers}}\n{{^numbers}}<p class=\"none\">no cycle numbers</p>{{/numbers}}\n</section>\n{{/retrospective}}\n</div>\n{{^retrospective}}\n<section>\n<h2>Who owns what</h2>\n<div class=\"table\"><table><thead><tr><th>System</th><th>Owning team</th><th>Relation to yours</th><th>What moves along it now</th><th>Evidence</th></tr></thead><tbody>\n{{#ownership}}<tr><td>{{system}}{{#inferred}} <span class=\"tag\">inferred</span>{{/inferred}}</td><td>{{owner}}</td><td>{{relation}}</td><td>{{effect}}</td><td>{{#evidence}}<span class=\"ev\">{{.}}</span>{{/evidence}}</td></tr>{{/ownership}}\n</tbody></table></div>\n{{^ownership}}<p class=\"none\">none</p>{{/ownership}}\n</section>\n{{/retrospective}}\n<section>\n<h2>Action items from last time</h2>\n<div class=\"table\"><table><thead><tr><th>Item</th><th>Owner</th><th>State</th><th>Sources</th></tr></thead><tbody>\n{{#action_items}}<tr><td>{{item}}</td><td>{{owner}}</td><td data-state=\"{{state}}\">{{state}}</td><td class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</td></tr>{{/action_items}}\n</tbody></table></div>\n{{^action_items}}<p class=\"none\">none</p>{{/action_items}}\n</section>\n{{#retrospective}}\n<section>\n<h2>What got stuck</h2>\n<div class=\"table\"><table><thead><tr><th>What</th><th>What it cost</th><th>Cause</th><th>Sources</th></tr></thead><tbody>\n{{#got_stuck}}<tr><td>{{what}}{{#again}} <span class=\"tag again\">again</span>{{/again}}</td><td>{{cost}}</td><td>{{cause}}</td><td class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</td></tr>{{/got_stuck}}\n</tbody></table></div>\n{{^got_stuck}}<p class=\"none\">none</p>{{/got_stuck}}\n</section>\n<section>\n<h2>What went well</h2>\n<ul>{{#went_well}}<li>{{what}} <span class=\"meta\">— {{evidence}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/went_well}}</ul>\n{{^went_well}}<p class=\"none\">none</p>{{/went_well}}\n</section>\n{{/retrospective}}\n{{^retrospective}}\n<section>\n<h2>Agenda</h2>\n{{#agenda}}<h3>{{topic}}</h3><ul>{{#points}}<li>{{point}}<span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/points}}</ul>{{/agenda}}\n{{^agenda}}<p class=\"none\">none</p>{{/agenda}}\n</section>\n{{/retrospective}}\n{{#decision}}\n<section>\n<h2>The decision</h2>\n<p><b>{{question}}</b> <span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></p>\n<p class=\"meta\">{{decides}}</p>\n<div class=\"table\"><table><thead><tr><th>Option</th><th>Evidence for</th><th>Evidence against</th><th>Sources</th></tr></thead><tbody>\n{{#options}}<tr><td>{{option}}</td><td><ul>{{#for}}<li>{{.}}</li>{{/for}}</ul></td><td><ul>{{#against}}<li>{{.}}</li>{{/against}}</ul></td><td class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</td></tr>{{/options}}\n</tbody></table></div>\n<h3>Still unknown</h3>\n<ul>{{#unknowns}}<li>{{.}}</li>{{/unknowns}}</ul>\n{{^unknowns}}<p class=\"none\">none</p>{{/unknowns}}\n</section>\n{{/decision}}\n<section>\n<h2>Questions to ask</h2>\n<ul>{{#questions}}<li>{{question}} <span class=\"meta\">— unblocks {{unblocks}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/questions}}</ul>\n{{^questions}}<p class=\"none\">none</p>{{/questions}}\n</section>\n<section>\n<h2>Data gaps</h2>\n<ul>{{#data_gaps}}<li>{{.}}</li>{{/data_gaps}}</ul>\n{{^data_gaps}}<p class=\"none\">none</p>{{/data_gaps}}\n</section>\n</main>\n</body>\n</html>\n"
+  "x-render": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n{{#meeting}}<title>{{title}} · meeting brief</title>{{/meeting}}\n<style>\n:root{--bg:#f6f5f3;--card:#fff;--ink:#1c1917;--muted:#62594f;--line:#e4e0db;--accent:#0f766e;--warn:#a16207;--bad:#b91c1c;--good:#15803d}\n@media (prefers-color-scheme:dark){:root{--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--accent:#2dd4bf;--warn:#facc15;--bad:#f87171;--good:#4ade80}}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nmain{max-width:1180px;margin:0 auto;padding:24px 16px 56px}\na{color:var(--accent)}\nheader{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}\nh1{font-size:24px;line-height:1.25;margin:0;flex:1 1 100%}\n.meta{color:var(--muted);font-size:13px}\n.tag{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:4px;color:var(--muted)}\n.summary{margin:16px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:16px;white-space:pre-line}\n.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}\n@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}\nsection{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:16px;min-width:0}\n.top section{margin-top:0}\nh2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}\nh3{font-size:14px;margin:14px 0 6px}\nh3:first-of-type{margin-top:0}\nul,ol{margin:0;padding-left:20px}\nli{margin:6px 0}\n.person{padding:8px 0;border-top:1px solid var(--line)}\n.person:first-of-type{border-top:0;padding-top:0}\n.person b{font-size:15px}\n.table{overflow-x:auto}\ntable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}\nth,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}\nth{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}\n.src a{text-decoration:none;margin-left:4px}\n.ev{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}\n.none{color:var(--muted);font-style:italic;margin:0}\n[data-state=\"overdue\"]{color:var(--bad)}\n[data-state=\"not started\"],[data-state=\"unknown\"]{color:var(--warn)}\n[data-state=\"done\"]{color:var(--good)}\n.tag.again{color:var(--warn);border-color:var(--warn)}\n.tag[data-kind=\"change\"]{color:var(--bad);border-color:var(--bad)}\n.tag[data-kind=\"keep\"]{color:var(--good);border-color:var(--good)}\n.point{padding:10px 0;border-top:1px solid var(--line)}\n.point:first-of-type{border-top:0;padding-top:0}\n.point p{margin:0 0 4px}\n.point .try{margin:6px 0 0 20px}\n.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}\n.nums b{display:block;font-size:22px;line-height:1.2}\n@media print{body{background:#fff;color:#000}.top{grid-template-columns:minmax(0,1fr)}section{break-inside:avoid}}\n</style>\n</head>\n<body>\n<main>\n{{#meeting}}\n<header>\n<h1>{{title}}</h1>\n<span class=\"meta\">{{kind}} · {{when}} · compared with {{previous_occurrence}} · prepared {{prepared_at}} · <a href=\"{{event_link}}\">event</a></span>\n<span>{{#teams}}<span class=\"tag\">{{team}}: {{relation}}</span>{{/teams}}</span>\n</header>\n{{/meeting}}\n<p class=\"summary\">{{summary}}</p>\n<div class=\"top\">\n<section>\n<h2>Your part</h2>\n{{#your_part}}\n<h3>Expected of you</h3>\n<ul>{{#expected}}<li>{{what}} <span class=\"meta\">— {{who_expects}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/expected}}</ul>\n{{^expected}}<p class=\"none\">none</p>{{/expected}}\n{{^retrospective}}\n<h3>Suggested</h3>\n<ul>{{#suggested}}<li>{{what}} <span class=\"meta\">— {{why}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/suggested}}</ul>\n{{^suggested}}<p class=\"none\">none</p>{{/suggested}}\n{{/retrospective}}\n{{/your_part}}\n</section>\n<section>\n<h2>Read first</h2>\n<ol>{{#pre_reads}}<li><a href=\"{{link}}\">{{document}}</a> <span class=\"tag\">{{minutes}} min</span><br><span class=\"meta\">{{what_matters}}</span></li>{{/pre_reads}}</ol>\n{{^pre_reads}}<p class=\"none\">none</p>{{/pre_reads}}\n</section>\n{{^retrospective}}\n<section>\n<h2>Who matters most</h2>\n{{#attendees}}<div class=\"person\"><b>{{name}}</b> <span class=\"meta\">{{job_title}}{{#team}} · {{team}}{{/team}}</span><div>{{part}}</div><div>{{#owns}}<span class=\"tag\">{{.}}</span>{{/owns}}</div><ul>{{#related_work}}<li><span class=\"meta\">{{date}}</span> {{work}}<span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/related_work}}</ul></div>{{/attendees}}\n{{^attendees}}<p class=\"none\">none</p>{{/attendees}}\n</section>\n{{/retrospective}}\n{{#retrospective}}\n<section>\n<h2>The period</h2>\n<p>{{period}}</p>\n{{#numbers}}<div class=\"nums\"><span><b>{{committed}}</b><span class=\"meta\">committed</span></span><span><b>{{added}}</b><span class=\"meta\">added</span></span><span><b>{{completed}}</b><span class=\"meta\">completed</span></span><span><b>{{carried_over}}</b><span class=\"meta\">carried over</span></span></div>{{/numbers}}\n{{^numbers}}<p class=\"none\">no cycle numbers</p>{{/numbers}}\n</section>\n{{/retrospective}}\n</div>\n{{#retrospective}}\n<section>\n<h2>Points worth raising</h2>\n{{#points}}<div class=\"point\"><p><span class=\"tag kind\" data-kind=\"{{kind}}\">{{kind}}</span>{{#again}}<span class=\"tag again\">again</span>{{/again}}<b>{{point}}</b></p><ul>{{#examples}}<li><span class=\"meta\">{{date}}</span> {{example}} <span class=\"meta\">— {{cost}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/examples}}</ul>{{#try_next}}<p class=\"try\"><span class=\"meta\">Try next:</span> {{try_next}}</p>{{/try_next}}</div>{{/points}}\n</section>\n{{/retrospective}}\n{{^retrospective}}\n<section>\n<h2>Who owns what</h2>\n<div class=\"table\"><table><thead><tr><th>System</th><th>Owning team</th><th>Relation to yours</th><th>What moves along it now</th><th>Evidence</th></tr></thead><tbody>\n{{#ownership}}<tr><td>{{system}}{{#inferred}} <span class=\"tag\">inferred</span>{{/inferred}}</td><td>{{owner}}</td><td>{{relation}}</td><td>{{effect}}</td><td>{{#evidence}}<span class=\"ev\">{{.}}</span>{{/evidence}}</td></tr>{{/ownership}}\n</tbody></table></div>\n{{^ownership}}<p class=\"none\">none</p>{{/ownership}}\n</section>\n{{/retrospective}}\n<section>\n<h2>Action items from last time</h2>\n<div class=\"table\"><table><thead><tr><th>Item</th><th>Owner</th><th>State</th><th>Sources</th></tr></thead><tbody>\n{{#action_items}}<tr><td>{{item}}</td><td>{{owner}}</td><td data-state=\"{{state}}\">{{state}}</td><td class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</td></tr>{{/action_items}}\n</tbody></table></div>\n{{^action_items}}<p class=\"none\">none</p>{{/action_items}}\n</section>\n\n{{^retrospective}}\n<section>\n<h2>Agenda</h2>\n{{#agenda}}<h3>{{topic}}</h3><ul>{{#points}}<li>{{point}}<span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/points}}</ul>{{/agenda}}\n{{^agenda}}<p class=\"none\">none</p>{{/agenda}}\n</section>\n{{/retrospective}}\n{{#decision}}\n<section>\n<h2>The decision</h2>\n<p><b>{{question}}</b> <span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></p>\n<p class=\"meta\">{{decides}}</p>\n<div class=\"table\"><table><thead><tr><th>Option</th><th>Evidence for</th><th>Evidence against</th><th>Sources</th></tr></thead><tbody>\n{{#options}}<tr><td>{{option}}</td><td><ul>{{#for}}<li>{{.}}</li>{{/for}}</ul></td><td><ul>{{#against}}<li>{{.}}</li>{{/against}}</ul></td><td class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</td></tr>{{/options}}\n</tbody></table></div>\n<h3>Still unknown</h3>\n<ul>{{#unknowns}}<li>{{.}}</li>{{/unknowns}}</ul>\n{{^unknowns}}<p class=\"none\">none</p>{{/unknowns}}\n</section>\n{{/decision}}\n<section>\n<h2>Questions to ask</h2>\n<ul>{{#questions}}<li>{{question}} <span class=\"meta\">— unblocks {{unblocks}}</span><span class=\"src\">{{#links}}<a href=\"{{.}}\">↗</a>{{/links}}</span></li>{{/questions}}</ul>\n{{^questions}}<p class=\"none\">none</p>{{/questions}}\n</section>\n<section>\n<h2>Data gaps</h2>\n<ul>{{#data_gaps}}<li>{{.}}</li>{{/data_gaps}}</ul>\n{{^data_gaps}}<p class=\"none\">none</p>{{/data_gaps}}\n</section>\n</main>\n</body>\n</html>\n"
 }

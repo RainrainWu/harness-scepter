@@ -50,14 +50,14 @@ before writing the brief.
 
 ## Retrospective
 
-- Give each stuck item what it cost (days late, items displaced, hours of an incident) and its cause
-  as a chain of events from the trace, because the room can change a step, not a past choice.
-- Mark a problem the previous retrospective raised as returning, because it means the last action
-  did not work.
-- Give each item that went well the evidence it worked and what made it work, so the team can keep
-  doing it.
-- Write each suggestion in the owner's part as a change to try next period, tied to a stuck item,
-  with how the team will tell it worked, because an action with no check is never closed.
+- Write each point as one sentence the owner can say as written, about the work and in the team's
+  voice ("our reviews wait two days"), because it is said aloud, not read.
+- Write each example as what happened to the item, on which date, and what it cost or saved, so the
+  room can check it against its own memory.
+- Mark a point the previous retrospective raised as returning, because it means the last action did
+  not work.
+- For a change, give one thing to try next period and how the team will tell it worked, because an
+  action with no check is never closed.
 
 ## Agenda, decisions and questions
 
