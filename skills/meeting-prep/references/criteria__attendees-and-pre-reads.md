@@ -7,8 +7,7 @@ architect task, before picking them.
 
 Pick by each attendee's part in this meeting, going down the table, because the brief helps the
 owner work with them, never ranks them. A job title counts for the part it shows (the product
-manager who decides scope, the engineering manager who owns a downstream team's dates); seniority
-alone never counts, and nothing about the person beyond their work does.
+manager who decides scope, the engineering manager who owns a downstream team's dates).
 
 | Part in the meeting | Where it shows |
 |---|---|
@@ -20,7 +19,6 @@ alone never counts, and nothing about the person beyond their work does.
 - Leave out the owner, anyone who declined, and a room or a group address.
 - Within a row, follow the agenda's order.
 - Pick fewer than three when fewer have a part the sources show; never fill the list with a guess.
-- Their part is why they come; when the sources state no reason beyond it, say only their part.
 
 ## Pre-reads
 
@@ -35,5 +33,4 @@ Pick down the table, because what the meeting acts on comes first.
 | Background (an overview, a project page) | Only when nothing above exists |
 
 - Leave out a document the owner wrote or edited last, because they know it.
-- Name the part to read (a section, a table, the latest comments) when the document is long.
 - Pick fewer than three when fewer exist; never add one to reach three.

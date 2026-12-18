@@ -1,8 +1,7 @@
 # meeting-prep system map
 
 How to have architect map who owns each system the meeting touches and how those systems depend on
-each other, and how to use the map. Read this before the architect task, and include what it asks
-for in that task.
+each other. Read this before the architect task, and include what it asks for in that task.
 
 ## What to send
 
@@ -22,13 +21,3 @@ for in that task.
   guess the owner might repeat in the room.
 - What each dependency means for the owner's systems now: a change, a date or an incident that
   moves along it, because a dependency with no effect this week needs no airtime.
-
-## How to use it
-
-- Set each attending team's relation to the project (own, upstream, downstream, stakeholder) from
-  the map before secretary's dependencies, because the map traces the systems themselves.
-- Use it to find who owns work the owner's team waits on, or who waits on the owner's team, when
-  picking attendees.
-- Show each system once, with its owning team and its relation to the owner's systems, and mark an
-  inferred dependency "(inferred)", because the owner may act on it in the room.
-- List systems with no link to the owner's once, without detail.

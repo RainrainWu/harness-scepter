@@ -1,21 +1,17 @@
 # meeting-prep meeting kinds
 
-How to tell which kind a meeting is, what to ask secretary for it, and what leads its brief. Read
-this before classifying the meeting and before the secretary task.
+How to tell which kind a meeting is, what to ask secretary for it, and what its summary leads
+with. Read this before classifying the meeting and before the first secretary task.
 
 ## Kinds
 
-| Kind | Signs in the event | Secretary mode and what to collect | Window for a first occurrence | Leads the brief |
+| Kind | Signs in the event | Secretary mode and what to collect | Window for a first occurrence | The summary leads with |
 |---|---|---|---|---|
 | Project progress sync | A project or initiative named in the title, the agenda or a link, or a recurring sync between teams that work on it | Status: progress against the next milestone and the deadline, items at risk or blocked, scope changes, pending decisions, and each attending team's topics below | Last 14 days | Where the project stands against its next milestone, then what each attending team owes or waits on, then risks and asks |
 | Decision meeting | The title or agenda names a decision, or the event links a proposal, RFC or decision document | Trace: how the question arose, related decisions already made, conflicts between sources, what each option depends on | Since the decision document was created, at most 90 days | The question, who decides, each option with its evidence, what is still unknown |
 | Team weekly | The owner's own team, recurring every week | Status: the team's committed work, blockers, risks, pending decisions | Last 7 days | Blockers and risks to raise, then what changed |
 
-The window runs from the previous occurrence; for a first occurrence, use the row's window. Leave
-out anything outside the agenda and the scope.
-
-Every kind also asks secretary for the state of each open action item from the previous
-occurrence's notes or the series' key points, with the source of each.
+The window runs from the previous occurrence; for a first occurrence, use the row's window.
 
 ## Topics by attending team
 
@@ -38,7 +34,6 @@ sources do not show, and name it in the brief's data gaps.
 | Meeting | Why |
 |---|---|
 | A one-on-one | It is about two people's work together; a picture of one person's work is a separate request |
-| A performance review, an interview, a compensation or hiring discussion | It is about a person |
 | A social event, a company all-hands, a training session | Nothing to decide, answer or bring |
 | A meeting with people outside the company | Not one of the three kinds; their side cannot be read |
 

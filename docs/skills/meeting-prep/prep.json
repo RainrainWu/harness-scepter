@@ -120,8 +120,8 @@
       "lane": "skill",
       "col": 5,
       "type": "backend",
-      "label": "Write brief",
-      "sublabel": "report.schema.json",
+      "label": "Write the page",
+      "sublabel": "report.schema.json \u00b7 HTML",
       "tag": "communication__brief.md"
     },
     {
@@ -129,8 +129,8 @@
       "lane": "caller",
       "col": 5,
       "type": "external",
-      "label": "Meeting brief",
-      "sublabel": "returned to the caller only",
+      "label": "Brief page",
+      "sublabel": "path + summary to the caller",
       "tag": "never sent to attendees"
     },
     {
