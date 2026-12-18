@@ -3,125 +3,242 @@
   "title": "secretary work result",
   "description": "What a work-mode task returns.",
   "type": "object",
-  "required": ["identity", "data_gaps"],
+  "required": [
+    "people",
+    "data_gaps"
+  ],
   "properties": {
-    "identity": {
-      "title": "Identity",
-      "type": "object",
-      "required": ["result", "accounts"],
-      "properties": {
-        "result": { "title": "Result", "enum": ["matched", "several candidates", "no match"] },
-        "accounts": {
-          "title": "Accounts",
-          "type": "array",
-          "items": {
+    "people": {
+      "title": "People",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "One entry per person the task names, in its order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "person",
+          "identity"
+        ],
+        "properties": {
+          "person": {
+            "title": "Person",
+            "type": "string",
+            "description": "As the task names them."
+          },
+          "identity": {
+            "title": "Identity",
             "type": "object",
-            "required": ["tool", "account", "confirmed"],
+            "required": [
+              "result",
+              "accounts"
+            ],
             "properties": {
-              "tool": { "title": "Tool", "type": "string" },
-              "account": { "title": "Account", "type": "string" },
-              "confirmed": { "title": "Confirmed", "type": "boolean" }
+              "result": {
+                "title": "Result",
+                "enum": [
+                  "matched",
+                  "several candidates",
+                  "no match"
+                ]
+              },
+              "accounts": {
+                "title": "Accounts",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "tool",
+                    "account",
+                    "confirmed"
+                  ],
+                  "properties": {
+                    "tool": {
+                      "title": "Tool",
+                      "type": "string"
+                    },
+                    "account": {
+                      "title": "Account",
+                      "type": "string"
+                    },
+                    "confirmed": {
+                      "title": "Confirmed",
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "candidates": {
+                "title": "Candidates",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "job_title": {
+            "title": "Job title",
+            "type": "string",
+            "description": "As the person's directory or chat profile states it; left out when none does."
+          },
+          "projects": {
+            "title": "Projects",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "project",
+                "status",
+                "links"
+              ],
+              "properties": {
+                "project": {
+                  "title": "Project",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "enum": [
+                    "on track",
+                    "at risk",
+                    "blocked"
+                  ]
+                },
+                "links": {
+                  "title": "Links",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "description": "Left out unless the identity matched, as are the fields below."
+          },
+          "deliveries": {
+            "title": "Deliveries",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "change",
+                "date",
+                "links"
+              ],
+              "properties": {
+                "change": {
+                  "title": "Change",
+                  "type": "string"
+                },
+                "date": {
+                  "title": "Date",
+                  "type": "string",
+                  "format": "date"
+                },
+                "links": {
+                  "title": "Links",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "pull_requests_authored": {
+            "title": "Pull requests authored",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "pull_requests_reviewed": {
+            "title": "Pull requests reviewed",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "blockers_and_dependencies": {
+            "title": "Blockers and dependencies",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "blocker",
+                "waits_on",
+                "links"
+              ],
+              "properties": {
+                "blocker": {
+                  "title": "Blocker",
+                  "type": "string"
+                },
+                "waits_on": {
+                  "title": "Waits on",
+                  "type": "string"
+                },
+                "links": {
+                  "title": "Links",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "repositories_and_systems": {
+            "title": "Repositories and systems",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "links"
+              ],
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "links": {
+                  "title": "Links",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "open_questions": {
+            "title": "Open questions",
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
-        },
-        "candidates": {
-          "title": "Candidates",
-          "type": "array",
-          "items": { "type": "string" }
         }
       }
-    },
-    "projects": {
-      "title": "Projects",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["project", "status", "links"],
-        "properties": {
-          "project": { "title": "Project", "type": "string" },
-          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
-          "links": {
-            "title": "Links",
-            "type": "array",
-            "items": { "type": "string", "format": "uri" },
-            "minItems": 1
-          }
-        }
-      },
-      "description": "Left out unless the identity matched, as are the fields below."
-    },
-    "deliveries": {
-      "title": "Deliveries",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["change", "date", "links"],
-        "properties": {
-          "change": { "title": "Change", "type": "string" },
-          "date": { "title": "Date", "type": "string", "format": "date" },
-          "links": {
-            "title": "Links",
-            "type": "array",
-            "items": { "type": "string", "format": "uri" },
-            "minItems": 1
-          }
-        }
-      }
-    },
-    "pull_requests_authored": {
-      "title": "Pull requests authored",
-      "type": "array",
-      "items": { "type": "string", "format": "uri" }
-    },
-    "pull_requests_reviewed": {
-      "title": "Pull requests reviewed",
-      "type": "array",
-      "items": { "type": "string", "format": "uri" }
-    },
-    "blockers_and_dependencies": {
-      "title": "Blockers and dependencies",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["blocker", "waits_on", "links"],
-        "properties": {
-          "blocker": { "title": "Blocker", "type": "string" },
-          "waits_on": { "title": "Waits on", "type": "string" },
-          "links": {
-            "title": "Links",
-            "type": "array",
-            "items": { "type": "string", "format": "uri" },
-            "minItems": 1
-          }
-        }
-      }
-    },
-    "repositories_and_systems": {
-      "title": "Repositories and systems",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["name", "links"],
-        "properties": {
-          "name": { "title": "Name", "type": "string" },
-          "links": {
-            "title": "Links",
-            "type": "array",
-            "items": { "type": "string", "format": "uri" },
-            "minItems": 1
-          }
-        }
-      }
-    },
-    "open_questions": {
-      "title": "Open questions",
-      "type": "array",
-      "items": { "type": "string" }
     },
     "data_gaps": {
       "title": "Data gaps",
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Sources unreachable or incomplete, where you looked, and any limit that cut results off."
     }
   }

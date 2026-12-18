@@ -1353,8 +1353,8 @@ opened. The complete license is preserved in
         <text x="384" y="438" class="t-frontend" font-size="7" text-anchor="middle">diagnose · RFC · health</text>
         </g>
 
-        <g id="node-biz" data-node-id="biz" data-node-label="Business skills" tabindex="0" role="button" aria-label="Focus Business skills, brief · wrap-up · peer-pulse, ~/.claude-work (CLAUDE_CONFIG_DIR)" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="brief · wrap-up · peer-pulse" data-node-context="~/.claude-work (CLAUDE_CONFIG_DIR)">
-          <title>Business skills · brief · wrap-up · peer-pulse · ~/.claude-work (CLAUDE_CONFIG_DIR)</title>
+        <g id="node-biz" data-node-id="biz" data-node-label="Business skills" tabindex="0" role="button" aria-label="Focus Business skills, brief · wrap-up · peer-pulse, ~/.claude-work (CLAUDE_CONFIG_DIR)" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="brief · wrap-up · peer-pulse" data-node-tag="meeting prep" data-node-context="~/.claude-work (CLAUDE_CONFIG_DIR)">
+          <title>Business skills · brief · wrap-up · peer-pulse · ~/.claude-work (CLAUDE_CONFIG_DIR) · meeting prep</title>
           <rect x="40" y="380" width="156" height="66" rx="8" class="c-mask"/>
           <rect x="40" y="380" width="156" height="66" rx="8" class="c-frontend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-13;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 386) scale(0.6875)">
@@ -1365,6 +1365,7 @@ opened. The complete license is preserved in
           </g>
           <text data-node-label="" x="118" y="411" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Business skills</text>
         <text x="118" y="427" class="t-muted" font-size="8.8" text-anchor="middle">brief · wrap-up · peer-pulse</text>
+        <text x="118" y="438" class="t-frontend" font-size="7" text-anchor="middle">meeting prep</text>
         </g>
 
         <g id="node-res" data-node-id="res" data-node-label="Research skills" tabindex="0" role="button" aria-label="Focus Research skills, tool-watch · tech-discovery, ~/.claude-work (CLAUDE_CONFIG_DIR)" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="tool-watch · tech-discovery" data-node-context="~/.claude-work (CLAUDE_CONFIG_DIR)">

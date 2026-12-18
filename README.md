@@ -117,6 +117,13 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 
 </details>
 
+<details>
+<summary><b><code>/meeting-prep</code></b> — On request, a fixed-layout HTML brief before a project progress sync (one team or several), a decision meeting or the team weekly: your part in it, the three documents to read first and the three attendees who matter, with their job titles and related work, and who owns which system (<a href="skills/meeting-prep/SKILL.md">SKILL.md</a>)</summary>
+
+<img src="docs/skills/meeting-prep/prep.svg" alt="meeting-prep prep flow" width="100%">
+
+</details>
+
 ### Shizuku
 
 <details>

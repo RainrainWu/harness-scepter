@@ -48,12 +48,15 @@ state) lives in memory, never here.
   field's `description`; an emoji in an enum value is part of the value. `examples` show the shape
   and tone, never content to copy.
 - Render Markdown from the filled fields. Where the schema or the chosen `oneOf` branch has
-  `x-render`, a Mustache template, follow it exactly, inserting values as written, never
-  HTML-escaped. Otherwise each top-level property becomes a `## <title>` section in schema order,
-  an object becomes `- **<title>:** <value>` lines, and an array a bulleted list.
+  `x-render`, a Mustache template, follow it exactly, inserting values as written, HTML-escaped
+  only in a page (below). Otherwise each top-level property becomes a `## <title>` section in
+  schema order, an object becomes `- **<title>:** <value>` lines, and an array a bulleted list.
 - Either way, keep one blank line between blocks, so a paragraph, list, table or heading never runs
   into the one before it. An empty array renders as "none"; an optional property left out of the
   instance, such as a mode-only section, is left out of the output.
+- An `x-render` that starts with `<!doctype html>` is a page, not Markdown: render it as standard
+  Mustache does, escaping every value (`&`, `<`, `>`, `"`, `'`), and give links only `http` or
+  `https` addresses, because the values come from documents and messages anyone can write.
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
