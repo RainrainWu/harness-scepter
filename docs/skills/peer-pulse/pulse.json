@@ -83,7 +83,7 @@
       "type": "messagebus",
       "label": "secretary",
       "sublabel": "work mode \u00b7 high",
-      "tag": "identity first \u00b7 public channels only"
+      "tag": "identity \u00b7 counts \u00b7 measures"
     },
     {
       "id": "arch",
@@ -99,16 +99,17 @@
       "lane": "skill",
       "col": 3,
       "type": "backend",
-      "label": "Describe fairly",
-      "sublabel": "communication__fair-description.md"
+      "label": "Score and describe",
+      "sublabel": "criteria__activity-and-capability.md",
+      "tag": "communication__fair-description.md"
     },
     {
       "id": "write",
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Write report",
-      "sublabel": "report.schema.json",
+      "label": "Write the page",
+      "sublabel": "report.schema.json \u00b7 HTML",
       "tag": "changes since the note"
     },
     {
@@ -116,8 +117,9 @@
       "lane": "caller",
       "col": 5,
       "type": "external",
-      "label": "Report",
-      "sublabel": "invite follow-up"
+      "label": "Private Artifact",
+      "sublabel": "link + summary to the caller",
+      "tag": "invite follow-up"
     },
     {
       "id": "save",
@@ -133,8 +135,8 @@
       "lane": "gates",
       "col": 0,
       "type": "security",
-      "label": "Ratings asked",
-      "sublabel": "work facts instead"
+      "label": "Personality asked",
+      "sublabel": "facts and scores instead"
     },
     {
       "id": "cand",
@@ -151,6 +153,14 @@
       "type": "security",
       "label": "No own systems",
       "sublabel": "skip the mapping"
+    },
+    {
+      "id": "noart",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "No Artifact tool",
+      "sublabel": "return the file path"
     }
   ],
   "edges": [
@@ -206,6 +216,12 @@
     {
       "from": "sec",
       "to": "nosys",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "write",
+      "to": "noart",
       "variant": "security",
       "role": "error"
     }
