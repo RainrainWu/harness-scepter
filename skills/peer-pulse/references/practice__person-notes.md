@@ -19,10 +19,12 @@ Give every entry an as-of date, and a link to its source where there is one:
 - Blockers.
 - Clarifications the caller gave, marked as coming from the caller.
 - Open questions.
+- The page's Artifact link, so the next run republishes to the same page.
 
 ## Never store
 
-Anything the skill's invariants rule out, and content that is not about work.
+Anything the skill's invariants rule out, scores and capability measures, and content that is not
+about work, because a note holds dated work facts only, never judgments about the person.
 
 ## Keeping it current
 
@@ -33,4 +35,4 @@ Anything the skill's invariants rule out, and content that is not about work.
 ## Expiry
 
 - Delete a note, and its index entry, once 90 days pass without a run. Check every note at each
-  run.
+  run, and give the caller the deleted note's page link, so the caller can delete the page too.

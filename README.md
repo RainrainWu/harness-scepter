@@ -111,7 +111,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/peer-pulse</code></b> — A fair, dated picture of a person's recent work (<a href="skills/peer-pulse/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/peer-pulse</code></b> — A private Artifact page with a person's recent work, activity, capability scores against fixed bars and how their systems meet yours (<a href="skills/peer-pulse/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/peer-pulse/pulse.svg" alt="peer-pulse pulse flow" width="100%">
 

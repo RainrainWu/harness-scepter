@@ -229,6 +229,122 @@
             "items": {
               "type": "string"
             }
+          },
+          "activity_counts": {
+            "title": "Activity counts",
+            "type": "array",
+            "description": "Only when the task's reference asks for them.",
+            "items": {
+              "type": "object",
+              "required": [
+                "tool",
+                "count"
+              ],
+              "properties": {
+                "tool": {
+                  "title": "Tool",
+                  "type": "string"
+                },
+                "count": {
+                  "title": "Count",
+                  "type": "string"
+                },
+                "value": {
+                  "title": "Value",
+                  "type": "string",
+                  "description": "Left out when the tool cannot give it; a floor ends with a plus."
+                }
+              }
+            }
+          },
+          "active_areas": {
+            "title": "Most active areas",
+            "type": "array",
+            "maxItems": 5,
+            "description": "Only when the task's reference asks for them.",
+            "items": {
+              "type": "object",
+              "required": [
+                "tool",
+                "kind",
+                "name",
+                "link",
+                "activity",
+                "last"
+              ],
+              "properties": {
+                "tool": {
+                  "title": "Tool",
+                  "type": "string"
+                },
+                "kind": {
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "link": {
+                  "title": "Link",
+                  "type": "string",
+                  "format": "uri"
+                },
+                "activity": {
+                  "title": "Activity",
+                  "type": "string"
+                },
+                "last": {
+                  "title": "Last active",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "measures": {
+            "title": "Measures",
+            "type": "array",
+            "description": "Only when the task's reference defines them.",
+            "items": {
+              "type": "object",
+              "required": [
+                "area",
+                "measure",
+                "value",
+                "sample",
+                "evidence"
+              ],
+              "properties": {
+                "area": {
+                  "title": "Area",
+                  "type": "string",
+                  "description": "As the reference groups it."
+                },
+                "measure": {
+                  "title": "Measure",
+                  "type": "string"
+                },
+                "value": {
+                  "title": "Value",
+                  "type": "string",
+                  "description": "With its base, such as \"1 of 4\", or \"not assessable\"."
+                },
+                "sample": {
+                  "title": "Sample",
+                  "type": "string",
+                  "description": "What was sampled, and how many."
+                },
+                "evidence": {
+                  "title": "Evidence",
+                  "type": "array",
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
           }
         }
       }
