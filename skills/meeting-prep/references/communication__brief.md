@@ -48,6 +48,17 @@ before writing the brief.
 - When secretary reports a conflict between sources, give both claims with their links rather than
   picking one, because someone in the room owns the answer.
 
+## Retrospective
+
+- Write each point as one sentence the owner can say as written, about the work and in the team's
+  voice ("our reviews wait two days"), because it is said aloud, not read.
+- Write each example as what happened to the item, on which date, and what it cost or saved, so the
+  room can check it against its own memory.
+- Mark a point the previous retrospective raised as returning, because it means the last action did
+  not work.
+- For a change, give one thing to try next period and how the team will tell it worked, because an
+  action with no check is never closed.
+
 ## Agenda, decisions and questions
 
 - Keep the agenda's own topics and order, so the brief can be read along with the meeting; with no

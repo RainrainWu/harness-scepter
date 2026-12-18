@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "meeting-prep \u00b7 retrospective",
+    "output": ".archify/skills/meeting-prep-retrospective.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Caller"
+        },
+        "backend": {
+          "label": "Skill step"
+        },
+        "messagebus": {
+          "label": "Sub-agent task"
+        },
+        "security": {
+          "label": "User gate"
+        },
+        "database": {
+          "label": "Memory or file"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "Caller"
+    },
+    {
+      "id": "skill",
+      "label": "Skill"
+    },
+    {
+      "id": "agents",
+      "label": "Sub-agents"
+    },
+    {
+      "id": "gates",
+      "label": "User gates",
+      "variant": "exception"
+    },
+    {
+      "id": "memory",
+      "label": "Memory and files"
+    }
+  ],
+  "mainPath": [
+    "invoke",
+    "read",
+    "status",
+    "pick",
+    "trace",
+    "sort",
+    "write",
+    "out"
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "lane": "caller",
+      "col": 0,
+      "type": "external",
+      "label": "/meeting-prep",
+      "sublabel": "a retrospective, scope",
+      "tag": "retrospective mode \u00b7 effort high"
+    },
+    {
+      "id": "read",
+      "lane": "skill",
+      "col": 1,
+      "type": "backend",
+      "label": "Read event and links",
+      "sublabel": "criteria__meeting-kinds.md",
+      "tag": "the kind sets the mode"
+    },
+    {
+      "id": "status",
+      "lane": "agents",
+      "col": 2,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "status mode \u00b7 high",
+      "tag": "cycle numbers \u00b7 carryover causes"
+    },
+    {
+      "id": "pick",
+      "lane": "skill",
+      "col": 3,
+      "type": "backend",
+      "label": "Pick what to trace",
+      "sublabel": "criteria__retrospective.md",
+      "tag": "at most three items"
+    },
+    {
+      "id": "trace",
+      "lane": "agents",
+      "col": 3,
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "trace mode \u00b7 high",
+      "tag": "causes as chains of events"
+    },
+    {
+      "id": "sort",
+      "lane": "skill",
+      "col": 4,
+      "type": "backend",
+      "label": "Pick points to raise",
+      "sublabel": "criteria__retrospective.md",
+      "tag": "change \u00b7 keep \u00b7 examples"
+    },
+    {
+      "id": "write",
+      "lane": "skill",
+      "col": 5,
+      "type": "backend",
+      "label": "Write the page",
+      "sublabel": "report.schema.json \u00b7 HTML",
+      "tag": "communication__brief.md"
+    },
+    {
+      "id": "out",
+      "lane": "caller",
+      "col": 5,
+      "type": "external",
+      "label": "Brief page",
+      "sublabel": "path + summary to the caller",
+      "tag": "never sent to attendees"
+    },
+    {
+      "id": "prev",
+      "lane": "memory",
+      "col": 1,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "series key points"
+    },
+    {
+      "id": "save",
+      "lane": "memory",
+      "col": 5,
+      "type": "database",
+      "label": "Caller memory",
+      "sublabel": "replace key points"
+    },
+    {
+      "id": "g_event",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Event unreadable",
+      "sublabel": "list the candidates"
+    },
+    {
+      "id": "g_kind",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Kind or scope unclear",
+      "sublabel": "say which kind \u00b7 ask for scope"
+    },
+    {
+      "id": "g_gap",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Main source unreachable",
+      "sublabel": "the period's tickets"
+    }
+  ],
+  "edges": [
+    {
+      "from": "invoke",
+      "to": "read",
+      "variant": "emphasis"
+    },
+    {
+      "from": "prev",
+      "to": "read",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "read",
+      "to": "status",
+      "label": "window, previous actions"
+    },
+    {
+      "from": "status",
+      "to": "pick",
+      "label": "items + causes"
+    },
+    {
+      "from": "pick",
+      "to": "trace",
+      "label": "up to three items"
+    },
+    {
+      "from": "trace",
+      "to": "sort",
+      "label": "chains of events"
+    },
+    {
+      "from": "sort",
+      "to": "write"
+    },
+    {
+      "from": "write",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "save",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "from": "invoke",
+      "to": "g_event",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "read",
+      "to": "g_kind",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "status",
+      "to": "g_gap",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

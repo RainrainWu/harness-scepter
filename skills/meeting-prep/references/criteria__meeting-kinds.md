@@ -1,6 +1,6 @@
 # meeting-prep meeting kinds
 
-How to tell which kind a meeting is, what to ask secretary for it, and what its summary leads
+How to tell which kind a meeting is, what to send secretary for it, and what its summary leads
 with. Read this before classifying the meeting and before the first secretary task.
 
 ## Kinds
@@ -10,8 +10,20 @@ with. Read this before classifying the meeting and before the first secretary ta
 | Project progress sync | A project or initiative named in the title, the agenda or a link, or a recurring sync between teams that work on it | Status: progress against the next milestone and the deadline, items at risk or blocked, scope changes, pending decisions, and each attending team's topics below | Last 14 days | Where the project stands against its next milestone, then what each attending team owes or waits on, then risks and asks |
 | Decision meeting | The title or agenda names a decision, or the event links a proposal, RFC or decision document | Trace: how the question arose, related decisions already made, conflicts between sources, what each option depends on | Since the decision document was created, at most 90 days | The question, who decides, each option with its evidence, what is still unknown |
 | Team weekly | The owner's own team, recurring every week | Status: the team's committed work, blockers, risks, pending decisions | Last 7 days | Blockers and risks to raise, then what changed |
+| Retrospective | The title or agenda says retrospective or retro, or the event links a retrospective board; held at the end of a cycle or a project | Status: cycle numbers, each carried-over item's cause, items blocked or at risk in the period and for how long, incidents and scope changes, and the state of the previous retrospective's action items | The cycle or project the event names, else last 14 days | The previous retrospective's action items not done, then the point worth raising that cost the most |
 
-The window runs from the previous occurrence; for a first occurrence, use the row's window.
+The window runs from the previous occurrence; for a first occurrence, use the row's window. A
+retrospective runs in retrospective mode, every other kind in prep mode.
+
+## What to send secretary
+
+- The scope, the attending teams, the window and the agenda, because secretary collects only
+  within them.
+- The open action items and pending decisions from the series' key points, so it reports each one's
+  state rather than rediscovering them.
+- The row's collection list as the task's questions, because the kind decides what matters.
+- A request to find the previous occurrence's notes when the event links none, because open action
+  items live there.
 
 ## Topics by attending team
 

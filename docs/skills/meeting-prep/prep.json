@@ -68,7 +68,7 @@
       "type": "external",
       "label": "/meeting-prep",
       "sublabel": "event, your systems, scope",
-      "tag": "three kinds \u00b7 effort high"
+      "tag": "prep mode \u00b7 effort high"
     },
     {
       "id": "read",
@@ -77,7 +77,7 @@
       "type": "backend",
       "label": "Read event and links",
       "sublabel": "criteria__meeting-kinds.md",
-      "tag": "classify the kind"
+      "tag": "the kind sets the mode"
     },
     {
       "id": "sec",
