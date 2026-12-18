@@ -1,26 +1,28 @@
 # harness-scepter
 
-Portable behavior for Claude Code work sessions: bots decide when and what to run, skills define the
-task contracts, and sub-agents hold domain knowledge. Work content (tech stack, systems, project
-state, people) never lives here; it stays in the work profile's memory.
+Portable behavior for Claude Code work sessions, in three layers. Work content (tech stack, systems,
+project state, people) never lives here; it stays in the work profile's memory.
+
+| Layer | Decides | Lives in |
+|---|---|---|
+| **Bots** | When and what to run: triggers, event filtering, judgment, routing, escalation to the owner | `bots/<bot-name>/SOUL.md` |
+| **Skills** | The task contract: inputs, steps, output; each runs only on a bot message starting with `/<skill-name>` | `skills/<skill-name>/SKILL.md` |
+| **Sub-agents** | Domain knowledge and their own rules of work; they never know their caller | `agents/<agent-name>/<agent-name>.md` |
 
 ## Architecture
 
 <img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, build their SOUL.md from one local clone of this repo that Umbrella syncs daily, and send /skill-name messages to their engineering, business and research skills. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; Umbrella runs scripts/install.py on each sync, which creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
 
-- **Bots** own trigger conditions, event filtering, judgment, routing and escalation to the owner.
-  Umbrella syncs one local clone of this repo daily (fast-forward, `scripts/install.py`, agent
-  memory refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from
-  that clone and refreshes its own memory, so all three come from one commit.
-- **Skills** are task contracts. Each runs only when a bot sends a message starting with
-  `/<skill-name>`.
-- **Sub-agents** hold domain knowledge and their own rules of work only; they do not know their caller.
-- **`uv run scripts/install.py`** symlinks `profile/CLAUDE.md` and `skills` into `~/.claude-work`,
-  and renders each agent definition there with this machine's home folder, linking its references
-  and assets back to the repo. Re-run it after pulling a change to an agent definition; it replaces
-  only the agents it installed, so other agents in `~/.claude-work/agents` stay, and when it would
-  overwrite anything else it installs nothing. Start bot sessions with
-  `CLAUDE_CONFIG_DIR=~/.claude-work`.
+- **Install:** `uv run scripts/install.py` symlinks `profile/CLAUDE.md` and `skills` into
+  `~/.claude-work` and renders each agent definition there with this machine's home folder, linking
+  its references and assets back to the repo.
+  - Re-run it after pulling a change to an agent definition.
+  - It replaces only the agents it installed, so other agents in `~/.claude-work/agents` stay.
+  - When it would overwrite anything else, it installs nothing.
+- **Run:** start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
+- **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/install.py`, agent memory
+  refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that
+  clone and refreshes its own memory, so all three run one commit.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
 contents at commit `4652050`.
