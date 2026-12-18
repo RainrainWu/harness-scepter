@@ -1,113 +1,581 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "peer-pulse report",
-  "description": "The report on one person's work, returned only to the caller.",
+  "description": "The report on one person's work, rendered as a fixed-layout HTML page and published as a private Artifact for the caller alone.",
   "type": "object",
-  "required": ["summary", "changes_since_last_note", "current_projects", "recent_deliveries",
-               "systems", "blockers", "topics", "data_gaps"],
+  "required": [
+    "person",
+    "sources",
+    "summary",
+    "changes_since_last_note",
+    "current_projects",
+    "recent_deliveries",
+    "activity",
+    "capability",
+    "areas",
+    "relation",
+    "blockers",
+    "topics",
+    "caveats"
+  ],
   "properties": {
+    "person": {
+      "type": "object",
+      "required": [
+        "name",
+        "since",
+        "until",
+        "prepared_at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "job_title": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string",
+          "format": "date"
+        },
+        "until": {
+          "type": "string",
+          "format": "date"
+        },
+        "prepared_at": {
+          "type": "string",
+          "description": "<YYYY-MM-DD HH:MM> <time zone>"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "result"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "matched",
+              "partial",
+              "no match"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "summary": {
-      "title": "Summary",
       "type": "string",
-      "description": "Where the person's work stands, in three lines or fewer."
+      "description": "Three lines or fewer."
     },
     "changes_since_last_note": {
-      "title": "What changed since the last note",
-      "oneOf": [
-        { "const": "first note", "description": "The caller's memory held no earlier note." },
-        {
-          "type": "array",
-          "items": { "type": "string", "description": "<fact>: <as the last note had it> → <as it is now>; <link>" }
-        }
-      ]
-    },
-    "current_projects": {
-      "title": "Current projects",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["project", "status", "where_it_stands", "links"],
-        "properties": {
-          "project": { "title": "Project", "type": "string" },
-          "status": { "title": "Status", "enum": ["on track", "at risk", "blocked"] },
-          "where_it_stands": { "title": "Where it stands", "type": "string", "description": "Where it stands and why, in one line." },
-          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
-        }
-      }
-    },
-    "recent_deliveries": {
-      "title": "Recent deliveries",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["delivery", "what_changed", "date", "links"],
-        "properties": {
-          "delivery": { "title": "Delivery", "type": "string" },
-          "what_changed": { "title": "What changed because of it", "type": "string" },
-          "date": { "title": "Date", "type": "string", "format": "date" },
-          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
-        }
-      }
-    },
-    "systems": {
-      "title": "Systems they own and how they relate to mine",
       "oneOf": [
         {
-          "type": "string",
-          "description": "When the caller's systems were not provided: what is missing."
+          "const": "first note"
         },
         {
           "type": "array",
           "items": {
+            "type": "string",
+            "description": "<fact>: <as the last note had it> → <as it is now>"
+          }
+        }
+      ]
+    },
+    "current_projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "project",
+          "status",
+          "where_it_stands",
+          "links"
+        ],
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "on track",
+              "at risk",
+              "blocked"
+            ]
+          },
+          "where_it_stands": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "link"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https?://"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "recent_deliveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "delivery",
+          "what_changed",
+          "date",
+          "links"
+        ],
+        "properties": {
+          "delivery": {
+            "type": "string"
+          },
+          "what_changed": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
+        }
+      }
+    },
+    "activity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "counts"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "count"
+              ],
+              "properties": {
+                "count": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Left out when the tool cannot give it; a floor ends with a plus."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "axes",
+        "working_together"
+      ],
+      "properties": {
+        "axes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
             "type": "object",
-            "required": ["system", "owner", "ownership_source", "upstream", "downstream", "integration_points",
-                         "their_work_affects_mine", "mine_affects_theirs", "shared_risks", "evidence"],
+            "required": [
+              "axis",
+              "reason",
+              "measures",
+              "evidence"
+            ],
             "properties": {
-              "system": { "title": "System", "type": "string" },
-              "owner": { "title": "Owned by", "type": "string" },
-              "ownership_source": { "title": "According to", "type": "string", "description": "The source that names the owner." },
-              "upstream": { "title": "Upstream", "type": "string", "description": "What it depends on." },
-              "downstream": { "title": "Downstream", "type": "string", "description": "What depends on it." },
-              "integration_points": { "title": "Integration points with mine", "type": "string",
-                                      "description": "Interfaces, events, data or schedules." },
-              "their_work_affects_mine": { "title": "Where their work affects mine", "type": "string", "description": "One line." },
-              "mine_affects_theirs": { "title": "Where mine affects theirs", "type": "string", "description": "One line." },
-              "shared_risks": { "title": "Shared risks", "type": "string", "description": "One line." },
-              "evidence": { "title": "Evidence", "type": "array", "minItems": 1, "items": { "type": "string" } }
+              "axis": {
+                "enum": [
+                  "delivery",
+                  "autonomy",
+                  "leadership",
+                  "collaboration"
+                ]
+              },
+              "score": {
+                "enum": [
+                  1,
+                  2,
+                  3
+                ],
+                "description": "Left out when not assessed."
+              },
+              "partial": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "measures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "measure",
+                    "value",
+                    "met"
+                  ],
+                  "properties": {
+                    "measure": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "With its base, such as \"1 of 4\"."
+                    },
+                    "met": {
+                      "enum": [
+                        "met",
+                        "partly met",
+                        "not met",
+                        "not assessable"
+                      ]
+                    }
+                  }
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "link"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "link": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https?://"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "working_together": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "kind",
+          "name",
+          "link",
+          "activity",
+          "last"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "activity": {
+            "type": "string"
+          },
+          "last": {
+            "type": "string",
+            "description": "A date, or \"—\"."
+          }
+        }
+      }
+    },
+    "relation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "missing"
+          ],
+          "properties": {
+            "missing": {
+              "type": "string",
+              "description": "What is missing to map the caller's systems."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "level",
+            "reason",
+            "findings"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "finding",
+                  "link"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "same system",
+                      "dependency",
+                      "interface",
+                      "affects yours",
+                      "yours affects theirs",
+                      "shared risk"
+                    ]
+                  },
+                  "finding": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https?://"
+                  }
+                }
+              }
+            },
+            "unconnected": {
+              "type": "string",
+              "description": "Systems with no connection to the caller's, in one line."
+            },
+            "map": {
+              "type": "object",
+              "description": "Only for a high or medium level.",
+              "required": [
+                "caption",
+                "nodes",
+                "edges"
+              ],
+              "properties": {
+                "caption": {
+                  "type": "string"
+                },
+                "nodes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label",
+                      "column",
+                      "row"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "column": {
+                        "enum": [
+                          "person",
+                          "shared",
+                          "caller"
+                        ]
+                      },
+                      "row": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 8
+                      }
+                    }
+                  }
+                },
+                "edges": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "from",
+                      "to",
+                      "label",
+                      "inferred"
+                    ],
+                    "properties": {
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "inferred": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       ]
     },
     "blockers": {
-      "title": "Blockers, and where I could help",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["blocker", "waits_on", "where_i_could_help", "links"],
+        "required": [
+          "blocker",
+          "waits_on",
+          "where_i_could_help",
+          "links"
+        ],
         "properties": {
-          "blocker": { "title": "Blocker", "type": "string" },
-          "waits_on": { "title": "Waits on", "type": "string", "description": "What it waits on, and since when." },
-          "where_i_could_help": { "title": "Where I could help", "type": "string", "description": "A concrete offer, or \"none\"." },
-          "links": { "title": "Links", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+          "blocker": {
+            "type": "string"
+          },
+          "waits_on": {
+            "type": "string",
+            "description": "What it waits on, and since when."
+          },
+          "where_i_could_help": {
+            "type": "string",
+            "description": "A concrete offer, or \"none\"."
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
         }
       }
     },
     "topics": {
-      "title": "Topics worth discussing with them",
       "type": "array",
-      "items": { "type": "string", "description": "<topic>: <why it is worth raising now>; <link>" }
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "why_now",
+          "links"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "why_now": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
+        }
+      }
     },
-    "data_gaps": {
-      "title": "Data gaps, and context for any numbers shown",
-      "type": "object",
-      "required": ["sources", "numbers"],
-      "properties": {
-        "sources": { "title": "Sources unreachable or incomplete", "type": "array",
-                     "items": { "type": "string", "description": "The source, and why." } },
-        "numbers": { "title": "Numbers shown", "type": "array",
-                     "items": { "type": "string", "description": "Each number shown, with its time window, its denominator and its context." } }
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "caveat"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "caveat": {
+            "type": "string",
+            "description": "An unreachable or incomplete source, or the window, base and context of a number shown."
+          }
+        }
       }
     }
-  }
+  },
+  "x-render": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n{{#person}}<title>{{name}} work pulse</title>{{/person}}\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap\">\n<style>\n:root{--bg:#f3f5f6;--surface:#fff;--ink:#14202a;--ink2:#43525f;--muted:#5b6c79;--line:#d7dee3;--grid:#e1e7eb;--accent:#0e6b74;--accent-ink:#fff;--accent-soft:#d9eef0;--warn:#9a6700;--bad:#b42318;--good:#1a7f37;--focus:#1a5fd0;--font-body:\"IBM Plex Sans\",system-ui,-apple-system,\"Segoe UI\",sans-serif;--font-mono:\"IBM Plex Mono\",ui-monospace,Menlo,monospace;color-scheme:light}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#0e161c;--surface:#151f27;--ink:#e7edf1;--ink2:#b3c0ca;--muted:#8e9ca8;--line:#27343f;--grid:#222e38;--accent:#62c3cb;--accent-ink:#0b1a1d;--accent-soft:#17383c;--warn:#e3b341;--bad:#ff7b72;--good:#56d364;--focus:#7fb0ff;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--bg:#0e161c;--surface:#151f27;--ink:#e7edf1;--ink2:#b3c0ca;--muted:#8e9ca8;--line:#27343f;--grid:#222e38;--accent:#62c3cb;--accent-ink:#0b1a1d;--accent-soft:#17383c;--warn:#e3b341;--bad:#ff7b72;--good:#56d364;--focus:#7fb0ff;color-scheme:dark}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body);padding:28px 16px 56px}\n.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}\nh1,h2,h3{margin:0;font-weight:600}\nh1{font-size:28px;line-height:1.2}\nh2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}\nh3{font-size:14px}\np{margin:0}\na{color:var(--accent);text-underline-offset:2px}\na:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}\nsection{display:flex;flex-direction:column;gap:14px;min-width:0}\nheader{display:flex;flex-direction:column;gap:10px}\n.sub{color:var(--ink2);font-family:var(--font-mono);font-size:13px}\n.chips{display:flex;flex-wrap:wrap;gap:8px}\n.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink2)}\n.chip b{color:var(--ink);font-weight:600}\n.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:11px;letter-spacing:.03em;color:var(--ink2);background:var(--surface);white-space:nowrap}\n.note{color:var(--muted);font-size:12px}\n.card .tag,.list .tag,.row .tag{align-self:start;justify-self:start}\n.rule{color:var(--ink2);font-size:13px}\n.summary{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:15px;white-space:pre-line}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}\n.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}\n.card p{color:var(--ink2)}\n.links{display:flex;flex-direction:column;gap:2px;font-size:13px;padding:0;margin:0;list-style:none}\n[data-status=\"at risk\"]{color:var(--warn)}[data-status=\"blocked\"]{color:var(--bad)}[data-status=\"on track\"]{color:var(--good)}\n.list{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}\n.list li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline}\n@media (max-width:560px){.list li{grid-template-columns:minmax(0,1fr);gap:4px}}\n.ctl{display:flex;flex-wrap:wrap;gap:8px}\nbutton{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}\nbutton[aria-pressed=\"true\"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}\n.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}\n.tile .v{font-family:var(--font-mono);font-size:22px;line-height:1.2;overflow-wrap:anywhere}\n.tile .l{color:var(--ink2);font-size:12px}\n.src{display:flex;flex-direction:column;gap:8px}\n.cap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}\n@media (max-width:800px){.cap{grid-template-columns:minmax(0,1fr)}}\n.radar svg{width:100%;height:auto;display:block}\n.tw{overflow-x:auto}\ntable{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}\nth,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}\nth{color:var(--muted);font-weight:500;font-size:12px}\ntd.sc{font-family:var(--font-mono);font-size:16px;white-space:nowrap}\n.kv{display:inline-flex;gap:6px;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px;margin:4px 6px 0 0;background:var(--surface)}\n.kv b{font-weight:500;font-family:var(--font-mono)}\n.kv[data-met=\"met\"] b{color:var(--good)}.kv[data-met=\"partly met\"] b{color:var(--warn)}.kv[data-met=\"not met\"] b{color:var(--bad)}.kv[data-met=\"not assessable\"] b{color:var(--muted)}\n.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--surface)}\n.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:9px 14px;border-bottom:1px solid var(--line)}\n.row:last-child{border-bottom:0}\n.row .a,.row .d{color:var(--ink2);font-size:12px;white-space:nowrap}\n@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .a,.row .d{white-space:normal}}\n.badge{display:inline-flex;align-items:center;border:2px solid var(--accent);border-radius:8px;padding:4px 12px;font-weight:600;font-size:16px;align-self:flex-start;text-transform:capitalize}\n.badge[data-level=\"high\"]{background:var(--accent);color:var(--accent-ink)}\n.badge[data-level=\"medium\"]{background:var(--accent-soft);color:var(--accent)}\n.badge[data-level=\"low\"]{background:var(--surface);color:var(--muted);border-color:var(--line)}\n.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}\n.scroll svg{display:block;min-width:660px;width:100%;height:auto}\ndetails summary{cursor:pointer;color:var(--ink2);font-size:13px}\n.ring{fill:none;stroke:var(--grid)}.spoke{stroke:var(--line)}\n.rpoly{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}\n.vtx{fill:var(--accent);stroke:var(--surface);stroke-width:2}\n.t{fill:var(--ink2);font:600 13px var(--font-body)}.tm{fill:var(--muted);font:400 11px var(--font-body)}.scv{fill:var(--ink);font:600 15px var(--font-mono)}\n.node{fill:var(--surface);stroke-width:1.5}.node.person{stroke:var(--accent);stroke-width:2.5}.node.shared{stroke:var(--ink2)}.node.caller{stroke:var(--line)}\n.nname{fill:var(--ink);font:600 12.5px var(--font-body)}.ndet{fill:var(--ink2);font:400 11.5px var(--font-body)}\n.edge{fill:none;stroke:var(--ink2);stroke-width:1.6}.edge.inferred{stroke-dasharray:5 4}\n.elab{fill:var(--ink2);font:500 11px var(--font-body);paint-order:stroke;stroke:var(--surface);stroke-width:4px}\n.colh{fill:var(--muted);font:600 11px var(--font-body);letter-spacing:.08em}.arrowhead{fill:var(--ink2)}\n@media print{body{background:#fff}.ctl{display:none}}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n{{#person}}\n<header>\n<h1>{{name}}</h1>\n<p class=\"sub\">{{#job_title}}{{job_title}} · {{/job_title}}{{since}} → {{until}} · prepared {{prepared_at}}</p>\n{{/person}}\n<div class=\"chips\">{{#sources}}<span class=\"chip\"><b>{{tool}}</b>{{result}}{{#detail}} · {{detail}}{{/detail}}</span>{{/sources}}</div>\n</header>\n\n<p class=\"summary\">{{summary}}</p>\n\n<section>\n<h2>Since the last note</h2>\n<ul class=\"links\">{{#changes_since_last_note}}<li>{{.}}</li>{{/changes_since_last_note}}</ul>\n</section>\n\n<section>\n<h2>Primary scope</h2>\n<div class=\"cards\">\n{{#current_projects}}<article class=\"card\"><h3>{{project}}</h3><span class=\"tag\" data-status=\"{{status}}\">{{status}}</span><p>{{where_it_stands}}</p><ul class=\"links\">{{#links}}<li><a href=\"{{link}}\" target=\"_blank\" rel=\"noopener noreferrer\">{{title}}</a></li>{{/links}}</ul></article>{{/current_projects}}\n</div>\n{{^current_projects}}<p class=\"note\">none</p>{{/current_projects}}\n<h3>Recent deliveries</h3>\n<ul class=\"list\">{{#recent_deliveries}}<li><span class=\"note\">{{date}}</span><div>{{delivery}} <span class=\"note\">— {{what_changed}}</span> {{#links}}<a href=\"{{.}}\" target=\"_blank\" rel=\"noopener noreferrer\">↗</a>{{/links}}</div></li>{{/recent_deliveries}}</ul>\n{{^recent_deliveries}}<p class=\"note\">none</p>{{/recent_deliveries}}\n</section>\n\n<section>\n<h2>Activity</h2>\n<div class=\"ctl\" id=\"ctl\" role=\"group\" aria-label=\"Filter by source\"></div>\n{{#activity}}<div class=\"src\" data-src=\"{{tool}}\"><h3>{{tool}}</h3><div class=\"tiles\">{{#counts}}<div class=\"tile\"><span class=\"v\">{{#value}}{{value}}{{/value}}{{^value}}—{{/value}}</span><span class=\"l\">{{count}}</span></div>{{/counts}}</div></div>{{/activity}}\n<p class=\"note\">Counts measure activity, not impact.</p>\n</section>\n\n{{#capability}}\n<section>\n<h2>Capability</h2>\n<div class=\"cap\">\n<div><div class=\"radar\" id=\"radar\"></div><p class=\"note\">Rings mark 1, 2 and 3; an axis with no score was not assessed.</p></div>\n<div class=\"tw\"><table id=\"cap\"><thead><tr><th>Axis</th><th>Score</th><th>Why and measures</th><th>Evidence</th></tr></thead><tbody>\n{{#axes}}<tr data-axis=\"{{axis}}\" data-score=\"{{score}}\"><th scope=\"row\">{{axis}}</th><td class=\"sc\">{{#score}}{{score}} / 3{{/score}}{{^score}}—{{/score}}{{#partial}} <span class=\"tag\">partial</span>{{/partial}}</td><td>{{reason}}<div>{{#measures}}<span class=\"kv\" data-met=\"{{met}}\">{{measure}} <b>{{value}}</b></span>{{/measures}}</div></td><td><ul class=\"links\">{{#evidence}}<li><a href=\"{{link}}\" target=\"_blank\" rel=\"noopener noreferrer\">{{title}}</a></li>{{/evidence}}</ul></td></tr>{{/axes}}\n</tbody></table></div>\n</div>\n<h3>Working together</h3>\n<ul class=\"links\">{{#working_together}}<li>{{.}}</li>{{/working_together}}</ul>\n<p class=\"rule\">Scored 1 to 3 per axis against fixed bars, never against other people; working hours, availability and time planning are never evidence.</p>\n</section>\n{{/capability}}\n\n<section>\n<h2>Most active areas</h2>\n<div class=\"rows\">{{#areas}}<div class=\"row\" data-src=\"{{tool}}\"><span class=\"tag\">{{tool}} {{kind}}</span><span><a href=\"{{link}}\" target=\"_blank\" rel=\"noopener noreferrer\">{{name}}</a></span><span class=\"a\">{{activity}}</span><span class=\"d\">{{last}}</span></div>{{/areas}}</div>\n{{^areas}}<p class=\"note\">none</p>{{/areas}}\n</section>\n\n{{#relation}}\n<section>\n<h2>Relation to your systems</h2>\n{{#missing}}<p class=\"note\">{{missing}}</p>{{/missing}}\n{{#level}}<span class=\"badge\" data-level=\"{{level}}\">{{level}}</span>\n<p>{{reason}}</p>\n<p class=\"rule\">High: the same system or a direct dependency. Medium: upstream or downstream across a clear interface. Low: otherwise.</p>{{/level}}\n<ul class=\"list\">{{#findings}}<li><span class=\"tag\">{{type}}</span><div>{{finding}} <a href=\"{{link}}\" target=\"_blank\" rel=\"noopener noreferrer\">↗</a></div></li>{{/findings}}</ul>\n{{#unconnected}}<p class=\"note\">No connection: {{unconnected}}</p>{{/unconnected}}\n</section>\n{{#map}}\n<section>\n<h2>Component map</h2>\n<div class=\"scroll\" id=\"map\"></div>\n<p class=\"note\">{{caption}}</p>\n<details><summary>As a list</summary>\n<ul class=\"links\" id=\"map-nodes\">{{#nodes}}<li data-id=\"{{id}}\" data-column=\"{{column}}\" data-row=\"{{row}}\" data-label=\"{{label}}\" data-detail=\"{{detail}}\">{{column}}: {{label}}{{#detail}} ({{detail}}){{/detail}}</li>{{/nodes}}</ul>\n<ul class=\"links\" id=\"map-edges\">{{#edges}}<li data-from=\"{{from}}\" data-to=\"{{to}}\" data-label=\"{{label}}\" data-inferred=\"{{inferred}}\">{{from}} → {{to}}: {{label}}{{#inferred}} (inferred){{/inferred}}</li>{{/edges}}</ul>\n</details>\n</section>\n{{/map}}\n{{/relation}}\n\n<section>\n<h2>Blockers, and where you could help</h2>\n<ul class=\"list\">{{#blockers}}<li><span class=\"tag\">waits</span><div>{{blocker}} <span class=\"note\">— {{waits_on}}</span>{{#links}} <a href=\"{{.}}\" target=\"_blank\" rel=\"noopener noreferrer\">↗</a>{{/links}}<div class=\"note\">You could help: {{where_i_could_help}}</div></div></li>{{/blockers}}</ul>\n{{^blockers}}<p class=\"note\">none</p>{{/blockers}}\n</section>\n\n<section>\n<h2>Topics worth discussing</h2>\n<ul class=\"list\">{{#topics}}<li><span class=\"tag\">topic</span><div>{{topic}} <span class=\"note\">— {{why_now}}</span>{{#links}} <a href=\"{{.}}\" target=\"_blank\" rel=\"noopener noreferrer\">↗</a>{{/links}}</div></li>{{/topics}}</ul>\n{{^topics}}<p class=\"note\">none</p>{{/topics}}\n</section>\n\n<section>\n<h2>Caveats</h2>\n<ul class=\"list\">{{#caveats}}<li><span class=\"tag\">{{tool}}</span><span>{{caveat}}</span></li>{{/caveats}}</ul>\n{{^caveats}}<p class=\"note\">none</p>{{/caveats}}\n</section>\n</div>\n<script>\n(function () {\n  var NS = 'http://www.w3.org/2000/svg';\n  function sv(tag, attrs, text) {\n    var e = document.createElementNS(NS, tag);\n    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });\n    if (text != null) e.textContent = text;\n    return e;\n  }\n  var ctl = document.getElementById('ctl'), seen = {};\n  document.querySelectorAll('[data-src]').forEach(function (n) { seen[n.getAttribute('data-src')] = true; });\n  Object.keys(seen).forEach(function (src) {\n    var b = document.createElement('button');\n    b.type = 'button'; b.textContent = src; b.setAttribute('aria-pressed', 'true');\n    b.addEventListener('click', function () {\n      var on = b.getAttribute('aria-pressed') !== 'true';\n      b.setAttribute('aria-pressed', String(on));\n      document.querySelectorAll('[data-src]').forEach(function (n) {\n        if (n.getAttribute('data-src') === src) n.hidden = !on;\n      });\n    });\n    ctl.append(b);\n  });\n  var radar = document.getElementById('radar');\n  if (radar) {\n    var AX = [['delivery', -90], ['autonomy', 0], ['leadership', 90], ['collaboration', 180]];\n    var cx = 200, cy = 160, R = 100, score = {};\n    document.querySelectorAll('#cap tr[data-axis]').forEach(function (r) {\n      var s = parseInt(r.getAttribute('data-score'), 10);\n      score[r.getAttribute('data-axis')] = s >= 1 && s <= 3 ? s : null;\n    });\n    var pt = function (deg, s) { var a = deg * Math.PI / 180; return [cx + R * s / 3 * Math.cos(a), cy + R * s / 3 * Math.sin(a)]; };\n    var svg = sv('svg', { viewBox: '0 0 400 320', role: 'img', 'aria-label': 'Capability on a 1 to 3 scale: ' + AX.map(function (a) { return a[0] + ' ' + (score[a[0]] || 'not assessed'); }).join(', ') });\n    [1, 2, 3].forEach(function (k) { svg.append(sv('polygon', { class: 'ring', points: AX.map(function (a) { return pt(a[1], k).join(','); }).join(' ') })); });\n    AX.forEach(function (a) { var e = pt(a[1], 3); svg.append(sv('line', { class: 'spoke', x1: cx, y1: cy, x2: e[0], y2: e[1] })); });\n    var pts = AX.filter(function (a) { return score[a[0]]; }).map(function (a) { return pt(a[1], score[a[0]]).join(','); });\n    if (pts.length >= 2) svg.append(sv(pts.length > 2 ? 'polygon' : 'polyline', { class: 'rpoly', points: pts.join(' ') }));\n    AX.forEach(function (a) {\n      var end = pt(a[1], 3), x = end[0], y = end[1], anchor = 'middle';\n      if (a[1] === -90) y -= 14; else if (a[1] === 90) y += 22; else if (a[1] === 0) { x += 12; y += 4; anchor = 'start'; } else { x -= 12; y += 4; anchor = 'end'; }\n      svg.append(sv('text', { class: 't', x: x, y: y, 'text-anchor': anchor }, a[0]));\n      if (!score[a[0]]) { svg.append(sv('text', { class: 'tm', x: x, y: y + 15, 'text-anchor': anchor }, 'not assessed')); return; }\n      var p = pt(a[1], score[a[0]]);\n      svg.append(sv('circle', { class: 'vtx', cx: p[0], cy: p[1], r: 6 }));\n      svg.append(sv('text', { class: 'scv', x: p[0] + 10, y: p[1] - 8 }, String(score[a[0]])));\n    });\n    radar.append(svg);\n  }\n  var map = document.getElementById('map');\n  if (map) {\n    var W = 190, H = 60, TOP = 36, STEP = 100, COLS = ['person', 'shared', 'caller'];\n    var HEAD = { person: (document.querySelector('h1') || {}).textContent || 'Person', shared: 'Shared', caller: 'Yours' };\n    var pos = {}, maxRow = 0, nodes = [];\n    document.querySelectorAll('#map-nodes li').forEach(function (n) {\n      var col = COLS.indexOf(n.getAttribute('data-column')), row = parseInt(n.getAttribute('data-row'), 10) || 0;\n      if (col < 0) return;\n      maxRow = Math.max(maxRow, row);\n      pos[n.getAttribute('data-id')] = { x: 10 + col * 265, y: TOP + row * STEP };\n      nodes.push(n);\n    });\n    var m = sv('svg', { viewBox: '0 0 740 ' + (TOP + maxRow * STEP + H + 14), role: 'img', 'aria-label': 'Component map' });\n    var defs = sv('defs'), mk = sv('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });\n    mk.append(sv('path', { class: 'arrowhead', d: 'M0 0 L10 5 L0 10 z' })); defs.append(mk); m.append(defs);\n    COLS.forEach(function (c, i) { m.append(sv('text', { class: 'colh', x: 10 + i * 265, y: 18 }, HEAD[c].toUpperCase())); });\n    document.querySelectorAll('#map-edges li').forEach(function (e) {\n      var a = pos[e.getAttribute('data-from')], b = pos[e.getAttribute('data-to')], d, lx, ly, anchor = 'middle';\n      if (!a || !b) return;\n      if (a.x === b.x) {\n        var x = a.x + W / 2, down = a.y < b.y, y1 = down ? a.y + H : a.y, y2 = down ? b.y : b.y + H;\n        d = 'M' + x + ' ' + y1 + ' V' + y2; lx = x + 8; ly = (y1 + y2) / 2 + 4; anchor = 'start';\n      } else {\n        var ltr = a.x < b.x, x1 = ltr ? a.x + W : a.x, x2 = ltr ? b.x : b.x + W, ya = a.y + H / 2, yb = b.y + H / 2;\n        if (ya === yb) { d = 'M' + x1 + ' ' + ya + ' H' + x2; lx = (x1 + x2) / 2; ly = ya - 8; }\n        else { var mx = (x1 + x2) / 2; d = 'M' + x1 + ' ' + ya + ' H' + mx + ' V' + yb + ' H' + x2; lx = mx - 6; ly = (ya + yb) / 2 + 4; anchor = 'end'; }\n      }\n      var inferred = String(e.getAttribute('data-inferred')).toLowerCase() === 'true';\n      m.append(sv('path', { class: 'edge' + (inferred ? ' inferred' : ''), d: d, 'marker-end': 'url(#arr)' }));\n      m.append(sv('text', { class: 'elab', x: lx, y: ly, 'text-anchor': anchor }, e.getAttribute('data-label') + (inferred ? ' (inferred)' : '')));\n    });\n    nodes.forEach(function (n) {\n      var p = pos[n.getAttribute('data-id')];\n      m.append(sv('rect', { class: 'node ' + n.getAttribute('data-column'), x: p.x, y: p.y, width: W, height: H, rx: 6 }));\n      m.append(sv('text', { class: 'nname', x: p.x + 10, y: p.y + 26 }, n.getAttribute('data-label')));\n      if (n.getAttribute('data-detail')) m.append(sv('text', { class: 'ndet', x: p.x + 10, y: p.y + 44 }, n.getAttribute('data-detail')));\n    });\n    map.append(m);\n  }\n})();\n</script>\n</body>\n</html>\n"
 }

@@ -6,7 +6,8 @@ everything the agents returned.
 ## Progress, not activity
 
 - Report what changed because of the work and what it involved (a migration, an incident fix, a
-  design), never activity counts, because messages, commits and closed items misrepresent effort.
+  design), because messages, commits and closed items misrepresent effort; activity counts appear
+  only in their own section, under the note that they measure activity, not impact.
 
 ## Numbers with context
 
@@ -18,3 +19,12 @@ everything the agents returned.
 
 - Mark every interpretation as an interpretation, and name the facts it rests on.
 - When sources disagree, give both with their links instead of choosing one silently.
+
+## Scores
+
+- Write each score's reason as the measures behind it ("3 of 4 questions gave context"), never as a
+  trait ("independent", "slow"), because the caller acts on what the person did.
+- Give each measure's evidence as links the caller can open, and say which measures were not
+  assessable and why, because a thin sample read as a low score is unfair.
+- Say what each strength means for working together ("ask for design review early: first comments
+  arrive within a day"), because the scores exist to help the caller work with the person.
