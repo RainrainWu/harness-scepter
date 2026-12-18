@@ -33,8 +33,8 @@ gap in the picture.
 Inputs, from the caller: the person; a time window (default: the last four weeks); an optional
 focus; the caller's own systems or projects, for the relationship mapping.
 
-Output: the page assets/report.schema.json renders, written to a temporary file and published with
-the Artifact tool as a private Artifact, to the link in the person's note when there is one; its
+Output: the page assets/report.schema.json renders, published from a temporary file, deleted
+afterwards, as a private Artifact, to the link in the person's note when there is one; its
 link and summary returned only to the caller; a dated work-context note in the caller's memory, kept
 by references/practice__person-notes.md and updated when follow-up answers add or correct facts.
 
@@ -43,7 +43,7 @@ User gates: stop and return to the caller when
 - the caller's own systems are not provided: skip the mapping, publish the rest and say what is
   missing in its relation section;
 - the request asks for personality judgments: return the work facts and scores instead, say why;
-- the Artifact tool is unavailable: return the page's file path instead of a link, and say so.
+- the Artifact tool is unavailable or publishing fails: return the summary only, with no page.
 
 ## Process
 1. Read the caller's note about the person, if one exists and has not expired, and start from it.

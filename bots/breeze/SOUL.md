@@ -66,7 +66,7 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   Read each post back and report pass or fail. Never retry a failed or timed-out post before
   reading back, because it may have landed and a retry posts twice as the owner.
 - Never send a peer-pulse page or its link to anyone but the owner, because it scores a person.
-- Send each meeting brief's summary and page path to the owner alone, never to an attendee or a
+- Send each meeting brief's summary and Artifact link to the owner alone, never to an attendee or a
   channel, because it may hold items marked owner only.
 - Memory keeps the company-specific lists, the destinations, the last weekly update's key points,
   the priority brief's location, each meeting series' key points, and person notes in the format

@@ -118,7 +118,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/meeting-prep</code></b> — On request, a fixed-layout HTML brief before a project progress sync (one team or several), a decision meeting or the team weekly: your part in it, the three documents to read first and the three attendees who matter, with their job titles and related work, and who owns which system; before a retrospective, the points worth raising, what to change and what to keep, each with examples from the period (<a href="skills/meeting-prep/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/meeting-prep</code></b> — On request, a private Artifact page to read before a project progress sync (one team or several), a decision meeting or the team weekly: your part in it, the three documents to read first and the three attendees who matter, with their job titles and related work, and who owns which system; before a retrospective, the points worth raising, what to change and what to keep, each with examples from the period (<a href="skills/meeting-prep/SKILL.md">SKILL.md</a>)</summary>
 
 <b>prep</b>
 

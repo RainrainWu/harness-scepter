@@ -129,9 +129,9 @@
       "lane": "caller",
       "col": 5,
       "type": "external",
-      "label": "Brief page",
-      "sublabel": "path + summary to the caller",
-      "tag": "never sent to attendees"
+      "label": "Private Artifact",
+      "sublabel": "link + summary to the caller",
+      "tag": "never shared"
     },
     {
       "id": "prev",
@@ -172,6 +172,14 @@
       "type": "security",
       "label": "Main source unreachable",
       "sublabel": "no partial brief"
+    },
+    {
+      "id": "g_art",
+      "lane": "gates",
+      "col": 5,
+      "type": "security",
+      "label": "No Artifact tool",
+      "sublabel": "summary only, no page"
     }
   ],
   "edges": [
@@ -236,6 +244,12 @@
     {
       "from": "sec",
       "to": "g_gap",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "write",
+      "to": "g_art",
       "variant": "security",
       "role": "error"
     }

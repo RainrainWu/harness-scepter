@@ -57,6 +57,8 @@ state) lives in memory, never here.
 - An `x-render` that starts with `<!doctype html>` is a page, not Markdown: render it as standard
   Mustache does, escaping every value (`&`, `<`, `>`, `"`, `'`), and give links only `http` or
   `https` addresses, because the values come from documents and messages anyone can write.
+- Publish a page from a temporary file and delete the file once the publish returns, whether it
+  succeeded or not; never keep a local copy, because a page can hold what only its reader may see.
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
