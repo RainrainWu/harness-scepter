@@ -43,7 +43,7 @@
     "caveats": {
       "type": "array",
       "items": {"type": "string"},
-      "description": "fathom's notes that limit the ratings, such as no coverage report, and anything step 12 found."
+      "description": "fathom's notes that limit the ratings, such as no coverage report, and anything the final check found."
     },
     "decisions": {
       "type": "array",

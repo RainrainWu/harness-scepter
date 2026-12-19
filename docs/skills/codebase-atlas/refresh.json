@@ -65,7 +65,7 @@
       "col": 0,
       "type": "external",
       "label": "/codebase-atlas",
-      "sublabel": "weekly · name + checkout",
+      "sublabel": "weekly · name + git URL",
       "tag": "effort medium"
     },
     {
@@ -73,8 +73,8 @@
       "lane": "skill",
       "col": 1,
       "type": "backend",
-      "label": "Pin fathom, fetch",
-      "sublabel": "v3.0.0 · default branch",
+      "label": "Pin fathom",
+      "sublabel": "v3.1.1 · read last-run",
       "tag": "method__fathom.md"
     },
     {
@@ -82,9 +82,9 @@
       "lane": "skill",
       "col": 2,
       "type": "backend",
-      "label": "fathom rate",
-      "sublabel": "from git objects",
-      "tag": "--rev origin/<branch>"
+      "label": "fathom rate <URL>",
+      "sublabel": "clones into the scratchpad",
+      "tag": "latest commit"
     },
     {
       "id": "cm",
@@ -101,7 +101,7 @@
       "col": 4,
       "type": "backend",
       "label": "Publish and compare",
-      "sublabel": "fathom publish · report",
+      "sublabel": "atlas · report · last-run",
       "tag": "vs last-run"
     },
     {
@@ -116,11 +116,11 @@
     {
       "id": "checkout",
       "lane": "memory",
-      "col": 1,
+      "col": 2,
       "type": "database",
-      "label": "Caller's checkout",
-      "sublabel": "fetch only",
-      "tag": "tree untouched"
+      "label": "Git remote",
+      "sublabel": "machine's git credentials",
+      "tag": "cloned, read only"
     },
     {
       "id": "mem",
@@ -143,15 +143,15 @@
     {
       "id": "norepo",
       "lane": "gates",
-      "col": 0,
+      "col": 2,
       "type": "security",
-      "label": "Not a checkout",
-      "sublabel": "or fetch fails"
+      "label": "Clone fails",
+      "sublabel": "URL or access"
     },
     {
       "id": "nocode",
       "lane": "gates",
-      "col": 1,
+      "col": 0,
       "type": "security",
       "label": "No rated code",
       "sublabel": "Python · Go · Rust"
@@ -159,7 +159,7 @@
     {
       "id": "own",
       "lane": "gates",
-      "col": 2,
+      "col": 1,
       "type": "security",
       "label": "Repo keeps its atlas",
       "sublabel": "report from it"
@@ -198,12 +198,12 @@
       "from": "prep",
       "to": "rate",
       "variant": "emphasis",
-      "label": "REV"
+      "label": "pinned"
     },
     {
       "from": "rate",
       "to": "cm",
-      "label": "data.json"
+      "label": "clone · data.json"
     },
     {
       "from": "cm",
@@ -216,11 +216,11 @@
       "variant": "emphasis"
     },
     {
-      "from": "prep",
-      "to": "checkout",
+      "from": "checkout",
+      "to": "rate",
       "variant": "dashed",
       "role": "async",
-      "label": "fetch"
+      "label": "clone"
     },
     {
       "from": "cm",
@@ -236,19 +236,19 @@
       "label": "only what changed"
     },
     {
-      "from": "invoke",
+      "from": "rate",
       "to": "norepo",
       "variant": "security",
       "role": "error"
     },
     {
-      "from": "prep",
+      "from": "rate",
       "to": "nocode",
       "variant": "security",
       "role": "error"
     },
     {
-      "from": "prep",
+      "from": "rate",
       "to": "own",
       "variant": "security",
       "role": "error"
