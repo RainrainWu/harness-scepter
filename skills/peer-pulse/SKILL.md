@@ -33,8 +33,8 @@ gap in the picture.
 Inputs, from the caller: the person; a time window (default: the last four weeks); an optional
 focus; the caller's own systems or projects, for the relationship mapping.
 
-Output: the page assets/report.schema.json renders, published from a temporary file, deleted
-afterwards, as a private Artifact, to the link in the person's note when there is one; its
+Output: the page assets/report.schema.json renders, published with the Artifact tool as a private
+HTML page, never a Claude Docs document, to the link in the person's note when there is one; its
 link and summary returned only to the caller; a dated work-context note in the caller's memory, kept
 by references/practice__person-notes.md and updated when follow-up answers add or correct facts.
 
