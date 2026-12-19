@@ -45,8 +45,9 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/architect/:
   decisions with dates and links, known pitfalls.
 - `decisions.md`: one line per significant decision: date, decision, area, and a link to the full
   record in the result or design document.
-- Read: before starting, the relevant areas and, when they exist, topology.md and heatmap.json in
-  {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/; verify what you rely on against the source.
+- Read: before starting, the relevant areas and, when it exists, the atlas in
+  {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/atlas/: its README.md, then the cards of the
+  modules involved; verify what you rely on against the source.
 - Write: once at the end of the task.
 - Never store: drafts, secrets, or what the code, its history and repository instructions already
   record.

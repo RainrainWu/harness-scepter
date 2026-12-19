@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "stack link · mode, focus, heatmap",
+      "sublabel": "stack link · mode, focus, atlas",
       "tag": "effort medium"
     },
     {
@@ -88,7 +88,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "review mode · effort from heatmap",
+      "sublabel": "review mode · effort from atlas band",
       "tag": "readiness per pull request"
     },
     {

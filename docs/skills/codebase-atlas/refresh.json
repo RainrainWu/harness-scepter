@@ -52,10 +52,10 @@
   ],
   "mainPath": [
     "invoke",
-    "prev",
-    "ar",
+    "prep",
+    "rate",
     "cm",
-    "score",
+    "pub",
     "out"
   ],
   "nodes": [
@@ -65,26 +65,26 @@
       "col": 0,
       "type": "external",
       "label": "/codebase-atlas",
-      "sublabel": "weekly · areas about to change",
+      "sublabel": "weekly · name + git URL",
       "tag": "effort medium"
     },
     {
-      "id": "prev",
+      "id": "prep",
       "lane": "skill",
       "col": 1,
       "type": "backend",
-      "label": "Read previous atlas",
-      "sublabel": "topology · heatmap",
-      "tag": "none: first atlas"
+      "label": "Pin fathom",
+      "sublabel": "uvx v3.1.2 · read last-run",
+      "tag": "method__fathom.md"
     },
     {
-      "id": "ar",
-      "lane": "agents",
+      "id": "rate",
+      "lane": "skill",
       "col": 2,
-      "type": "messagebus",
-      "label": "architect",
-      "sublabel": "map mode · xhigh",
-      "tag": "areas · edges · drift"
+      "type": "backend",
+      "label": "fathom rate <URL>",
+      "sublabel": "clones into the scratchpad",
+      "tag": "latest commit"
     },
     {
       "id": "cm",
@@ -92,26 +92,17 @@
       "col": 3,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "signals per area · high",
-      "tag": "practice__signals.md"
+      "sublabel": "level aspects · high",
+      "tag": "judgement.schema.json"
     },
     {
-      "id": "score",
+      "id": "pub",
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Score areas",
-      "sublabel": "risk · trend · review effort",
-      "tag": "criteria__heatmap.md"
-    },
-    {
-      "id": "write",
-      "lane": "memory",
-      "col": 4,
-      "type": "database",
-      "label": "Atlas folder",
-      "sublabel": "topology · heatmap",
-      "tag": "read by review and design"
+      "label": "Publish and compare",
+      "sublabel": "atlas · report · last-run",
+      "tag": "vs last-run"
     },
     {
       "id": "out",
@@ -119,25 +110,59 @@
       "col": 5,
       "type": "external",
       "label": "Weekly report",
-      "sublabel": "what changed · heatmap",
+      "sublabel": "bands · changes",
       "tag": "report.schema.json"
+    },
+    {
+      "id": "checkout",
+      "lane": "memory",
+      "col": 2,
+      "type": "database",
+      "label": "Git remote",
+      "sublabel": "machine's git credentials",
+      "tag": "cloned, read only"
     },
     {
       "id": "mem",
       "lane": "memory",
-      "col": 2,
+      "col": 3,
       "type": "database",
       "label": "Agent memory",
       "sublabel": "durable repo knowledge",
       "tag": "once at the end"
     },
     {
+      "id": "atlas",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "Atlas folder",
+      "sublabel": "codebase-maps/<repo>/atlas",
+      "tag": "read by review and design"
+    },
+    {
       "id": "norepo",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "Clone fails",
+      "sublabel": "URL or access"
+    },
+    {
+      "id": "nocode",
       "lane": "gates",
       "col": 0,
       "type": "security",
-      "label": "Not a repository",
-      "sublabel": "must run inside it"
+      "label": "No rated code",
+      "sublabel": "Python · Go · Rust"
+    },
+    {
+      "id": "own",
+      "lane": "gates",
+      "col": 1,
+      "type": "security",
+      "label": "Repo keeps its atlas",
+      "sublabel": "report from it"
     },
     {
       "id": "secret",
@@ -148,45 +173,83 @@
       "sublabel": "return now, urgent"
     },
     {
-      "id": "high",
+      "id": "fail",
       "lane": "gates",
       "col": 4,
       "type": "security",
-      "label": "Rose to high",
-      "sublabel": "or large drift",
+      "label": "fathom fails",
+      "sublabel": "publish nothing"
+    },
+    {
+      "id": "high",
+      "lane": "gates",
+      "col": 5,
+      "type": "security",
+      "label": "Critical or into High",
       "tag": "human call"
     }
   ],
   "edges": [
     {
       "from": "invoke",
-      "to": "prev"
+      "to": "prep"
     },
     {
-      "from": "prev",
-      "to": "ar",
+      "from": "prep",
+      "to": "rate",
       "variant": "emphasis",
-      "label": "previous topology"
+      "label": "pinned"
     },
     {
-      "from": "ar",
+      "from": "rate",
       "to": "cm",
-      "label": "areas"
+      "label": "clone · data.json"
     },
     {
       "from": "cm",
-      "to": "score",
-      "label": "signals"
+      "to": "pub",
+      "label": "judgement"
     },
     {
-      "from": "ar",
+      "from": "pub",
+      "to": "out",
+      "variant": "emphasis"
+    },
+    {
+      "from": "checkout",
+      "to": "rate",
+      "variant": "dashed",
+      "role": "async",
+      "label": "clone"
+    },
+    {
+      "from": "cm",
       "to": "mem",
       "variant": "dashed",
       "role": "async"
     },
     {
-      "from": "invoke",
+      "from": "pub",
+      "to": "atlas",
+      "variant": "dashed",
+      "role": "async",
+      "label": "only what changed"
+    },
+    {
+      "from": "rate",
       "to": "norepo",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rate",
+      "to": "nocode",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rate",
+      "to": "own",
       "variant": "security",
       "role": "error"
     },
@@ -197,22 +260,16 @@
       "role": "error"
     },
     {
-      "from": "score",
-      "to": "high",
+      "from": "pub",
+      "to": "fail",
       "variant": "security",
       "role": "error"
     },
     {
-      "from": "score",
-      "to": "out",
-      "variant": "emphasis"
-    },
-    {
-      "from": "score",
-      "to": "write",
-      "variant": "dashed",
-      "role": "async",
-      "label": "replace"
+      "from": "pub",
+      "to": "high",
+      "variant": "security",
+      "role": "error"
     }
   ]
 }
