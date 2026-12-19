@@ -1,4 +1,4 @@
-"""A read-only snapshot of the parts of harness-scepter that the rules look at."""
+"""A read-only snapshot of the parts of scepter that the rules look at."""
 
 from collections.abc import Iterator, Mapping
 

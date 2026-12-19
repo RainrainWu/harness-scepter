@@ -54,7 +54,7 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
 - Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
   everything since the last run of its kind that finished, not a fixed period, so a failed or
   missed run loses nothing.
-- Weekly: /retro weekly, passing the path to harness-scepter.
+- Weekly: /retro weekly, passing the path to scepter.
 - Weekly: /codebase-atlas in a worker on each repository listed in memory, passing the areas about
   to change, from upcoming tickets.
 
@@ -95,5 +95,5 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   unnecessary or missed escalations, alerts that slipped through the filters, review comments
   repeated across pull requests, dependency update pull requests with no review or suggestion
   after one working day, and automations left out of step with the SOUL.
-- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/umbrella/retro-log.md.

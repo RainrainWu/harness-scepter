@@ -43,7 +43,7 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
   against its lock files; core tools tied to no repository are scanned once, in chat.
 - Weekly: /tool-watch trends, in chat, passing the core tools, their confirmed alternatives and the
   time since the last run.
-- Weekly: /retro weekly, passing the path to harness-scepter.
+- Weekly: /retro weekly, passing the path to scepter.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches news between
 weekly scans):
@@ -69,5 +69,5 @@ weekly scans):
   outcome differed from the prediction; important releases the owner learned about elsewhere
   first; digest items the owner skipped; paper shortlists the owner rejected; and sizing estimates
   that missed the actual effort.
-- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/shizuku/retro-log.md.

@@ -5,7 +5,7 @@ How to decide which layer a problem belongs to. Read this before attributing pat
 ## Layers
 
 - Tool: a check that decides the matter without judgment, such as a lint rule, a type, a test, a
-  CI gate, or a check in harness-scepter's scripts/check.py.
+  CI gate, or a check in scepter's scripts/check.py.
 - SOUL: scope, decision rights, escalation conditions and routing.
 - Skill: the task contract and its gates.
 - Agent: the domain principles in an agent's references.
@@ -25,7 +25,7 @@ by a proposal; findings there become feedback for the owner.
 - Tool: the same review comment recurs across pull requests → a lint rule or test in that
   repository, so it is caught before review.
 - Tool: proposals keep breaking a CLAUDE.md rule that a script could decide → a check in
-  harness-scepter's scripts/check.py.
+  scepter's scripts/check.py.
 - SOUL: events of one kind keep reaching the wrong skill → the routing in the SOUL.
 - Skill: a skill keeps running without an input it needs, because no gate stops it → the skill's
   gates.

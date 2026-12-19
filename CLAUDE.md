@@ -9,7 +9,7 @@ is the single source of truth.
 
 ## Target structure
 ```
-harness-scepter/
+scepter/
 ├── .github/
 │   ├── CODEOWNERS                 # The owner reviews every pull request
 │   └── workflows/check.yml        # Runs scripts/check.py on every pull request and on main

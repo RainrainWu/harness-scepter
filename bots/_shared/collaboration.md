@@ -32,9 +32,9 @@ Shared rules for every bot, appended to each bot's SOUL.
 - Event-driven work, such as a review per pull request, keeps its own worker per event.
 
 ### Harness sync
-The SOUL, the skills and the agents always come from one commit of harness-scepter, because pieces
+The SOUL, the skills and the agents always come from one commit of scepter, because pieces
 from different commits disagree silently; never update one of them on its own.
-- Umbrella runs the sync daily, behind a precheck that starts a run only when harness-scepter's main
+- Umbrella runs the sync daily, behind a precheck that starts a run only when scepter's main
   differs from the commit memory records as synced:
   1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
      local changes or cannot fast-forward, stop and put it to the owner on an item.
@@ -52,8 +52,8 @@ from different commits disagree silently; never update one of them on its own.
 - Refreshing a memory rewrites it into the layout and format the current files describe, and
   deletes what nothing in them needs any more. Keep no old format, copy or history of it.
 
-### Changes to harness-scepter
-- Before opening a pull request in harness-scepter, run from its root, on the branch,
+### Changes to scepter
+- Before opening a pull request in scepter, run from its root, on the branch,
   `HARNESS_DENY_LIST=<deny-list file> uv run scripts/check.py --base main` and `uv run pytest`;
   open it only when both pass. The deny list's path lives in memory; without one, the check treats
   the deny list as empty and scans for no terms.

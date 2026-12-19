@@ -12,7 +12,7 @@ from harness.use_cases.install import InstallService
 
 
 def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Install harness-scepter into the work configuration folder.")
+    parser = argparse.ArgumentParser(description="Install scepter into the work configuration folder.")
     parser.add_argument(
         "--work-home",
         type=Path,

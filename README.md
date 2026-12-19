@@ -1,4 +1,4 @@
-# harness-scepter
+# scepter
 
 Portable behavior for Claude Code work sessions, in three layers. Work content (tech stack, systems,
 project state, people) never lives here; it stays in the work profile's memory.
