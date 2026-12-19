@@ -1,17 +1,14 @@
 # Running fathom
 
 The steps of every run, in order. URL is the repository's git URL; MAPS is
-~/.claude-work/codebase-maps/<repository-name>; FATHOM_HOME is ~/.claude-work/tools/fathom; OUT is
+~/.claude-work/codebase-maps/<repository-name>; OUT is
 `<scratchpad>/fathom/<repository-name>-<YYYYMMDD-HHMM>`, which must not exist yet.
 
-1. Pin fathom at v3.1.1. If FATHOM_HOME is missing, run
-   `git clone --depth 1 --branch v3.1.1 https://github.com/RainrainWu/fathom FATHOM_HOME`. If
-   `git -C FATHOM_HOME describe --tags` prints anything else, run
-   `git -C FATHOM_HOME fetch --depth 1 origin tag v3.1.1` and `git -C FATHOM_HOME checkout v3.1.1`.
-   FATHOM below is
-   `uv run --frozen --no-config --project FATHOM_HOME python -I FATHOM_HOME/fathom`. It needs uv
-   and Python 3.15, which uv downloads. Never run it as an installed package
-   (`uv run --with fathom@…`): its templates are not packaged, so publish fails.
+1. Pin fathom at v3.1.2. FATHOM below is
+   `uvx --python 3.15 --from git+https://github.com/RainrainWu/fathom@v3.1.2 fathom`: uv builds
+   that tag once into its own cache and downloads Python 3.15 when missing, so no checkout of
+   fathom is kept. Never use the moving `@v3` tag or the default branch, because a new version can
+   change ratings and every band change would then come from fathom, not the code.
 2. Rate: `FATHOM rate --repo URL --out OUT`. It clones the latest commit of the default branch into
    OUT/checkout, as data, and writes OUT/data.json and OUT/folders.json.
    - Keep the notes it prints for the report.
@@ -38,5 +35,5 @@ The steps of every run, in order. URL is the repository's git URL; MAPS is
    Critical 75–100, High 50–74, Moderate 25–49 and Low 0–24.
 8. Replace MAPS/last-run/ with OUT's data.json, judgement.json, final.json and tree.txt. Then
    delete OUT/checkout.
-9. Check before returning that nothing was written outside MAPS, OUT and FATHOM_HOME. If anything
+9. Check before returning that nothing was written outside MAPS, OUT and uv's cache. If anything
    was, say what in the report.

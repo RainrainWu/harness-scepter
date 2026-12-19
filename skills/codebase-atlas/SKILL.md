@@ -19,7 +19,7 @@ is worse than rating a safe one high, because a light review misses what a heavy
 - Never put a token or password in the git URL, because fathom records the URL in its notes; the
   machine's git credentials authenticate the clone.
 - Never write outside the repository's folder in ~/.claude-work/codebase-maps/, the scratchpad,
-  ~/.claude-work/tools/fathom and the agents' own memory, because the rest belongs to other runs.
+  uv's cache and the agents' own memory, because the rest belongs to other runs.
 - Never change a rating except through the judgement file, because only that input is validated.
 - Never name or rate a person in the atlas or the report, because it rates code and every later
   review reads it.
