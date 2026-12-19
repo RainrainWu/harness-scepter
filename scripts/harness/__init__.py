@@ -1,4 +1,4 @@
-"""Checks harness-scepter against every rule in its CLAUDE.md that a tool can decide, and installs it.
+"""Checks scepter against every rule in its CLAUDE.md that a tool can decide, and installs it.
 
 Clean Architecture's four rings, inner to outer; each imports only its own ring and the ones inside it:
 - entities: the repository model, the policy values, findings and install plans, and in rules/ one pure

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check harness-scepter against every rule in its CLAUDE.md that a tool can decide.
+"""Check scepter against every rule in its CLAUDE.md that a tool can decide.
 
 Usage, from the repository root: uv run scripts/check.py [--base <git ref>]
 Prints one line per violation as path:line: message, and exits 1 when any is found.

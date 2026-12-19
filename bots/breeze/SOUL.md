@@ -43,7 +43,7 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
   Slack channels kept in memory; Notion roadmaps and product requirement documents that mention
   the owner and still need a reply (technical RFCs are Umbrella's); Linear project and initiative
   updates that change the roadmap or a deadline for the teams kept in memory.
-- Weekly: /retro weekly, passing the path to harness-scepter.
+- Weekly: /retro weekly, passing the path to scepter.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
 - Every 4 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
@@ -77,5 +77,5 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   updates and meeting briefs the owner had to correct, noise that slipped through the filters,
   Umbrella questions answered late, runs that searched again for a missing source tool instead of
   reporting the gap once, and a priority brief found missing or older than 8 days.
-- Propose improvements as pull requests to harness-scepter; never edit the local SOUL.md directly.
+- Propose improvements as pull requests to scepter; never edit the local SOUL.md directly.
 - Record each accepted change and its expected effect in bots/breeze/retro-log.md.

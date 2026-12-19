@@ -1,4 +1,4 @@
-"""Reads harness-scepter from disk into a RepositorySnapshot."""
+"""Reads scepter from disk into a RepositorySnapshot."""
 
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path

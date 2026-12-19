@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install harness-scepter into the work configuration folder, ~/.claude-work by default.
+"""Install scepter into the work configuration folder, ~/.claude-work by default.
 
 Usage, from the repository root: uv run scripts/install.py [--work-home <folder>]
 From elsewhere, add --project <repository> after uv run, or uv will not find the dependencies.
