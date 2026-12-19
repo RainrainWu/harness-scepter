@@ -24,9 +24,9 @@ risk is worse than an extra question; a weak concern is worse than none, as it c
 
 ## Contract
 Inputs: the pull request link, any one of a stack (references/practice__modes.md); optionally the
-mode and a focus; the atlas heatmap at ~/.claude-work/codebase-maps/<repository-name>/heatmap.json
-when it exists. Without a mode, infer it from the author: the signed-in account → self; an automated
-account (type Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
+mode and a focus; the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists.
+Without a mode, infer it from the author: the signed-in account → self; an automated account (type
+Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
 
 Output: the draft in assets/review.schema.json, with each pull request's readiness and quality
 record; comments in assets/comment.schema.json; the dependency verdict comment in
@@ -45,11 +45,11 @@ User gates: stop and return to the caller when
 ## Process
 1. Order the stack and set each pull request's scope from its own diff, description, ticket, threads
    and checks (references/practice__modes.md).
-2. Send code-maintainer one task in review mode at the effort the atlas heatmap sets for the
-   riskiest area touched (xhigh without one; high in dependency mode), with a temporary worktree of
-   the top branch (removed at the end), each diff, scope and checks, the mode's focus
-   (references/practice__modes.md), the areas' and the caller's. One instance per agent per run; ask
-   it to mark findings its memory records as recurring and to update memory once, in its last task.
+2. Send code-maintainer one task in review mode at the effort references/practice__modes.md sets
+   from the atlas, with a temporary worktree of the top branch (removed at the end), each diff,
+   scope, checks and touched module's card, the mode's focus and the caller's. One instance per
+   agent per run; ask it to mark findings its memory records as recurring and to update memory once,
+   in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
 4. Merge and label the findings (references/criteria__comments.md), keep each pull request's

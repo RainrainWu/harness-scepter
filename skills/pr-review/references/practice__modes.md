@@ -10,6 +10,11 @@ and pass the focus for the mode along with the review task.
 - Skip style that a configured linter or formatter already enforces.
 - Ask for every departure from what the repository already settled, each with its precedent; the
   label comes afterwards, from its impact (references/criteria__comments.md).
+- Review at the effort the atlas band of the riskiest module the change touches sets, because a
+  light review misses what a heavy one would catch where a change is risky: Critical or High, max;
+  Moderate, xhigh; Low, high. With no atlas for the repository, xhigh. Dependency mode is always
+  high. Pass the touched modules' cards along: their labels, untested functions and hot spots say
+  where to look first.
 
 ## Self
 

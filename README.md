@@ -84,7 +84,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/codebase-atlas</code></b> — Weekly topology map and risk heatmap of a repository, read by design and review (<a href="skills/codebase-atlas/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/codebase-atlas</code></b> — Weekly fathom atlas of a Python repository's default branch, rated from your checkout without touching it and kept locally: a risk heat map, a page per folder and a card per module, read by design and review (<a href="skills/codebase-atlas/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/codebase-atlas/refresh.svg" alt="codebase-atlas refresh flow" width="100%">
 

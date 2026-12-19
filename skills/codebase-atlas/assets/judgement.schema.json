@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fathom judgement",
+  "description": "The aspect levels of each module and a summary of each folder, as fathom publish reads them.",
+  "type": "object",
+  "required": ["modules", "summaries"],
+  "additionalProperties": false,
+  "properties": {
+    "modules": {
+      "title": "Modules",
+      "type": "object",
+      "description": "Keyed by the module's exact name in data.json.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "business": {"$ref": "#/$defs/level"},
+          "effects": {"$ref": "#/$defs/level"},
+          "entropy": {"$ref": "#/$defs/level"},
+          "unverified": {"$ref": "#/$defs/level"}
+        }
+      }
+    },
+    "summaries": {
+      "title": "Folder summaries",
+      "type": "object",
+      "description": "Keyed by the folder's path in folders.json; \".\" is the root.",
+      "additionalProperties": {"type": "string", "maxLength": 300}
+    }
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "required": ["level", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "level": {"type": "integer", "minimum": 0, "maximum": 3},
+        "reason": {"type": "string"}
+      }
+    }
+  },
+  "examples": [
+    {
+      "modules": {"billing/refunds": {"business": {"level": 0, "reason": "Every refund goes through billing/refunds/writer.py."}, "unverified": {"level": 1, "reason": "Only the happy path is tested, in tests/billing/test_refunds.py."}}},
+      "summaries": {".": "An online shop's backend: catalog, checkout and billing.", "billing": "Charges, refunds and invoices for orders."}
+    }
+  ]
+}

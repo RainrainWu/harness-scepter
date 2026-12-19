@@ -47,16 +47,16 @@ spec also asks for each agent the skill names: a worker runs no subagent its tas
 - The owner asks for an RFC → none → /refine-rfc draft, passing the ticket and its linked documents.
 - The owner asks for a self review of their pull request → none → /pr-review self, in a worker on
   its repository.
-- The owner asks to refresh a repository's codebase atlas → none → /codebase-atlas, in a worker on
-  the repository, passing the areas about to change, from upcoming tickets.
+- The owner asks to refresh a repository's codebase atlas → none → /codebase-atlas with the
+  repository's name and local checkout, passing the areas about to change, from upcoming tickets.
 
 Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Each scheduled run, including a stand-in for an event row whose event cannot start a run, covers
   everything since the last run of its kind that finished, not a fixed period, so a failed or
   missed run loses nothing.
 - Weekly: /retro weekly, passing the path to scepter.
-- Weekly: /codebase-atlas in a worker on each repository listed in memory, passing the areas about
-  to change, from upcoming tickets.
+- Weekly: /codebase-atlas on each tracked repository in memory (its name and local checkout path),
+  passing the areas about to change, from upcoming tickets.
 
 Skill inputs:
 - Pass /implement-issue the repository's AI review label from memory; remember a new one it reports.
