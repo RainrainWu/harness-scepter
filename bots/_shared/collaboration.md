@@ -20,16 +20,20 @@ Shared rules for every bot, appended to each bot's SOUL.
   there; request work only through explicit @mentions.
 
 ### Schedules
-- Run each schedule in a SOUL as its own Orca bot automation, with its own chat, never merged into
-  one, so one failing schedule never blocks or pollutes another.
-- Pin each schedule's automation to one chat with `--runs-in chat:<id>`, so every run continues that
-  chat instead of opening a new one. Take the chat id from `orca bot chats`: the schedule's latest
-  run chat while it is still open, otherwise the chat of its next run. Orca refuses `--reuse-session`
-  on a bot automation (workaround for Orca as of 2026-12).
-- A pinned run fails while its chat is closed, with no fallback to a fresh session. Orca closes chats
-  once they are finished or quiet, so when a schedule's chat has closed, pin the schedule to a new
-  chat (workaround for Orca as of 2026-12).
-- Event-driven work, such as a review per pull request, keeps its own worker per event.
+- Run each schedule in a SOUL as its own Orca bot automation in one fixed chat, stand-ins and
+  digests included, so no failing schedule blocks another; event-driven work keeps a worker per
+  event. Title the chat "[Time] Name: what it does" on memory's clock, without a zone, such as
+  "[Fri 17:00] Weekly retro: Breeze improvement proposals".
+- Rename a chat only with `orca chat rename`, never from a run, and refer to chats by id, because a
+  rename breaks a prompt that quotes a title.
+- Pin with `--runs-in chat:<id>`, as Orca refuses `--reuse-session`. A pinned run fails once its
+  chat closes, so re-pin to a new chat, renamed. Delete leftover chats, closed ones too, through the
+  Orca window only after the owner's OK, as no command can (workarounds for Orca as of 2026-12).
+
+### Private pages
+- Run a skill that publishes a private Artifact in an interactive session, in an Orca terminal
+  (`orca agent launch --surface terminal`) or the owner's CLI, because bot chats are headless; it
+  stops and reports when the Artifact tool is missing.
 
 ### Harness sync
 The SOUL, the skills and the agents always come from one commit of scepter, because pieces

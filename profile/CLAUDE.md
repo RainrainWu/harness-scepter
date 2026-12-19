@@ -68,6 +68,8 @@ state) lives in memory, never here.
     local copy, because a page can hold what only its reader may see;
   - when the Artifact tool is unavailable or the publish fails, return the summary without a page
     and say why.
+- Headless Claude Code (`-p`, stream-json, Agent SDK), as in Orca bot chats and workers, has no
+  Artifact tool and no setting enables it (https://code.claude.com/docs/en/artifacts.md).
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
