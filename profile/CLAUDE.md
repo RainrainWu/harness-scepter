@@ -57,11 +57,17 @@ state) lives in memory, never here.
 - An `x-render` that starts with `<!doctype html>` is a page, not Markdown: render it as standard
   Mustache does, escaping every value (`&`, `<`, `>`, `"`, `'`), and give links only `http` or
   `https` addresses, because the values come from documents and messages anyone can write.
-- Publish a page from a temporary file and delete the file once the publish returns, whether it
-  succeeded or not; never keep a local copy, because a page can hold what only its reader may see.
-- Publish a page with the Artifact tool, as the HTML file itself, never as a document in Claude Docs
-  or another document connector, even when it reads like notes or a report, because a document
-  drops the page's fixed layout, themes and scripts.
+- Always publish a page, and any other HTML page a session makes, with the Artifact tool as a
+  private Artifact (to its earlier link when there is one), because only that keeps it private with
+  its fixed layout, themes and scripts:
+  - the HTML file itself, never a document in Claude Docs or another document connector, even when
+    it reads like notes or a report;
+  - never on another host (a file share, a bucket, a gist, a chat upload), and never shared or its
+    link sent to anyone but the caller;
+  - from a temporary file deleted once the publish returns, whether it succeeded or not, never a
+    local copy, because a page can hold what only its reader may see;
+  - when the Artifact tool is unavailable or the publish fails, return the summary without a page
+    and say why.
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.
