@@ -59,6 +59,9 @@ state) lives in memory, never here.
   `https` addresses, because the values come from documents and messages anyone can write.
 - Publish a page from a temporary file and delete the file once the publish returns, whether it
   succeeded or not; never keep a local copy, because a page can hold what only its reader may see.
+- Publish a page with the Artifact tool, as the HTML file itself, never as a document in Claude Docs
+  or another document connector, even when it reads like notes or a report, because a document
+  drops the page's fixed layout, themes and scripts.
 
 ## Questions and conflicts
 - Give every open question a recommended option and the reason for it.

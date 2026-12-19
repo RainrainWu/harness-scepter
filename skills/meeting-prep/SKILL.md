@@ -34,9 +34,9 @@ Inputs, from the caller: the event (a link, or its title and start time); the ow
 the teams or projects in scope, when the event and its documents do not show them. Nothing beyond
 the agenda is in scope.
 
-Output: the page assets/report.schema.json renders, published as a private Artifact (to the link in
-the series' key points when there is one), its link and summary returned only to the caller; the
-series' key points in the caller's memory, replacing the previous ones: the date, the page link,
+Output: the page assets/report.schema.json renders, published with the Artifact tool as a private
+HTML page, never a Claude Docs document, to the series' page link if any; its link and summary only
+to the caller; the series' key points in the caller's memory, replacing the last: date, page link,
 each action item and its state, pending decisions, the owner's asks and points, never anyone's work.
 
 User gates: stop and return to the caller when
